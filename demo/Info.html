@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend | About, gallery, reviews, delivery, terms, contact</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F2}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif !important;font-weight:500 !important;letter-spacing:0 !important}
+a{color:#1E1B16}a:hover{color:#6B6358}
+button{font-family:Jost,system-ui,sans-serif;cursor:pointer;color:#1E1B16}
+input,select,textarea{font-family:Jost,system-ui,sans-serif}
+.mono{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8A6416 !important}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.screen{animation:screenIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;text-decoration:none;transition:background-color .2s,border-color .2s}
+.b-dark{background:#1E1B16;color:#FFFFFF}.b-dark:hover{background:#33312E;color:#FFFFFF}
+.b-light{background:#FFFFFF;color:#1E1B16;border-color:#D8CFBF}.b-light:hover{border-color:#1E1B16;color:#1E1B16}
+.field{font-size:15px;padding:0 14px;height:46px;border:1px solid #D8CFBF;border-radius:12px;background:#FFFFFF;color:#1E1B16;box-sizing:border-box;width:100%}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4A443B}
+.gtile{border:0;padding:0;border-radius:20px;overflow:hidden;position:relative;display:block;background:#222;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gtile:hover img{transform:scale(1.08)}
+.gtile .cap{position:absolute;left:12px;bottom:12px;background:#FFFFFF;border-radius:8px;padding:6px 9px;font:500 12px/1.2 Jost,sans-serif}
+.overlay{position:fixed;inset:0;background:rgba(20,20,20,.72);border:0;z-index:90;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lightbox{position:fixed;inset:6vh 6vw;z-index:91;border-radius:26px;display:flex;align-items:center;justify-content:center;animation:zoomIn .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+details.faq{border-bottom:1px solid #E6DFD2;padding:18px 0}
+details.faq summary{cursor:pointer;font-size:17px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;transition:transform .25s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:10px 0 0;color:#6B6358;max-width:760px}
+.reveal{animation:screenIn .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+
+<div style="font-family: Jost, system-ui, sans-serif; color: #1E1B16; font-size: 16px; line-height: 1.55; background: #FBF8F2; min-height: 100vh">
+  <div style="background: #1E1B16; color: #E9E6E0; font-size: 13px">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 9px; padding-bottom: 9px">
+      <span>Delivery, setup &amp; collection across London &amp; Hertfordshire</span>
+      <a href="https://wa.me/447502250577" style="color: #CD9B2D; text-decoration: none; font-weight: 500">WhatsApp 07502 250577</a>
+    </div>
+  </div>
+  <header style="position: sticky; top: 0; z-index: 70; background: rgba(251,248,242,.96); backdrop-filter: blur(14px); border-bottom: 1px solid #E6DFD2">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap">
+      <a href="Shop.html" style="display: flex; align-items: center"><img src="photos/logo.png" alt="Ascend Marquees" style="height: 58px; width: auto; display: block"></a>
+      <nav aria-label="Information pages" style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+          <button type="button" onClick="{{ t.go }}" aria-current="{{ t.current }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </nav>
+      <a href="Shop.html" class="b b-dark" style="min-height: 44px; font-size: 14px">Back to the shop</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 56px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+        <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+          <span class="mono" style="color: #6B6358">About Ascend</span>
+          <h1 style="margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600">We build the room for your celebration.</h1>
+          <p style="margin: 0; font-size: 18px; color: #4A443B; max-width: 560px">Ascend Marquees is a marquee and event hire company based in North London. We deliver, build, light and furnish marquees in gardens across London and Hertfordshire, then take it all away after the party.</p>
+          <p style="margin: 0; font-size: 18px; color: #4A443B; max-width: 560px">[Founder story, team photo and year founded, from Ascend.]</p>
+        </div>
+        <div style="flex: 1 1 460px; aspect-ratio: 5/4; border-radius: 26px; overflow: hidden; position: relative"><img src="photos/hero.jpg" alt="An Ascend marquee lit at dusk" style="width: 100%; height: 100%; object-fit: cover"></div>
+      </section>
+      <section style="background: #F3EDE2">
+        <div class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">£5m</span><span style="color: #6B6358">Public liability, plus £10m employer's liability</span></div>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">60mph</span><span style="color: #6B6358">Wind rating. Fully watertight, unlike a gazebo</span></div>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">7 days</span><span style="color: #6B6358">A week we set up, deliver and collect</span></div>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 32px; font-weight: 600; letter-spacing: -0.03em">Featured</span><span style="color: #6B6358">Supplier on Add To Event</span></div>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- GALLERY -->
+  <sc-if value="{{ isGallery }}" hint-placeholder-val="{{ false }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="color: #6B6358">Gallery</span><h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.045em; line-height: 1; font-weight: 600">Real setups, real gardens.</h1></div>
+          <div role="group" aria-label="Filter gallery" style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{ f.go }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 220px; gap: 14px">
+          <sc-for list="{{ photos }}" as="g" hint-placeholder-count="9">
+            <button type="button" class="gtile reveal" onClick="{{ g.open }}" aria-label="{{ g.cap }}" style="{{ g.style }}"><img src="{{ g.img }}" alt=""><span class="cap">{{ g.cap }}</span></button>
+          </sc-for>
+        </div>
+        <span style="color: #6B6358; font-size: 14px">Photos from Ascend Marquees. Managed from the admin dashboard.</span>
+      </section>
+      <sc-if value="{{ hasLightbox }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="overlay" onClick="{{ closeLb }}" aria-label="Close photo"></button>
+        <div class="lightbox" role="dialog" aria-label="{{ lb.cap }}" style="{{ lb.style }}">
+          <img src="{{ lb.img }}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 20px">
+          <span class="mono" style="position: absolute; left: 20px; bottom: 20px; background: #FFFFFF; padding: 8px 12px; border-radius: 10px">{{ lb.cap }}</span>
+          <button type="button" onClick="{{ closeLb }}" aria-label="Close" style="position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 20px">×</button>
+          <button type="button" onClick="{{ prevLb }}" aria-label="Previous photo" style="position: absolute; left: 18px; top: 50%; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 20px">←</button>
+          <button type="button" onClick="{{ nextLb }}" aria-label="Next photo" style="position: absolute; right: 18px; top: 50%; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFFFF; font-size: 20px">→</button>
+        </div>
+      </sc-if>
+    </main>
+  </sc-if>
+
+  <!-- REVIEWS -->
+  <sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+          <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="color: #6B6358">Reviews</span><h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.045em; line-height: 1; font-weight: 600">What customers say.</h1></div>
+          <div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 56px; font-weight: 600; letter-spacing: -0.04em">[4.9]</span><span style="display: flex; flex-direction: column"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><span style="color: #6B6358; font-size: 14px">[Count] reviews on Google &amp; Add To Event</span></span></div>
+        </div>
+        <div style="columns: 3 300px; column-gap: 18px">
+          <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="6">
+            <figure style="break-inside: avoid; margin: 0 0 18px; background: #FFFFFF; border: 1px solid #E6DFD2; display: flex; flex-direction: column; gap: 12px; overflow: hidden"><img src="{{ r.img }}" alt="" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block"><div style="padding: 0 22px 22px; display: flex; flex-direction: column; gap: 10px">
+              <span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 2px">★★★★★</span>
+              <blockquote style="margin: 0; font-size: 16px">{{ r.text }}</blockquote>
+              <figcaption style="font-size: 14px; color: #6B6358"><strong style="color: #1E1B16">[Name]</strong> · {{ r.event }}</figcaption></div>
+            </figure>
+          </sc-for>
+        </div>
+        <span style="color: #6B6358; font-size: 14px">Placeholders: real reviews to come from Ascend, approved in the admin dashboard before they appear.</span>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- DELIVERY -->
+  <sc-if value="{{ isDelivery }}" hint-placeholder-val="{{ false }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px">
+        <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+          <span class="mono" style="color: #6B6358">Delivery &amp; collection</span>
+          <h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.045em; line-height: 1; font-weight: 600">We bring it, build it, and take it away.</h1>
+          <img src="photos/mq-house.jpg" alt="An Ascend marquee set up beside a house" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; margin: 8px 0"><p style="margin: 0; color: #4A443B; font-size: 17px">Delivery is priced by driving distance from our North London base to your postcode. You'll see the exact charge at checkout, before you send your request.</p>
+        </div>
+        <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
+          <div style="border: 1px solid #E6DFD2; border-radius: 20px; overflow: hidden">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F3EDE2; padding: 14px 20px; font-weight: 600; font-size: 14px"><span>Distance from base</span><span>Delivery &amp; collection</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 20px; border-top: 1px solid #E6DFD2"><span>Up to [10] miles</span><span>£[rate]</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 20px; border-top: 1px solid #E6DFD2"><span>[10–20] miles</span><span>£[rate]</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 20px; border-top: 1px solid #E6DFD2"><span>[20–30] miles</span><span>£[rate]</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 20px; border-top: 1px solid #E6DFD2"><span>Further</span><span>Quoted individually</span></div>
+          </div>
+          <span style="font-size: 14px; color: #6B6358">Distance bands and rates are set by Ascend in the admin dashboard.</span>
+          <div style="border-top: 1px solid #E6DFD2">
+            <details class="faq" open><summary>When do you set up?</summary><p>Seven days a week. Your setup date is confirmed once your deposit is paid.</p></details>
+            <details class="faq"><summary>When do you collect?</summary><p>Your take-down date is confirmed 1–2 weeks before the event.</p></details>
+            <details class="faq"><summary>Which areas do you cover?</summary><p>London, North and North West London and Hertfordshire, including Edgware, Borehamwood, Barnet, Harrow, Stanmore, Watford and Wembley. Further afield for larger events.</p></details>
+            <details class="faq"><summary>What do you need on site?</summary><p>Reasonably level ground and access for our team. Send us a photo of the garden and we'll confirm.</p></details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- TERMS -->
+  <sc-if value="{{ isTerms }}" hint-placeholder-val="{{ false }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <nav aria-label="On this page" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 110px; font-size: 15px">
+          <span class="mono" style="color: #6B6358">Hire terms</span>
+          <img src="photos/table-setting.jpg" alt="" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 8px"><a href="#t-booking">Bookings &amp; deposits</a><a href="#t-payment">Payment</a><a href="#t-cancel">Cancellations</a><a href="#t-care">Care of equipment</a><a href="#t-site">Site &amp; access</a>
+        </nav>
+        <article style="flex: 999 1 600px; display: flex; flex-direction: column; gap: 32px; max-width: 760px">
+          <h1 style="margin: 0; font-size: clamp(40px, 5vw, 60px); letter-spacing: -0.045em; line-height: 1; font-weight: 600">Hire terms &amp; conditions</h1>
+          <section id="t-booking" style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 22px">Bookings &amp; deposits</h2><p style="margin: 0; color: #4A443B">A booking is confirmed once we have approved your request and received a 40% non-refundable deposit. A £100 refundable holding deposit reserves a date for 7 days.</p></section>
+          <section id="t-payment" style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 22px">Payment</h2><p style="margin: 0; color: #4A443B">The balance is due 2 weeks before setup. Monthly instalment plans are available by standing order or card. We accept Visa, Mastercard and Apple Pay.</p></section>
+          <section id="t-cancel" style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 22px">Cancellations</h2><p style="margin: 0; color: #4A443B">[Cancellation terms to be supplied by Ascend.]</p></section>
+          <section id="t-care" style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 22px">Care of equipment</h2><p style="margin: 0; color: #4A443B">[Damage, loss and security deposit terms to be supplied by Ascend.]</p></section>
+          <section id="t-site" style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 22px">Site &amp; access</h2><p style="margin: 0; color: #4A443B">[Ground, access and power requirements to be supplied by Ascend.]</p></section>
+        </article>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- CONTACT -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+    <main class="screen">
+      <section class="wrap" style="padding-top: 48px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px">
+          <span class="mono" style="color: #6B6358">Contact</span>
+          <h1 style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1">Talk to a real person.</h1><img src="photos/garden-wide.jpg" alt="Ascend marquee in a garden" style="width: 100%; aspect-ratio: 16/9; object-fit: cover">
+          <a href="https://wa.me/447502250577" style="display: flex; justify-content: space-between; align-items: center; background: #EAF1E8; border-radius: 18px; padding: 20px 22px; text-decoration: none"><span style="display: flex; flex-direction: column"><strong>WhatsApp</strong><span style="color: #4A443B">Send a photo of your garden for a quick recommendation</span></span><span aria-hidden="true">→</span></a>
+          <a href="tel:07502250577" style="display: flex; justify-content: space-between; align-items: center; background: #F3EDE2; border-radius: 18px; padding: 20px 22px; text-decoration: none"><span style="display: flex; flex-direction: column"><strong>07502 250577</strong><span style="color: #4A443B">Call us, or book a free 15-minute consultation</span></span><span aria-hidden="true">→</span></a>
+          <div style="background: #F3EDE2; border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column"><strong>[Email address]</strong><span style="color: #4A443B">Based in North London · [Opening hours]</span></div>
+        </div>
+        <form style="flex: 1 1 520px; border: 1px solid #E6DFD2; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div class="screen" role="status" style="padding: 48px 0; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center"><span style="font-size: 28px; font-weight: 600; letter-spacing: -0.03em">Thanks, message sent.</span><span style="color: #6B6358">We'll reply by email or WhatsApp.</span></div>
+          </sc-if>
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <h2 style="margin: 0; font-size: 22px">Send us a message</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+              <label class="lbl">Name<input class="field" type="text" autocomplete="name"></label>
+              <label class="lbl">Phone<input class="field" type="tel" autocomplete="tel"></label>
+              <label class="lbl">Email<input class="field" type="email" autocomplete="email"></label>
+              <label class="lbl">Event date<input class="field" type="date"></label>
+            </div>
+            <label class="lbl">How can we help?<textarea class="field" rows="4" style="height: auto; padding: 12px 14px; resize: vertical"></textarea></label>
+            <div><button type="button" class="b b-dark" onClick="{{ send }}">Send message</button></div>
+          </sc-if>
+        </form>
+      </section>
+    </main>
+  </sc-if>
+
+  <footer style="background: #1E1B16; color: #9A968F; font-size: 13px">
+    <div class="wrap" style="padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><span>© Ascend Marquees &amp; Event Hire</span><a href="Shop.html" style="color: #FFFFFF">Shop marquees &amp; hire →</a></div>
+  </footer>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'about', filter: 'All', lb: -1, sent: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function set(o) { self.setState(o); }
+    var TABS = [['about', 'About'], ['gallery', 'Gallery'], ['reviews', 'Reviews'], ['delivery', 'Delivery & collection'], ['terms', 'Hire terms'], ['contact', 'Contact']];
+    var tabs = TABS.map(function (t) {
+      var on = st.tab === t[0];
+      return { label: t[1], current: on ? 'page' : 'false', go: function () { set({ tab: t[0], lb: -1 }); },
+        style: 'min-height:40px;padding:0 16px;border-radius:2px;font-size:14px;font-weight:500;' + (on ? 'background:#1E1B16;color:#FFFFFF;border:1px solid #1E1B16' : 'background:#FFFFFF;color:#1E1B16;border:1px solid #D8CFBF') };
+    });
+    var PH = [
+      { t: 'Weddings', cap: 'Lined wedding marquee, round tables', img: 'int-wedding', tall: true },
+      { t: 'Mehndi', cap: 'Colour uplighting for the evening', img: 'mehndi' },
+      { t: 'Parties', cap: 'Festoon-lit garden party', img: 'night-garden' },
+      { t: 'Weddings', cap: 'Limewash Chiavari place settings', img: 'chiavari-set' },
+      { t: 'Parties', cap: 'Marquee at dusk', img: 'mq-dusk', tall: true },
+      { t: 'Parties', cap: 'Bouncy castle with slide', img: 'bouncy-slide' },
+      { t: 'Weddings', cap: 'Chandelier and lounge seating', img: 'chandelier-lounge' },
+      { t: 'Mehndi', cap: 'Purple party lighting', img: 'party-lights' },
+      { t: 'Corporate', cap: 'Banquet rows under festoon lights', img: 'int-festoon' },
+      { t: 'Weddings', cap: 'Dinner table styling', img: 'dinner', tall: true },
+      { t: 'Parties', cap: 'Dance floor and lining', img: 'dancefloor' },
+      { t: 'Corporate', cap: 'Long marquee on the lawn', img: 'mq-lawn' }
+    ];
+    var list = PH.filter(function (p) { return st.filter === 'All' || p.t === st.filter; });
+    var photos = list.map(function (p, i) {
+      return { cap: p.cap, img: BLOB[p.img], open: function () { set({ lb: i }); },
+        style: (p.tall ? 'grid-row:span 2;' : '') + 'animation-delay:' + (i * 50) + 'ms' };
+    });
+    var filters = ['All', 'Weddings', 'Mehndi', 'Parties', 'Corporate'].map(function (f) {
+      var on = st.filter === f;
+      return { label: f, pressed: on ? 'true' : 'false', go: function () { set({ filter: f, lb: -1 }); },
+        style: 'min-height:40px;padding:0 16px;border-radius:2px;font-size:14px;' + (on ? 'background:#1E1B16;color:#FFFFFF;border:1px solid #1E1B16' : 'background:#FFFFFF;color:#1E1B16;border:1px solid #D8CFBF') };
+    });
+    var cur = st.lb >= 0 && st.lb < list.length ? list[st.lb] : null;
+    var reviews = [
+      { event: 'Wedding, Harrow', text: '[Review text from Ascend’s Google profile.]', img: 'photos/int-wedding.jpg' },
+      { event: 'Mehndi, Edgware', text: '[Review text from Ascend’s Add To Event profile.]', img: 'photos/mehndi.jpg' },
+      { event: 'Birthday, Barnet', text: '[Review text.]', img: 'photos/night-garden.jpg' },
+      { event: 'Corporate, Watford', text: '[Review text from a company customer.]', img: 'photos/corporate.jpg' },
+      { event: 'Garden party, Stanmore', text: '[Review text.]', img: 'photos/garden-wide.jpg' },
+      { event: 'Wedding, Hertfordshire', text: '[Review text, approved in the admin dashboard before it appears.]', img: 'photos/dinner.jpg' }
+    ];
+    return {
+      tabs: tabs,
+      isAbout: st.tab === 'about', isGallery: st.tab === 'gallery', isReviews: st.tab === 'reviews',
+      isDelivery: st.tab === 'delivery', isTerms: st.tab === 'terms', isContact: st.tab === 'contact',
+      photos: photos, filters: filters, reviews: reviews,
+      hasLightbox: !!cur,
+      lb: cur ? { cap: cur.cap, img: BLOB[cur.img], style: 'background:#111' } : { cap: '', img: '', style: '' },
+      closeLb: function () { set({ lb: -1 }); },
+      nextLb: function () { set({ lb: (st.lb + 1) % list.length }); },
+      prevLb: function () { set({ lb: (st.lb - 1 + list.length) % list.length }); },
+      sent: st.sent, notSent: !st.sent, send: function () { set({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

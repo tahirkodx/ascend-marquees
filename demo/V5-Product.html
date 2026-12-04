@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Product</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#22201C}a:hover{color:#8A6416}
+button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
+input,select,textarea{font-family:Karla,system-ui,sans-serif}
+.mc{font-family:Marcellus,Georgia,serif;font-weight:400}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+.h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.08}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-size:15px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s,opacity .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:#23362C;color:#FAF7F1}.btn-g:hover{background:#2F4639;color:#FAF7F1}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C;box-shadow:0 10px 26px rgba(205,155,45,.3)}
+.btn-o{background:transparent;color:#22201C;border-color:#22201C}.btn-o:hover{background:#22201C;color:#FAF7F1}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.screen{animation:inUp .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ann{position:relative;height:20px;overflow:hidden;flex:1;min-width:260px}
+.ann span{position:absolute;left:0;right:0;opacity:0;animation:ann 20s infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ann{0%{opacity:0;transform:translateY(8px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-8px)}}
+.hdr{position:sticky;top:0;z-index:70;background:#FAF7F1}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 2px rgba(34,32,28,.08));pointer-events:none}
+.navb{background:none;border:0;padding:0 13px;height:80px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px;position:relative}
+.navb::before{content:"";position:absolute;left:13px;right:13px;bottom:22px;height:2px;background:#CD9B2D;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.navb[aria-expanded="true"]::before,.navb:hover::before,.navb[aria-current="true"]::before{transform:scaleX(1)}
+.navb svg{transition:transform .3s}.navb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#FAF7F1;border-top:1px solid #E3DACB;box-shadow:0 34px 60px rgba(34,32,28,.14);z-index:80;animation:megaIn .3s cubic-bezier(.2,.7,.2,1) both;max-height:calc(100vh - 140px);overflow-y:auto}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.megain{position:relative;max-width:1320px;margin:0 auto;padding:32px 40px 40px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1.2fr);gap:40px}
+.megaClose{position:absolute;top:12px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;font-size:18px;line-height:1}
+.megaShade{position:fixed;inset:0;z-index:60;border:0;padding:0;background:rgba(34,32,28,.18);animation:fadeIn .25s both;cursor:default}
+.ml{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #ECE4D6;padding:10px 0;font-size:15px;text-align:left;transition:color .2s,padding .25s}
+.ml:hover{color:#8A6416;padding-left:6px}
+.mcard{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.mcard .im{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover img{transform:scale(1.06)}
+.offer{position:relative;border-radius:10px;overflow:hidden;color:#FAF7F1;display:block;background:#23362C;min-height:300px;text-decoration:none}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.offer .in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(180deg,rgba(20,28,23,0) 30%,rgba(20,28,23,.85) 100%)}
+.icon{width:46px;height:46px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:border-color .2s}
+.icon:hover{border-color:#22201C}
+.count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.field{font-size:15px;padding:0 14px;height:44px;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF;color:#22201C;box-sizing:border-box;width:100%}
+.field:focus{outline:2px solid #CD9B2D;outline-offset:0}
+.chip{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #E3DACB;background:#FFFFFF;font-size:13px;font-weight:500;transition:border-color .2s,background-color .2s}
+.chip:hover{border-color:#22201C}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FAF7F1}
+.stepper{display:inline-flex;align-items:center;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF}
+.stepper button{width:40px;height:42px;border:0;background:transparent;font-size:18px}
+.stepper button:hover{background:#F1EBDF}
+.stepper span{min-width:42px;text-align:center;font-weight:700}
+
+/* gallery mosaic */
+.mosaic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:600px}
+.mt{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;background:#F4EFE6;cursor:zoom-in;display:block}
+.mt img{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mt:hover img{transform:scale(1.05)}
+.mt.big{grid-row:1 / span 2}
+.mt.big:hover img{transform:none}
+.more{position:absolute;inset:0;background:rgba(20,28,23,.55);color:#FAF7F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;transition:background-color .25s}
+.mt:hover .more{background:rgba(20,28,23,.68)}
+.pill{position:absolute;z-index:2;background:rgba(250,247,241,.94);font-size:12px;font-weight:700;padding:6px 11px;border-radius:20px}
+.lb{position:fixed;inset:0;z-index:96;background:rgba(18,17,14,.94);display:flex;align-items:center;justify-content:center;animation:fadeIn .25s both}
+.lb img{max-width:86vw;max-height:84vh;object-fit:contain;border-radius:8px;animation:inUp .35s both}
+.garrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(250,247,241,.92);font-size:20px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+
+/* buy box */
+.buy{position:sticky;top:112px;background:#FFFFFF;border:1px solid #E3DACB;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(34,32,28,.06)}
+.fact{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#3E3A33;background:#F1EBDF;border-radius:16px;padding:5px 11px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;font-size:12px;font-weight:500;color:#6A6358;width:72px}
+.sw span.im{width:64px;height:64px;border-radius:10px;overflow:hidden;background:#F4EFE6;border:1px solid #E3DACB;transition:box-shadow .2s,border-color .2s}
+.sw[aria-pressed="true"] span.im{border-color:#23362C;box-shadow:0 0 0 2px #23362C}
+.sw[aria-pressed="true"]{color:#22201C}
+.dotc{width:28px;height:28px;border-radius:50%;border:1px solid #B9AA8D;padding:0;position:relative;transition:box-shadow .2s}
+.dotc[aria-pressed="true"]{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #23362C}
+.datebtn{display:flex;align-items:center;gap:10px;width:100%;height:48px;border:1px solid #E3DACB;border-radius:8px;background:#FAF7F1;padding:0 14px;font-size:15px;text-align:left;transition:border-color .2s}
+.datebtn:hover,.datebtn[aria-expanded="true"]{border-color:#22201C}
+.seg{display:inline-grid;grid-template-columns:repeat(2,auto);border:1px solid #E3DACB;border-radius:8px;overflow:hidden;flex:0 0 auto}
+.seg button{height:48px;border:0;background:#FFFFFF;font-size:13px;font-weight:700;padding:0 12px}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:340px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #E3DACB;border-radius:14px;box-shadow:0 26px 60px rgba(34,32,28,.2);padding:16px;animation:inUp .25s both}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal .dh{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6A6358;text-align:center;padding:2px 0 4px}
+.day{height:38px;border-radius:7px;border:1px solid transparent;font-size:13px;padding:0;transition:background-color .15s,border-color .15s,transform .15s}
+.day:hover:not([disabled]){border-color:#22201C}
+.day[disabled]{cursor:not-allowed}
+.dotm{display:inline-block;width:7px;height:7px;border-radius:50%}
+.avail{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:14px}
+
+/* lower sections */
+.setcard{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E3DACB;border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.setcard.on{border-color:#23362C;box-shadow:0 0 0 1px #23362C}
+.setcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tgl{min-height:40px;border-radius:6px;border:1px solid #23362C;background:#FFFFFF;font-size:14px;font-weight:700;color:#23362C;transition:background-color .2s,color .2s}
+.tgl[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 2px;margin-right:26px;font-size:15px;font-weight:700;color:#6A6358;transition:color .2s,border-color .2s}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+.styled{position:relative;border-radius:12px;overflow:hidden;background:#ECE4D6}
+.styled img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.styled:hover img{transform:scale(1.05)}
+.styled .cap{position:absolute;left:12px;bottom:12px;background:rgba(250,247,241,.94);font-size:12px;font-weight:700;padding:5px 10px;border-radius:14px}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.tilebtn{position:absolute;inset:0;border:0;background:none;padding:0;display:block}
+.tilebtn img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cover{object-fit:cover}.contain{object-fit:contain;padding:10%;box-sizing:border-box;background:#F4EFE6}
+.card:hover .tilebtn img{transform:scale(1.05)}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:6px;background:#23362C;color:#FAF7F1;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s;z-index:2}
+.card:hover .qa,.qa:focus{opacity:1;transform:none}.qa:hover{background:#CD9B2D;color:#22201C}
+@media (hover:none){.qa{opacity:1;transform:none}}
+.ttl{background:none;border:0;padding:0;text-align:left;font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.2}
+.ttl:hover{color:#8A6416}
+.overlay{position:fixed;inset:0;background:rgba(34,32,28,.4);border:0;z-index:90;animation:fadeIn .25s both}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:#FAF7F1;z-index:91;display:flex;flex-direction:column;animation:slide .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:-20px 0 60px rgba(34,32,28,.2)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.toast{position:fixed;left:50%;bottom:96px;z-index:95;background:#23362C;color:#FAF7F1;padding:10px 18px 10px 10px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;animation:toast .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(250,247,241,.97);backdrop-filter:blur(10px);border-top:1px solid #E3DACB;box-shadow:0 -10px 30px rgba(34,32,28,.08);animation:upBar .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes upBar{from{transform:translateY(100%)}to{transform:none}}
+.mobBtn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E3DACB;border-radius:22px;background:#FFFFFF;font-weight:700;font-size:14px;color:#22201C;cursor:pointer}
+.mobPanel{border-top:1px solid #E3DACB;background:#FAF7F1;padding:6px 18px 20px;animation:mobIn .25s ease both}
+@keyframes mobIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobPanel a{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #ECE4D6;text-decoration:none;font-family:Marcellus,Georgia,serif;font-size:22px;color:#22201C}
+.span7{grid-column:span 7}.span5{grid-column:span 5}.span9{grid-column:span 9}.span3{grid-column:span 3}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}
+@media (max-width:1100px){.span7,.span5,.span9,.span3,.span6,.span4,.span8{grid-column:1 / -1}.buy{position:static;margin-top:24px}.mosaic{height:520px}}
+@media (max-width:980px){.deskNav{display:none !important}.mobBtn{display:inline-flex}.hideSm{display:none !important}.megain{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.wrap{padding:0 18px}.planTxt{display:none}.stickyName{display:none}.mosaic{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.mt.big{grid-column:1 / -1;grid-row:auto;aspect-ratio:1/1}.mt{aspect-ratio:1/1}.setgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.ann span:first-child{opacity:1}}
+</style>
+</helmet>
+
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FAF7F1; min-height: 100vh">
+
+  <!-- utility -->
+  <div style="background: #23362C; color: #E7E0D0; font-size: 14px">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap">
+      <div class="ann">
+        <span style="animation-delay: 0s"><strong style="color: #E3BC5E">£100 holds your date</strong> for 7 days, fully refundable</span>
+        <span style="animation-delay: 5s"><strong style="color: #E3BC5E">Spread the cost</strong> with monthly payment plans</span>
+        <span style="animation-delay: 10s"><strong style="color: #E3BC5E">Packages from £495</strong>, delivered and set up for you</span>
+        <span style="animation-delay: 15s"><strong style="color: #E3BC5E">Free 15-minute consultation</strong>: send us a photo of your garden</span>
+      </div>
+      <span style="display: flex; gap: 22px; flex-wrap: wrap">
+        <a href="tel:07502250577" style="color: #E7E0D0; text-decoration: none">07502 250577</a>
+        <a href="https://wa.me/447502250577" style="color: #E3BC5E; text-decoration: none; font-weight: 700">WhatsApp us</a>
+      </span>
+    </div>
+  </div>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="megaShade" onClick="{{ closeMenu }}" aria-label="Close menu"></button>
+  </sc-if>
+
+  <!-- header -->
+  <header class="hdr" onMouseLeave="{{ closeMenu }}">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; padding: 8px 0"><img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 62px; width: auto; display: block"></a>
+      <nav aria-label="Shop categories" class="deskNav" style="display: flex; flex-wrap: wrap">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+          <div onMouseEnter="{{ g.enter }}">
+            <button type="button" class="navb" onClick="{{ g.toggle }}" aria-expanded="{{ g.expanded }}" aria-current="{{ g.current }}">{{ g.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <div class="mega" role="region" aria-label="{{ g.label }}">
+                <div class="megain">
+                  <button type="button" class="megaClose" onClick="{{ closeMenuNow }}" aria-label="Close menu">×</button>
+                  <div style="display: flex; flex-direction: column; gap: 20px">
+                    <sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="2">
+                      <div style="display: flex; flex-direction: column">
+                        <span class="kick" style="margin-bottom: 4px">{{ col.title }}</span>
+                        <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+                          <button type="button" class="ml" onClick="{{ l.go }}"><span>{{ l.label }}</span><span style="color: #6A6358; font-size: 14px">{{ l.sub }}</span></button>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                    <a href="V5-Shop.html" style="align-self: flex-start; font-weight: 700">{{ g.allLabel }} →</a>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+                    <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+                      <button type="button" class="mcard" onClick="{{ c.go }}">
+                        <span class="im"><img src="{{ c.img }}" alt=""></span>
+                        <span class="mc" style="font-size: 19px; line-height: 1.2">{{ c.name }}</span>
+                        <span style="font-size: 14px; color: #6A6358; margin-top: -6px">{{ c.price }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <a class="offer" href="V5-Planner.html">
+                    <img src="{{ g.offer.img }}" alt="">
+                    <span class="in">
+                      <span class="kick" style="color: #E3BC5E">{{ g.offer.kick }}</span>
+                      <span class="mc" style="font-size: 26px; line-height: 1.1">{{ g.offer.title }}</span>
+                      <span style="font-size: 14px; color: #E7E0D0">{{ g.offer.text }}</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button type="button" class="mobBtn" onClick="{{ toggleMob }}" aria-expanded="{{ mobStr }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+        <a href="V5-Shop.html" class="hideSm" style="position: relative; display: flex; align-items: center; height: 46px; width: 210px; border: 1px solid #E3DACB; border-radius: 23px; background: #FFFFFF; padding: 0 16px 0 38px; font-size: 14px; box-sizing: border-box; color: #6A6358; text-decoration: none">
+          <span style="position: absolute; left: 14px; display: flex" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A6358" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>Search the shop
+        </a>
+        <a href="V5-Planner.html" class="btn btn-gold" style="min-height: 46px; padding: 0 18px">Plan<span class="planTxt">&nbsp;my marquee</span></a>
+        <button type="button" class="icon" onClick="{{ openDrawer }}" aria-label="Basket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg><span class="count">{{ count }}</span></button>
+      </div>
+    </div>
+    <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="mobPanel" aria-label="Menu">
+        <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Furniture <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Lighting &amp; heating <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
+        <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
+        <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
+      </nav>
+    </sc-if>
+  </header>
+
+  <main>
+    <!-- breadcrumb -->
+    <div class="wrap" style="padding-top: 26px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A6358; display: flex; gap: 8px; flex-wrap: wrap">
+        <a href="V5-Home.html" style="color: #6A6358">Home</a><span aria-hidden="true">/</span>
+        <a href="V5-Shop.html" style="color: #6A6358">Hire shop</a><span aria-hidden="true">/</span>
+        <a href="V5-Shop.html" style="color: #6A6358">{{ p.catLabel }}</a><span aria-hidden="true">/</span>
+        <span style="color: #22201C">{{ p.name }}</span>
+      </nav>
+      <a href="https://wa.me/447502250577" style="font-size: 14px; font-weight: 700; color: #8A6416; text-decoration: none">Questions? WhatsApp us →</a>
+    </div>
+
+    <!-- above the fold: mosaic + buy box -->
+    <section class="wrap g12" style="padding-bottom: 64px; align-items: start; row-gap: 0">
+      <div class="span7">
+        <div class="mosaic">
+          <button type="button" class="mt big" onClick="{{ m0.open }}" onMouseMove="{{ onZoom }}" onMouseLeave="{{ offZoom }}" aria-label="Open photo 1 full screen">
+            <img src="{{ m0.img }}" alt="{{ p.name }}" style="{{ m0.style }}">
+            <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="pill" style="top: 14px; left: 14px">{{ p.badge }}</span></sc-if>
+            <span class="pill" style="right: 14px; bottom: 14px">Hover to zoom · click to expand</span>
+          </button>
+          <button type="button" class="mt" onClick="{{ m1.open }}" aria-label="Open photo 2 full screen"><img src="{{ m1.img }}" alt="" style="{{ m1.style }}"><span class="pill" style="left: 12px; bottom: 12px">{{ m1.cap }}</span></button>
+          <button type="button" class="mt" onClick="{{ m2.open }}" aria-label="Open all photos">
+            <img src="{{ m2.img }}" alt="" style="{{ m2.style }}">
+            <span class="more"><span class="mc" style="font-size: 26px">+{{ moreCount }}</span><span style="font-size: 14px">View all photos</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="span5">
+        <div class="buy">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+            <span class="kick">{{ p.catLabel }}</span>
+            <button type="button" class="link" onClick="{{ toReviews }}" style="font-size: 13px; color: #6A6358; text-decoration: none"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 1px">★★★★★</span> [rating] · <span style="text-decoration: underline">Reviews</span></button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h1 class="mc" style="margin: 0; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.05">{{ p.name }}</h1>
+            <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+              <span class="mc" style="font-size: 30px">£{{ p.price }}</span><span style="color: #6A6358; font-size: 15px">{{ p.unit }} · per hire</span><span style="font-size: 12px; color: #8F8676">(sample price)</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3"><span class="fact"><span aria-hidden="true" style="color: #3F8A5A">✓</span>{{ f.t }}</span></sc-for>
+          </div>
+
+          <sc-if value="{{ hasVariants }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 13px; font-weight: 700">Style</span>
+                <div style="display: flex; gap: 8px">
+                  <sc-for list="{{ variants }}" as="v" hint-placeholder-count="2">
+                    <button type="button" class="sw" onClick="{{ v.pick }}" aria-pressed="{{ v.pressed }}" aria-label="{{ v.name }}"><span class="im"><img src="{{ v.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box"></span>{{ v.short }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ isChiavari }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 13px; font-weight: 700">Seat pad: <span style="font-weight: 400; color: #6A6358">{{ padLabel }}</span></span>
+                  <div style="display: flex; gap: 10px; padding: 4px">
+                    <sc-for list="{{ pads }}" as="s" hint-placeholder-count="3">
+                      <button type="button" class="dotc" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" aria-label="{{ s.label }}" title="{{ s.label }}" style="{{ s.sw }}"></button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- date -->
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 13px; font-weight: 700">Event date</span>
+            <div style="display: flex; gap: 8px; position: relative">
+              <button type="button" class="datebtn" onClick="{{ toggleCal }}" aria-expanded="{{ calStr }}" aria-haspopup="dialog">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+                <span style="flex: 1; font-weight: 500">{{ dateLabel }}</span>
+                <span aria-hidden="true" style="color: #6A6358">▾</span>
+              </button>
+              <div class="seg" role="group" aria-label="Hire period">
+                <button type="button" onClick="{{ setShort }}" aria-pressed="{{ shortStr }}">3 days</button>
+                <button type="button" onClick="{{ setLong }}" aria-pressed="{{ longStr }}">Longer</button>
+              </div>
+              <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
+                <div class="pop" role="dialog" aria-label="Choose your event date">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+                    <button type="button" class="icon" onClick="{{ prevMonth }}" aria-label="Previous month" style="width: 34px; height: 34px">‹</button>
+                    <span class="mc" style="font-size: 18px">{{ cal.title }}</span>
+                    <button type="button" class="icon" onClick="{{ nextMonth }}" aria-label="Next month" style="width: 34px; height: 34px">›</button>
+                  </div>
+                  <div class="cal" role="grid" aria-label="Availability calendar">
+                    <sc-for list="{{ cal.heads }}" as="h" hint-placeholder-count="7"><span class="dh">{{ h.t }}</span></sc-for>
+                    <sc-for list="{{ cal.cells }}" as="d" hint-placeholder-count="35">
+                      <button type="button" class="day" onClick="{{ d.pick }}" disabled="{{ d.disabled }}" aria-label="{{ d.aria }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.n }}</button>
+                    </sc-for>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #6A6358; margin-top: 10px; align-items: center">
+                    <span style="display: flex; align-items: center; gap: 5px"><span class="dotm" style="background: #3F8A5A"></span>Available</span>
+                    <span style="display: flex; align-items: center; gap: 5px"><span class="dotm" style="background: #C98A1B"></span>Low stock</span>
+                    <span style="display: flex; align-items: center; gap: 5px"><span class="dotm" style="background: #B0473C"></span>Booked</span>
+                    <span style="margin-left: auto">Sample data</span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+              <div class="screen" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #4D4740">
+                <span class="avail" style="{{ availStyle }}"><span class="dotm" style="{{ availDot }}"></span>{{ availText }}</span>
+                <span>{{ dateDetail }}</span>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- quantity -->
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 13px; font-weight: 700">Quantity</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+              <div class="stepper"><button type="button" onClick="{{ qtyDec }}" aria-label="Fewer">−</button><span aria-live="polite">{{ qty }}</span><button type="button" onClick="{{ qtyInc }}" aria-label="More">+</button></div>
+              <sc-for list="{{ presets }}" as="q" hint-placeholder-count="5">
+                <button type="button" class="chip" onClick="{{ q.pick }}" aria-pressed="{{ q.pressed }}">{{ q.label }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ stockNote.show }}" hint-placeholder-val="{{ false }}"><span style="{{ stockNote.style }}">{{ stockNote.text }}</span></sc-if>
+          </div>
+
+          <!-- total + actions -->
+          <div style="border-top: 1px solid #ECE4D6; padding-top: 14px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #6A6358; font-size: 14px">{{ qty }} × £{{ p.price }}</span><span class="mc" style="font-size: 32px">£{{ lineTotal }}</span></div>
+            <div style="display: flex; gap: 8px">
+              <button type="button" class="btn btn-g" onClick="{{ addAll }}" disabled="{{ cantAdd }}" style="flex: 1; min-height: 52px">{{ addLabel }}</button>
+              <a href="V5-Planner.html" class="btn btn-o" style="min-height: 52px; padding: 0 16px">Add to my plan</a>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px">
+              <button type="button" class="link" onClick="{{ togglePc }}" aria-expanded="{{ pcOpenStr }}" style="font-weight: 700; color: #8A6416">Check delivery to your postcode</button>
+              <span style="color: #6A6358">Nothing to pay until we confirm</span>
+            </div>
+            <sc-if value="{{ pcOpen }}" hint-placeholder-val="{{ false }}">
+              <div class="screen" style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; gap: 8px">
+                  <label style="flex: 1; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Event postcode</span><input class="field" type="text" placeholder="e.g. HA8 7AB" value="{{ pc }}" onChange="{{ onPc }}"></label>
+                  <button type="button" class="btn btn-o" onClick="{{ checkPc }}" style="min-height: 44px; padding: 0 16px">Check</button>
+                </div>
+                <sc-if value="{{ pcShown }}" hint-placeholder-val="{{ false }}"><div class="screen" style="{{ pcBox.style }}"><strong>{{ pcBox.title }}</strong> {{ pcBox.text }}</div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- complete the set -->
+    <section style="background: #F1EBDF">
+      <div class="wrap g12" style="padding-top: 64px; padding-bottom: 64px; row-gap: 24px; align-items: start">
+        <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Complete the set</span><h2 class="h2">Everything that goes with {{ qty }} {{ p.short }}</h2></div>
+          <span style="color: #6A6358; font-size: 15px">Quantities are worked out from yours. Toggle what you need.</span>
+        </div>
+        <div class="span9">
+          <div class="setgrid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+            <sc-for list="{{ addons }}" as="a" hint-placeholder-count="4">
+              <div class="{{ a.cls }}">
+                <img src="{{ a.img }}" alt="">
+                <div style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+                  <span class="mc" style="font-size: 18px; line-height: 1.2">{{ a.name }}</span>
+                  <span style="font-size: 13px; color: #6A6358">{{ a.qty }} × £{{ a.unit }} · {{ a.why }}</span>
+                  <div style="margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                    <strong>£{{ a.total }}</strong>
+                    <button type="button" class="tgl" onClick="{{ a.toggle }}" aria-pressed="{{ a.pressed }}" style="padding: 0 14px">{{ a.cta }}</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <aside class="span3" style="background: #23362C; color: #FAF7F1; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 112px">
+          <span class="kick" style="color: #E3BC5E">Your set</span>
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{ qty }} × {{ p.name }}</span><span>£{{ lineTotal }}</span></div>
+          <sc-for list="{{ setLines }}" as="l" hint-placeholder-count="2">
+            <div class="screen" style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #C9C1AE"><span>{{ l.qty }} × {{ l.name }}</span><span>£{{ l.total }}</span></div>
+          </sc-for>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(250,247,241,.18); padding-top: 10px; margin-top: 4px"><span>Set total</span><span class="mc" style="font-size: 32px">£{{ setTotal }}</span></div>
+          <button type="button" class="btn btn-gold" onClick="{{ addSet }}" disabled="{{ cantAdd }}" style="min-height: 50px">{{ addSetLabel }}</button>
+          <span style="font-size: 12px; color: #C9C1AE">Sample prices. Delivery priced at checkout.</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- tabs -->
+    <section class="wrap" style="padding-top: 64px; padding-bottom: 64px">
+      <div role="tablist" aria-label="Product information" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3DACB; margin-bottom: 28px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+          <button type="button" role="tab" class="tab" onClick="{{ t.pick }}" aria-selected="{{ t.selected }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div class="g12 screen" style="row-gap: 24px; align-items: center">
+        <div class="span6" style="display: flex; flex-direction: column; gap: 6px">
+          <h2 class="h2" style="margin-bottom: 8px">{{ tab.title }}</h2>
+          <sc-for list="{{ tab.lines }}" as="l" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid #ECE4D6"><span style="color: #6A6358">{{ l.k }}</span><span>{{ l.v }}</span></div>
+          </sc-for>
+        </div>
+        <div class="span6"><img src="{{ tab.img }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block"></div>
+      </div>
+    </section>
+
+    <!-- styled by ascend -->
+    <section style="background: #23362C; color: #FAF7F1">
+      <div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Styled by Ascend</span><h2 class="h2" style="color: #FAF7F1">Seen at real Ascend events</h2></div>
+          <a href="V5-Home.html" style="color: #E3BC5E; font-weight: 700; text-decoration: none">See the gallery →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 220px 220px; gap: 12px">
+          <sc-for list="{{ styled }}" as="s" hint-placeholder-count="5">
+            <div class="styled" style="{{ s.style }}"><img src="{{ s.img }}" alt="{{ s.cap }}"><span class="cap" style="color: #22201C">{{ s.cap }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section id="reviews" class="wrap g12" style="padding-top: 64px; padding-bottom: 64px; row-gap: 20px; align-items: stretch">
+      <div class="span4" style="display: flex; flex-direction: column; gap: 8px; justify-content: center">
+        <span class="kick">Reviews</span>
+        <h2 class="h2">What customers say</h2>
+        <div style="display: flex; align-items: baseline; gap: 10px"><span class="mc" style="font-size: 48px; line-height: 1">[4.9]</span><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 2px">★★★★★</span></div>
+        <span style="color: #6A6358; font-size: 14px">[Rating and count from Ascend's Google and Add To Event profiles]</span>
+      </div>
+      <figure class="span4" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review mentioning this item.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Wedding, Harrow]</figcaption></figure>
+      <figure class="span4" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review about delivery and setup.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Mehndi, Edgware]</figcaption></figure>
+    </section>
+
+    <!-- hired together -->
+    <section style="background: #F1EBDF">
+      <div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Hired together</span><h2 class="h2">Complete the look</h2></div><a href="V5-Shop.html" class="btn btn-o">Browse the hire shop</a></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 20px">
+          <sc-for list="{{ related }}" as="t" hint-placeholder-count="4">
+            <article class="card">
+              <div class="tile"><button type="button" class="tilebtn" onClick="{{ t.open }}" aria-label="View {{ t.name }}"><img class="{{ t.cls }}" src="{{ t.img }}" alt=""></button><button type="button" class="qa" onClick="{{ t.add }}">{{ t.cta }}</button></div>
+              <button type="button" class="ttl" onClick="{{ t.open }}">{{ t.name }}</button>
+              <span style="font-size: 14px; color: #6A6358; margin-top: -6px"><strong style="color: #22201C">£{{ t.price }}</strong> {{ t.unit }}</span>
+            </article>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #E3DACB">
+            <span class="kick">Recently viewed</span>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+                <button type="button" onClick="{{ r.open }}" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E3DACB; border-radius: 10px; padding: 8px 14px 8px 8px; text-align: left"><img src="{{ r.img }}" alt="" style="width: 52px; height: 52px; object-fit: cover; border-radius: 6px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 14px">{{ r.name }}</strong><span style="font-size: 13px; color: #6A6358">£{{ r.price }}</span></span></button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background: #23362C; color: #C9C1AE; margin-bottom: 76px">
+    <div style="height: 14px; background: radial-gradient(circle at 50% 0, #FAF7F1 9.5px, transparent 10px) 0 0/22px 14px repeat-x"></div>
+    <div class="wrap" style="padding-top: 40px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px">
+      <img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 80px; width: auto">
+      <span style="max-width: 520px">Marquee &amp; event hire across London &amp; Hertfordshire · 07502 250577 · [Email address]<br>Equipment prices are sample values until Ascend supplies its price list. Hire only. Photos © Ascend Marquees.</span>
+    </div>
+  </footer>
+
+  <!-- sticky add bar -->
+  <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
+    <div class="sticky" role="region" aria-label="Quick add">
+      <div class="wrap" style="display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px">
+        <img src="{{ gal.thumb }}" alt="" style="width: 52px; height: 52px; border-radius: 8px; object-fit: cover">
+        <span class="stickyName" style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mc" style="font-size: 19px">{{ p.name }}</span><span style="font-size: 13px; color: #6A6358">{{ dateShort }} · {{ qty }} × £{{ p.price }}</span></span>
+        <div class="stepper"><button type="button" onClick="{{ qtyDec }}" aria-label="Fewer">−</button><span>{{ qty }}</span><button type="button" onClick="{{ qtyInc }}" aria-label="More">+</button></div>
+        <span class="mc" style="font-size: 24px; min-width: 90px; text-align: right">£{{ grand }}</span>
+        <button type="button" class="btn btn-g" onClick="{{ addAll }}" disabled="{{ cantAdd }}">{{ addLabelShort }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- lightbox -->
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="lb" role="dialog" aria-label="Photo viewer">
+      <img src="{{ gal.main }}" alt="{{ p.name }}">
+      <button type="button" class="garrow" onClick="{{ prevPhoto }}" aria-label="Previous photo" style="left: 24px">‹</button>
+      <button type="button" class="garrow" onClick="{{ nextPhoto }}" aria-label="Next photo" style="right: 24px">›</button>
+      <button type="button" class="icon" onClick="{{ closeLb }}" aria-label="Close photo viewer" style="position: absolute; top: 20px; right: 20px">×</button>
+      <span style="position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #E7E0D0; font-size: 14px">{{ gal.counter }}</span>
+    </div>
+  </sc-if>
+
+  <!-- basket drawer -->
+  <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" onClick="{{ closeDrawer }}" aria-label="Close basket"></button>
+    <aside class="drawer" role="dialog" aria-label="Your basket">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 1px solid #E3DACB"><span class="mc" style="font-size: 26px">Your basket ({{ count }})</span><button type="button" class="icon" onClick="{{ closeDrawer }}" aria-label="Close basket">×</button></div>
+      <div style="flex: 1; overflow-y: auto; padding: 8px 26px">
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px 0; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><img src="{{ img.mqGarden }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px"><span class="mc" style="font-size: 22px">Nothing here yet.</span><button type="button" class="btn btn-g" onClick="{{ closeDrawer }}">Keep browsing</button></div></sc-if>
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+          <div class="screen" style="display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ECE4D6">
+            <img src="{{ l.img }}" alt="" style="width: 76px; height: 76px; object-fit: cover; border-radius: 8px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; gap: 8px"><span class="mc" style="font-size: 18px; line-height: 1.2">{{ l.name }}</span><strong>£{{ l.total }}</strong></div>
+              <span style="font-size: 13px; color: #6A6358">{{ l.meta }}</span>
+              <div style="display: flex; justify-content: space-between; align-items: center">
+                <div class="stepper"><button type="button" onClick="{{ l.dec }}" aria-label="Fewer">−</button><span>{{ l.qty }}</span><button type="button" onClick="{{ l.inc }}" aria-label="More">+</button></div>
+                <button type="button" class="link" onClick="{{ l.remove }}" style="font-size: 13px; color: #6A6358">Remove</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
+        <div style="border-top: 1px solid #E3DACB; padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><span>Subtotal</span><span class="mc" style="font-size: 28px">£{{ subtotal }}</span></div>
+          <span style="font-size: 13px; color: #6A6358">Delivery is priced from your postcode at checkout. Nothing to pay until we confirm.</span>
+          <a href="V5-Checkout.html" class="btn btn-g" style="min-height: 54px">Checkout: request booking</a>
+          <button type="button" class="btn btn-o" onClick="{{ closeDrawer }}">Keep shopping</button>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><img src="{{ toastImg }}" alt="" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover">{{ toast }}<button type="button" onClick="{{ openDrawer }}" style="background: none; border: 0; color: #E3BC5E; font-weight: 700; font-size: 14px">View basket</button></div>
+  </sc-if>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var now = new Date();
+    this.state = {
+      mob: false, menu: '', pid: 'chiavari', photo: 0, zoom: null, lb: false,
+      calOpen: false, calY: now.getFullYear(), calM: now.getMonth(), date: '', period: '3',
+      qty: 40, pad: 'ivory', addons: {}, pc: '', pcOpen: false, pcShown: false, tab: 'desc',
+      recent: [], sticky: false, basket: [], drawer: false, toast: '', toastImg: '', added: ''
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    this._onScroll = function () {
+      if (self._raf) return;
+      self._raf = requestAnimationFrame(function () {
+        self._raf = 0;
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        var show = y > 760;
+        if (show !== self.state.sticky) self.setState({ sticky: show });
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    clearTimeout(this._t);
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps.pid !== this.state.pid) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function set(o) { self.setState(o); }
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+    // Equipment prices are SAMPLE values until Ascend supplies its price list.
+    var PRODUCTS = [
+      { id: 'chiavari', cat: 'chairs', name: 'Limewash Chiavari chair', short: 'Chiavari', plural: 'chairs', price: 4.5, unit: 'per chair', photos: ['chiavari', 'chiavari-set', 'int-round'], contain: true, badge: 'Most hired', step: 10, desc: 'The classic Chiavari silhouette in a soft limewash finish, with a white seat pad. Our most requested chair for weddings and Mehndis.', spec: 'Limewash finish, white seat pad', facts: ['Seat pad included', 'Cleaned between hires', 'Delivered & collected'] },
+      { id: 'fanback', cat: 'chairs', name: 'White fanback folding chair', short: 'Fanback', plural: 'chairs', price: 2.5, unit: 'per chair', photos: ['fanback', 'int-long'], contain: true, step: 10, desc: 'A light, practical white chair with a fan-shaped back. Great for big numbers and garden parties.', spec: 'White, folding, fan back', facts: ['Folds flat', 'Cleaned between hires', 'Delivered & collected'] },
+      { id: 'round', cat: 'tables', name: '5ft round table', short: 'Round', plural: 'tables', price: 9, unit: 'per table', photos: ['round-tables', 'int-round', 'chiavari-set'], badge: 'Seats 8–10', step: 1, desc: 'Our banquet table for sit-down dinners. Add a white cover for a floor-length finish.', spec: '5ft (152cm) diameter', facts: ['Seats 8–10', 'Linen available', 'Delivered & collected'] },
+      { id: 'trestle', cat: 'tables', name: '6ft trestle table', short: 'Trestle', plural: 'tables', price: 7, unit: 'per table', photos: ['trestle', 'int-banquet', 'int-festoon'], contain: true, step: 1, desc: 'Versatile folding table for long banquet rows, buffets and bars.', spec: '6ft (183cm) long, folding', facts: ['Banquet rows', 'Linen available', 'Delivered & collected'] },
+      { id: 'poseur', cat: 'tables', name: 'Poseur table', short: 'Poseur', plural: 'tables', price: 12, unit: 'per table', photos: ['poseur', 'corporate'], contain: true, step: 1, desc: 'Chrome bar-height table for drinks receptions. White stretch cover available.', spec: 'Chrome, bar height', facts: ['Bar height', 'Cover available', 'Delivered & collected'] },
+      { id: 'cover', cat: 'tables', name: 'White table linen', short: 'Linen', plural: 'covers', price: 5, unit: 'per cover', photos: ['table-setting', 'dinner'], step: 1, desc: 'Crisp white linen for round or trestle tables, laundered between every hire.', spec: 'White, for round or trestle', facts: ['Laundered each hire', 'Round or trestle', 'Delivered & collected'] },
+      { id: 'chandelier', cat: 'lighting', name: 'Crystal chandelier', short: 'Chandelier', plural: 'chandeliers', price: 45, unit: 'each', photos: ['chandelier', 'chandelier-lounge', 'int-wedding'], badge: 'Popular', step: 1, desc: 'A statement chandelier hung from the marquee frame. Looks best with a pleated lining.', spec: 'Installed by our team', facts: ['Installed by us', 'Tested on site', 'Pairs with lining'] },
+      { id: 'uplighter', cat: 'lighting', name: 'Colour LED uplighting', short: 'Uplighting', plural: 'lights', price: 15, unit: 'per light', photos: ['uplight', 'uplight-purple', 'green-lights'], step: 1, desc: 'Wash the lining in any colour: warm white for dinner, purple or pink for the party.', spec: 'Colour-changing LED', facts: ['Any colour', 'Installed by us', 'Tested on site'] },
+      { id: 'festoon', cat: 'lighting', name: 'Festoon lights, 10m', short: 'Festoon', plural: 'runs', price: 25, unit: 'per 10m', photos: ['festoon', 'night-garden', 'int-festoon'], step: 1, desc: 'Warm-white festoon bulbs along the marquee roof or across the garden.', spec: '10m run, warm white', facts: ['Warm white', 'Inside or out', 'Installed by us'] },
+      { id: 'fairy', cat: 'lighting', name: 'Fairy light canopy', short: 'Fairy canopy', plural: 'canopies', price: 60, unit: 'per marquee', photos: ['fairy', 'party-lights'], step: 1, desc: 'A starry canopy of fairy lights across the roof lining.', spec: 'Fitted to your marquee size', facts: ['Fitted to size', 'Installed by us', 'Tested on site'] },
+      { id: 'heater', cat: 'heating', name: 'Marquee heater', short: 'Heater', plural: 'heaters', price: 120, unit: 'per hire', photos: ['heater', 'int-wedding'], badge: 'Winter', step: 1, note: 'Stand-in photo', desc: 'Automated diesel heater, ducted into the marquee and set to temperature.', spec: 'Thermostatic, ducted, runs outside', facts: ['Thermostatic', 'Runs outside', 'Set up by us'] },
+      { id: 'dance', cat: 'flooring', name: 'Black & white dance floor', short: 'Dance floor', plural: 'floors', price: 150, unit: 'from', photos: ['dancefloor', 'party-lights'], step: 1, desc: 'The classic checkerboard floor, sized to your marquee and guest count.', spec: 'Interlocking panels', facts: ['Sized to you', 'Laid by us', 'Delivered & collected'] },
+      { id: 'stage', cat: 'flooring', name: 'Stage & DJ platform', short: 'Stage', plural: 'stages', price: 180, unit: 'from', photos: ['stage', 'pa'], step: 1, desc: 'Raised staging for the top table, the Mehndi couple or the DJ.', spec: 'Modular, skirted', facts: ['Modular', 'Skirted', 'Built by us'] },
+      { id: 'pa', cat: 'extras', name: 'PA system', short: 'PA', plural: 'systems', price: 95, unit: 'per hire', photos: ['pa', 'stage'], step: 1, desc: 'Speakers on stands with a mic, ready for speeches and playlists.', spec: '2 speakers, mic, Bluetooth', facts: ['Mic included', 'Bluetooth', 'Set up by us'] },
+      { id: 'bouncy', cat: 'extras', name: 'Classic bouncy castle', short: 'Bouncy castle', plural: 'castles', price: 85, unit: 'per hire', photos: ['bouncy', 'bouncy-slide'], step: 1, desc: 'The children’s corner sorted. Adult-size inflatables on request.', spec: 'Includes blower and safety mats', facts: ['Safety mats', 'Blower included', 'Set up by us'] },
+      { id: 'whitecastle', cat: 'extras', name: 'White bouncy castle', short: 'White castle', plural: 'castles', price: 120, unit: 'per hire', photos: ['bouncy-white', 'garden-wide'], badge: 'New', step: 1, desc: 'An all-white castle that suits weddings and christenings, for grown-ups too.', spec: 'Includes blower and safety mats', facts: ['Adults welcome', 'Safety mats', 'Set up by us'] },
+      { id: 'softplay', cat: 'extras', name: 'Soft play & toddler package', short: 'Soft play', plural: 'packages', price: 110, unit: 'per hire', photos: ['softplay', 'bouncy-white'], step: 1, desc: 'Soft shapes, ball pit and a mini castle for the little ones.', spec: 'Set up and collected by us', facts: ['Toddler friendly', 'Ball pit', 'Set up by us'] }
+    ];
+    var CATLABEL = { chairs: 'Chairs', tables: 'Tables & linen', lighting: 'Lighting', heating: 'Heating', flooring: 'Floors & staging', extras: 'Party extras' };
+    var EXTRA = { chairs: ['chiavari-set', 'int-round', 'int-wedding', 'dinner'], tables: ['int-banquet', 'dinner', 'table-setting', 'int-round'], lighting: ['int-festoon', 'party-lights', 'night-garden', 'int-wedding'], heating: ['int-wedding', 'int-small', 'mq-dusk'], flooring: ['party-lights', 'int-festoon', 'green-lights'], extras: ['garden-wide', 'night-garden', 'bouncy-slide'] };
+    var STYLED = { chairs: ['int-wedding', 'chiavari-set', 'dinner', 'int-round', 'mehndi'], tables: ['int-banquet', 'dinner', 'int-round', 'table-setting', 'int-festoon'], lighting: ['int-festoon', 'uplight-purple', 'night-garden', 'chandelier-lounge', 'green-lights'], heating: ['int-wedding', 'mq-dusk', 'int-small', 'int-festoon', 'night-garden'], flooring: ['dancefloor', 'party-lights', 'stage', 'green-lights', 'mehndi'], extras: ['bouncy-slide', 'garden-wide', 'softplay', 'night-garden', 'bouncy-white'] };
+    var CAPS = { 'int-wedding': 'Wedding, lined 6×10m', 'chiavari-set': 'Chiavari place settings', 'dinner': 'Dinner styling', 'int-round': 'Round-table layout', 'mehndi': 'Mehndi evening', 'int-banquet': 'Banquet rows', 'table-setting': 'Table linen', 'int-festoon': 'Festoon-lit banquet', 'uplight-purple': 'Party uplighting', 'night-garden': 'Garden at night', 'chandelier-lounge': 'Chandelier lounge', 'green-lights': 'Colour wash', 'mq-dusk': 'Marquee at dusk', 'int-small': 'Cosy 4m marquee', 'dancefloor': 'Checkerboard floor', 'party-lights': 'Party lights', 'stage': 'Stage & DJ', 'bouncy-slide': 'Kids’ corner', 'garden-wide': 'Garden party', 'softplay': 'Soft play', 'bouncy-white': 'White castle' };
+    function prod(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return PRODUCTS[0]; }
+    var P = prod(st.pid);
+    var isChair = P.cat === 'chairs';
+
+    function openP(id) { return function () { var r = st.recent.filter(function (x) { return x !== st.pid && x !== id; }); r.unshift(st.pid); var np = prod(id); set({ pid: id, photo: 0, zoom: null, menu: '', calOpen: false, qty: np.step === 10 ? 40 : 1, addons: {}, recent: r.slice(0, 5) }); }; }
+
+    // ---- header groups (state-driven mega)
+    function pl(id) { var p = prod(id); return { label: p.name, sub: '£' + fmt(p.price), go: openP(id) }; }
+    function pc(id) { var p = prod(id); return { name: p.name, price: '£' + fmt(p.price) + ' ' + p.unit, img: ph(p.photos[p.contain && p.photos[1] ? 1 : 0]), go: openP(id) }; }
+    var G = [
+      { id: 'mq', label: 'Marquees', cats: [], cols: [{ title: 'Plan a marquee', links: [{ label: 'By guest numbers', sub: '14 sizes', go: function () { set({ menu: '' }); } }, { label: 'Packages', sub: 'from £495', go: function () { set({ menu: '' }); } }] }], cards: [pc('chandelier'), pc('round'), pc('dance')], offer: { img: ph('mq-dusk'), kick: 'Hold your date', title: '£100 secures it for 7 days', text: 'Refundable while you decide.' }, all: 'All marquees' },
+      { id: 'fu', label: 'Furniture', cats: ['chairs', 'tables'], cols: [{ title: 'Seating', links: [pl('chiavari'), pl('fanback')] }, { title: 'Tables & linen', links: [pl('round'), pl('trestle'), pl('poseur'), pl('cover')] }], cards: [pc('chiavari'), pc('round'), pc('cover')], offer: { img: ph('dinner'), kick: 'Free consultation', title: 'Plan the seating with us', text: 'A free 15-minute call.' }, all: 'All furniture' },
+      { id: 'li', label: 'Lighting & heating', cats: ['lighting', 'heating'], cols: [{ title: 'Lighting', links: [pl('chandelier'), pl('uplighter'), pl('festoon'), pl('fairy')] }, { title: 'Heating', links: [pl('heater')] }], cards: [pc('chandelier'), pc('uplighter'), pc('festoon')], offer: { img: ph('heater'), kick: 'Winter events', title: 'A warm marquee in December', text: 'Ducted diesel heaters.' }, all: 'All lighting & heating' },
+      { id: 'ex', label: 'Party extras', cats: ['flooring', 'extras'], cols: [{ title: 'Floors & staging', links: [pl('dance'), pl('stage')] }, { title: 'Fun & sound', links: [pl('whitecastle'), pl('bouncy'), pl('softplay'), pl('pa')] }], cards: [pc('dance'), pc('whitecastle'), pc('softplay')], offer: { img: ph('party-lights'), kick: 'Refer a friend', title: 'Share the party', text: '[Reward] when a friend books.' }, all: 'All party extras' }
+    ];
+    var groups = G.map(function (g) {
+      var op = st.menu === g.id;
+      return { label: g.label, cols: g.cols, cards: g.cards, offer: g.offer, allLabel: g.all, open: op, expanded: op ? 'true' : 'false', current: g.cats.indexOf(P.cat) > -1 ? 'true' : 'false',
+        enter: function () { if (st.menu !== g.id) { self._at = Date.now(); set({ menu: g.id }); } },
+        toggle: function () { var n = Date.now(); if (op && n - (self._at || 0) > 450) set({ menu: '' }); else { self._at = n; set({ menu: g.id }); } } };
+    });
+
+    // ---- gallery mosaic + lightbox
+    var pics = P.photos.slice();
+    (EXTRA[P.cat] || []).forEach(function (n) { if (pics.indexOf(n) < 0) pics.push(n); });
+    pics = pics.slice(0, 5);
+    var pi = Math.min(st.photo, pics.length - 1);
+    function fit(i) { return (i === 0 && P.contain) ? 'object-fit:contain;padding:8%;box-sizing:border-box;background:#F4EFE6' : 'object-fit:cover'; }
+    var z = st.zoom;
+    function tile(i) { return { img: ph(pics[i]), style: fit(i), cap: CAPS[pics[i]] || 'In use', open: function () { set({ lb: true, photo: i, zoom: null }); } }; }
+    var m0 = tile(0), m1 = tile(1), m2 = tile(2);
+    m0.style = fit(0) + ';transform:' + (z ? 'scale(1.8)' : 'scale(1)') + ';transform-origin:' + (z ? z.x + '% ' + z.y + '%' : '50% 50%') + ';transition:transform .25s ease';
+    var gal = { main: ph(pics[pi]), counter: (pi + 1) + ' / ' + pics.length, thumb: ph(pics[0]) };
+
+    // ---- variants / pads
+    var variants = isChair ? PRODUCTS.filter(function (x) { return x.cat === 'chairs'; }).map(function (v) {
+      return { name: v.name, short: v.short, img: ph(v.photos[0]), pressed: v.id === P.id ? 'true' : 'false', pick: openP(v.id) };
+    }) : [];
+    var PADS = [['ivory', 'Ivory (included)', '#F3ECDD'], ['white', 'White (included)', '#FFFFFF'], ['other', 'Other colours: [price on request]', '#C9B89A']];
+    var pads = PADS.map(function (p) { return { label: p[1], pressed: st.pad === p[0] ? 'true' : 'false', pick: function () { set({ pad: p[0] }); }, sw: 'background:' + p[2] }; });
+    var padLabel = PADS.filter(function (p) { return p[0] === st.pad; })[0][1];
+
+    // ---- calendar popover
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var first = new Date(st.calY, st.calM, 1);
+    var lead = (first.getDay() + 6) % 7;
+    var days = new Date(st.calY, st.calM + 1, 0).getDate();
+    var seed = 0; for (var k = 0; k < P.id.length; k++) seed += P.id.charCodeAt(k);
+    function status(y, m, d) { var h = (d * 7 + m * 13 + seed) % 17; if (h === 0 || h === 9) return 'booked'; if (h === 4 || h === 12 || h === 15) return 'low'; return 'ok'; }
+    function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+    var cells = [];
+    for (var b = 0; b < lead; b++) cells.push({ n: '', disabled: true, pressed: 'false', aria: 'Empty', pick: function () {}, style: 'visibility:hidden' });
+    for (var d = 1; d <= days; d++) {
+      (function (d) {
+        var dt = new Date(st.calY, st.calM, d);
+        var past = dt < today;
+        var s = past ? 'past' : status(st.calY, st.calM, d);
+        var id = iso(st.calY, st.calM, d);
+        var sel = st.date === id;
+        var bg = sel ? '#23362C' : s === 'booked' ? '#F6E3E0' : s === 'low' ? '#FBF1DD' : s === 'past' ? 'transparent' : '#EEF4EC';
+        var col = sel ? '#FAF7F1' : s === 'past' ? '#C1B8A8' : s === 'booked' ? '#B0473C' : '#22201C';
+        cells.push({ n: d, disabled: past || s === 'booked', pressed: sel ? 'true' : 'false',
+          aria: d + ' ' + MONTHS[st.calM] + (s === 'booked' ? ', booked' : s === 'low' ? ', low stock' : past ? ', past' : ', available'),
+          pick: function () { set({ date: id, calOpen: false }); },
+          style: 'background:' + bg + ';color:' + col + (s === 'booked' ? ';text-decoration:line-through' : '') + (sel ? ';font-weight:700' : '') });
+      })(d);
+    }
+    var cal = { title: MONTHS[st.calM] + ' ' + st.calY, heads: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(function (t) { return { t: t }; }), cells: cells };
+    var selStatus = null, dateShort = 'Date to confirm', dateLabel = 'Choose event date', dateDetail = '';
+    function f(dd) { return dd.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+    function wd(dd) { return dd.toLocaleDateString('en-GB', { weekday: 'short' }); }
+    if (st.date) {
+      var pz = st.date.split('-'); var ed = new Date(+pz[0], +pz[1] - 1, +pz[2]);
+      selStatus = status(ed.getFullYear(), ed.getMonth(), ed.getDate());
+      var setup = new Date(ed); setup.setDate(ed.getDate() - 1);
+      var coll = new Date(ed); coll.setDate(ed.getDate() + 2);
+      dateShort = f(ed); dateLabel = f(ed);
+      dateDetail = st.period === 'long' ? 'Setup ' + wd(setup) + ' · longer hire, we’ll quote the collection' : 'Setup ' + wd(setup) + ', collect ' + wd(coll);
+    }
+    var availText = selStatus === 'low' ? 'Low stock' : 'Available';
+    var availStyle = selStatus === 'low' ? 'background:#FBF1DD;color:#8A5A00' : 'background:#EEF4EC;color:#2F6B3F';
+    var availDot = 'background:' + (selStatus === 'low' ? '#C98A1B' : '#3F8A5A');
+
+    // ---- qty / stock
+    var lowCap = isChair ? 40 : 2;
+    var presets = (P.step === 10 ? [20, 40, 60, 80, 100] : [1, 2, 4, 6, 10]).map(function (n) { return { label: String(n), pressed: st.qty === n ? 'true' : 'false', pick: function () { set({ qty: n }); } }; });
+    var over = selStatus === 'low' && st.qty > lowCap;
+    var stockNote = { show: selStatus === 'low', text: over ? 'Only ' + lowCap + ' left on your date. Reduce the quantity or WhatsApp us.' : 'Only ' + lowCap + ' left on your date.', style: 'font-size:13px;font-weight:700;color:' + (over ? '#B0473C' : '#8A5A00') };
+    var line = P.price * st.qty;
+
+    // ---- complete the set (4 cards)
+    var CAND = {
+      chairs: [['round', Math.ceil(st.qty / 9), 'one per 9 guests'], ['cover', Math.ceil(st.qty / 9), 'one per table'], ['chandelier', 1, 'over the top table'], ['fairy', 1, 'starry roof canopy']],
+      tables: [['chiavari', st.qty * 8, '8 per table'], ['cover', st.qty, 'one per table'], ['chandelier', 1, 'overhead sparkle'], ['festoon', 1, 'warm light']],
+      lighting: [['fairy', 1, 'roof canopy'], ['uplighter', 4, 'colour wash'], ['festoon', 2, 'inside and out'], ['chandelier', 1, 'statement piece'], ['dance', 1, 'light the floor']],
+      heating: [['fairy', 1, 'cosy winter glow'], ['festoon', 2, 'garden path'], ['chandelier', 1, 'warm sparkle'], ['dance', 1, 'keep moving']],
+      flooring: [['pa', 1, 'music & speeches'], ['uplighter', 4, 'light the floor'], ['festoon', 2, 'overhead'], ['stage', 1, 'for the DJ'], ['dance', 1, 'room to dance']],
+      extras: [['softplay', 1, 'little ones'], ['pa', 1, 'party music'], ['festoon', 1, 'evening lights'], ['whitecastle', 1, 'grown-ups too'], ['bouncy', 1, 'kids’ corner']]
+    };
+    var addonTotal = 0, setLines = [];
+    var addons = (CAND[P.cat] || []).filter(function (a) { return a[0] !== P.id; }).slice(0, 4).map(function (a) {
+      var ap = prod(a[0]); var on = !!st.addons[a[0]]; var tot = ap.price * a[1];
+      if (on) { addonTotal += tot; setLines.push({ qty: a[1], name: ap.short || ap.name, total: fmt(tot) }); }
+      return { name: ap.name, qty: a[1], unit: fmt(ap.price), why: a[2], img: ph(ap.photos[ap.contain && ap.photos[1] ? 1 : 0]), total: fmt(tot), pressed: on ? 'true' : 'false', cls: 'setcard' + (on ? ' on' : ''), cta: on ? 'Added ✓' : 'Add',
+        toggle: function () { var o = Object.assign({}, st.addons); o[a[0]] = !on; set({ addons: o }); }, _q: a[1], _on: on, _p: ap };
+    });
+
+    // ---- basket
+    function pushLines(items, msg, img, key) {
+      var bsk = st.basket.slice();
+      items.forEach(function (it) {
+        var f2 = false;
+        for (var i = 0; i < bsk.length; i++) if (bsk[i].key === it.key) { bsk[i] = Object.assign({}, bsk[i], { qty: bsk[i].qty + it.qty }); f2 = true; }
+        if (!f2) bsk.push(it);
+      });
+      set({ basket: bsk, toast: msg, toastImg: img, added: key });
+      clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '', added: '' }); }, 2600);
+    }
+    function lineFor(p, q, meta) { return { key: p.id + (meta ? '|' + meta : ''), id: p.id, name: p.name, img: p.photos[p.contain && p.photos[1] ? 1 : 0], unit: p.price, qty: q, meta: meta || p.unit, step: p.step === 10 ? 10 : 1 }; }
+    var cantAdd = selStatus === 'booked' || over;
+    var meta = (P.id === 'chiavari' ? 'Seat pad: ' + padLabel.replace(' (included)', '') + ' · ' : '') + dateShort;
+    var addAll = function () { pushLines([lineFor(P, st.qty, meta)], st.qty + ' × ' + P.name + ' added', ph(P.photos[0]), P.id); };
+    var addSet = function () {
+      var items = [lineFor(P, st.qty, meta)];
+      addons.forEach(function (a) { if (a._on) items.push(lineFor(a._p, a._q)); });
+      pushLines(items, 'Set added: ' + items.length + ' items', ph(P.photos[0]), 'set');
+    };
+    var sub = 0;
+    var lines = st.basket.map(function (l, i) {
+      sub += l.unit * l.qty;
+      return { name: l.name, meta: l.meta, qty: l.qty, total: fmt(l.unit * l.qty), img: ph(l.img),
+        inc: function () { var bb = st.basket.slice(); bb[i] = Object.assign({}, l, { qty: l.qty + l.step }); set({ basket: bb }); },
+        dec: function () { var bb = st.basket.slice(); if (l.qty - l.step <= 0) bb.splice(i, 1); else bb[i] = Object.assign({}, l, { qty: l.qty - l.step }); set({ basket: bb }); },
+        remove: function () { var bb = st.basket.slice(); bb.splice(i, 1); set({ basket: bb }); } };
+    });
+
+    // ---- delivery
+    var IN = ['N', 'NW', 'HA', 'WD', 'EN', 'AL', 'WC', 'W', 'E', 'SE', 'SW', 'EC', 'HP', 'SG', 'CM', 'IG', 'RM', 'UB', 'TW', 'KT', 'CR', 'BR', 'DA', 'SM'];
+    var pre = (st.pc || '').trim().toUpperCase().match(/^[A-Z]+/);
+    var inArea = pre && IN.indexOf(pre[0]) > -1;
+    var pcBox = inArea ? { style: 'background:#EEF4EC;border-radius:8px;padding:10px 12px;font-size:13px', title: 'We cover ' + st.pc.toUpperCase() + '.', text: 'Delivery & collection £[rate], calculated from driving distance.' }
+      : { style: 'background:#FBF1DD;border-radius:8px;padding:10px 12px;font-size:13px', title: 'Manual quote.', text: 'We’ll confirm delivery for this postcode when we review your booking.' };
+
+    // ---- tabs
+    var TABS = [['desc', 'Description'], ['spec', 'Specifications'], ['del', 'Delivery & setup'], ['terms', 'Hire terms']];
+    var tabData = {
+      desc: { title: 'About the ' + P.name.toLowerCase(), img: ph(pics[1] || pics[0]), lines: [{ k: 'Best for', v: isChair ? 'Weddings, Mehndis, formal dinners' : 'Weddings, parties, corporate events' }, { k: 'Overview', v: P.desc }, { k: 'Pairs with', v: addons.map(function (a) { return a.name; }).join(', ') }] },
+      spec: { title: 'Specifications', img: ph(pics[0]), lines: [{ k: 'Details', v: P.spec || '[from Ascend]' }, { k: 'Dimensions', v: '[from Ascend]' }, { k: 'Priced', v: '£' + fmt(P.price) + ' ' + P.unit + ', per hire' }, { k: 'Stock', v: '[from Ascend inventory]' }] },
+      del: { title: 'Delivery & setup', img: ph('mq-house'), lines: [{ k: 'Delivery', v: 'Our own team, seven days a week' }, { k: 'Price', v: 'By driving distance to your postcode' }, { k: 'Setup', v: 'The day before your event' }, { k: 'Collection', v: 'Date confirmed 1–2 weeks before' }] },
+      terms: { title: 'Hire terms', img: ph('table-setting'), lines: [{ k: 'Booking', v: 'Request now; nothing to pay until we confirm' }, { k: 'Deposit', v: '40%, after we approve your booking' }, { k: 'Balance', v: 'Due 2 weeks before setup' }, { k: 'Payment plans', v: 'Monthly, by standing order or card' }] }
+    };
+    var tabs = TABS.map(function (t) { return { label: t[1], selected: st.tab === t[0] ? 'true' : 'false', pick: function () { set({ tab: t[0] }); } }; });
+
+    // ---- styled gallery
+    var SPOS = ['grid-column:span 2;grid-row:span 2', '', '', '', ''];
+    var styled = (STYLED[P.cat] || STYLED.chairs).map(function (n, i) { return { img: ph(n), cap: CAPS[n] || 'Ascend setup', style: SPOS[i] }; });
+
+    // ---- related / recent
+    var REL = { chairs: ['round', 'cover', 'chandelier', 'fairy'], tables: ['chiavari', 'cover', 'festoon', 'uplighter'], lighting: ['fairy', 'uplighter', 'chiavari', 'dance'], heating: ['fairy', 'chiavari', 'dance', 'festoon'], flooring: ['pa', 'uplighter', 'stage', 'dance'], extras: ['softplay', 'whitecastle', 'pa', 'bouncy'] };
+    var related = (REL[P.cat] || []).filter(function (id) { return id !== P.id; }).slice(0, 4).map(function (id) {
+      var rp = prod(id);
+      return { name: rp.name, price: fmt(rp.price), unit: rp.unit, img: ph(rp.photos[0]), cls: rp.contain ? 'contain' : 'cover', open: openP(id),
+        add: function () { pushLines([lineFor(rp, rp.step)], rp.step + ' × ' + rp.name + ' added', ph(rp.photos[0]), rp.id); }, cta: st.added === rp.id ? 'Added ✓' : (rp.step === 10 ? 'Quick add · 10' : 'Quick add') };
+    });
+    var recent = st.recent.map(function (id) { var rp = prod(id); return { name: rp.name, price: fmt(rp.price), img: ph(rp.photos[0]), open: openP(id) }; });
+
+    return {
+      mobOpen: this.state.mob, mobStr: this.state.mob ? 'true' : 'false', toggleMob: () => this.setState({ mob: !this.state.mob, menu: '' }),
+      img: { logo: ph('logo'), mqGarden: ph('mq-garden') },
+      groups: groups, menuOpen: !!st.menu,
+      closeMenu: function () { if (st.menu) set({ menu: '' }); }, closeMenuNow: function () { set({ menu: '' }); },
+      p: { name: P.name, short: P.plural, price: fmt(P.price), unit: P.unit, catLabel: CATLABEL[P.cat] || 'Hire', badge: P.badge || '', hasBadge: !!P.badge },
+      facts: P.facts.map(function (t) { return { t: t }; }),
+      m0: m0, m1: m1, m2: m2, moreCount: Math.max(pics.length - 2, 1), gal: gal,
+      onZoom: function (e) { var r = e.currentTarget.getBoundingClientRect(); var x = Math.round((e.clientX - r.left) / r.width * 100); var y = Math.round((e.clientY - r.top) / r.height * 100); if (!st.zoom || Math.abs(st.zoom.x - x) + Math.abs(st.zoom.y - y) > 2) set({ zoom: { x: x, y: y } }); },
+      offZoom: function () { if (st.zoom) set({ zoom: null }); },
+      closeLb: function () { set({ lb: false }); }, lbOpen: st.lb,
+      prevPhoto: function (e) { if (e && e.stopPropagation) e.stopPropagation(); set({ photo: (pi - 1 + pics.length) % pics.length }); },
+      nextPhoto: function (e) { if (e && e.stopPropagation) e.stopPropagation(); set({ photo: (pi + 1) % pics.length }); },
+      toReviews: function () { var el = document.getElementById('reviews'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
+      hasVariants: isChair, variants: variants, isChiavari: P.id === 'chiavari', pads: pads, padLabel: padLabel,
+      calOpen: st.calOpen, calStr: st.calOpen ? 'true' : 'false', toggleCal: function () { set({ calOpen: !st.calOpen }); },
+      cal: cal, dateLabel: dateLabel, dateDetail: dateDetail, dateShort: dateShort, hasDate: !!st.date,
+      availText: availText, availStyle: availStyle, availDot: availDot,
+      prevMonth: function () { var m = st.calM - 1, y = st.calY; if (m < 0) { m = 11; y--; } set({ calM: m, calY: y }); },
+      nextMonth: function () { var m = st.calM + 1, y = st.calY; if (m > 11) { m = 0; y++; } set({ calM: m, calY: y }); },
+      shortStr: st.period === '3' ? 'true' : 'false', longStr: st.period === 'long' ? 'true' : 'false',
+      setShort: function () { set({ period: '3' }); }, setLong: function () { set({ period: 'long' }); },
+      qty: st.qty, presets: presets, stockNote: stockNote,
+      qtyInc: function () { set({ qty: st.qty + (P.step === 10 ? 5 : 1) }); },
+      qtyDec: function () { set({ qty: Math.max(1, st.qty - (P.step === 10 ? 5 : 1)) }); },
+      addons: addons, setLines: setLines, setTotal: fmt(line + addonTotal), lineTotal: fmt(line), grand: fmt(line),
+      addAll: addAll, addSet: addSet, cantAdd: cantAdd,
+      addLabel: cantAdd ? (selStatus === 'booked' ? 'Booked on this date' : 'Reduce quantity') : (st.added === P.id ? 'Added ✓' : 'Add to basket'),
+      addLabelShort: st.added === P.id ? 'Added ✓' : 'Add to basket',
+      addSetLabel: st.added === 'set' ? 'Set added ✓' : (setLines.length ? 'Add set to basket' : 'Add ' + P.plural + ' to basket'),
+      pcOpen: st.pcOpen, pcOpenStr: st.pcOpen ? 'true' : 'false', togglePc: function () { set({ pcOpen: !st.pcOpen }); },
+      pc: st.pc, onPc: function (e) { set({ pc: e.target.value, pcShown: false }); }, checkPc: function () { if ((st.pc || '').trim()) set({ pcShown: true }); }, pcShown: st.pcShown, pcBox: pcBox,
+      tabs: tabs, tab: tabData[st.tab], styled: styled,
+      related: related, recent: recent, hasRecent: recent.length > 0,
+      showSticky: st.sticky && !st.drawer && !st.lb,
+      count: st.basket.length, drawer: st.drawer,
+      openDrawer: function () { set({ drawer: true, toast: '', menu: '' }); }, closeDrawer: function () { set({ drawer: false }); },
+      lines: lines, empty: st.basket.length === 0, full: st.basket.length > 0, subtotal: fmt(sub),
+      hasToast: !!st.toast, toast: st.toast, toastImg: st.toastImg || ph('mq-garden')
+    };
+  }
+}
+</script>
+</body>
+</html>

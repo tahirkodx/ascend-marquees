@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Limewash Chiavari chair</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1E4A38}a:hover{color:#15221C}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.ph{display:flex;align-items:flex-end;box-sizing:border-box;padding:16px;background:#D9E0DA;color:#34413A;font:500 13px/1.3 Inter,sans-serif;border-radius:14px;overflow:hidden}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15221C; font-size: 16px; line-height: 1.55">
+
+  <!-- Top strip -->
+  <div style="background: #15221C; color: #E9E4D8; font-size: 13px">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center">
+      <span>Marquee &amp; event hire across London, North London &amp; Hertfordshire</span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap">
+        <a href="tel:07502250577" style="color: #E9E4D8; text-decoration: none">Call 07502 250577</a>
+        <a href="https://wa.me/447502250577" style="color: #E9E4D8; text-decoration: none">WhatsApp us</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E3E0D8">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+      <a href="Main.html" style="text-decoration: none; color: #15221C; display: flex; flex-direction: column; line-height: 1">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.06em">ASCEND</span>
+        <span style="font-size: 11px; letter-spacing: 0.22em; color: #5B6660; margin-top: 4px">MARQUEES &amp; EVENT HIRE</span>
+      </a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 500; font-size: 15px">
+        <a href="Marquees.html" style="color: #15221C; text-decoration: none">Marquees</a>
+        <a href="Equipment.html" aria-current="page" style="color: #1E4A38; text-decoration: underline; text-underline-offset: 6px">Furniture &amp; Equipment</a>
+        <a href="Main.html#events" style="color: #15221C; text-decoration: none">Events</a>
+        <a href="Main.html#gallery" style="color: #15221C; text-decoration: none">Gallery</a>
+        <a href="Main.html#reviews" style="color: #15221C; text-decoration: none">Reviews</a>
+        <a href="Main.html#how" style="color: #15221C; text-decoration: none">How it works</a>
+      </nav>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <a href="Basket.html" aria-label="Basket" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #E3E0D8; border-radius: 999px; color: #15221C">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg>
+        </a>
+        <a href="Marquees.html" style="background: #1E4A38; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Start a booking</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-direction: column; gap: 28px">
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: #5B6660"><a href="Main.html" style="color: #5B6660">Home</a> / <a href="Equipment.html" style="color: #5B6660">Furniture &amp; equipment</a> / Chairs</nav>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <!-- Gallery -->
+        <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div class="ph" style="height: 560px; border-radius: 24px">{{ mainPhoto }}</div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+            <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+              <button type="button" onClick="{{ t.pick }}" aria-label="{{ t.label }}" aria-pressed="{{ t.pressed }}" style="{{ t.style }}">{{ t.short }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Buy box -->
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #5B6660">CHAIRS</span>
+            <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.05; letter-spacing: -0.015em">Limewash Chiavari chair</h1>
+            <span style="font-size: 20px"><strong>£[price]</strong> <span style="color: #5B6660; font-size: 16px">per chair, per hire</span></span>
+          </div>
+          <p style="margin: 0; color: #3E4A44; font-size: 17px">The classic Chiavari silhouette in a pale limewash finish. Our most requested chair for weddings, Mehndis and formal dinners.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">How many?</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+              <div style="display: flex; align-items: center; border: 1px solid #CFCBC0; border-radius: 14px; overflow: hidden">
+                <button type="button" onClick="{{ dec }}" aria-label="Fewer chairs" style="width: 52px; height: 52px; border: 0; background: #FFFFFF; font-size: 22px; color: #15221C">−</button>
+                <span aria-live="polite" style="min-width: 64px; text-align: center; font-weight: 600; font-size: 18px">{{ qty }}</span>
+                <button type="button" onClick="{{ inc }}" aria-label="More chairs" style="width: 52px; height: 52px; border: 0; background: #FFFFFF; font-size: 22px; color: #15221C">+</button>
+              </div>
+              <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+                <button type="button" onClick="{{ q.pick }}" style="{{ q.style }}">{{ q.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="background: #F4F2ED; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; font-size: 15px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E4A38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            <span>We check stock for your event date when you send your booking request. Nothing is charged until we confirm.</span>
+          </div>
+
+          <a href="Basket.html" style="background: #1E4A38; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 18px; border-radius: 14px; text-align: center; font-size: 17px">Add {{ qty }} to basket</a>
+
+          <!-- Details -->
+          <div style="border-top: 1px solid #E3E0D8">
+            <details open style="border-bottom: 1px solid #E3E0D8; padding: 16px 0">
+              <summary style="font-weight: 600; cursor: pointer">Details</summary>
+              <dl style="margin: 12px 0 0; display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 15px">
+                <dt style="color: #5B6660">Finish</dt><dd style="margin: 0">Limewash</dd>
+                <dt style="color: #5B6660">Dimensions</dt><dd style="margin: 0">[W × D × H]</dd>
+                <dt style="color: #5B6660">Seat pad</dt><dd style="margin: 0">[Included / colour options]</dd>
+              </dl>
+            </details>
+            <details style="border-bottom: 1px solid #E3E0D8; padding: 16px 0">
+              <summary style="font-weight: 600; cursor: pointer">Delivery &amp; collection</summary>
+              <p style="margin: 12px 0 0; font-size: 15px; color: #3E4A44">Delivered and collected with the rest of your order. The charge is based on driving distance to your postcode and shown before you send your request.</p>
+            </details>
+            <details style="border-bottom: 1px solid #E3E0D8; padding: 16px 0">
+              <summary style="font-weight: 600; cursor: pointer">Hire terms</summary>
+              <p style="margin: 12px 0 0; font-size: 15px; color: #3E4A44">40% deposit secures your booking; the balance is due 2 weeks before setup. <a href="#">Read the full hire terms</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Often hired with -->
+  <section style="background: #F4F2ED">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-direction: column; gap: 28px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px">Often hired together</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+        <a href="Product.html" style="text-decoration: none; color: #15221C; display: flex; flex-direction: column; gap: 10px"><div class="ph" style="height: 220px; background: #CFD8D1">5ft round table</div><span style="font-weight: 600">5ft round table</span><span style="font-size: 15px">£[price] / item</span></a>
+        <a href="Product.html" style="text-decoration: none; color: #15221C; display: flex; flex-direction: column; gap: 10px"><div class="ph" style="height: 220px; background: #CFD8D1">Table cover</div><span style="font-weight: 600">Table cover</span><span style="font-size: 15px">£[price] / item</span></a>
+        <a href="Product.html" style="text-decoration: none; color: #15221C; display: flex; flex-direction: column; gap: 10px"><div class="ph" style="height: 220px; background: #CFD8D1">Chandelier</div><span style="font-weight: 600">Chandelier</span><span style="font-size: 15px">£[price] / item</span></a>
+        <a href="Product.html" style="text-decoration: none; color: #15221C; display: flex; flex-direction: column; gap: 10px"><div class="ph" style="height: 220px; background: #CFD8D1">Fairy lights</div><span style="font-weight: 600">Fairy lights</span><span style="font-size: 15px">£[price] / item</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #15221C; color: #D6D2C6">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px">
+      <span>© Ascend Marquees &amp; Event Hire</span>
+      <span>07502 250577 · Delivery &amp; collection · Hire terms · FAQs</span>
+    </div>
+  </footer>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qty: 40, photo: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var PHOTOS = ['Product photo · single chair, front', 'Detail · limewash finish', 'In use · wedding tables', 'In use · Mehndi seating'];
+    var SHORT = ['Front', 'Finish', 'Wedding', 'Mehndi'];
+    var thumbBase = 'height: 110px; border-radius: 14px; font-size: 12px; font-weight: 500; color: #34413A; display: flex; align-items: flex-end; padding: 10px; ';
+    var thumbs = PHOTOS.map(function (p, i) {
+      var on = i === self.state.photo;
+      return { label: p, short: SHORT[i], pressed: on ? 'true' : 'false',
+        style: thumbBase + (on ? 'background: #D9E0DA; border: 2px solid #1E4A38' : 'background: #E6EBE7; border: 2px solid transparent'),
+        pick: function () { self.setState({ photo: i }); } };
+    });
+    var quick = [20, 40, 60, 80].map(function (n) {
+      var on = n === self.state.qty;
+      return { label: String(n),
+        style: 'min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 15px; ' + (on ? 'border: 1.5px solid #1E4A38; background: #EEF3EF; color: #1E4A38; font-weight: 600' : 'border: 1.5px solid #CFCBC0; background: #FFFFFF; color: #15221C; font-weight: 500'),
+        pick: function () { self.setState({ qty: n }); } };
+    });
+    return {
+      thumbs: thumbs, quick: quick, qty: this.state.qty, mainPhoto: PHOTOS[this.state.photo],
+      inc: function () { self.setState({ qty: self.state.qty + 1 }); },
+      dec: function () { self.setState({ qty: Math.max(1, self.state.qty - 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

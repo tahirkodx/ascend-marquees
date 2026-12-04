@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Secure booking request</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#22201C}a:hover{color:#8A6416}
+button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
+input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
+.mc{font-family:Marcellus,Georgia,serif;font-weight:400}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:6px;font-size:15px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,transform .15s,box-shadow .3s}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:#23362C;color:#FAF7F1}.btn-g:hover{background:#2F4639;color:#FAF7F1}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C;box-shadow:0 10px 26px rgba(205,155,45,.32)}
+.btn-o{background:#FFFFFF;color:#22201C;border-color:#D6CCBA}.btn-o:hover{border-color:#22201C;color:#22201C}
+.link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#8A6416;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.valance{height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.panel{background:#FFFFFF;border:1px solid #E3DACB;border-radius:12px;padding:26px}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#3E3933}
+.field{height:48px;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF;padding:0 14px;font-size:15px;box-sizing:border-box;width:100%}
+.field:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+textarea.field{height:auto;padding:12px 14px;resize:vertical}
+.bad{border-color:#A1322A !important;background:#FDF5F3}
+.err{font-size:13px;font-weight:500;color:#A1322A}
+.stepper{display:inline-flex;align-items:center;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF}
+.stepper button{width:38px;height:38px;border:0;background:transparent;font-size:18px}
+.stepper button:hover{background:#F1EBDF}
+.stepper span{min-width:40px;text-align:center;font-weight:700}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #D6CCBA;background:#FFFFFF;font-size:14px;font-weight:500;transition:all .2s}
+.chip:hover{border-color:#22201C}
+.chip[aria-pressed="true"]{background:#23362C;color:#FAF7F1;border-color:#23362C}
+.rail{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.rail button{flex:1 0 auto;min-width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:none;border:0;padding:12px 10px 4px 0;text-align:left;font-size:13px;font-weight:500}
+.rail button[disabled]{cursor:default}
+.bar{height:3px;width:100%;border-radius:2px;background:#E3DACB;overflow:hidden}
+.bar span{display:block;height:100%;background:#CD9B2D;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.screen{animation:inUp .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.line{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #ECE4D6;animation:inUp .4s both}
+.line img{width:84px;height:84px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.mini{display:flex;flex-direction:column;gap:8px;border:1px solid #E3DACB;border-radius:10px;overflow:hidden;background:#FFFFFF}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mini:hover img{transform:scale(1.05)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;background:#23362C;color:#FAF7F1;padding:12px 18px;border-radius:10px;font-size:14px;display:flex;gap:14px;align-items:center;animation:toast .4s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.tl{display:flex;flex-direction:column;gap:0}
+.tl li{display:flex;gap:16px;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:#E3DACB}
+.tl li:last-child::before{display:none}
+.dot{width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;position:relative;z-index:1}
+.ph-card{height:48px;border:1px dashed #C9BFAE;border-radius:6px;background:#F4F0E8;color:#8E8578;display:flex;align-items:center;padding:0 14px;font-size:15px}
+.sum{position:sticky;top:110px}
+.demo{display:inline-flex;align-items:center;gap:10px;border:1px dashed #8A6416;background:#FBF3E0;color:#6B4D10;border-radius:6px;padding:10px 16px;font-size:14px;font-weight:700}
+@media (max-width:980px){.sum{position:static}.wrap{padding:0 18px}.hideSm{display:none !important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FAF7F1; min-height: 100vh">
+
+  <!-- header -->
+  <header style="position: sticky; top: 0; z-index: 60; background: #FAF7F1">
+    <div style="background: #23362C; color: #E7E0D0; font-size: 14px">
+      <div class="wrap" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px">
+        <span>Nothing to pay until Ascend confirms your booking</span>
+        <span style="display: flex; gap: 20px"><a href="tel:07502250577" style="color: #E7E0D0; text-decoration: none">07502 250577</a><a href="https://wa.me/447502250577" style="color: #E3BC5E; text-decoration: none; font-weight: 700">WhatsApp us</a></span>
+      </div>
+    </div>
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; gap: 16px; text-decoration: none">
+        <img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 58px; width: auto; display: block">
+        <span class="hideSm" style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #3E3933; border-left: 1px solid #E3DACB; padding-left: 16px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#23362C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          Secure booking request
+        </span>
+      </a>
+      <a href="V5-Shop.html" class="btn btn-o" style="min-height: 44px; padding: 0 16px; font-size: 14px">← Back to shop</a>
+    </div>
+    <div class="wrap" style="padding-bottom: 6px">
+      <nav aria-label="Booking steps" class="rail">
+        <sc-for list="{{ rail }}" as="r" hint-placeholder-count="8">
+          <button type="button" onClick="{{ r.go }}" disabled="{{ r.locked }}" aria-current="{{ r.current }}" style="{{ r.style }}">
+            <span class="bar"><span style="{{ r.barStyle }}"></span></span>
+            <span>{{ r.label }}</span>
+          </button>
+        </sc-for>
+      </nav>
+    </div>
+    <div class="valance" style="margin-bottom: -14px; position: relative; z-index: 1; filter: drop-shadow(0 3px 2px rgba(34,32,28,.06))"></div>
+  </header>
+
+  <main class="wrap" style="padding-top: 40px; padding-bottom: 96px">
+
+    <!-- ============ STEPS 1-4 with summary ============ -->
+    <sc-if value="{{ preSend }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+          <!-- STEP 1 basket -->
+          <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+            <section class="screen" style="display: flex; flex-direction: column; gap: 22px">
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+                <div><span class="kick">Step 1 of 4</span><h1 class="mc" style="margin: 4px 0 0; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Your basket</h1></div>
+                <span style="color: #6A6358">{{ lineCount }} items · 3-day hire unless you change it</span>
+              </div>
+              <div class="panel" style="padding-top: 6px; padding-bottom: 6px">
+                <sc-if value="{{ basketEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 32px 0; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><span class="mc" style="font-size: 24px">Your basket is empty.</span><a href="V5-Shop.html" class="btn btn-g">Browse the hire shop</a></div>
+                </sc-if>
+                <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+                  <div class="line">
+                    <img src="{{ l.img }}" alt="">
+                    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                      <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span class="mc" style="font-size: 20px; line-height: 1.2">{{ l.name }}</span><strong>£{{ l.total }}</strong></div>
+                      <span style="font-size: 14px; color: #6A6358">{{ l.meta }} · £{{ l.unit }} {{ l.per }}</span>
+                      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+                        <sc-if value="{{ l.hasQty }}" hint-placeholder-val="{{ true }}">
+                          <div class="stepper"><button type="button" onClick="{{ l.dec }}" aria-label="Fewer {{ l.name }}">−</button><span aria-live="polite">{{ l.qty }}</span><button type="button" onClick="{{ l.inc }}" aria-label="More {{ l.name }}">+</button></div>
+                        </sc-if>
+                        <sc-if value="{{ l.isMarquee }}" hint-placeholder-val="{{ false }}">
+                          <a href="V5-Planner.html" class="link" style="font-size: 14px">Change size or extras in the planner</a>
+                        </sc-if>
+                        <button type="button" class="link" onClick="{{ l.remove }}" style="font-size: 14px; color: #6A6358">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px">
+                <span class="mc" style="font-size: 24px">You might also need</span>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px">
+                  <sc-for list="{{ suggest }}" as="s" hint-placeholder-count="4">
+                    <div class="mini">
+                      <img src="{{ s.img }}" alt="">
+                      <div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px">
+                        <span style="font-weight: 700; font-size: 15px; line-height: 1.25">{{ s.name }}</span>
+                        <span style="font-size: 13px; color: #6A6358">£{{ s.price }} {{ s.unit }}</span>
+                        <button type="button" class="btn btn-o" onClick="{{ s.add }}" style="min-height: 38px; font-size: 13px; padding: 0 12px">{{ s.cta }}</button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <a href="V5-Shop.html" class="btn btn-o">Keep shopping</a>
+                <button type="button" class="btn btn-g" onClick="{{ next }}" disabled="{{ basketEmpty }}">Continue to event &amp; delivery →</button>
+              </div>
+            </section>
+          </sc-if>
+
+          <!-- STEP 2 event & delivery -->
+          <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+            <section class="screen" style="display: flex; flex-direction: column; gap: 22px">
+              <div><span class="kick">Step 2 of 4</span><h1 class="mc" style="margin: 4px 0 0; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Event &amp; delivery</h1></div>
+
+              <div class="panel" style="display: flex; flex-direction: column; gap: 18px">
+                <span class="mc" style="font-size: 22px">When is it?</span>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+                  <label class="lbl">Event date<input class="field" type="date" value="{{ date }}" onChange="{{ onDate }}"></label>
+                  <label class="lbl">Hire period
+                    <select class="field" value="{{ hire }}" onChange="{{ onHire }}"><option value="3">3 days (standard)</option><option value="5">Up to 5 days (we'll confirm the price)</option><option value="7">A week or longer (we'll quote)</option></select>
+                  </label>
+                </div>
+                <sc-if value="{{ noDate }}" hint-placeholder-val="{{ true }}">
+                  <div style="background: #F1EBDF; border-radius: 8px; padding: 14px 16px; font-size: 15px; color: #4D4740">Pick your event date to choose setup and collection days.</div>
+                </sc-if>
+                <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+                  <div class="screen" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+                    <div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Setup day</span><div role="group" aria-label="Setup day" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ setupChips }}" as="c" hint-placeholder-count="2"><button type="button" class="chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
+                    <div style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Collection day</span><div role="group" aria-label="Collection day" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ collectChips }}" as="c" hint-placeholder-count="2"><button type="button" class="chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 10px">
+                    <span class="lbl">Provisional availability for {{ dateShort }}</span>
+                    <sc-for list="{{ avail }}" as="a" hint-placeholder-count="3">
+                      <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #ECE4D6"><span>{{ a.name }}</span><span style="{{ a.style }}">{{ a.text }}</span></div>
+                    </sc-for>
+                    <span style="font-size: 13px; color: #6A6358">Provisional. Ascend confirms stock when reviewing your request.</span>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div class="panel" style="display: flex; flex-direction: column; gap: 18px">
+                <span class="mc" style="font-size: 22px">Where is it?</span>
+                <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap">
+                  <label class="lbl" style="flex: 1 1 220px">Delivery postcode<input class="field" type="text" placeholder="e.g. HA8 7AB" value="{{ postcode }}" onChange="{{ onPostcode }}" autocomplete="postal-code"></label>
+                  <button type="button" class="btn btn-o" onClick="{{ checkDelivery }}">Get delivery price</button>
+                </div>
+                <sc-if value="{{ delArea }}" hint-placeholder-val="{{ false }}">
+                  <div class="screen" role="status" style="background: #EEF3EA; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span><strong>We deliver to {{ pcUpper }}.</strong> Delivery, setup and collection</span><strong>£[rate] · calculated from driving distance</strong></div>
+                </sc-if>
+                <sc-if value="{{ delManual }}" hint-placeholder-val="{{ false }}">
+                  <div class="screen" role="status" style="background: #FBF3E0; border-radius: 8px; padding: 14px 16px">{{ pcUpper }} is outside our usual area. <strong>Manual quote:</strong> we'll confirm delivery when we review your request.</div>
+                </sc-if>
+                <sc-if value="{{ delNeeded }}" hint-placeholder-val="{{ false }}"><span class="err">Enter your postcode and get a delivery price to continue.</span></sc-if>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+                  <label class="lbl">Address line 1<input class="field" type="text" autocomplete="address-line1"></label>
+                  <label class="lbl">Town<input class="field" type="text" autocomplete="address-level2"></label>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+                  <label class="lbl">Access to the garden<select class="field"><option>Wide side access (over 1.5m)</option><option>Narrow side access</option><option>Through the house only</option><option>Not sure</option></select></label>
+                  <label class="lbl">Ground<select class="field"><option>Lawn</option><option>Patio / hardstanding</option><option>Gravel</option><option>Mixed</option></select></label>
+                  <label class="lbl">Power on site<select class="field"><option>Yes, outdoor socket</option><option>No</option><option>Not sure</option></select></label>
+                </div>
+                <label class="lbl">Anything else we should know?<textarea class="field" rows="3" placeholder="Slopes, trees, parking, timings, special requests…"></textarea></label>
+                <a href="https://wa.me/447502250577" style="display: flex; align-items: center; gap: 14px; border: 1px dashed #C9BFAE; border-radius: 10px; padding: 12px; text-decoration: none">
+                  <img src="{{ img.gardenWide }}" alt="" style="width: 72px; height: 54px; object-fit: cover; border-radius: 6px">
+                  <span style="display: flex; flex-direction: column"><strong>Send a photo of the garden on WhatsApp</strong><span style="font-size: 14px; color: #6A6358">Optional. It helps us confirm the size fits.</span></span>
+                </a>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <button type="button" class="btn btn-o" onClick="{{ back }}">← Basket</button>
+                <button type="button" class="btn btn-g" onClick="{{ next2 }}">Continue to your details →</button>
+              </div>
+            </section>
+          </sc-if>
+
+          <!-- STEP 3 details -->
+          <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+            <section class="screen" style="display: flex; flex-direction: column; gap: 22px">
+              <div><span class="kick">Step 3 of 4</span><h1 class="mc" style="margin: 4px 0 0; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Your details</h1></div>
+              <div class="panel" style="display: flex; flex-direction: column; gap: 16px">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+                  <label class="lbl">Full name<input type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}" class="{{ nameCls }}" aria-invalid="{{ nameBad }}"><sc-if value="{{ eName }}" hint-placeholder-val="{{ false }}"><span class="err">Please enter your name.</span></sc-if></label>
+                  <label class="lbl">Mobile<input type="tel" autocomplete="tel" value="{{ mobile }}" onChange="{{ onMobile }}" class="{{ mobCls }}" aria-invalid="{{ mobBad }}"><sc-if value="{{ eMob }}" hint-placeholder-val="{{ false }}"><span class="err">Please enter a mobile number.</span></sc-if></label>
+                </div>
+                <label class="lbl">Email<input type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}" class="{{ emailCls }}" aria-invalid="{{ emailBad }}"><sc-if value="{{ eEmail }}" hint-placeholder-val="{{ false }}"><span class="err">{{ emailMsg }}</span></sc-if></label>
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <span class="lbl">How should we contact you about this request?</span>
+                  <div role="group" aria-label="Preferred contact" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <button type="button" class="btn btn-o" onClick="{{ back }}">← Event &amp; delivery</button>
+                <button type="button" class="btn btn-g" onClick="{{ next3 }}">Review my request →</button>
+              </div>
+            </section>
+          </sc-if>
+
+          <!-- STEP 4 review -->
+          <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+            <section class="screen" style="display: flex; flex-direction: column; gap: 18px">
+              <div><span class="kick">Step 4 of 4</span><h1 class="mc" style="margin: 4px 0 0; font-size: clamp(36px, 4vw, 52px); line-height: 1.05">Review &amp; send</h1></div>
+              <div class="panel" style="display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between; align-items: center"><span class="mc" style="font-size: 22px">Items</span><button type="button" class="link" onClick="{{ go1 }}">Change</button></div>
+                <sc-for list="{{ lines }}" as="l" hint-placeholder-count="4">
+                  <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 6px 0; border-bottom: 1px solid #F1EBDF"><span>{{ l.qty }} × {{ l.name }}</span><span>£{{ l.total }}</span></div>
+                </sc-for>
+              </div>
+              <div class="panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+                <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><span class="kick">Event</span><button type="button" class="link" onClick="{{ go2 }}" style="font-size: 14px">Change</button></div><span>{{ dateLong }}</span><span style="font-size: 14px; color: #6A6358">{{ hireText }}</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px"><span class="kick">Setup &amp; collection</span><span>Setup {{ setupText }}</span><span>Collection {{ collectText }}</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px"><span class="kick">Delivery</span><span>{{ pcUpper }}</span><span style="font-size: 14px; color: #6A6358">{{ delText }}</span></div>
+                <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><span class="kick">Contact</span><button type="button" class="link" onClick="{{ go3 }}" style="font-size: 14px">Change</button></div><span>{{ name }}</span><span style="font-size: 14px; color: #6A6358">{{ email }} · {{ contactLabel }}</span></div>
+              </div>
+              <div style="background: #F1EBDF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+                <span class="mc" style="font-size: 22px">What happens next</span>
+                <span>1. Your request is <strong>pending review</strong>. Nothing is charged.</span>
+                <span>2. Ascend checks stock, delivery and your site, then approves it, suggests changes or declines it.</span>
+                <span>3. Once approved, we email a secure payment link for the 40% deposit.</span>
+              </div>
+              <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; cursor: pointer">
+                <input type="checkbox" checked="{{ terms }}" onChange="{{ toggleTerms }}" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #23362C">
+                <span>I've read and accept the <a href="V5-Home.html">hire terms &amp; conditions</a>, including the 40% deposit and the balance due 2 weeks before setup.</span>
+              </label>
+              <sc-if value="{{ termsErr }}" hint-placeholder-val="{{ false }}"><span class="err">Please accept the hire terms to send your request.</span></sc-if>
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <button type="button" class="btn btn-o" onClick="{{ back }}">← Your details</button>
+                <button type="button" class="btn btn-gold" onClick="{{ send }}" style="min-height: 56px; padding: 0 28px">Send booking request</button>
+              </div>
+            </section>
+          </sc-if>
+        </div>
+
+        <!-- summary -->
+        <aside class="sum" aria-label="Order summary" style="flex: 1 1 340px; min-width: 0">
+          <div style="background: #23362C; color: #FAF7F1; border-radius: 12px; overflow: hidden">
+            <div style="position: relative; height: 150px"><img src="{{ img.mq }}" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: .8"><span style="position: absolute; left: 20px; bottom: 14px" class="mc"><span style="font-size: 26px">Your hire</span></span></div>
+            <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+              <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+                <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #E7E0D0">{{ l.qty }} × {{ l.name }}</span><span>£{{ l.total }}</span></div>
+              </sc-for>
+              <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(250,247,241,.15); padding-top: 10px; margin-top: 4px"><span style="color: #E7E0D0">Delivery, setup &amp; collection</span><span>{{ delShort }}</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 6px"><span style="font-weight: 700">Estimated total</span><span class="mc" style="font-size: 34px">£{{ subtotal }}</span></div>
+              <div style="display: flex; justify-content: space-between; color: #C9C1AE"><span>40% deposit, only after approval</span><span>£{{ deposit }}</span></div>
+              <span style="font-size: 12px; color: #9E968A; margin-top: 6px">Plus delivery. Equipment prices are samples until Ascend's price list is added.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- ============ STEP 5 sent ============ -->
+    <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+      <section class="screen" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+          <span class="kick">Request sent</span>
+          <h1 class="mc" style="margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1.02">Thank you, {{ firstName }}.</h1>
+          <p style="margin: 0; font-size: 18px; color: #4D4740">Your request <strong>ASC-[ref]</strong> is with the Ascend team. We've sent a copy to {{ email }}. We'll reply by {{ contactLabelLower }}.</p>
+        </div>
+        <div class="panel">
+          <ol class="tl" style="list-style: none; margin: 0; padding: 0">
+            <li><span class="dot" style="background: #CD9B2D; color: #22201C">1</span><span><strong>Pending review</strong> <span style="background: #FBF3E0; color: #6B4D10; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 10px; margin-left: 6px">Now</span><br><span style="color: #6A6358; font-size: 15px">We check stock for {{ dateShort }}, delivery to {{ pcUpper }} and your site notes.</span></span></li>
+            <li><span class="dot" style="background: #E3DACB">2</span><span><strong>Approved or amended</strong><br><span style="color: #6A6358; font-size: 15px">We confirm it, or suggest changes for you to accept.</span></span></li>
+            <li><span class="dot" style="background: #E3DACB">3</span><span><strong>Deposit paid (40%)</strong><br><span style="color: #6A6358; font-size: 15px">Through a secure payment link, only after approval.</span></span></li>
+            <li><span class="dot" style="background: #E3DACB">4</span><span><strong>Confirmed</strong><br><span style="color: #6A6358; font-size: 15px">Your date, setup and collection are booked in.</span></span></li>
+          </ol>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+          <button type="button" class="demo" onClick="{{ approve }}">Demo only · Simulate: Ascend approves the request →</button>
+          <a href="V5-Shop.html" class="btn btn-o">Back to shop</a>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ============ STEP 6 approved ============ -->
+    <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+      <section class="screen" style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="kick">Email from Ascend · ASC-[ref]</span><h1 class="mc" style="margin: 0; font-size: clamp(38px, 4.6vw, 58px); line-height: 1.04">Good news: your booking is approved.</h1></div>
+        <div style="background: #FBF3E0; border-left: 3px solid #CD9B2D; border-radius: 6px; padding: 14px 18px; font-size: 15px"><strong>Note from Ascend:</strong> We've added 1 extra chandelier hook at no charge. Setup on {{ setupText }} from 9am.</div>
+        <div class="panel" style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between"><span>Hire total (items)</span><span>£{{ subtotal }}</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Delivery, setup &amp; collection</span><span>{{ delShort }}</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E3DACB; padding-top: 12px"><strong>Deposit due now (40%)</strong><span class="mc" style="font-size: 36px">£{{ deposit }}</span></div>
+          <div style="display: flex; justify-content: space-between; color: #6A6358"><span>Balance £{{ balance }}, due {{ balanceDue }}</span><span>2 weeks before setup</span></div>
+        </div>
+        <label style="display: flex; gap: 14px; align-items: center; border: 1px solid #E3DACB; background: #FFFFFF; border-radius: 10px; padding: 16px 18px; cursor: pointer">
+          <input type="checkbox" checked="{{ monthly }}" onChange="{{ toggleMonthly }}" style="width: 20px; height: 20px; accent-color: #23362C">
+          <span style="display: flex; flex-direction: column"><strong>Spread the balance with a monthly payment plan</strong><span style="font-size: 14px; color: #6A6358">{{ planText }}</span></span>
+        </label>
+        <div><button type="button" class="btn btn-gold" onClick="{{ toPay }}" style="min-height: 56px; padding: 0 28px">Pay £{{ deposit }} deposit securely →</button></div>
+      </section>
+    </sc-if>
+
+    <!-- ============ STEP 7 payment mock ============ -->
+    <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+      <section class="screen" style="max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0; border-radius: 14px; overflow: hidden; border: 1px solid #E3DACB; background: #FFFFFF">
+        <div style="flex: 1 1 340px; background: #F1EBDF; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+          <img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 64px; width: auto; align-self: flex-start">
+          <span style="color: #6A6358">Deposit for booking ASC-[ref]</span>
+          <span class="mc" style="font-size: 48px; line-height: 1">£{{ deposit }}</span>
+          <span style="font-size: 14px; color: #6A6358">40% of £{{ subtotal }} · balance £{{ balance }} due {{ balanceDue }}</span>
+          <img src="{{ img.mq }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 8px">
+        </div>
+        <div style="flex: 1.2 1 380px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+          <span class="demo" style="align-self: flex-start">Demo of the secure payment link · no real payment</span>
+          <div style="height: 48px; border-radius: 6px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px" aria-hidden="true">Pay with Apple Pay</div>
+          <div style="display: flex; align-items: center; gap: 12px; color: #8E8578; font-size: 13px"><span style="flex: 1; height: 1px; background: #E3DACB"></span>or pay with card<span style="flex: 1; height: 1px; background: #E3DACB"></span></div>
+          <label class="lbl">Email<input class="field" type="email" value="{{ email }}" disabled></label>
+          <span class="lbl">Card details</span>
+          <div class="ph-card">1234 1234 1234 1234</div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><div class="ph-card">MM / YY</div><div class="ph-card">CVC</div></div>
+          <span style="font-size: 13px; color: #6A6358">Card details are entered on Stripe's secure page (demo only). Ascend never sees your card number.</span>
+          <button type="button" class="btn btn-g" onClick="{{ pay }}" style="min-height: 54px">Pay £{{ deposit }} deposit</button>
+          <span style="font-size: 12px; color: #8E8578; display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8E8578" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Secured by Stripe</span>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ============ STEP 8 confirmed ============ -->
+    <sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
+      <section class="screen" style="display: flex; flex-direction: column; gap: 28px">
+        <div style="position: relative; border-radius: 14px; overflow: hidden; min-height: 340px; color: #FAF7F1; display: flex; align-items: flex-end">
+          <img src="{{ img.dusk }}" alt="An Ascend marquee lit at dusk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+          <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,28,23,.1) 20%, rgba(20,28,23,.85) 100%)"></span>
+          <div style="position: relative; padding: 36px; display: flex; flex-direction: column; gap: 10px">
+            <span class="kick" style="color: #E3BC5E">Booking confirmed · ASC-[ref]</span>
+            <h1 class="mc" style="margin: 0; font-size: clamp(40px, 5vw, 66px); line-height: 1">See you on {{ setupText }}.</h1>
+            <span style="color: #E7E0D0">Deposit of £{{ deposit }} received. A receipt is on its way to {{ email }}.</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+          <div class="panel" style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Setup</span><span class="mc" style="font-size: 26px">{{ setupText }}</span><span style="color: #6A6358; font-size: 14px">Our team arrives from 9am</span></div>
+          <div class="panel" style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Your event</span><span class="mc" style="font-size: 26px">{{ dateShort }}</span><span style="color: #6A6358; font-size: 14px">{{ hireText }}</span></div>
+          <div class="panel" style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Collection</span><span class="mc" style="font-size: 26px">{{ collectText }}</span><span style="color: #6A6358; font-size: 14px">We take everything away</span></div>
+          <div class="panel" style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Balance</span><span class="mc" style="font-size: 26px">£{{ balance }}</span><span style="color: #6A6358; font-size: 14px">{{ balancePlan }}</span></div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button type="button" class="btn btn-o">Add setup day to calendar</button>
+          <button type="button" class="btn btn-o">Add collection day to calendar</button>
+          <a href="https://wa.me/447502250577" class="btn btn-o">Message us on WhatsApp</a>
+          <a href="V5-Shop.html" class="btn btn-g">Back to shop</a>
+        </div>
+        <button type="button" class="link" onClick="{{ restart }}" style="align-self: flex-start; font-size: 14px; color: #6A6358">Restart this demo</button>
+      </section>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status">{{ toast }}<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}" style="background: none; border: 0; color: #E3BC5E; font-weight: 700; font-size: 14px">Undo</button></sc-if></div>
+  </sc-if>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      step: 1, reached: 1,
+      lines: [
+        { key: 'mq', name: '4 × 10m marquee', img: 'mq-garden', unit: 690, qty: 1, meta: 'Lining · Lighting', per: 'per hire', isMarquee: true },
+        { key: 'chiavari', name: 'Limewash Chiavari chair', img: 'chiavari-set', unit: 4.5, qty: 40, meta: 'Seat pad included', per: 'per chair', step: 5 },
+        { key: 'round', name: '5ft round table', img: 'round-tables', unit: 9, qty: 5, meta: 'Seats 8–10', per: 'per table', step: 1 },
+        { key: 'linen', name: 'White table linen', img: 'table-setting', unit: 5, qty: 5, meta: 'For round tables', per: 'per cover', step: 1 },
+        { key: 'chandelier', name: 'Crystal chandelier', img: 'chandelier', unit: 45, qty: 2, meta: 'Installed by us', per: 'each', step: 1 },
+        { key: 'festoon', name: 'Festoon lights, 10m', img: 'festoon', unit: 25, qty: 1, meta: 'Warm white', per: 'per 10m', step: 1 }
+      ],
+      removed: null, toast: '',
+      date: '', hire: '3', setup: 1, collect: 0, postcode: '', del: '', delNeeded: false,
+      name: '', email: '', mobile: '', contact: 'email', showErr: false,
+      terms: false, termsErr: false, monthly: false
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  componentDidUpdate(pp, ps) { if (ps.step !== this.state.step) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "dancefloor": "photos/dancefloor.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "heater": "photos/heater.jpg", "logo": "photos/logo.png", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "table-setting": "photos/table-setting.jpg", "uplight": "photos/uplight.jpg", "int-wedding": "photos/int-wedding.jpg", "corporate": "photos/corporate.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function set(o) { self.setState(o); }
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+    function flash(msg, undo) { set({ toast: msg, removed: undo || null }); clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '', removed: null }); }, 4000); }
+    function go(n) { set({ step: n, reached: Math.max(st.reached, n) }); }
+
+    // dates
+    var d = st.date ? new Date(st.date + 'T12:00:00') : null; if (d && isNaN(d)) d = null;
+    function add(days) { var x = new Date(d.getTime()); x.setDate(x.getDate() + days); return x; }
+    function short(x) { return x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+    var setupOpts = d ? [add(-2), add(-1)] : [], collectOpts = d ? [add(1), add(2)] : [];
+    var hp = parseInt(st.hire, 10) || 3;
+    if (d && hp > 3) collectOpts = [add(hp - 2), add(hp - 1)];
+    var setupDate = d ? setupOpts[st.setup] : null, collectDate = d ? collectOpts[st.collect] : null;
+    var dateShort = d ? short(d) : 'your date', dateLong = d ? d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date to be confirmed';
+    var balanceDue = setupDate ? short(add(-2 - 14 + (st.setup === 1 ? 1 : 0))) : '2 weeks before setup';
+
+    // lines
+    var subtotal = 0;
+    var lines = st.lines.map(function (l, i) {
+      subtotal += l.unit * l.qty;
+      var stp = l.step || 1;
+      return {
+        name: l.name, img: ph(l.img), unit: fmt(l.unit), per: l.per, meta: l.meta, qty: l.qty, total: fmt(l.unit * l.qty),
+        hasQty: !l.isMarquee, isMarquee: !!l.isMarquee,
+        inc: function () { var b = st.lines.slice(); b[i] = Object.assign({}, l, { qty: l.qty + stp }); set({ lines: b }); },
+        dec: function () { var b = st.lines.slice(); b[i] = Object.assign({}, l, { qty: Math.max(stp, l.qty - stp) }); set({ lines: b }); },
+        remove: function () { var b = st.lines.slice(); b.splice(i, 1); set({ lines: b }); flash(l.name + ' removed', { line: l, index: i }); }
+      };
+    });
+    var SUG = [
+      { key: 'uplight', name: 'Colour LED uplighting', img: 'uplight', unit: 15, per: 'per light', meta: 'Any colour', qty: 4, step: 1 },
+      { key: 'poseur', name: 'Poseur table', img: 'poseur', unit: 12, per: 'per table', meta: 'Bar height', qty: 2, step: 1 },
+      { key: 'heater', name: 'Marquee heater', img: 'heater', unit: 120, per: 'per hire', meta: 'Ducted diesel', qty: 1, step: 1 },
+      { key: 'dance', name: 'Black & white dance floor', img: 'dancefloor', unit: 150, per: 'from', meta: 'Sized to your marquee', qty: 1, step: 1 }
+    ];
+    var have = {}; st.lines.forEach(function (l) { have[l.key] = true; });
+    var suggest = SUG.filter(function (s) { return !have[s.key]; }).map(function (s) {
+      return { name: s.name, img: ph(s.img), price: fmt(s.unit), unit: s.per, cta: 'Add ' + (s.qty > 1 ? s.qty : ''),
+        add: function () { var b = st.lines.slice(); b.push(Object.assign({}, s)); set({ lines: b }); flash(s.qty + ' × ' + s.name + ' added'); } };
+    });
+
+    // delivery
+    var pc = (st.postcode || '').trim().toUpperCase();
+    var AREA = ['N', 'NW', 'HA', 'WD', 'EN', 'AL', 'WC', 'W', 'E', 'SE', 'SW', 'EC', 'HP', 'SG', 'CM', 'IG', 'RM', 'UB', 'TW', 'KT', 'CR', 'BR', 'DA', 'SM'];
+    var m = pc.match(/^[A-Z]+/); var area = m ? m[0] : '';
+    var delText = st.del === 'area' ? '£[rate] · calculated from driving distance' : st.del === 'manual' ? 'Manual quote · confirmed on review' : 'Not checked yet';
+    var delShort = st.del === 'area' ? '£[rate]' : st.del === 'manual' ? 'Quote' : 'Add postcode';
+
+    // details validation
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email || '');
+    var eName = st.showErr && !(st.name || '').trim(), eMob = st.showErr && !(st.mobile || '').trim(), eEmail = st.showErr && !emailOk;
+    var CONTACT = [['email', 'Email'], ['whatsapp', 'WhatsApp'], ['phone', 'Phone call']];
+    var contactLabel = CONTACT.filter(function (c) { return c[0] === st.contact; })[0][1];
+
+    // rail
+    var LABELS = ['Basket', 'Event & delivery', 'Your details', 'Review', 'Sent', 'Approved', 'Deposit', 'Confirmed'];
+    var rail = LABELS.map(function (lab, i) {
+      var n = i + 1, done = n < st.step, cur = n === st.step;
+      var clickable = n <= 4 && st.step <= 4 && n <= st.reached && !cur;
+      return { label: lab, current: cur ? 'step' : 'false', locked: !clickable, go: function () { if (clickable) go(n); },
+        style: 'color:' + (cur ? '#22201C;font-weight:700' : done ? '#22201C' : '#9E968A') + ';cursor:' + (clickable ? 'pointer' : 'default'),
+        barStyle: 'width:' + (done ? 100 : cur ? 50 : 0) + '%' };
+    });
+
+    var deposit = subtotal * 0.4, balance = subtotal - deposit;
+    var firstName = ((st.name || '').trim().split(' ')[0]) || 'thank you';
+
+    return {
+      img: { logo: ph('logo'), mq: ph('int-wedding'), dusk: ph('mq-dusk'), gardenWide: ph('garden-wide') },
+      rail: rail,
+      preSend: st.step <= 4, s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, s4: st.step === 4, s5: st.step === 5, s6: st.step === 6, s7: st.step === 7, s8: st.step === 8,
+      lines: lines, lineCount: st.lines.length, basketEmpty: st.lines.length === 0, suggest: suggest,
+      subtotal: fmt(subtotal), deposit: fmt(deposit), balance: fmt(balance), balanceDue: balanceDue,
+      next: function () { if (st.lines.length) go(2); },
+      back: function () { set({ step: Math.max(1, st.step - 1) }); },
+      go1: function () { go(1); }, go2: function () { go(2); }, go3: function () { go(3); },
+      // event
+      date: st.date, onDate: function (e) { set({ date: e.target.value, setup: 1, collect: 0 }); },
+      hire: st.hire, onHire: function (e) { set({ hire: e.target.value, collect: 0 }); },
+      hireText: hp === 3 ? '3-day hire' : hp === 5 ? 'Up to 5 days · price confirmed on review' : 'A week or longer · quoted on review',
+      noDate: !d, hasDate: !!d, dateShort: dateShort, dateLong: dateLong,
+      setupChips: setupOpts.map(function (x, i) { return { label: short(x) + (i === 1 ? ' · day before' : ' · 2 days before'), pressed: st.setup === i ? 'true' : 'false', pick: function () { set({ setup: i }); } }; }),
+      collectChips: collectOpts.map(function (x, i) { return { label: short(x), pressed: st.collect === i ? 'true' : 'false', pick: function () { set({ collect: i }); } }; }),
+      setupText: setupDate ? short(setupDate) : 'to be confirmed', collectText: collectDate ? short(collectDate) : 'to be confirmed',
+      avail: st.lines.map(function (l) { var low = l.key === 'chiavari'; return { name: l.qty + ' × ' + l.name, text: low ? 'Low stock, we’ll confirm' : 'Provisionally available', style: 'font-weight:700;color:' + (low ? '#8A5A00' : '#2F6B3F') }; }),
+      postcode: st.postcode, pcUpper: pc || 'your postcode',
+      onPostcode: function (e) { set({ postcode: e.target.value, del: '', delNeeded: false }); },
+      checkDelivery: function () { if (!pc) { set({ delNeeded: true }); return; } set({ del: AREA.indexOf(area) > -1 ? 'area' : 'manual', delNeeded: false }); },
+      delArea: st.del === 'area', delManual: st.del === 'manual', delNeeded: st.delNeeded, delText: delText, delShort: delShort,
+      next2: function () { if (!st.del) { set({ delNeeded: true }); return; } go(3); },
+      // details
+      name: st.name, email: st.email, mobile: st.mobile,
+      onName: function (e) { set({ name: e.target.value }); }, onEmail: function (e) { set({ email: e.target.value }); }, onMobile: function (e) { set({ mobile: e.target.value }); },
+      eName: eName, eMob: eMob, eEmail: eEmail, emailMsg: (st.email || '').trim() ? 'That email doesn’t look right.' : 'Please enter your email.',
+      nameCls: 'field' + (eName ? ' bad' : ''), mobCls: 'field' + (eMob ? ' bad' : ''), emailCls: 'field' + (eEmail ? ' bad' : ''),
+      nameBad: eName ? 'true' : 'false', mobBad: eMob ? 'true' : 'false', emailBad: eEmail ? 'true' : 'false',
+      contacts: CONTACT.map(function (c) { return { label: c[1], pressed: st.contact === c[0] ? 'true' : 'false', pick: function () { set({ contact: c[0] }); } }; }),
+      contactLabel: contactLabel, contactLabelLower: contactLabel.toLowerCase(),
+      next3: function () { var ok = (st.name || '').trim() && (st.mobile || '').trim() && emailOk; if (!ok) { set({ showErr: true }); return; } set({ showErr: false }); go(4); },
+      // review
+      terms: st.terms, toggleTerms: function () { set({ terms: !st.terms, termsErr: false }); }, termsErr: st.termsErr,
+      send: function () { if (!st.terms) { set({ termsErr: true }); return; } go(5); },
+      firstName: firstName,
+      approve: function () { go(6); },
+      monthly: st.monthly, toggleMonthly: function () { set({ monthly: !st.monthly }); },
+      planText: st.monthly ? 'Balance of £' + fmt(balance) + ' split into monthly payments by standing order or card, cleared before setup.' : 'Pay the balance of £' + fmt(balance) + ' in one go, due ' + balanceDue + '.',
+      balancePlan: st.monthly ? 'Monthly plan, cleared before setup' : 'Due ' + balanceDue,
+      toPay: function () { go(7); }, pay: function () { go(8); },
+      restart: function () { set({ step: 1, reached: 1, terms: false, showErr: false }); },
+      hasToast: !!st.toast, toast: st.toast, canUndo: !!st.removed,
+      undo: function () { if (!st.removed) return; var b = st.lines.slice(); b.splice(st.removed.index, 0, st.removed.line); set({ lines: b, toast: '', removed: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

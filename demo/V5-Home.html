@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Plan it, see it, book it</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#22201C}a:hover{color:#8A6416}
+button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
+input,select{font-family:Karla,system-ui,sans-serif}
+.mc{font-family:Marcellus,Georgia,serif;font-weight:400}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.08;letter-spacing:.005em}
+.valance{height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.valance.g{background-image:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px)}
+.valance.l{background-image:radial-gradient(circle at 50% 0,#F1EBDF 9.5px,transparent 10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:6px;font-size:15px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,transform .15s,box-shadow .3s}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:#23362C;color:#FAF7F1}.btn-g:hover{background:#2F4639;color:#FAF7F1}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C;box-shadow:0 10px 26px rgba(205,155,45,.32)}
+.btn-o{background:transparent;color:#22201C;border-color:#22201C}.btn-o:hover{background:#22201C;color:#FAF7F1}
+.btn-ol{background:transparent;color:#FAF7F1;border-color:rgba(250,247,241,.6)}.btn-ol:hover{background:#FAF7F1;color:#23362C}
+.screen{animation:inUp .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* offers rotating */
+.ann{position:relative;height:20px;overflow:hidden;flex:1;min-width:260px}
+.ann span{position:absolute;left:0;right:0;opacity:0;animation:ann 20s infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ann{0%{opacity:0;transform:translateY(8px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-8px)}}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:70;background:#FAF7F1}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 2px rgba(34,32,28,.08));pointer-events:none}
+.nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.navb{background:none;border:0;padding:0 14px;height:84px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px;position:relative;border-radius:6px}
+.navb::before{content:"";position:absolute;left:14px;right:14px;bottom:24px;height:2px;background:#CD9B2D;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.navb[aria-expanded="true"]::before,.navb:hover::before{transform:scaleX(1)}
+.navb svg{transition:transform .3s}.navb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#FAF7F1;border-top:1px solid #E3DACB;box-shadow:0 34px 60px rgba(34,32,28,.14);z-index:80;animation:megaIn .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.megain{max-width:1320px;margin:0 auto;padding:34px 40px 44px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1.2fr);gap:40px}
+.ml{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #ECE4D6;padding:10px 0;font-size:15px;text-align:left;transition:color .2s,padding .25s}
+.ml:hover{color:#8A6416;padding-left:6px}
+.mcard{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.mcard .im{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover img{transform:scale(1.06)}
+.offer{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;text-align:left;color:#FAF7F1;display:block;background:#23362C;min-height:320px;text-decoration:none}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.offer:hover img{transform:scale(1.05)}
+.offer .in{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(180deg,rgba(20,28,23,0) 30%,rgba(20,28,23,.85) 100%)}
+.icon{width:46px;height:46px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s;position:relative}
+.icon:hover{border-color:#22201C}
+.count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+
+/* hero */
+.hph{position:relative;border-radius:14px;overflow:hidden;background:#23362C}
+.hph img{width:100%;height:100%;object-fit:cover;display:block}
+.kb{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.chipcard{position:absolute;background:rgba(250,247,241,.95);backdrop-filter:blur(8px);border-radius:10px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.22);display:flex;gap:12px;align-items:center;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.start{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid #E3DACB;background:#FFFFFF;border-radius:10px;padding:14px 16px;transition:border-color .2s,box-shadow .25s,background-color .2s}
+.start:hover{border-color:#B9AA8D}
+.start[aria-pressed="true"]{border-color:#23362C;box-shadow:0 0 0 1px #23362C;background:#FFFFFF}
+.dot{width:20px;height:20px;border-radius:50%;border:1.5px solid #B9AA8D;flex:0 0 auto;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.start[aria-pressed="true"] .dot{border-color:#23362C}
+.start[aria-pressed="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:#23362C}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #E3DACB;border-radius:8px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:#FFFFFF;font-size:14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.step{width:40px;height:40px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;font-size:20px}
+.step:hover{border-color:#22201C}
+
+/* accordion */
+.acc{display:flex;gap:10px;height:480px}
+.accp{position:relative;flex:1;min-width:0;border:0;padding:0;border-radius:12px;overflow:hidden;background:#23362C;color:#FAF7F1;text-align:left;transition:flex .7s cubic-bezier(.2,.7,.2,1)}
+.accp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .5s}
+.accp[aria-expanded="false"] img{filter:brightness(.7) saturate(.85)}
+.accp[aria-expanded="true"]{flex:4.2}
+.accp:hover{color:#FAF7F1}
+.accp[aria-expanded="true"] img{transform:scale(1.04)}
+.accp .vl{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:Marcellus,Georgia,serif;font-size:22px;white-space:nowrap;transition:opacity .3s}
+.accp[aria-expanded="true"] .vl{opacity:0}
+.accp .body{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(180deg,rgba(20,28,23,0) 0%,rgba(20,28,23,.82) 70%);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .35s .15s,transform .45s .15s}
+.accp[aria-expanded="true"] .body{opacity:1;transform:none}
+
+/* cards */
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.tile img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.cover{object-fit:cover}.contain{object-fit:contain;padding:10%;box-sizing:border-box;background:#F4EFE6}
+.card:hover .tile img.one{transform:scale(1.05)}
+.tile img.two{opacity:0}.card:hover .tile img.two{opacity:1}
+.badge{position:absolute;top:12px;left:12px;background:#FAF7F1;color:#22201C;font-size:12px;font-weight:700;padding:6px 10px;border-radius:20px;z-index:2}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:6px;background:#23362C;color:#FAF7F1;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s;z-index:2}
+.card:hover .qa,.qa:focus{opacity:1;transform:none}.qa:hover{background:#CD9B2D;color:#22201C}
+@media (hover:none){.qa{opacity:1;transform:none}}
+.ttl{font-family:Marcellus,Georgia,serif;font-size:20px;line-height:1.2}
+.gal{border-radius:10px;overflow:hidden;background:#ECE4D6}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gal:hover img{transform:scale(1.06)}
+details.fq{border-bottom:1px solid #E3DACB;padding:18px 0}
+details.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:Marcellus,Georgia,serif;font-size:21px}
+details.fq summary::after{content:"+";font-family:Karla,sans-serif;font-size:24px;line-height:1;transition:transform .25s}
+details.fq[open] summary::after{transform:rotate(45deg)}
+details.fq p{margin:10px 0 0;color:#6A6358}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;background:#23362C;color:#FAF7F1;padding:10px 18px 10px 10px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;animation:toast .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.overlay{position:fixed;inset:0;background:rgba(34,32,28,.4);border:0;z-index:90;animation:fadeIn .25s both}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#FAF7F1;z-index:91;display:flex;flex-direction:column;animation:slide .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:-20px 0 60px rgba(34,32,28,.2)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+@media (max-width:760px){.megain{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1060px){.acc{height:auto;flex-direction:column}.accp{min-height:110px}.accp[aria-expanded="true"]{min-height:360px}.accp .vl{writing-mode:horizontal-tb;transform:none;left:24px;bottom:20px}}
+@media (max-width:760px){.wrap{padding:0 18px}.navb{height:52px}.navb::before{bottom:10px}}
+
+.mobBtn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E3DACB;border-radius:22px;background:#FFFFFF;font-weight:700;font-size:14px;color:#22201C;cursor:pointer}
+.mobPanel{border-top:1px solid #E3DACB;background:#FAF7F1;padding:6px 18px 20px;animation:mobIn .25s ease both}
+@keyframes mobIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobPanel a{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #ECE4D6;text-decoration:none;font-family:Marcellus,Georgia,serif;font-size:22px;color:#22201C}
+@media (max-width:980px){.deskNav{display:none !important}.mobBtn{display:inline-flex}.hideSm{display:none !important}}
+@media (max-width:760px){.heroCol{min-height:440px !important}.planTxt{display:none}}
+.megaShade{position:fixed;inset:0;z-index:-1;background:rgba(34,32,28,.28);border:0;padding:0;cursor:default;animation:mobIn .2s ease both}
+.megaX{position:absolute;top:14px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.megaX:hover{border-color:#22201C}
+.mega{max-height:calc(100vh - 140px);overflow-y:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.ann span:first-child{opacity:1}}
+</style>
+</helmet>
+
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FAF7F1; min-height: 100vh">
+
+  <!-- utility -->
+  <div style="background: #23362C; color: #E7E0D0; font-size: 14px">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap">
+      <div class="ann">
+        <span style="animation-delay: 0s"><strong style="color: #E3BC5E">£100 holds your date</strong> for 7 days, fully refundable</span>
+        <span style="animation-delay: 5s"><strong style="color: #E3BC5E">Spread the cost</strong> with monthly payment plans</span>
+        <span style="animation-delay: 10s"><strong style="color: #E3BC5E">Packages from £495</strong>, delivered and set up for you</span>
+        <span style="animation-delay: 15s"><strong style="color: #E3BC5E">Free 15-minute consultation</strong>: send us a photo of your garden</span>
+      </div>
+      <span style="display: flex; gap: 22px; flex-wrap: wrap">
+        <a href="tel:07502250577" style="color: #E7E0D0; text-decoration: none">07502 250577</a>
+        <a href="https://wa.me/447502250577" style="color: #E3BC5E; text-decoration: none; font-weight: 700">WhatsApp us</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="hdr" onMouseLeave="{{ closeMenu }}">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; padding: 8px 0"><img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 66px; width: auto; display: block"></a>
+      <nav aria-label="Shop" class="nav deskNav">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+          <div onMouseEnter="{{ g.enter }}">
+            <button type="button" class="navb" onClick="{{ g.toggle }}" aria-expanded="{{ g.expanded }}">{{ g.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="megaShade" onClick="{{ closeMenu }}" aria-label="Close menu"></button>
+              <div class="mega" role="region" aria-label="{{ g.label }}">
+                <button type="button" class="megaX" onClick="{{ closeMenu }}" aria-label="Close menu">×</button>
+                <div class="megain">
+                  <div style="display: flex; flex-direction: column; gap: 22px">
+                    <sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="2">
+                      <div style="display: flex; flex-direction: column">
+                        <span class="kick" style="margin-bottom: 4px">{{ col.title }}</span>
+                        <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+                          <a class="ml" href="V5-Shop.html" style="text-decoration: none"><span>{{ l.label }}</span><span style="color: #6A6358; font-size: 14px">{{ l.sub }}</span></a>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                    <a href="V5-Shop.html" style="align-self: flex-start; font-weight: 700; color: #8A6416">Shop all {{ g.label }} →</a>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+                    <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+                      <a class="mcard" href="V5-Shop.html" style="text-decoration: none">
+                        <span class="im"><img src="{{ c.img }}" alt=""></span>
+                        <span class="ttl">{{ c.name }}</span>
+                        <span style="font-size: 14px; color: #6A6358; margin-top: -6px">{{ c.price }}</span>
+                      </a>
+                    </sc-for>
+                  </div>
+                  <a class="offer" href="V5-Planner.html">
+                    <img src="{{ g.offer.img }}" alt="">
+                    <span class="in">
+                      <span class="kick" style="color: #E3BC5E">{{ g.offer.kick }}</span>
+                      <span class="mc" style="font-size: 28px; line-height: 1.1">{{ g.offer.title }}</span>
+                      <span style="font-size: 14px; color: #E7E0D0">{{ g.offer.text }}</span>
+                      <span style="margin-top: 8px; font-weight: 700; color: #E3BC5E">Plan my marquee →</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <a href="V5-Shop.html" class="navb" style="text-decoration: none">Hire shop</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button type="button" class="mobBtn" onClick="{{ toggleMob }}" aria-expanded="{{ mobStr }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+        <button type="button" class="icon hideSm" onClick="{{ toggleSearch }}" aria-label="Search" aria-expanded="{{ searchStr }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+        <a href="V5-Planner.html" class="btn btn-gold" style="min-height: 46px; padding: 0 20px">Plan<span class="planTxt">&nbsp;my marquee</span></a>
+        <button type="button" class="icon" onClick="{{ openDrawer }}" aria-label="Basket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg><span class="count">{{ count }}</span></button>
+      </div>
+    </div>
+    <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="screen" style="border-top: 1px solid #E3DACB">
+        <div class="wrap" style="padding-top: 16px; padding-bottom: 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+          <input type="search" aria-label="Search the hire shop" placeholder="Search marquees, Chiavari chairs, chandeliers…" class="mc" style="flex: 1 1 320px; border: 0; border-bottom: 1px solid #22201C; background: transparent; font-size: 28px; padding: 8px 0; outline: none">
+          <span style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #6A6358">Popular: <strong style="color: #22201C">6×10m marquee</strong> · <strong style="color: #22201C">Chiavari chairs</strong> · <strong style="color: #22201C">Heaters</strong></span>
+        </div>
+      </div>
+    </sc-if>
+      <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="mobPanel" aria-label="Menu">
+        <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Furniture <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Lighting &amp; heating <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
+        <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
+        <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
+      </nav>
+    </sc-if>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="wrap" style="padding-top: 48px; padding-bottom: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 48px; align-items: center">
+      <div class="screen heroCol" style="position: relative; min-height: 620px">
+        <div class="hph" style="position: absolute; inset: 0 70px 60px 0"><img class="kb" src="{{ img.hero }}" alt="An Ascend marquee lit up at dusk beside a family home"></div>
+        <div class="hph" style="position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 4/5; border: 6px solid #FAF7F1"><img src="{{ heroInset }}" alt="{{ heroInsetAlt }}" style="animation: fadeIn .6s both"></div>
+        <div class="chipcard" style="left: 24px; top: 24px"><img src="{{ img.logoMark }}" alt="" style="width: 34px; height: 34px; object-fit: contain"><span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 14px">{{ chipTitle }}</strong><span style="font-size: 13px; color: #6A6358">{{ chipSub }}</span></span></div>
+        <div class="chipcard" style="left: 24px; bottom: 90px; animation-delay: -3s"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3F8A5A"></span><span style="font-size: 14px"><strong>Set up 7 days a week</strong> · £5m insured</span></div>
+      </div>
+
+      <div class="screen" style="animation-delay: .1s; display: flex; flex-direction: column; gap: 22px">
+        <span class="kick">Marquee &amp; event hire · London &amp; Hertfordshire</span>
+        <h1 class="mc" style="margin: 0; font-size: clamp(46px, 5vw, 76px); line-height: 1; letter-spacing: .005em">Plan it. See it.<br><span style="color: #8A6416">Book it.</span></h1>
+        <p style="margin: 0; font-size: 18px; color: #4D4740; max-width: 520px">Marquees, furniture, lighting and heating, priced online and delivered, built and collected by us. How would you like to start?</p>
+
+        <div role="radiogroup" aria-label="How would you like to start?" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ starts }}" as="s" hint-placeholder-count="3">
+            <button type="button" class="start" role="radio" aria-pressed="{{ s.pressed }}" aria-checked="{{ s.pressed }}" onClick="{{ s.pick }}">
+              <span class="dot" aria-hidden="true"></span>
+              <span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 16px">{{ s.title }}</span><span style="font-size: 14px; color: #6A6358">{{ s.sub }}</span></span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="background: #F1EBDF; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 170px">
+          <sc-if value="{{ startGuests }}" hint-placeholder-val="{{ true }}">
+            <div class="screen" style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap">
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <button type="button" class="step" onClick="{{ dec }}" aria-label="Fewer guests">−</button>
+                  <span style="display: flex; align-items: baseline; gap: 8px"><span class="mc" aria-live="polite" style="font-size: 40px; line-height: 1">{{ guests }}</span><span style="color: #6A6358">guests</span></span>
+                  <button type="button" class="step" onClick="{{ inc }}" aria-label="More guests">+</button>
+                </div>
+                <div class="seg" role="group" aria-label="Seating" style="flex: 0 1 260px">
+                  <button type="button" onClick="{{ setSeated }}" aria-pressed="{{ seatedStr }}">Sit-down</button>
+                  <button type="button" onClick="{{ setStanding }}" aria-pressed="{{ standingStr }}">Standing</button>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; border-top: 1px solid #E3DACB; padding-top: 14px">
+                <span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #6A6358">We'd suggest</span><span class="mc" style="font-size: 26px">{{ rec.label }} marquee</span><span style="font-size: 14px; color: #6A6358">{{ rec.cap }}</span></span>
+                <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 13px; color: #6A6358">from</span><span class="mc" style="font-size: 32px">£{{ rec.price }}</span></span>
+              </div>
+              <a href="V5-Planner.html" class="btn btn-g">Continue planning: layout, furniture &amp; extras →</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ startPackage }}" hint-placeholder-val="{{ false }}">
+            <div class="screen" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{ packMini }}" as="p" hint-placeholder-count="4">
+                <button type="button" onClick="{{ p.add }}" style="display: flex; gap: 10px; align-items: center; text-align: left; background: #FFFFFF; border: 1px solid #E3DACB; border-radius: 10px; padding: 8px">
+                  <img src="{{ p.img }}" alt="" style="width: 56px; height: 56px; object-fit: cover; border-radius: 6px">
+                  <span style="display: flex; flex-direction: column; line-height: 1.25"><strong>{{ p.name }}</strong><span style="font-size: 13px; color: #6A6358">from £{{ p.price }} · {{ p.cta }}</span></span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ startBrowse }}" hint-placeholder-val="{{ false }}">
+            <div class="screen" style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="6">
+                <a href="V5-Shop.html" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E3DACB; border-radius: 30px; padding: 5px 14px 5px 5px; text-decoration: none; font-size: 14px; font-weight: 500"><img src="{{ c.img }}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover">{{ c.label }}</a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <!-- trust -->
+    <section class="wrap" style="padding-bottom: 64px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid #E3DACB; border-bottom: 1px solid #E3DACB">
+        <div style="padding: 22px 20px 22px 0"><div class="mc" style="font-size: 30px">£5m</div><div style="font-size: 14px; color: #6A6358">public liability insurance</div></div>
+        <div style="padding: 22px 20px"><div class="mc" style="font-size: 30px">60mph</div><div style="font-size: 14px; color: #6A6358">wind-rated, fully watertight</div></div>
+        <div style="padding: 22px 20px"><div class="mc" style="font-size: 30px">14 sizes</div><div style="font-size: 14px; color: #6A6358">from 3×6m to 6×14m</div></div>
+        <div style="padding: 22px 0 22px 20px"><div class="mc" style="font-size: 30px">40%</div><div style="font-size: 14px; color: #6A6358">deposit, only once we confirm</div></div>
+      </div>
+    </section>
+
+    <!-- offers band -->
+    <div class="valance l" style="transform: rotate(180deg)"></div>
+    <section style="background: #23362C; color: #FAF7F1">
+      <div class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+        <a href="V5-Planner.html" style="color: #FAF7F1; text-decoration: none; display: flex; gap: 18px; align-items: flex-start">
+          <span class="mc" style="font-size: 54px; line-height: .9; color: #E3BC5E">£100</span>
+          <span><strong style="font-size: 17px">Holds your date for 7 days</strong><br><span style="color: #C9C1AE; font-size: 15px">Fully refundable while you decide.</span></span>
+        </a>
+        <a href="V5-Planner.html" style="color: #FAF7F1; text-decoration: none; display: flex; gap: 18px; align-items: flex-start; border-left: 1px solid rgba(227,188,94,.35); padding-left: 28px">
+          <span class="mc" style="font-size: 54px; line-height: .9; color: #E3BC5E">÷12</span>
+          <span><strong style="font-size: 17px">Monthly payment plans</strong><br><span style="color: #C9C1AE; font-size: 15px">By standing order or card, cleared before setup.</span></span>
+        </a>
+        <a href="#packages" style="color: #FAF7F1; text-decoration: none; display: flex; gap: 18px; align-items: flex-start; border-left: 1px solid rgba(227,188,94,.35); padding-left: 28px">
+          <span class="mc" style="font-size: 54px; line-height: .9; color: #E3BC5E">£495</span>
+          <span><strong style="font-size: 17px">Packages, all set up</strong><br><span style="color: #C9C1AE; font-size: 15px">Marquee, furniture and lighting in one.</span></span>
+        </a>
+      </div>
+    </section>
+    <div class="valance g"></div>
+
+    <!-- category accordion -->
+    <section id="shop" class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+        <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick">The hire shop</span><h2 class="h2">Everything for the day, in one basket</h2></div>
+        <a href="V5-Shop.html" class="btn btn-o">Browse the hire shop</a>
+        <span style="color: #6A6358; max-width: 380px">Hover or tap a category. Every item is priced up front and delivered with your marquee.</span>
+      </div>
+      <div class="acc">
+        <sc-for list="{{ acc }}" as="a" hint-placeholder-count="8">
+          <a class="accp" href="V5-Shop.html" onMouseEnter="{{ a.pick }}" onFocus="{{ a.pick }}" aria-expanded="{{ a.expanded }}" aria-label="Shop {{ a.label }}" style="text-decoration: none; display: block">
+            <img src="{{ a.img }}" alt="">
+            <span class="vl">{{ a.label }}</span>
+            <span class="body">
+              <span class="kick" style="color: #E3BC5E">{{ a.count }}</span>
+              <span class="mc" style="font-size: 34px; line-height: 1.05">{{ a.label }}</span>
+              <span style="color: #E7E0D0; max-width: 440px">{{ a.blurb }}</span>
+              <span style="margin-top: 6px; font-weight: 700; color: #E3BC5E">{{ a.from }} →</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- marquees by guests -->
+    <section style="background: #F1EBDF">
+      <div class="valance" style="transform: none"></div>
+      <div class="wrap" style="padding-top: 72px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+          <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick">Marquees</span><h2 class="h2">Find your size by guest count</h2></div>
+          <a href="V5-Planner.html" class="btn btn-o">Compare all 14 sizes</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+          <sc-for list="{{ sizesRow }}" as="t" hint-placeholder-count="5">
+            <a class="card" href="V5-Planner.html" style="text-decoration: none">
+              <span class="tile"><img class="one cover" src="{{ t.img }}" alt=""><img class="two cover" src="{{ t.img2 }}" alt=""><span class="badge">{{ t.band }}</span></span>
+              <span class="ttl">{{ t.name }}</span>
+              <span style="display: flex; justify-content: space-between; color: #6A6358; font-size: 14px; margin-top: -6px"><span>{{ t.cap }}</span><strong style="color: #22201C">£{{ t.price }}</strong></span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- packages -->
+    <section id="packages" class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick">Packages</span><h2 class="h2">Ready-made and matched</h2><span style="color: #6A6358">3-day hire. Delivery, setup and collection included.</span></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+        <sc-for list="{{ packs }}" as="p" hint-placeholder-count="4">
+          <article style="{{ p.style }}">
+            <div style="position: relative; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden"><img src="{{ p.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover"><sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="badge" style="background: #CD9B2D">{{ p.badge }}</span></sc-if></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span class="mc" style="font-size: 26px">{{ p.name }}</span><span style="font-size: 13px; color: #6A6358">{{ p.sizes }}</span></div>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+              <sc-for list="{{ p.incl }}" as="i" hint-placeholder-count="3"><li style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #8A6416">✓</span>{{ i.t }}</li></sc-for>
+            </ul>
+            <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #E3DACB; padding-top: 14px">
+              <span><span style="font-size: 13px; color: #6A6358">from</span> <span class="mc" style="font-size: 30px">£{{ p.price }}</span></span>
+              <button type="button" class="btn btn-g" onClick="{{ p.add }}" style="min-height: 42px; padding: 0 16px; font-size: 14px">{{ p.cta }}</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- best sellers -->
+    <section class="wrap" style="padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick">Most hired</span><h2 class="h2">The finishing touches</h2></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 30px 20px">
+        <sc-for list="{{ best }}" as="t" hint-placeholder-count="8">
+          <article class="card">
+            <div class="tile"><img class="{{ t.c1 }}" src="{{ t.img }}" alt=""><img class="two cover" src="{{ t.img2 }}" alt=""><sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="badge">{{ t.badge }}</span></sc-if><button type="button" class="qa" onClick="{{ t.add }}">{{ t.cta }}</button></div>
+            <a class="ttl" href="V5-Product.html" style="text-decoration: none">{{ t.name }}</a>
+            <span style="font-size: 14px; color: #6A6358; margin-top: -6px"><strong style="color: #22201C">£{{ t.price }}</strong> {{ t.unit }}</span>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- from plan to party -->
+    <section style="background: #23362C; color: #FAF7F1">
+      <div class="valance l" style="transform: none"></div>
+      <div class="wrap" style="padding-top: 80px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 56px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 22px">
+          <span class="kick" style="color: #E3BC5E">From plan to party</span>
+          <h2 class="h2" style="color: #FAF7F1">Every plan is checked by our team before you pay.</h2>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+            <li style="display: flex; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(250,247,241,.15)"><span class="mc" style="color: #E3BC5E; font-size: 24px; width: 32px">1</span><span><strong>Send your plan</strong><br><span style="color: #C9C1AE">Marquee, layout and extras, with your date and postcode. Nothing to pay.</span></span></li>
+            <li style="display: flex; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(250,247,241,.15)"><span class="mc" style="color: #E3BC5E; font-size: 24px; width: 32px">2</span><span><strong>We check and confirm</strong><br><span style="color: #C9C1AE">Stock, delivery and your site. We approve it, or suggest changes.</span></span></li>
+            <li style="display: flex; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(250,247,241,.15)"><span class="mc" style="color: #E3BC5E; font-size: 24px; width: 32px">3</span><span><strong>Pay the 40% deposit</strong><br><span style="color: #C9C1AE">Through a secure payment link. Balance due 2 weeks before setup.</span></span></li>
+            <li style="display: flex; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(250,247,241,.15); border-bottom: 1px solid rgba(250,247,241,.15)"><span class="mc" style="color: #E3BC5E; font-size: 24px; width: 32px">4</span><span><strong>We build it, you celebrate</strong><br><span style="color: #C9C1AE">Delivered, set up and collected by our team.</span></span></li>
+          </ol>
+          <div><a href="V5-Planner.html" class="btn btn-gold">Start my plan</a></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+          <div class="gal" style="aspect-ratio: 3/4"><img src="{{ img.mqHouse }}" alt="Long Ascend marquee on a lawn"></div>
+          <div class="gal" style="aspect-ratio: 3/4; margin-top: 56px"><img src="{{ img.intFestoon }}" alt="Marquee interior with festoon lights and banquet tables"></div>
+        </div>
+      </div>
+      <div class="valance" style="transform: rotate(180deg)"></div>
+    </section>
+
+    <!-- reviews + gallery -->
+    <section class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 16px; justify-content: center">
+        <span class="kick">Kind words</span>
+        <span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 4px">★★★★★</span>
+        <blockquote class="mc" style="margin: 0; font-size: 30px; line-height: 1.25">“[A real customer review from Ascend's Google or Add To Event profile.]”</blockquote>
+        <span style="color: #6A6358">[Name] · [Wedding, Harrow]</span>
+        <span style="font-size: 14px; color: #6A6358">Featured supplier on Add To Event</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 10px">
+        <div class="gal" style="grid-row: span 2"><img src="{{ img.intWedding }}" alt="Lined wedding marquee"></div>
+        <div class="gal"><img src="{{ img.chiavariSet }}" alt="Chiavari place settings"></div>
+        <div class="gal" style="grid-row: span 2"><img src="{{ img.mehndi }}" alt="Colour lighting for a Mehndi"></div>
+        <div class="gal"><img src="{{ img.nightGarden }}" alt="Festoon-lit garden party"></div>
+        <div class="gal" style="grid-column: span 2"><img src="{{ img.mqLawn }}" alt="Long marquee on a lawn"></div>
+        <div class="gal"><img src="{{ img.bouncyWhite }}" alt="White bouncy castle"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="wrap" style="padding-bottom: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 14px"><span class="kick">Good to know</span><h2 class="h2">Questions, answered</h2><div class="gal" style="aspect-ratio: 4/3; margin-top: 10px"><img src="{{ img.gardenWide }}" alt="Ascend marquee in a garden"></div></div>
+      <div style="border-top: 1px solid #E3DACB">
+        <details class="fq" open><summary>How much is the deposit?</summary><p>40% secures your date, and we only ask for it once we've confirmed your plan. The balance is due 2 weeks before setup. Monthly payment plans are available.</p></details>
+        <details class="fq"><summary>What if my garden is an odd shape?</summary><p>Send us a photo on WhatsApp with your plan. We'll suggest the right size, or amend your plan before you pay anything.</p></details>
+        <details class="fq"><summary>Will it survive bad weather?</summary><p>Our marquees are fully watertight and rated to 60mph winds.</p></details>
+        <details class="fq"><summary>When do you set up and collect?</summary><p>Seven days a week. Setup is confirmed once the deposit is paid; collection 1–2 weeks before the event.</p></details>
+        <details class="fq"><summary>How is delivery priced?</summary><p>By driving distance from our North London base to your postcode, shown before you send your plan.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer style="background: #23362C; color: #C9C1AE">
+    <div class="valance" style="transform: none"></div>
+    <div class="wrap" style="padding-top: 64px; padding-bottom: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; font-size: 15px">
+      <div style="display: flex; flex-direction: column; gap: 12px"><img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 96px; width: auto; align-self: flex-start"><span>Marquee &amp; event hire, based in North London.</span><a href="tel:07502250577" style="color: #FAF7F1">07502 250577</a><a href="https://wa.me/447502250577" style="color: #E3BC5E">WhatsApp us</a><span>[Email address]</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick" style="color: #E3BC5E">Hire shop</span><a href="V5-Shop.html" style="color: #C9C1AE">Marquees</a><a href="V5-Shop.html" style="color: #C9C1AE">Packages</a><a href="V5-Shop.html" style="color: #C9C1AE">Furniture</a><a href="V5-Shop.html" style="color: #C9C1AE">Lighting &amp; heating</a><a href="V5-Shop.html" style="color: #C9C1AE">Party extras</a></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick" style="color: #E3BC5E">Help</span><a href="V5-Planner.html" style="color: #C9C1AE">Plan my marquee</a><span>Delivery &amp; collection</span><span>Hire terms &amp; conditions</span><span>Payment plans</span><span>Gallery · Reviews · About · Contact</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kick" style="color: #E3BC5E">Areas we cover</span><span>London · North &amp; North West London · Hertfordshire · Edgware · Borehamwood · Barnet · Harrow · Stanmore · Watford · Wembley</span></div>
+    </div>
+    <div class="wrap" style="padding-top: 18px; padding-bottom: 26px; border-top: 1px solid rgba(250,247,241,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #9E968A"><span>© Ascend Marquees &amp; Event Hire · Photos © Ascend Marquees</span><span>Visa · Mastercard · Apple Pay</span></div>
+  </footer>
+
+  <!-- basket drawer -->
+  <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" onClick="{{ closeDrawer }}" aria-label="Close basket"></button>
+    <aside class="drawer" role="dialog" aria-label="Your basket">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 1px solid #E3DACB"><span class="mc" style="font-size: 26px">Your basket ({{ count }})</span><button type="button" class="icon" onClick="{{ closeDrawer }}" aria-label="Close basket">×</button></div>
+      <div style="flex: 1; overflow-y: auto; padding: 8px 26px">
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px 0; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><img src="{{ img.mqGarden }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px"><span class="mc" style="font-size: 22px">Nothing here yet.</span><a href="V5-Planner.html" class="btn btn-g">Plan my marquee</a></div></sc-if>
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+          <div style="display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ECE4D6; align-items: center"><img src="{{ l.img }}" alt="" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px"><span style="flex: 1; display: flex; flex-direction: column"><span class="ttl" style="font-size: 18px">{{ l.name }}</span><span style="font-size: 13px; color: #6A6358">Qty {{ l.qty }}</span></span><strong>£{{ l.total }}</strong></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}"><div style="border-top: 1px solid #E3DACB; padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: baseline"><span>Subtotal</span><span class="mc" style="font-size: 28px">£{{ subtotal }}</span></div><a href="V5-Checkout.html" class="btn btn-g">Checkout: request booking</a></div></sc-if>
+    </aside>
+  </sc-if>
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><img src="{{ toastImg }}" alt="" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover">{{ toast }}<button type="button" onClick="{{ openDrawer }}" style="background: none; border: 0; color: #E3BC5E; font-weight: 700; font-size: 14px">View basket</button></div>
+  </sc-if>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mob: false, menu: '', search: false, start: 'guests', guests: 60, mode: 'seated', acc: 0, basket: [], drawer: false, toast: '', toastImg: '', added: '' };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function set(o) { self.setState(o); }
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+
+    var SIZES = [
+      { id: '3x6', w: 3, l: 6, price: 350, seat: '16', stand: '20', sm: 16, tm: 20 },
+      { id: '3x12', w: 3, l: 12, price: 725, seat: '28–30', stand: '35–40', sm: 30, tm: 40 },
+      { id: '4x4', w: 4, l: 4, price: 325, seat: '12', stand: '20', sm: 12, tm: 20 },
+      { id: '4x6', w: 4, l: 6, price: 400, seat: '24', stand: '30', sm: 24, tm: 30 },
+      { id: '4x8', w: 4, l: 8, price: 450, seat: '30', stand: '40', sm: 30, tm: 40 },
+      { id: '4x10', w: 4, l: 10, price: 550, seat: '40', stand: '50–55', sm: 40, tm: 55 },
+      { id: '4x12', w: 4, l: 12, price: 650, seat: '50', stand: '60', sm: 50, tm: 60 },
+      { id: '4x14', w: 4, l: 14, price: 795, seat: '55–60', stand: '70', sm: 60, tm: 70 },
+      { id: '4x16', w: 4, l: 16, price: 895, seat: '60–65', stand: '80–90', sm: 65, tm: 90 },
+      { id: '6x6', w: 6, l: 6, price: 650, seat: '35–40', stand: '40–45', sm: 40, tm: 45 },
+      { id: '6x8', w: 6, l: 8, price: 795, seat: '45–50', stand: '50–55', sm: 50, tm: 55 },
+      { id: '6x10', w: 6, l: 10, price: 895, seat: '65–70', stand: '75–85', sm: 70, tm: 85 },
+      { id: '6x12', w: 6, l: 12, price: 995, seat: '80–85', stand: '90–100', sm: 85, tm: 100 },
+      { id: '6x14', w: 6, l: 14, price: 1095, seat: '90–95', stand: '100–110', sm: 95, tm: 110 }
+    ];
+    function sz(id) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i].id === id) return SIZES[i]; return SIZES[5]; }
+    function lab(s) { return s.w + ' × ' + s.l + 'm'; }
+    function pics(s) { if (s.l <= 6) return ['mq-small', 'int-small']; if (s.w <= 4 && s.l <= 10) return ['mq-garden', 'int-round']; if (s.w <= 4) return ['mq-house', 'int-long']; if (s.l <= 8) return ['mq-side', 'int-round']; return ['mq-lawn', 'int-banquet']; }
+    // Equipment prices are SAMPLE values until Ascend supplies its price list.
+    var P = [
+      { id: 'chiavari', name: 'Limewash Chiavari chair', price: 4.5, unit: 'per chair', ph: ['chiavari', 'chiavari-set'], contain: true, badge: 'Most hired', q: 10 },
+      { id: 'round', name: '5ft round table', price: 9, unit: 'per table', ph: ['round-tables', 'int-round'], badge: 'Seats 8–10', q: 1 },
+      { id: 'chandelier', name: 'Crystal chandelier', price: 45, unit: 'each', ph: ['chandelier', 'chandelier-lounge'], q: 1 },
+      { id: 'uplighter', name: 'Colour LED uplighting', price: 15, unit: 'per light', ph: ['uplight', 'green-lights'], q: 1 },
+      { id: 'festoon', name: 'Festoon lights, 10m', price: 25, unit: 'per 10m', ph: ['festoon', 'night-garden'], q: 1 },
+      { id: 'dance', name: 'Black & white dance floor', price: 150, unit: 'from', ph: ['dancefloor', 'party-lights'], q: 1 },
+      { id: 'poseur', name: 'Poseur table', price: 12, unit: 'per table', ph: ['poseur', 'corporate'], contain: true, q: 1 },
+      { id: 'whitecastle', name: 'White bouncy castle', price: 120, unit: 'per hire', ph: ['bouncy-white', 'garden-wide'], badge: 'New', q: 1 }
+    ];
+    var PACKS = [
+      { id: 'pk-ess', name: 'Essential', price: 495, img: 'int-small', sizes: '3×6m – 4×6m', incl: ['Carpet & roof lining', 'One lighting option', '20 white fanback chairs'] },
+      { id: 'pk-std', name: 'Standard', price: 595, img: 'int-festoon', badge: 'Most popular', sizes: '4×6m or 4×8m', incl: ['A chandelier', '30 fanback chairs', '4 trestle tables & covers'] },
+      { id: 'pk-pre', name: 'Premium', price: 865, img: 'int-wedding', sizes: '4×8m – 6×6m', incl: ['2 chandeliers or string lights', '2 uplighters', '40 Limewash Chiavari chairs', '5 trestle tables'] },
+      { id: 'pk-lrg', name: 'Large Event', price: 1295, img: 'int-banquet', sizes: '6×8m – 6×12m', incl: ['Pleated lining', '50 Chiavari chairs', '6 trestle tables'] }
+    ];
+    var CATS = [
+      { label: 'Marquees', img: 'mq-dusk', blurb: 'Frame marquees from 3×6m to 6×14m. Watertight, 60mph-rated, lined and lit to order.', count: '14 sizes', from: 'From £325' },
+      { label: 'Packages', img: 'int-wedding', blurb: 'Marquee, furniture and lighting chosen to go together, set up for you.', count: '4 packages', from: 'From £495' },
+      { label: 'Chairs', img: 'chiavari-set', blurb: 'Limewash Chiavari and white fanback chairs, priced per chair.', count: '2 styles', from: 'Shop chairs' },
+      { label: 'Tables & linen', img: 'round-tables', blurb: 'Round, trestle and poseur tables with crisp white linen.', count: '4 items', from: 'Shop tables' },
+      { label: 'Lighting', img: 'uplight', blurb: 'Chandeliers, colour uplighting, festoon and fairy-light canopies.', count: '4 items', from: 'Shop lighting' },
+      { label: 'Heating', img: 'heater', blurb: 'Ducted diesel heaters to keep winter parties warm.', count: 'Winter', from: 'Shop heating' },
+      { label: 'Floors & staging', img: 'dancefloor', blurb: 'Checkerboard dance floors and staging for the couple or the DJ.', count: '2 items', from: 'Shop floors' },
+      { label: 'Party extras', img: 'bouncy-slide', blurb: 'Bouncy castles, soft play and PA for speeches and music.', count: '4 items', from: 'Shop extras' }
+    ];
+
+    function addLine(key, name, img, unit, qty) {
+      var b = st.basket.slice(), f = false;
+      for (var i = 0; i < b.length; i++) if (b[i].key === key) { b[i] = Object.assign({}, b[i], { qty: b[i].qty + qty }); f = true; }
+      if (!f) b.push({ key: key, name: name, img: img, unit: unit, qty: qty });
+      set({ basket: b, toast: qty + ' × ' + name + ' added', toastImg: ph(img), added: key, menu: '' });
+      clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '', added: '' }); }, 2600);
+    }
+    function addP(p) { return function () { addLine(p.id, p.name, p.ph[1] || p.ph[0], p.price, p.q); }; }
+    function addK(k) { return function () { addLine(k.id, k.name + ' package', k.img, k.price, 1); }; }
+    function noop() { set({ menu: '' }); }
+    function pick(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return P[0]; }
+    function pl(id) { var p = pick(id); return { label: p.name, sub: '£' + fmt(p.price), go: addP(p) }; }
+    function pc(id) { var p = pick(id); return { name: p.name, price: '£' + fmt(p.price) + ' ' + p.unit, img: ph(p.contain ? p.ph[1] : p.ph[0]), go: addP(p) }; }
+    function sc(id) { var s = sz(id); return { name: lab(s) + ' marquee', price: '£' + s.price + ' · seats ' + s.seat, img: ph(pics(s)[0]), go: noop }; }
+
+    var BANDS = [['20–30 guests', '4x6'], ['30–50 guests', '4x8'], ['50–70 guests', '4x10'], ['70–90 guests', '6x10'], ['90–110 guests', '6x12']];
+    var G = [
+      { id: 'mq', label: 'Marquees', cols: [{ title: 'By guest count', links: BANDS.map(function (b) { return { label: b[0], sub: lab(sz(b[1])), go: noop }; }) }, { title: 'By width', links: [{ label: '3m wide', sub: 'from £350', go: noop }, { label: '4m wide', sub: 'from £325', go: noop }, { label: '6m wide', sub: 'from £650', go: noop }] }],
+        cards: [sc('4x6'), sc('4x12'), sc('6x12')], offer: { img: ph('mq-dusk'), kick: 'Hold your date', title: '£100 secures it for 7 days', text: 'Refundable while you decide.' } },
+      { id: 'pk', label: 'Packages', cols: [{ title: 'Packages', links: PACKS.map(function (k) { return { label: k.name, sub: 'from £' + k.price, go: addK(k) }; }) }],
+        cards: PACKS.slice(1).map(function (k) { return { name: k.name, price: 'from £' + k.price, img: ph(k.img), go: addK(k) }; }), offer: { img: ph('table-setting'), kick: 'Spread the cost', title: 'Monthly payment plans', text: 'By standing order or card.' } },
+      { id: 'fu', label: 'Furniture', cols: [{ title: 'Seating', links: [pl('chiavari')] }, { title: 'Tables & linen', links: [pl('round'), pl('poseur')] }],
+        cards: [pc('chiavari'), pc('round'), pc('poseur')], offer: { img: ph('dinner'), kick: 'Free consultation', title: 'Plan the seating with us', text: 'A free 15-minute call.' } },
+      { id: 'li', label: 'Lighting & heating', cols: [{ title: 'Lighting', links: [pl('chandelier'), pl('uplighter'), pl('festoon')] }, { title: 'Heating', links: [{ label: 'Marquee heater', sub: '£120', go: noop }] }],
+        cards: [pc('chandelier'), pc('uplighter'), pc('festoon')], offer: { img: ph('heater'), kick: 'Winter events', title: 'A warm marquee in December', text: 'Ducted diesel heaters.' } },
+      { id: 'ex', label: 'Party extras', cols: [{ title: 'Floors & fun', links: [pl('dance'), pl('whitecastle')] }],
+        cards: [pc('dance'), pc('whitecastle'), { name: 'Soft play package', price: '£110 per hire', img: ph('softplay'), go: noop }], offer: { img: ph('party-lights'), kick: 'Refer a friend', title: 'Share the party', text: '[Reward] when a friend books.' } }
+    ];
+    var groups = G.map(function (g) {
+      var op = st.menu === g.id;
+      return { label: g.label, cols: g.cols, cards: g.cards, offer: g.offer, open: op, expanded: op ? 'true' : 'false',
+        enter: function () { if (st.menu !== g.id) { self._at = Date.now(); set({ menu: g.id }); } },
+        toggle: function () { var n = Date.now(); if (op && n - (self._at || 0) > 450) set({ menu: '' }); else { self._at = n; set({ menu: g.id }); } } };
+    });
+
+    // hero planner
+    var seated = st.mode === 'seated', g = st.guests, key = seated ? 'sm' : 'tm';
+    var fits = SIZES.filter(function (s) { return s[key] >= g; }).sort(function (a, b) { return a.price - b.price; });
+    var R = fits.length ? fits[0] : SIZES[13];
+    var Rp = pics(R);
+    var START = [
+      { id: 'guests', title: 'By guest numbers', sub: 'Tell us how many are coming. We suggest the size and lay it out.' },
+      { id: 'package', title: 'Start from a package', sub: 'Marquee, furniture and lighting already matched.' },
+      { id: 'browse', title: 'Browse the hire shop', sub: 'Pick items yourself: furniture, lighting, heating, extras.' }
+    ];
+    var starts = START.map(function (s) { return { title: s.title, sub: s.sub, pressed: st.start === s.id ? 'true' : 'false', pick: function () { set({ start: s.id }); } }; });
+
+    var acc = CATS.map(function (c, i) { var on = st.acc === i; return { label: c.label, img: ph(c.img), blurb: c.blurb, count: c.count, from: c.from, expanded: on ? 'true' : 'false', pick: function () { if (st.acc !== i) set({ acc: i }); } }; });
+    var ROWPICS = [['mq-side', 'int-small'], ['mq-garden', 'int-round'], ['garden-wide', 'int-festoon'], ['mq-lawn', 'int-banquet'], ['mq-house', 'int-long']];
+    var sizesRow = BANDS.map(function (b, bi) { var s = sz(b[1]), pp = ROWPICS[bi]; return { band: b[0], name: lab(s) + ' marquee', cap: 'Seats ' + s.seat, price: s.price, img: ph(pp[0]), img2: ph(pp[1]) }; });
+    var packs = PACKS.map(function (k) {
+      return { name: k.name, price: k.price, sizes: k.sizes, img: ph(k.img), badge: k.badge || '', hasBadge: !!k.badge, incl: k.incl.map(function (t) { return { t: t }; }),
+        style: 'border-radius:12px;padding:12px 12px 18px;display:flex;flex-direction:column;gap:12px;' + (k.badge ? 'background:#FFFFFF;box-shadow:0 0 0 1.5px #CD9B2D' : 'background:#FFFFFF;box-shadow:0 0 0 1px #E3DACB'),
+        add: addK(k), cta: st.added === k.id ? 'Added ✓' : 'Add to basket' };
+    });
+    var packMini = PACKS.map(function (k) { return { name: k.name, price: k.price, img: ph(k.img), add: addK(k), cta: st.added === k.id ? 'added ✓' : 'add' }; });
+    var catChips = CATS.map(function (c, i) { return { label: c.label, img: ph(c.img), go: function () { set({ acc: i }); } }; });
+    var best = P.map(function (p) { return { name: p.name, price: fmt(p.price), unit: p.unit, img: ph(p.ph[0]), img2: ph(p.ph[1] || p.ph[0]), c1: 'one ' + (p.contain ? 'contain' : 'cover'), badge: p.badge || '', hasBadge: !!p.badge, add: addP(p), cta: st.added === p.id ? 'Added ✓' : (p.q > 1 ? 'Quick add · ' + p.q : 'Quick add') }; });
+
+    var sub = 0;
+    var lines = st.basket.map(function (l) { sub += l.unit * l.qty; return { name: l.name, qty: l.qty, total: fmt(l.unit * l.qty), img: ph(l.img) }; });
+
+    return {
+      mobOpen: this.state.mob, mobStr: this.state.mob ? 'true' : 'false', toggleMob: () => this.setState({ mob: !this.state.mob }),
+      img: { logo: ph('logo'), logoMark: ph('logo'), hero: ph('hero'), mqHouse: ph('mq-house'), intFestoon: ph('int-festoon'), intWedding: ph('int-wedding'), chiavariSet: ph('chiavari-set'), mehndi: ph('mehndi'), nightGarden: ph('night-garden'), mqLawn: ph('mq-lawn'), bouncyWhite: ph('bouncy-white'), gardenWide: ph('garden-wide'), mqGarden: ph('mq-garden') },
+      groups: groups, closeMenu: function () { if (st.menu) set({ menu: '' }); },
+      searchOpen: st.search, searchStr: st.search ? 'true' : 'false', toggleSearch: function () { set({ search: !st.search, menu: '' }); },
+      starts: starts, startGuests: st.start === 'guests', startPackage: st.start === 'package', startBrowse: st.start === 'browse',
+      guests: g, inc: function () { set({ guests: Math.min(120, st.guests + 5) }); }, dec: function () { set({ guests: Math.max(10, st.guests - 5) }); },
+      seatedStr: seated ? 'true' : 'false', standingStr: seated ? 'false' : 'true',
+      setSeated: function () { set({ mode: 'seated' }); }, setStanding: function () { set({ mode: 'standing' }); },
+      rec: { label: lab(R), price: R.price, cap: (fits.length ? '' : 'Largest single marquee · ') + 'Seats ' + R.seat + ' · stands ' + R.stand },
+      heroInset: ph(st.start === 'package' ? 'int-wedding' : st.start === 'browse' ? 'chiavari-set' : Rp[1]),
+      heroInsetAlt: 'Inside an Ascend marquee',
+      chipTitle: st.start === 'guests' ? lab(R) + ' marquee for ' + g : st.start === 'package' ? 'Packages from £495' : 'The Ascend hire shop',
+      chipSub: st.start === 'guests' ? 'from £' + R.price + ', delivered & built' : 'Delivered, set up & collected',
+      acc: acc, sizesRow: sizesRow, packs: packs, packMini: packMini, catChips: catChips, best: best,
+      count: st.basket.length, drawer: st.drawer, openDrawer: function () { set({ drawer: true, toast: '', menu: '' }); }, closeDrawer: function () { set({ drawer: false }); },
+      lines: lines, empty: st.basket.length === 0, full: st.basket.length > 0, subtotal: fmt(sub),
+      hasToast: !!st.toast, toast: st.toast, toastImg: st.toastImg || ph('mq-garden')
+    };
+  }
+}
+</script>
+</body>
+</html>

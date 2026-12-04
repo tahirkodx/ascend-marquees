@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Plan your marquee</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#22201C}a:hover{color:#8A6416}
+button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
+input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
+.valance{height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid transparent;font-size:15px;font-weight:700;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-green{background:#23362C;color:#FAF7F1}.btn-green:hover{background:#2F4639;color:#FAF7F1}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DBAD46;color:#22201C}
+.btn-line{background:#FFFFFF;color:#22201C;border-color:#D6CCBA}.btn-line:hover{border-color:#22201C;color:#22201C}
+.field{width:100%;box-sizing:border-box;height:46px;padding:0 13px;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF;font-size:15px}
+.field:focus{outline:2px solid #CD9B2D;outline-offset:1px}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A453E}
+.err{font-size:12px;font-weight:700;color:#A1322A}
+.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.fadeUp{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* layout */
+.cfg{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;align-items:start}
+.stageCol{position:sticky;top:102px}
+
+/* stage */
+.stage{position:relative;width:100%;aspect-ratio:820/560;border-radius:16px;overflow:hidden;background-color:#7EA46A;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 4.9%,rgba(0,0,0,0) 4.9% 9.8%);box-shadow:0 30px 60px rgba(35,54,44,.18)}
+.pe{position:absolute;box-sizing:border-box;transition:left .6s cubic-bezier(.2,.75,.1,1),top .6s cubic-bezier(.2,.75,.1,1),width .6s cubic-bezier(.2,.75,.1,1),height .6s cubic-bezier(.2,.75,.1,1),opacity .45s,background-color .45s}
+.house{background-color:#7B4E3C;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px)}
+.patio{background-color:#D8CDB9;background-image:linear-gradient(rgba(120,105,85,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(120,105,85,.35) 1px,transparent 1px);background-size:26px 26px}
+.hedge{background:radial-gradient(circle at 50% 50%,#3F6B3A 0 55%,#355E31 56% 100%);border-radius:40px}
+.tree{border-radius:50%;background:radial-gradient(circle at 38% 35%,#5E8C50,#30552C 70%);box-shadow:0 10px 18px rgba(0,0,0,.22)}
+.bed{border-radius:30px;background:radial-gradient(circle,#D9768A 0 2px,transparent 3px) 0 0/12px 12px,#5A7F45}
+.stone{background:repeating-linear-gradient(180deg,#E2D8C6 0 18px,transparent 18px 26px);opacity:.9}
+.floor{border-radius:2px}
+.walls{border:5px solid #FFFFFF;outline:3px dotted #FFFFFF;outline-offset:3px;box-shadow:0 12px 26px rgba(0,0,0,.28);border-radius:2px}
+.lining{border-radius:2px;box-shadow:inset 0 0 0 7px rgba(250,247,241,.95),inset 0 0 24px 10px rgba(250,247,241,.55);background-image:repeating-linear-gradient(90deg,rgba(250,247,241,.18) 0 6px,transparent 6px 16px)}
+.entrance{background:#FFFFFF;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;letter-spacing:.14em;color:#8A6416}
+.win{background:#CFE3EE;border-radius:1px}
+.tblR{border-radius:50%;background:#F4EEDF;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tblT{background:#F4EEDF;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.25);border-radius:2px}
+.pos{border-radius:50%;background:#EDE4D0;border:2px solid #FFFFFF}
+.seat{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:transparent;transition:left .6s cubic-bezier(.2,.75,.1,1),top .6s cubic-bezier(.2,.75,.1,1),background-color .35s}
+.seat.occ{background:#CD9B2D;border-color:#FFF3D6}
+.ppl{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#CD9B2D;border:1.5px solid #FFF3D6}
+.dance{background:repeating-conic-gradient(#1F1D1A 0 25%,#F7F3EA 0 50%) 0 0/16px 16px;border:2px solid #FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.platform{background:#3B3127;border:2px solid #8A6416;display:flex;align-items:center;justify-content:center;color:#E3BC5E;font-size:9px;font-weight:700;letter-spacing:.14em}
+.bar{background:#3B3127;border:2px solid #8A6416}
+.spk{background:#1E1C19;border-radius:3px;border:1.5px solid #555}
+.heater{background:#4A515C;border:2px solid #2E333A;border-radius:4px}
+.duct{background:repeating-linear-gradient(90deg,#B9BDC4 0 4px,#9AA0A8 4px 7px);border-radius:6px}
+.twk{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#FFE3A0;box-shadow:0 0 10px 4px rgba(242,182,82,.6);animation:twk 2.6s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:1}50%{opacity:.45}}
+.chand{width:22px;height:22px;margin:-11px 0 0 -11px;filter:drop-shadow(0 0 8px rgba(242,182,82,.8))}
+.glow{border-radius:50%;pointer-events:none;mix-blend-mode:screen;animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.85}50%{opacity:.6}}
+.ruler{display:flex;align-items:center;gap:6px;color:#FFFFFF;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ruler i{flex:1;height:2px;background:rgba(255,255,255,.85)}
+.rulerV{flex-direction:column}
+.rulerV i{width:2px;height:auto;flex:1}
+.tag{position:absolute;background:#FAF7F1;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.lbls{position:absolute;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.seg2{display:flex;background:rgba(250,247,241,.95);border-radius:22px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.seg2 button{border:0;background:transparent;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:700}
+.seg2 button[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+
+/* overlays on stage */
+.shade{position:absolute;inset:0;background:rgba(35,54,44,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;animation:pop .35s both;z-index:10}
+.startCard{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:#FAF7F1;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.startCard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.startCard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+/* dock */
+.chap{background:#FFFFFF;border:1px solid #E3DACB;border-radius:12px;overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.chap[data-open="true"]{border-color:#23362C;box-shadow:0 14px 34px rgba(35,54,44,.12)}
+.chapH{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;padding:16px 18px;text-align:left}
+.num{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto}
+.chapB{padding:0 18px 20px;animation:fadeUp .35s both}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1.5px solid #E3DACB;background:#FFFFFF;border-radius:10px;overflow:hidden;padding:0;transition:border-color .2s,box-shadow .2s,transform .15s}
+.tile:hover{border-color:#B9AA8D}
+.tile[aria-pressed="true"]{border-color:#23362C;box-shadow:0 0 0 1px #23362C}
+.tile img{width:100%;height:84px;object-fit:cover;display:block}
+.tick{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:1.5px solid #D6CCBA;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.tile[aria-pressed="true"] .tick{background:#23362C;border-color:#23362C;color:#FAF7F1}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 11px;border-radius:8px;border:1.5px solid #E3DACB;background:#FFFFFF;font-size:13px;min-width:84px;transition:all .2s}
+.chip:hover{border-color:#B9AA8D}
+.mini{display:inline-flex;align-items:center;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF}
+.mini button{width:32px;height:32px;border:0;background:transparent;font-size:17px}
+.mini span{min-width:26px;text-align:center;font-weight:700}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #FFFFFF;box-shadow:0 0 0 1.5px #D6CCBA;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px #23362C}
+.big{font-family:Marcellus,Georgia,serif;font-size:64px;line-height:1}
+.rbtn{width:46px;height:46px;border-radius:50%;border:1px solid #D6CCBA;background:#FFFFFF;font-size:22px}
+.rbtn:hover{border-color:#22201C}
+input[type=range]{accent-color:#23362C}
+.pbar{position:sticky;bottom:0;z-index:20;background:#23362C;color:#FAF7F1;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -10px 30px rgba(35,54,44,.2)}
+.pover{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:#FFFFFF;color:#22201C;border:1px solid #E3DACB;border-radius:12px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.2);animation:pop .3s both}
+
+.mobBtn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E3DACB;border-radius:22px;background:#FFFFFF;font-weight:700;font-size:14px;color:#22201C;cursor:pointer}
+.mobPanel{border-top:1px solid #E3DACB;background:#FAF7F1;padding:6px 18px 20px;animation:mobIn .25s ease both}
+@keyframes mobIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobPanel a{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #ECE4D6;text-decoration:none;font-family:Marcellus,Georgia,serif;font-size:22px;color:#22201C}
+@media (max-width:1060px){.cfg{grid-template-columns:minmax(0,1fr)}.stageCol{position:static}.pbar{position:fixed;left:0;right:0;bottom:0;border-radius:0}.dockPad{padding-bottom:90px}}
+@media (max-width:980px){.deskNav{display:none !important}.mobBtn{display:inline-flex}.hideSm{display:none !important}}
+@media (max-width:760px){.planTxt{display:none}.wrap{padding:0 14px}.seat{width:6px;height:6px;margin:-3px 0 0 -3px}.ppl{width:6px;height:6px;margin:-3px 0 0 -3px}.lbls{display:none}.startGrid{grid-template-columns:minmax(0,1fr) !important}.startCard img{aspect-ratio:16/6}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.55; background: #FAF7F1; min-height: 100vh">
+
+  <!-- utility bar -->
+  <div style="background: #23362C; color: #EDE6D6; font-size: 13px">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; padding-top: 9px; padding-bottom: 9px">
+      <span><span style="color: #E2B85A; font-weight: 700">Hold your date for £100</span> · refundable, valid for 7 days</span>
+      <span style="display: flex; gap: 20px">
+        <a href="tel:07502250577" style="color: #EDE6D6; text-decoration: none">07502 250577</a>
+        <a href="https://wa.me/447502250577" style="color: #E2B85A; text-decoration: none; font-weight: 700">WhatsApp us</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header style="position: sticky; top: 0; z-index: 50; background: #FAF7F1">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center"><img src="{{ logo }}" alt="Ascend Marquees" style="height: 60px; width: auto; display: block"></a>
+      <nav aria-label="Shop" class="deskNav" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; font-weight: 500">
+        <a href="V5-Shop.html" style="text-decoration: none">Marquees</a>
+        <a href="V5-Shop.html" style="text-decoration: none">Packages</a>
+        <a href="V5-Shop.html" style="text-decoration: none">Furniture</a>
+        <a href="V5-Shop.html" style="text-decoration: none">Lighting &amp; heating</a>
+        <a href="V5-Shop.html" style="text-decoration: none">Party extras</a>
+        <a href="V5-Shop.html" style="text-decoration: none">Hire shop</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button type="button" class="mobBtn" onClick="{{ toggleMob }}" aria-expanded="{{ mobStr }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+        <a href="V5-Planner.html" aria-current="page" class="btn btn-gold" style="min-height: 42px; border-radius: 999px; padding: 0 18px; font-size: 14px">Plan<span class="planTxt">&nbsp;my marquee</span></a>
+        <a href="V5-Shop.html" aria-label="Basket" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D6CCBA; display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="valance" style="background-color: #F1EBDF"></div>
+    <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="mobPanel" aria-label="Menu">
+        <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Furniture <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Lighting &amp; heating <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
+        <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
+        <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
+      </nav>
+    </sc-if>
+  </header>
+
+  <main class="wrap" style="padding-top: 22px; padding-bottom: 60px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; margin-bottom: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span class="eyebrow">Marquee planner</span>
+        <h1 class="mar" style="margin: 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05">Plan your marquee and see it drawn to scale.</h1>
+      </div>
+      <span style="font-size: 14px; color: #6A6358">Every change updates the plan and the price. Nothing to pay until Ascend confirms.</span>
+    </div>
+
+    <div class="cfg">
+      <!-- ===== STAGE ===== -->
+      <div class="stageCol">
+        <div class="stage" role="img" aria-label="{{ stageAria }}">
+          <!-- garden -->
+          <div class="pe house" style="left: 0; top: 0; width: 100%; height: 15.7%"></div>
+          <span class="lbls" style="left: 2.5%; top: 6%">The house</span>
+          <div class="pe patio" style="left: 0; top: 15.7%; width: 100%; height: 10%"></div>
+          <span class="lbls" style="left: 2.5%; top: 18.5%; color: rgba(60,50,40,.7)">Patio</span>
+          <div class="pe hedge" style="left: -1.5%; top: 27%; width: 5.5%; height: 75%"></div>
+          <div class="pe hedge" style="left: 96%; top: 27%; width: 5.5%; height: 75%"></div>
+          <div class="pe tree" style="left: 4%; top: 80%; width: 11%; height: 16%"></div>
+          <div class="pe tree" style="left: 86%; top: 28%; width: 9%; height: 13%"></div>
+          <div class="pe bed" style="left: 30%; top: 92.5%; width: 40%; height: 5%"></div>
+          <div class="pe stone" style="{{ pathStyle }}"></div>
+          <span class="lbls" style="left: 84%; top: 92%">Lawn</span>
+
+          <!-- marquee -->
+          <div class="pe floor" style="{{ floorStyle }}"></div>
+          <sc-if value="{{ show.uplight }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ glows }}" as="gl" hint-placeholder-count="4"><div class="pe glow" style="{{ gl.style }}"></div></sc-for>
+          </sc-if>
+          <sc-if value="{{ show.dance }}" hint-placeholder-val="{{ false }}"><div class="pe dance" style="{{ danceStyle }}"></div></sc-if>
+          <sc-if value="{{ show.stage }}" hint-placeholder-val="{{ false }}"><div class="pe platform" style="{{ stageStyle }}">STAGE</div></sc-if>
+          <sc-if value="{{ show.bar }}" hint-placeholder-val="{{ false }}"><div class="pe bar" style="{{ barStyle }}"></div></sc-if>
+          <sc-if value="{{ show.pa }}" hint-placeholder-val="{{ false }}">
+            <div class="pe spk" style="{{ spk1 }}"></div><div class="pe spk" style="{{ spk2 }}"></div>
+          </sc-if>
+          <sc-for list="{{ tables }}" as="t" hint-placeholder-count="6"><div class="{{ t.cls }}" style="{{ t.style }}"></div></sc-for>
+          <sc-for list="{{ seats }}" as="s" hint-placeholder-count="40"><span class="{{ s.cls }}" style="{{ s.style }}"></span></sc-for>
+          <sc-if value="{{ show.lining }}" hint-placeholder-val="{{ true }}"><div class="pe lining" style="{{ liningStyle }}"></div></sc-if>
+          <sc-if value="{{ show.lighting }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ lights }}" as="lt" hint-placeholder-count="10"><span class="pe twk" style="{{ lt.style }}"></span></sc-for>
+          </sc-if>
+          <sc-for list="{{ chands }}" as="ch" hint-placeholder-count="0">
+            <svg class="pe chand" style="{{ ch.style }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#E3BC5E"></circle><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4" stroke="#E3BC5E" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          </sc-for>
+          <div class="pe walls" style="{{ wallStyle }}"></div>
+          <sc-for list="{{ windows }}" as="w" hint-placeholder-count="8"><span class="pe win" style="{{ w.style }}"></span></sc-for>
+          <div class="pe entrance" style="{{ entranceStyle }}">IN</div>
+          <sc-if value="{{ show.heater }}" hint-placeholder-val="{{ false }}">
+            <div class="pe duct" style="{{ ductStyle }}"></div>
+            <div class="pe heater" style="{{ heaterStyle }}"></div>
+          </sc-if>
+
+          <!-- rulers & counter -->
+          <div class="pe ruler" style="{{ rulerH }}"><i></i><span>{{ lenLabel }}</span><i></i></div>
+          <div class="pe ruler rulerV" style="{{ rulerV }}"><i></i><span>{{ widLabel }}</span><i></i></div>
+          <div class="pe tag" style="{{ counterStyle }}">{{ counterText }}</div>
+
+          <!-- photo view -->
+          <img class="photo" src="{{ photo.src }}" alt="{{ photo.alt }}" style="{{ photo.style }}">
+          <sc-if value="{{ photoMode }}" hint-placeholder-val="{{ false }}">
+            <span class="tag" style="left: 16px; bottom: 16px">Real Ascend setup similar to your plan</span>
+          </sc-if>
+
+          <!-- stage chrome -->
+          <div style="position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 5">
+            <span class="tag" style="position: static">{{ sizeLabel }} marquee</span>
+            <span class="tag" style="position: static; background: #23362C; color: #FAF7F1">{{ layoutLabel }}</span>
+          </div>
+          <div class="seg2" role="group" aria-label="View" style="position: absolute; top: 14px; right: 14px; z-index: 5">
+            <button type="button" onClick="{{ setPlan }}" aria-pressed="{{ planPressed }}">Plan view</button>
+            <button type="button" onClick="{{ setPhoto }}" aria-pressed="{{ photoPressed }}">Photo view</button>
+          </div>
+          <div class="tag" style="right: 14px; bottom: 14px; z-index: 5; font-size: 15px; padding: 9px 14px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 12px; color: #6A6358; font-weight: 500">Estimate</span><span class="mar" style="font-size: 22px">£{{ shown }}</span></div>
+
+          <!-- start chooser -->
+          <sc-if value="{{ chooser }}" hint-placeholder-val="{{ false }}">
+            <div class="shade">
+              <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 16px">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #FAF7F1">
+                  <span class="mar" style="font-size: 28px">How would you like to start?</span>
+                  <button type="button" onClick="{{ skip }}" style="border: 0; background: rgba(250,247,241,.15); color: #FAF7F1; padding: 8px 14px; border-radius: 20px; font-weight: 700">Skip</button>
+                </div>
+                <sc-if value="{{ chooserMain }}" hint-placeholder-val="{{ true }}">
+                  <div class="startGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+                    <sc-for list="{{ starts }}" as="s" hint-placeholder-count="3">
+                      <button type="button" class="startCard" onClick="{{ s.pick }}">
+                        <img src="{{ s.img }}" alt="">
+                        <span style="padding: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mar" style="font-size: 21px">{{ s.title }}</span><span style="font-size: 14px; color: #6A6358">{{ s.text }}</span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ chooserPacks }}" hint-placeholder-val="{{ false }}">
+                  <div class="startGrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+                    <sc-for list="{{ packCards }}" as="p" hint-placeholder-count="4">
+                      <button type="button" class="startCard" onClick="{{ p.pick }}" style="flex-direction: row; align-items: stretch">
+                        <img src="{{ p.img }}" alt="" style="width: 40%; aspect-ratio: auto">
+                        <span style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span class="mar" style="font-size: 21px">{{ p.name }}</span><span style="font-size: 13px; color: #6A6358">{{ p.sizes }}</span><span style="font-weight: 700; margin-top: 4px">from £{{ p.price }}</span></span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <button type="button" onClick="{{ backStart }}" style="align-self: flex-start; border: 0; background: none; color: #FAF7F1; text-decoration: underline; font-weight: 700">← Other ways to start</button>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- sent ribbon -->
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div class="pop" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(250,247,241,.96); border-radius: 14px; padding: 18px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.3); z-index: 8">
+              <span class="eyebrow">Plan sent to Ascend</span>
+              <div class="mar" style="font-size: 26px">ASC-[ref] · Pending review</div>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: #6A6358; align-items: center">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #CD9B2D"></span>Guest seated</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #9A9180"></span>Empty seat</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: #F4EEDF; border: 1px solid #C9BEA8"></span>Table</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 6px 2px rgba(242,182,82,.6)"></span>Lighting</span>
+          <span style="margin-left: auto; font-style: italic">Illustration only. Ascend confirms the final layout</span>
+        </div>
+      </div>
+
+      <!-- ===== DOCK ===== -->
+      <div class="dockPad" style="display: flex; flex-direction: column; gap: 12px">
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+
+            <!-- 1 Guests -->
+            <section class="chap" data-open="{{ c1.open }}">
+              <button type="button" class="chapH" onClick="{{ c1.go }}" aria-expanded="{{ c1.open }}">
+                <span class="num" style="{{ c1.num }}">1</span>
+                <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Guests</span><span style="font-size: 13px; color: #6A6358">{{ c1.sum }}</span></span>
+                <span aria-hidden="true" style="{{ c1.chev }}">⌄</span>
+              </button>
+              <sc-if value="{{ c1.show }}" hint-placeholder-val="{{ true }}">
+                <div class="chapB" style="display: flex; flex-direction: column; gap: 16px">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                    <button type="button" class="rbtn" onClick="{{ dec }}" aria-label="Fewer guests">−</button>
+                    <span style="display: flex; flex-direction: column; align-items: center"><span class="big" aria-live="polite">{{ guests }}</span><span style="font-size: 13px; color: #6A6358">guests</span></span>
+                    <button type="button" class="rbtn" onClick="{{ inc }}" aria-label="More guests">+</button>
+                  </div>
+                  <input type="range" min="10" max="120" step="5" value="{{ guests }}" onChange="{{ onGuests }}" aria-label="Number of guests" style="width: 100%">
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                    <button type="button" class="tile" onClick="{{ setSeated }}" aria-pressed="{{ seatedStr }}" style="padding: 14px; align-items: center; gap: 6px">
+                      <svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><circle cx="32" cy="22" r="11" fill="#F4EEDF" stroke="#22201C" stroke-width="1.5"></circle><g fill="#CD9B2D"><circle cx="32" cy="5" r="3.5"></circle><circle cx="32" cy="39" r="3.5"></circle><circle cx="15" cy="22" r="3.5"></circle><circle cx="49" cy="22" r="3.5"></circle><circle cx="20" cy="10" r="3.5"></circle><circle cx="44" cy="10" r="3.5"></circle><circle cx="20" cy="34" r="3.5"></circle><circle cx="44" cy="34" r="3.5"></circle></g></svg>
+                      <span style="font-weight: 700">Sit-down meal</span><span class="tick" aria-hidden="true">{{ seatedTick }}</span>
+                    </button>
+                    <button type="button" class="tile" onClick="{{ setStanding }}" aria-pressed="{{ standingStr }}" style="padding: 14px; align-items: center; gap: 6px">
+                      <svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><rect x="6" y="6" width="24" height="24" fill="#1F1D1A"></rect><rect x="6" y="6" width="12" height="12" fill="#F7F3EA"></rect><rect x="18" y="18" width="12" height="12" fill="#F7F3EA"></rect><circle cx="46" cy="14" r="6" fill="#EDE4D0" stroke="#22201C" stroke-width="1.5"></circle><g fill="#CD9B2D"><circle cx="40" cy="30" r="3.5"></circle><circle cx="52" cy="30" r="3.5"></circle><circle cx="46" cy="38" r="3.5"></circle><circle cx="58" cy="20" r="3.5"></circle></g></svg>
+                      <span style="font-weight: 700">Drinks &amp; dancing</span><span class="tick" aria-hidden="true">{{ standingTick }}</span>
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-green" onClick="{{ c2.go }}">Next: your marquee</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- 2 Marquee -->
+            <section class="chap" data-open="{{ c2.open }}">
+              <button type="button" class="chapH" onClick="{{ c2.go }}" aria-expanded="{{ c2.open }}">
+                <span class="num" style="{{ c2.num }}">2</span>
+                <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Marquee</span><span style="font-size: 13px; color: #6A6358">{{ c2.sum }}</span></span>
+                <span aria-hidden="true" style="{{ c2.chev }}">⌄</span>
+              </button>
+              <sc-if value="{{ c2.show }}" hint-placeholder-val="{{ false }}">
+                <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
+                  <button type="button" class="tile" onClick="{{ pickRec }}" aria-pressed="{{ recPressed }}" style="flex-direction: row; align-items: stretch">
+                    <img src="{{ recImg }}" alt="" style="width: 38%; height: auto; min-height: 110px">
+                    <span style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; flex: 1">
+                      <span class="eyebrow" style="font-size: 11px">Recommended for {{ guests }}</span>
+                      <span class="mar" style="font-size: 24px">{{ recLabel }}</span>
+                      <span style="font-size: 13px; color: #6A6358">{{ recCap }}</span>
+                      <span style="font-weight: 700; margin-top: 2px">£{{ recPrice }}</span>
+                    </span>
+                    <span class="tick" aria-hidden="true">{{ recTick }}</span>
+                  </button>
+                  <sc-for list="{{ groups }}" as="gr" hint-placeholder-count="3">
+                    <div style="display: flex; flex-direction: column; gap: 6px">
+                      <span style="font-size: 12px; font-weight: 700; color: #6A6358">{{ gr.label }}</span>
+                      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                        <sc-for list="{{ gr.sizes }}" as="z" hint-placeholder-count="5">
+                          <button type="button" class="chip" onClick="{{ z.pick }}" aria-pressed="{{ z.pressed }}" style="{{ z.style }}"><span style="font-weight: 700">{{ z.label }}</span><span style="font-size: 12px; opacity: .8">£{{ z.price }} · {{ z.cap }}</span><span style="{{ z.tagStyle }}">{{ z.tag }}</span></button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <button type="button" class="btn btn-green" onClick="{{ c3.go }}">Next: layout</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- 3 Layout -->
+            <section class="chap" data-open="{{ c3.open }}">
+              <button type="button" class="chapH" onClick="{{ c3.go }}" aria-expanded="{{ c3.open }}">
+                <span class="num" style="{{ c3.num }}">3</span>
+                <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Layout</span><span style="font-size: 13px; color: #6A6358">{{ c3.sum }}</span></span>
+                <span aria-hidden="true" style="{{ c3.chev }}">⌄</span>
+              </button>
+              <sc-if value="{{ c3.show }}" hint-placeholder-val="{{ false }}">
+                <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                    <button type="button" class="tile" onClick="{{ lay.round.pick }}" aria-pressed="{{ lay.round.pressed }}" style="padding: 12px; gap: 6px">
+                      <svg viewBox="0 0 120 60" width="100%" height="56" aria-hidden="true"><rect x="1" y="1" width="118" height="58" fill="#7EA46A" rx="3"></rect><g fill="#F4EEDF" stroke="#FFF" stroke-width="1.5"><circle cx="30" cy="30" r="11"></circle><circle cx="60" cy="30" r="11"></circle><circle cx="90" cy="30" r="11"></circle></g><g fill="#CD9B2D"><circle cx="30" cy="14" r="2.6"></circle><circle cx="30" cy="46" r="2.6"></circle><circle cx="16" cy="30" r="2.6"></circle><circle cx="44" cy="30" r="2.6"></circle><circle cx="60" cy="14" r="2.6"></circle><circle cx="60" cy="46" r="2.6"></circle><circle cx="90" cy="14" r="2.6"></circle><circle cx="90" cy="46" r="2.6"></circle><circle cx="104" cy="30" r="2.6"></circle><circle cx="76" cy="30" r="2.6"></circle></g></svg>
+                      <span style="font-weight: 700">Round tables</span><span style="font-size: 12px; color: #6A6358">Weddings &amp; dinners</span><span class="tick" aria-hidden="true">{{ lay.round.tick }}</span>
+                    </button>
+                    <button type="button" class="tile" onClick="{{ lay.banquet.pick }}" aria-pressed="{{ lay.banquet.pressed }}" style="padding: 12px; gap: 6px">
+                      <svg viewBox="0 0 120 60" width="100%" height="56" aria-hidden="true"><rect x="1" y="1" width="118" height="58" fill="#7EA46A" rx="3"></rect><g fill="#F4EEDF" stroke="#FFF" stroke-width="1.5"><rect x="12" y="16" width="96" height="8"></rect><rect x="12" y="38" width="96" height="8"></rect></g><g fill="#CD9B2D"><circle cx="20" cy="11" r="2.4"></circle><circle cx="34" cy="11" r="2.4"></circle><circle cx="48" cy="11" r="2.4"></circle><circle cx="62" cy="11" r="2.4"></circle><circle cx="76" cy="11" r="2.4"></circle><circle cx="90" cy="11" r="2.4"></circle><circle cx="20" cy="30" r="2.4"></circle><circle cx="34" cy="30" r="2.4"></circle><circle cx="48" cy="30" r="2.4"></circle><circle cx="62" cy="30" r="2.4"></circle><circle cx="76" cy="30" r="2.4"></circle><circle cx="90" cy="30" r="2.4"></circle><circle cx="20" cy="51" r="2.4"></circle><circle cx="48" cy="51" r="2.4"></circle><circle cx="76" cy="51" r="2.4"></circle></g></svg>
+                      <span style="font-weight: 700">Banquet rows</span><span style="font-size: 12px; color: #6A6358">Mehndis &amp; big families</span><span class="tick" aria-hidden="true">{{ lay.banquet.tick }}</span>
+                    </button>
+                    <button type="button" class="tile" onClick="{{ lay.drinks.pick }}" aria-pressed="{{ lay.drinks.pressed }}" style="padding: 12px; gap: 6px">
+                      <svg viewBox="0 0 120 60" width="100%" height="56" aria-hidden="true"><rect x="1" y="1" width="118" height="58" fill="#7EA46A" rx="3"></rect><rect x="76" y="12" width="34" height="36" fill="#1F1D1A"></rect><g fill="#F7F3EA"><rect x="76" y="12" width="9" height="9"></rect><rect x="94" y="12" width="9" height="9"></rect><rect x="85" y="21" width="9" height="9"></rect><rect x="103" y="21" width="7" height="9"></rect><rect x="76" y="30" width="9" height="9"></rect><rect x="94" y="30" width="9" height="9"></rect><rect x="85" y="39" width="9" height="9"></rect></g><g fill="#EDE4D0" stroke="#FFF"><circle cx="24" cy="20" r="6"></circle><circle cx="48" cy="40" r="6"></circle></g><g fill="#CD9B2D"><circle cx="14" cy="34" r="2.6"></circle><circle cx="34" cy="28" r="2.6"></circle><circle cx="40" cy="14" r="2.6"></circle><circle cx="58" cy="24" r="2.6"></circle><circle cx="28" cy="46" r="2.6"></circle><circle cx="62" cy="48" r="2.6"></circle></g></svg>
+                      <span style="font-weight: 700">Drinks &amp; dancing</span><span style="font-size: 12px; color: #6A6358">Parties &amp; receptions</span><span class="tick" aria-hidden="true">{{ lay.drinks.tick }}</span>
+                    </button>
+                    <button type="button" class="tile" onClick="{{ lay.ceremony.pick }}" aria-pressed="{{ lay.ceremony.pressed }}" style="padding: 12px; gap: 6px">
+                      <svg viewBox="0 0 120 60" width="100%" height="56" aria-hidden="true"><rect x="1" y="1" width="118" height="58" fill="#7EA46A" rx="3"></rect><rect x="98" y="14" width="14" height="32" fill="#3B3127" stroke="#8A6416"></rect><g fill="#CD9B2D"><circle cx="20" cy="10" r="2.4"></circle><circle cx="20" cy="18" r="2.4"></circle><circle cx="20" cy="42" r="2.4"></circle><circle cx="20" cy="50" r="2.4"></circle><circle cx="36" cy="10" r="2.4"></circle><circle cx="36" cy="18" r="2.4"></circle><circle cx="36" cy="42" r="2.4"></circle><circle cx="36" cy="50" r="2.4"></circle><circle cx="52" cy="10" r="2.4"></circle><circle cx="52" cy="18" r="2.4"></circle><circle cx="52" cy="42" r="2.4"></circle><circle cx="52" cy="50" r="2.4"></circle><circle cx="68" cy="10" r="2.4"></circle><circle cx="68" cy="18" r="2.4"></circle><circle cx="68" cy="42" r="2.4"></circle><circle cx="68" cy="50" r="2.4"></circle></g></svg>
+                      <span style="font-weight: 700">Ceremony rows</span><span style="font-size: 12px; color: #6A6358">Nikah, vows, speeches</span><span class="tick" aria-hidden="true">{{ lay.ceremony.tick }}</span>
+                    </button>
+                  </div>
+                  <div style="background: #F1EBDF; border-radius: 8px; padding: 10px 12px; font-size: 14px">{{ layoutNote }}</div>
+                  <sc-if value="{{ over }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #F6E4E1; color: #A1322A; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 700"><span>{{ overText }}</span><button type="button" class="btn btn-line" onClick="{{ pickRec }}" style="min-height: 36px; padding: 0 12px; font-size: 13px">Use {{ recLabel }}</button></div>
+                  </sc-if>
+                  <button type="button" class="btn btn-green" onClick="{{ c4.go }}">Next: extras</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- 4 Extras -->
+            <section class="chap" data-open="{{ c4.open }}">
+              <button type="button" class="chapH" onClick="{{ c4.go }}" aria-expanded="{{ c4.open }}">
+                <span class="num" style="{{ c4.num }}">4</span>
+                <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Extras</span><span style="font-size: 13px; color: #6A6358">{{ c4.sum }}</span></span>
+                <span aria-hidden="true" style="{{ c4.chev }}">⌄</span>
+              </button>
+              <sc-if value="{{ c4.show }}" hint-placeholder-val="{{ false }}">
+                <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                    <sc-for list="{{ extras }}" as="x" hint-placeholder-count="8">
+                      <button type="button" class="tile" onClick="{{ x.toggle }}" aria-pressed="{{ x.pressed }}">
+                        <img src="{{ x.img }}" alt="">
+                        <span style="padding: 8px 9px 10px; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 700; font-size: 14px">{{ x.name }}</span><span style="font-size: 12px; color: #6A6358">{{ x.price }}</span></span>
+                        <span class="tick" aria-hidden="true">{{ x.tick }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                    <div class="tile" style="flex-direction: row; align-items: center; gap: 10px; padding: 8px; cursor: default">
+                      <img src="{{ chandImg }}" alt="" style="width: 52px; height: 52px; border-radius: 6px">
+                      <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 700; font-size: 14px">Chandeliers</span><span style="font-size: 12px; color: #6A6358">£45 each</span></span>
+                      <span class="mini"><button type="button" onClick="{{ chDec }}" aria-label="Fewer chandeliers">−</button><span>{{ chN }}</span><button type="button" onClick="{{ chInc }}" aria-label="More chandeliers">+</button></span>
+                    </div>
+                    <div class="tile" style="flex-direction: column; gap: 6px; padding: 10px; cursor: default">
+                      <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700; font-size: 14px">Colour uplighting</span><span style="font-size: 12px; color: #6A6358">{{ upPrice }}</span></span>
+                      <span style="display: flex; gap: 8px">
+                        <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5"><button type="button" class="sw" onClick="{{ sw.pick }}" aria-pressed="{{ sw.pressed }}" aria-label="{{ sw.label }}" style="{{ sw.style }}"></button></sc-for>
+                      </span>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 6px">
+                    <span style="font-size: 12px; font-weight: 700; color: #6A6358">Chair style</span>
+                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                      <sc-for list="{{ chairs }}" as="c" hint-placeholder-count="2">
+                        <button type="button" class="tile" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="flex-direction: row; align-items: center; gap: 10px; padding: 8px">
+                          <img src="{{ c.img }}" alt="" style="width: 52px; height: 52px; border-radius: 6px; object-fit: contain; background: #F4EFE6">
+                          <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 700; font-size: 14px">{{ c.name }}</span><span style="font-size: 12px; color: #6A6358">{{ c.price }}</span></span>
+                          <span class="tick" aria-hidden="true">{{ c.tick }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-green" onClick="{{ c5.go }}">Next: date &amp; send</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- 5 Date & send -->
+            <section class="chap" data-open="{{ c5.open }}">
+              <button type="button" class="chapH" onClick="{{ c5.go }}" aria-expanded="{{ c5.open }}">
+                <span class="num" style="{{ c5.num }}">5</span>
+                <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Your date &amp; send</span><span style="font-size: 13px; color: #6A6358">{{ c5.sum }}</span></span>
+                <span aria-hidden="true" style="{{ c5.chev }}">⌄</span>
+              </button>
+              <sc-if value="{{ c5.show }}" hint-placeholder-val="{{ false }}">
+                <div class="chapB" style="display: flex; flex-direction: column; gap: 12px">
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                    <label class="lbl">Event date<input class="field" type="date" value="{{ date }}" onChange="{{ onDate }}"><sc-if value="{{ err.date }}" hint-placeholder-val="{{ false }}"><span class="err">Choose your event date</span></sc-if></label>
+                    <label class="lbl">Hire period<select class="field" value="{{ period }}" onChange="{{ onPeriod }}"><option value="3">3 days (standard)</option><option value="long">Longer: we'll quote</option></select></label>
+                  </div>
+                  <div style="display: flex; gap: 8px; align-items: flex-end">
+                    <label class="lbl" style="flex: 1">Event postcode<input class="field" type="text" placeholder="e.g. HA8 7AB" value="{{ postcode }}" onChange="{{ onPostcode }}"></label>
+                    <button type="button" class="btn btn-line" onClick="{{ checkDel }}" style="min-height: 46px">Check delivery</button>
+                  </div>
+                  <sc-if value="{{ delShow }}" hint-placeholder-val="{{ false }}">
+                    <div class="pop" style="{{ delStyle }}">{{ delText }}</div>
+                  </sc-if>
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                    <label class="lbl">Your name<input class="field" type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}"><sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><span class="err">Add your name</span></sc-if></label>
+                    <label class="lbl">Mobile<input class="field" type="tel" autocomplete="tel" value="{{ phone }}" onChange="{{ onPhone }}"></label>
+                  </div>
+                  <label class="lbl">Email<input class="field" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"><sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><span class="err">Add a valid email so we can reply</span></sc-if></label>
+                  <label class="lbl">Anything else? (access, slopes, power, timings)<textarea class="field" rows="2" value="{{ notes }}" onChange="{{ onNotes }}" style="height: auto; padding: 10px 13px; resize: vertical"></textarea></label>
+                  <a href="https://wa.me/447502250577" style="display: flex; align-items: center; gap: 10px; background: #EAF1E8; border-radius: 8px; padding: 10px 12px; text-decoration: none; font-size: 14px"><strong style="color: #2F6B3F">Send us a photo of your garden on WhatsApp</strong><span style="color: #4A453E">so we can confirm the fit</span></a>
+                  <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ terms }}" onChange="{{ onTerms }}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #23362C"><span>I accept the hire terms. Ascend may approve, amend or decline this plan; nothing is charged now.</span></label>
+                  <sc-if value="{{ err.terms }}" hint-placeholder-val="{{ false }}"><span class="err">Please accept the hire terms</span></sc-if>
+                  <button type="button" class="btn btn-gold" onClick="{{ send }}" style="min-height: 52px">Send my plan to Ascend</button>
+                </div>
+              </sc-if>
+            </section>
+          </div>
+        </sc-if>
+
+        <!-- confirmation -->
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <section class="chap fadeUp" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; border-color: #23362C">
+            <span class="eyebrow">Plan received</span>
+            <h2 class="mar" style="margin: 0; font-size: 30px; line-height: 1.1">Thank you{{ firstName }}. Your plan is with Ascend.</h2>
+            <p style="margin: 0; color: #4A453E">Reference <strong>ASC-[ref]</strong>. We've emailed you a copy. Nothing has been charged.</p>
+            <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+              <li style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #E3DACB"><span class="num" style="background: #CD9B2D; color: #22201C">1</span><span><strong>Pending review</strong><br><span style="font-size: 14px; color: #6A6358">We check stock, your date and the site.</span></span></li>
+              <li style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #E3DACB"><span class="num" style="background: #F1EBDF">2</span><span><strong>Approved or amended</strong><br><span style="font-size: 14px; color: #6A6358">We confirm, or suggest changes for you to accept.</span></span></li>
+              <li style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #E3DACB"><span class="num" style="background: #F1EBDF">3</span><span><strong>40% deposit</strong><br><span style="font-size: 14px; color: #6A6358">Paid through a secure link we email you.</span></span></li>
+              <li style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #E3DACB; border-bottom: 1px solid #E3DACB"><span class="num" style="background: #F1EBDF">4</span><span><strong>Confirmed</strong><br><span style="font-size: 14px; color: #6A6358">Balance due 2 weeks before setup.</span></span></li>
+            </ol>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn btn-line" onClick="{{ restart }}">Plan another marquee</button><a href="V5-Shop.html" class="btn btn-green">Browse the hire shop</a></div>
+          </section>
+        </sc-if>
+
+        <!-- price bar -->
+        <div class="pbar">
+          <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="pover" role="dialog" aria-label="Price breakdown">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><span class="mar" style="font-size: 20px">Your estimate</span><button type="button" onClick="{{ togglePrice }}" aria-label="Close breakdown" style="border: 0; background: none; font-size: 20px">×</button></div>
+              <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+                <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; border-bottom: 1px solid #F1EBDF"><span>{{ l.name }} <span style="color: #6A6358">{{ l.meta }}</span></span><strong>{{ l.amt }}</strong></div>
+              </sc-for>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; color: #6A6358"><span>Delivery &amp; collection</span><span>{{ delLine }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; padding-top: 6px"><span>40% deposit, only after approval</span><strong>£{{ deposit }}</strong></div>
+              <p style="margin: 8px 0 0; font-size: 12px; color: #6A6358">Equipment prices are samples until Ascend's price list is added. Marquee and add-on prices are real.</p>
+            </div>
+          </sc-if>
+          <button type="button" onClick="{{ togglePrice }}" aria-expanded="{{ priceStr }}" style="border: 0; background: none; color: #FAF7F1; text-align: left; display: flex; flex-direction: column; line-height: 1.15">
+            <span style="font-size: 12px; color: #C9C1AE">Estimated total · see breakdown ⌃</span>
+            <span class="mar" style="font-size: 30px">£{{ shown }}</span>
+          </button>
+          <button type="button" class="btn btn-gold" onClick="{{ sendCta }}" style="min-height: 46px">{{ sendLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: #23362C; color: #DCD4C3; font-size: 13px">
+    <div class="valance" style="background-color: #FAF7F1; transform: scaleY(-1)"></div>
+    <div class="wrap" style="padding-top: 26px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between">
+      <span>© Ascend Marquees &amp; Event Hire · North London &amp; Hertfordshire</span>
+      <span>07502 250577 · <a href="https://wa.me/447502250577" style="color: #E2B85A">WhatsApp</a></span>
+    </div>
+  </footer>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mob: false, chooser: true, chooserView: 'main', chap: 1, guests: 60, mode: 'seated', size: '', layout: 'round', chair: 'chiavari',
+      lining: true, lighting: true, carpet: false, linen: true, dance: false, heater: false, stage: false, pa: false, chN: 0, up: '',
+      packId: '', view: 'plan', date: '', period: '3', postcode: '', delChecked: false, name: '', email: '', phone: '', notes: '', terms: false,
+      tried: false, sent: false, priceOpen: false, shown: 0 };
+  }
+  componentDidMount() { this.tween(); }
+  componentDidUpdate() { this.tween(); }
+  componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); }
+  tween() {
+    var self = this, target = this._target || 0;
+    if (this.state.shown === target || this._animating) return;
+    this._animating = true;
+    var from = this.state.shown, start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var k = Math.min(1, (ts - start) / 450), e = 1 - Math.pow(1 - k, 3);
+      var v = Math.round(from + (self._target - from) * e);
+      if (k >= 1) { self._animating = false; self.setState({ shown: self._target }); return; }
+      self.setState({ shown: v }); self._raf = requestAnimationFrame(step);
+    }
+    this._raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function set(o) { self.setState(o); }
+    function money(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+
+    var SIZES = [
+      { id: '3x6', w: 3, l: 6, price: 350, seat: '16', stand: '20', seatMax: 16, standMax: 20, lining: 60, carpet: 25 },
+      { id: '3x12', w: 3, l: 12, price: 725, seat: '28–30', stand: '35–40', seatMax: 30, standMax: 40, lining: 120, carpet: 65 },
+      { id: '4x4', w: 4, l: 4, price: 325, seat: '12', stand: '20', seatMax: 12, standMax: 20, lining: 40, carpet: 25 },
+      { id: '4x6', w: 4, l: 6, price: 400, seat: '24', stand: '30', seatMax: 24, standMax: 30, lining: 60, carpet: 35 },
+      { id: '4x8', w: 4, l: 8, price: 450, seat: '30', stand: '40', seatMax: 30, standMax: 40, lining: 80, carpet: 45 },
+      { id: '4x10', w: 4, l: 10, price: 550, seat: '40', stand: '50–55', seatMax: 40, standMax: 55, lining: 100, carpet: 55 },
+      { id: '4x12', w: 4, l: 12, price: 650, seat: '50', stand: '60', seatMax: 50, standMax: 60, lining: 120, carpet: 65 },
+      { id: '4x14', w: 4, l: 14, price: 795, seat: '55–60', stand: '70', seatMax: 60, standMax: 70, lining: 140, carpet: 75 },
+      { id: '4x16', w: 4, l: 16, price: 895, seat: '60–65', stand: '80–90', seatMax: 65, standMax: 90, lining: 160, carpet: 85 },
+      { id: '6x6', w: 6, l: 6, price: 650, seat: '35–40', stand: '40–45', seatMax: 40, standMax: 45, lining: 90, carpet: 50 },
+      { id: '6x8', w: 6, l: 8, price: 795, seat: '45–50', stand: '50–55', seatMax: 50, standMax: 55, lining: 120, carpet: 60 },
+      { id: '6x10', w: 6, l: 10, price: 895, seat: '65–70', stand: '75–85', seatMax: 70, standMax: 85, lining: 150, carpet: 70 },
+      { id: '6x12', w: 6, l: 12, price: 995, seat: '80–85', stand: '90–100', seatMax: 85, standMax: 100, lining: 180, carpet: 85 },
+      { id: '6x14', w: 6, l: 14, price: 1095, seat: '90–95', stand: '100–110', seatMax: 95, standMax: 110, lining: 180, carpet: 85 }
+    ];
+    function sizeById(id) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i].id === id) return SIZES[i]; return null; }
+    function slabel(s) { return s.w + ' × ' + s.l + 'm'; }
+    function widthPhoto(s) { return s.w === 3 ? 'mq-small' : (s.w === 4 ? (s.l <= 10 ? 'mq-garden' : 'mq-house') : (s.l <= 8 ? 'mq-side' : 'mq-lawn')); }
+    // Equipment prices are SAMPLE values until Ascend supplies its price list.
+    var P = { chiavari: 4.5, fanback: 2.5, round: 9, trestle: 7, poseur: 12, cover: 5, chandelier: 45, uplighter: 15, heater: 120, dance: 150, stage: 180, pa: 95 };
+    var PACKS = [
+      { id: 'ess', name: 'Essential', price: 495, img: 'int-small', sizes: '3×6m, 4×4m or 4×6m', size: '4x6', guests: 20, layout: 'banquet', chair: 'fanback', lining: true, carpet: true, lighting: true, chN: 0, incl: { chairs: 20 } },
+      { id: 'std', name: 'Standard', price: 595, img: 'int-festoon', sizes: '4×6m or 4×8m', size: '4x8', guests: 30, layout: 'banquet', chair: 'fanback', lining: false, carpet: false, lighting: false, chN: 1, incl: { chairs: 30, tables: 4, covers: 4, chand: 1 } },
+      { id: 'pre', name: 'Premium', price: 865, img: 'int-wedding', sizes: '4×8m, 4×10m or 6×6m', size: '4x10', guests: 40, layout: 'banquet', chair: 'chiavari', lining: false, carpet: false, lighting: false, chN: 2, up: 'warm', incl: { chairs: 40, tables: 5, chand: 2, up: 2 } },
+      { id: 'lrg', name: 'Large Event', price: 1295, img: 'int-banquet', sizes: '6×8m to 6×12m', size: '6x10', guests: 50, layout: 'banquet', chair: 'chiavari', lining: true, carpet: false, lighting: false, chN: 0, incl: { chairs: 50, tables: 6 } }
+    ];
+    function packById(id) { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return null; }
+
+    var g = st.guests;
+    var standingMode = st.layout === 'drinks';
+    var capKey = standingMode ? 'standMax' : 'seatMax';
+    var hasDance = st.dance || st.layout === 'drinks';
+    var stageD = st.stage ? 1.8 : 0;
+
+    // ===== geometry for any size (stage = 20.5m x 14m) =====
+    function geo(s) {
+      var l = s.l, w = s.w;
+      var dl = hasDance ? Math.min(3.6, Math.max(2.4, l * 0.28)) : 0;
+      var dw = hasDance ? Math.min(w - 1.2, 3.6) : 0;
+      var endX = l - 0.5 - (stageD ? stageD + 0.3 : 0) - (hasDance ? dl + 0.4 : 0);
+      if (endX < 1.6) endX = Math.max(1.6, l - 0.5 - stageD);
+      var tables = [], slots = [], layout = st.layout;
+      if (layout === 'round' && w < 4) layout = 'banquet';
+      if (layout === 'round') {
+        var usable = endX - 0.3, cols = Math.max(1, Math.floor(usable / 2.45)), rows = Math.max(1, Math.floor((w - 0.2) / 2.45));
+        var gx = usable / cols, gy = w / rows;
+        for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+          var cx = 0.3 + gx * (c + 0.5), cy = gy * (r + 0.5);
+          tables.push({ x: cx, y: cy, kind: 'R' });
+          for (var k = 0; k < 10; k++) { var an = k / 10 * Math.PI * 2; slots.push({ x: cx + Math.cos(an) * 1.02, y: cy + Math.sin(an) * 1.02 }); }
+        }
+      } else if (layout === 'banquet') {
+        var brows = w >= 6 ? 3 : (w >= 4 ? 2 : 1), len = Math.max(1.8, endX - 0.6), nper = Math.floor(len / 0.6);
+        for (var br = 0; br < brows; br++) tables.push({ x: 0.6, y: w * (br + 1) / (brows + 1), len: len, kind: 'T' });
+        for (var j = 0; j < nper; j++) for (var br2 = 0; br2 < brows; br2++) {
+          var yy = w * (br2 + 1) / (brows + 1), xx = 0.6 + len / nper * (j + 0.5);
+          slots.push({ x: xx, y: yy - 0.58 }); slots.push({ x: xx, y: yy + 0.58 });
+        }
+      } else if (layout === 'ceremony') {
+        for (var cxr = 0.8; cxr <= endX; cxr += 0.85) for (var cyr = 0.45; cyr <= w - 0.4; cyr += 0.55) { if (Math.abs(cyr - w / 2) < 0.62) continue; slots.push({ x: cxr, y: cyr }); }
+      } else {
+        for (var px = 1.4; px < endX; px += 2.5) for (var py = 1.2; py < w - 0.6; py += 2.3) tables.push({ x: px, y: py, kind: 'P' });
+        for (var q = 0; q < s.standMax; q++) {
+          var u = Math.abs(Math.sin((q + 1) * 12.9898) * 43758.5453) % 1, v = Math.abs(Math.sin((q + 1) * 78.233) * 12543.123) % 1;
+          slots.push({ x: 0.35 + u * (l - 0.7 - stageD), y: 0.3 + v * (w - 0.6), p: true });
+        }
+      }
+      return { tables: tables, slots: slots, layout: layout, dl: dl, dw: dw, cap: Math.min(slots.length, s[capKey]) };
+    }
+    var ranked = SIZES.map(function (s) { return { s: s, cap: geo(s).cap }; });
+    var fitsL = ranked.filter(function (r) { return r.cap >= g; }).sort(function (a, b) { return (a.s.price - b.s.price) || (a.s.w * a.s.l - b.s.w * b.s.l); });
+    var rec = fitsL.length ? fitsL[0].s : ranked.slice().sort(function (a, b) { return b.cap - a.cap; })[0].s;
+    var C = sizeById(st.size) || rec;
+    var pack = packById(st.packId);
+    var packActive = !!pack && C.id === pack.size;
+    var G = geo(C);
+    var tables = G.tables, slots = G.slots, layout = G.layout, dl = G.dl, dw = G.dw;
+    var cap = G.cap, capShow = cap;
+    var guestsShown = Math.min(g, capShow);
+
+    function X(m) { return (m / 20.5 * 100).toFixed(3) + '%'; }
+    function Y(m) { return (m / 14 * 100).toFixed(3) + '%'; }
+    function box(x, y, w, h) { return 'left:' + X(x) + ';top:' + Y(y) + ';width:' + X(w) + ';height:' + Y(h); }
+    function pt(x, y) { return 'left:' + X(x) + ';top:' + Y(y); }
+    var l = C.l, w = C.w;
+    var mx = 10.25 - l / 2, my = 8.9 - w / 2;
+    var tablesVM = tables.map(function (t) {
+      if (t.kind === 'R') return { cls: 'pe tblR', style: box(mx + t.x - 0.76, my + t.y - 0.76, 1.52, 1.52) };
+      if (t.kind === 'P') return { cls: 'pe pos', style: box(mx + t.x - 0.4, my + t.y - 0.4, 0.8, 0.8) };
+      return { cls: 'pe tblT', style: box(mx + t.x, my + t.y - 0.38, t.len, 0.76) };
+    });
+    var seatsVM = [];
+    for (var si = 0; si < capShow; si++) {
+      var sl = slots[si];
+      if (sl.p) { if (si < g) seatsVM.push({ cls: 'pe ppl', style: pt(mx + sl.x, my + sl.y) }); }
+      else seatsVM.push({ cls: 'pe seat' + (si < g ? ' occ' : ''), style: pt(mx + sl.x, my + sl.y) });
+    }
+    var lightsVM = [];
+    for (var li = 0.5; li < l; li += 0.9) lightsVM.push({ style: pt(mx + li, my + w / 2) + ';animation-delay:' + ((li * 370) % 2600) + 'ms' });
+    var chandVM = [];
+    for (var cn = 0; cn < st.chN; cn++) chandVM.push({ style: pt(mx + l * (cn + 1) / (st.chN + 1), my + w / 2) });
+    var UPC = { warm: '#F2B652', blush: '#F08BA8', violet: '#9B6BFF', teal: '#3EC6C0' };
+    var gcol = UPC[st.up] || '#F2B652';
+    var glowsVM = [[0, 0], [l, 0], [0, w], [l, w]].map(function (p) { return { style: box(mx + p[0] - 1.6, my + p[1] - 1.6, 3.2, 3.2) + ';background:radial-gradient(circle,' + gcol + 'cc 0%,' + gcol + '00 70%)' }; });
+    var winVM = [];
+    for (var wx = 1; wx < l - 0.6; wx += 2) { winVM.push({ style: box(mx + wx, my + w - 0.09, 0.9, 0.12) }); if (Math.abs(wx + 0.45 - l / 2) > 1.2) winVM.push({ style: box(mx + wx, my - 0.03, 0.9, 0.12) }); }
+    var danceStyle = box(mx + l - 0.5 - stageD - (stageD ? 0.3 : 0) - dl, my + (w - dw) / 2, dl, dw);
+    var stageStyle = box(mx + l - 0.35 - stageD, my + 0.6, stageD, Math.max(1.6, w - 1.2));
+    var barStyle = box(mx + 0.5, my + 0.35, 1.8, 0.45);
+
+    // ===== price =====
+    var chairsQ = layout === 'drinks' ? Math.round(g * 0.25) : g;
+    var roundQ = tables.filter(function (t) { return t.kind === 'R'; }).length;
+    var roundUsed = layout === 'round' ? Math.min(roundQ, Math.ceil(guestsShown / 10)) : 0;
+    var trestleQ = layout === 'banquet' ? tables.reduce(function (s, t) { return s + (t.kind === 'T' ? Math.ceil(t.len / 1.83) : 0); }, 0) : 0;
+    var poseurQ = layout === 'drinks' ? tables.length : 0;
+    var tableCount = roundUsed + trestleQ;
+    var upQ = st.up ? 4 : 0;
+    var lines = [];
+    function add(name, meta, amt) { lines.push({ name: name, meta: meta, amt: typeof amt === 'number' ? '£' + money(amt) : amt, v: typeof amt === 'number' ? amt : 0 }); }
+    var chairP = st.chair === 'chiavari' ? P.chiavari : P.fanback, chairName = st.chair === 'chiavari' ? 'Limewash Chiavari chairs' : 'White fanback chairs';
+    if (packActive) {
+      add(pack.name + ' package', slabel(C), pack.price);
+      var inc = pack.incl;
+      if (chairsQ > (inc.chairs || 0)) add(chairName, '+' + (chairsQ - (inc.chairs || 0)) + ' extra', (chairsQ - (inc.chairs || 0)) * chairP);
+      var extraTables = tableCount - (inc.tables || 0); if (extraTables > 0) add('Tables', '+' + extraTables + ' extra', extraTables * (layout === 'round' ? P.round : P.trestle));
+      if (st.chN > (inc.chand || 0)) add('Crystal chandeliers', '+' + (st.chN - (inc.chand || 0)), (st.chN - (inc.chand || 0)) * P.chandelier);
+      if (upQ > (inc.up || 0)) add('Colour uplighting', (upQ - (inc.up || 0)) + ' lights', (upQ - (inc.up || 0)) * P.uplighter);
+    } else {
+      add(slabel(C) + ' marquee', '3-day hire', C.price);
+      if (st.lining) add('Pleated roof lining', '', C.lining);
+      if (st.lighting) add('Lighting', '', 40);
+      if (st.carpet) add('Carpet & underlay', '', C.carpet);
+      if (chairsQ) add(chairName, '× ' + chairsQ, chairsQ * chairP);
+      if (roundUsed) add('5ft round tables', '× ' + roundUsed, roundUsed * P.round);
+      if (trestleQ) add('6ft trestle tables', '× ' + trestleQ, trestleQ * P.trestle);
+      if (st.chN) add('Crystal chandeliers', '× ' + st.chN, st.chN * P.chandelier);
+      if (upQ) add('Colour uplighting', upQ + ' lights', upQ * P.uplighter);
+    }
+    if (poseurQ) add('Poseur tables', '× ' + poseurQ, poseurQ * P.poseur);
+    if (st.linen && tableCount) add('White table linen', '× ' + tableCount, tableCount * P.cover);
+    if (hasDance) add('Dance floor', 'from', P.dance);
+    if (st.stage) add('Stage & DJ platform', 'from', P.stage);
+    if (st.pa) add('PA system', '', P.pa);
+    if (st.heater) add('Marquee heater', '', P.heater);
+    var total = lines.reduce(function (s, x) { return s + x.v; }, 0);
+    this._target = Math.round(total);
+
+    // ===== delivery =====
+    var pc = (st.postcode || '').trim().toUpperCase();
+    var area = (pc.match(/^[A-Z]{1,2}/) || [''])[0];
+    var IN = ['N', 'NW', 'HA', 'WD', 'EN', 'AL', 'WC', 'W', 'E', 'SE', 'SW', 'EC', 'HP', 'SG', 'CM', 'IG', 'RM', 'UB', 'TW', 'KT', 'CR', 'BR', 'DA', 'SM'];
+    var inArea = IN.indexOf(area) > -1;
+    var delShow = st.delChecked && !!pc;
+    var delText = !pc ? '' : inArea ? 'We deliver to ' + pc + ' · £[rate], calculated from driving distance' : 'Outside our usual area · manual quote, we’ll confirm delivery';
+
+    // ===== photo =====
+    var phKey = hasDance && st.dance ? 'dancefloor' : st.up ? (layout === 'drinks' ? 'uplight' : 'uplight-purple') : layout === 'drinks' ? 'party-lights' : layout === 'ceremony' ? 'int-long' : layout === 'banquet' ? (st.lighting ? 'int-festoon' : 'int-banquet') : (st.lining ? 'int-wedding' : 'int-round');
+
+    // ===== dock VMs =====
+    function chap(n, sum) {
+      var open = st.chap === n && !st.sent, done = st.chap > n;
+      return { open: open ? 'true' : 'false', show: open, sum: sum, go: function () { set({ chap: n, priceOpen: false }); },
+        num: open ? 'background:#23362C;color:#FAF7F1' : done ? 'background:#CD9B2D;color:#22201C' : 'background:#F1EBDF;color:#6A6358',
+        chev: 'font-size:20px;color:#6A6358;transition:transform .3s;transform:rotate(' + (open ? '180deg' : '0deg') + ')' };
+    }
+    var LAYN = { round: 'Round tables', banquet: 'Banquet rows', drinks: 'Drinks & dancing', ceremony: 'Ceremony rows' };
+    var extrasCount = ['lining', 'lighting', 'carpet', 'dance', 'heater', 'stage', 'pa'].filter(function (k) { return st[k]; }).length + (st.chN ? 1 : 0) + (st.up ? 1 : 0);
+    var groups = [3, 4, 6].map(function (wd) {
+      return { label: wd + 'm wide', sizes: SIZES.filter(function (s) { return s.w === wd; }).map(function (s) {
+        var on = s.id === C.id, sc = geo(s).cap, fit = sc >= g;
+        return { label: slabel(s), price: s.price.toLocaleString('en-GB'), cap: (standingMode ? sc + ' standing' : sc + ' seated') + ' here', pressed: on ? 'true' : 'false',
+          pick: function () { set({ size: s.id }); }, tag: fit ? 'Fits' : 'Too small',
+          tagStyle: 'font-size:11px;font-weight:700;margin-top:2px;color:' + (on ? '#E3BC5E' : (fit ? '#2F6B3F' : '#A1322A')),
+          style: on ? 'border-color:#23362C;background:#23362C;color:#FAF7F1' : (fit ? '' : 'opacity:.75') };
+      }) };
+    });
+    function layBtn(id) { var on = st.layout === id; return { pressed: on ? 'true' : 'false', tick: on ? '✓' : '', pick: function () { set({ layout: id, mode: id === 'drinks' ? 'standing' : 'seated' }); } }; }
+    var EX = [
+      { k: 'lining', name: 'Roof lining', img: 'int-wedding', price: '+£' + C.lining },
+      { k: 'lighting', name: 'Lighting', img: 'festoon', price: '+£40' },
+      { k: 'carpet', name: 'Carpet', img: 'int-long', price: '+£' + C.carpet },
+      { k: 'linen', name: 'Table linen', img: 'table-setting', price: '£5 a table' },
+      { k: 'dance', name: 'Dance floor', img: 'dancefloor', price: 'from £150' },
+      { k: 'stage', name: 'Stage', img: 'stage', price: 'from £180' },
+      { k: 'pa', name: 'PA system', img: 'pa', price: '£95' },
+      { k: 'heater', name: 'Heater', img: 'heater', price: '£120' }
+    ];
+    var extras = EX.map(function (x) {
+      var on = x.k === 'dance' ? hasDance : !!st[x.k];
+      return { name: x.name, img: ph(x.img), price: x.price, pressed: on ? 'true' : 'false', tick: on ? '✓' : '+',
+        toggle: function () { var u = {}; if (x.k === 'dance' && st.layout === 'drinks') { return; } u[x.k] = !st[x.k]; u.view = 'plan'; set(u); } };
+    });
+    var SW = [['', 'None', 'background:#FFFFFF;background-image:linear-gradient(45deg,transparent 45%,#A1322A 45%,#A1322A 55%,transparent 55%)'], ['warm', 'Warm white', 'background:#F2B652'], ['blush', 'Blush pink', 'background:#F08BA8'], ['violet', 'Violet', 'background:#9B6BFF'], ['teal', 'Teal', 'background:#3EC6C0']];
+    var swatches = SW.map(function (s) { var on = st.up === s[0]; return { label: s[1], pressed: on ? 'true' : 'false', style: s[2], pick: function () { set({ up: s[0], view: 'plan' }); } }; });
+    var chairs = [['chiavari', 'Limewash Chiavari', 'chiavari', '£4.50 a chair'], ['fanback', 'White fanback', 'fanback', '£2.50 a chair']].map(function (c) { var on = st.chair === c[0]; return { name: c[1], img: ph(c[2]), price: c[3], pressed: on ? 'true' : 'false', tick: on ? '✓' : '', pick: function () { set({ chair: c[0] }); } }; });
+
+    var STARTS = [
+      { id: 'guests', title: 'By guest numbers', text: 'Tell us who’s coming. We size it and lay it out.', img: 'int-round' },
+      { id: 'package', title: 'From a package', text: 'Essential to Large Event, then adjust anything.', img: 'int-festoon' },
+      { id: 'size', title: 'I know my size', text: 'Pick a marquee and dress it.', img: 'mq-garden' }
+    ];
+    var starts = STARTS.map(function (s) {
+      return { title: s.title, text: s.text, img: ph(s.img), pick: function () {
+        if (s.id === 'guests') set({ chooser: false, chap: 1, packId: '' });
+        else if (s.id === 'size') set({ chooser: false, chap: 2, packId: '' });
+        else set({ chooserView: 'packs' });
+      } };
+    });
+    var packCards = PACKS.map(function (k) {
+      return { name: k.name, price: k.price.toLocaleString('en-GB'), sizes: k.sizes, img: ph(k.img), pick: function () {
+        set({ chooser: false, packId: k.id, size: k.size, guests: k.guests, layout: k.layout, mode: 'seated', chair: k.chair, lining: k.lining, carpet: k.carpet, lighting: k.lighting, chN: k.chN, up: k.up || '', chap: 4 });
+      } };
+    });
+
+    var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email || '');
+    var err = { date: st.tried && !st.date, name: st.tried && !(st.name || '').trim(), email: st.tried && !emailOk, terms: st.tried && !st.terms };
+    function doSend() {
+      if (!st.date || !(st.name || '').trim() || !emailOk || !st.terms) { set({ tried: true, chap: 5, priceOpen: false }); return; }
+      set({ sent: true, priceOpen: false, view: 'plan' });
+    }
+    var over = g > cap;
+    var counterText = layout === 'drinks' ? (over ? cap + ' of ' + g + ' guests fit' : g + ' guests · room for ' + cap) : (over ? cap + ' of ' + g + ' guests seated' : g + ' of ' + cap + ' seats filled');
+
+    return {
+      mobOpen: st.mob, mobStr: st.mob ? 'true' : 'false', toggleMob: function () { set({ mob: !st.mob }); },
+      logo: ph('logo'),
+      stageAria: 'Illustrative plan: ' + slabel(C) + ' marquee, ' + LAYN[layout] + ', ' + g + ' guests',
+      pathStyle: box(9.65, 3.6, 1.2, Math.max(0.2, my - 3.6)),
+      floorStyle: box(mx, my, l, w) + ';background-color:' + (st.carpet ? '#3A3632' : 'rgba(255,255,255,.16)'),
+      wallStyle: box(mx, my, l, w),
+      liningStyle: box(mx + 0.1, my + 0.1, l - 0.2, w - 0.2),
+      entranceStyle: box(mx + l / 2 - 0.8, my - 0.28, 1.6, 0.5),
+      heaterStyle: box(mx - 2.1, my + w / 2 - 0.45, 1.1, 0.9),
+      ductStyle: box(mx - 1.05, my + w / 2 - 0.12, 1.05, 0.24),
+      spk1: box(mx + l - 0.55 - (stageD ? stageD + 0.35 : dl + 0.5), my + 0.35, 0.45, 0.45),
+      spk2: box(mx + l - 0.55 - (stageD ? stageD + 0.35 : dl + 0.5), my + w - 0.8, 0.45, 0.45),
+      danceStyle: danceStyle, stageStyle: stageStyle, barStyle: barStyle,
+      show: { lining: st.lining, lighting: st.lighting, dance: hasDance, stage: st.stage, bar: layout === 'drinks', pa: st.pa, heater: st.heater, uplight: !!st.up },
+      tables: tablesVM, seats: seatsVM, lights: lightsVM, chands: chandVM, glows: glowsVM, windows: winVM,
+      rulerH: box(mx, my - 1.15, l, 0.5), rulerV: box(mx - 1.15, my, 0.5, w),
+      lenLabel: l + ' m', widLabel: w + ' m',
+      counterStyle: pt(mx + l / 2, my + w + 0.45) + ';transform:translateX(-50%)',
+      counterText: counterText,
+      sizeLabel: slabel(C), layoutLabel: LAYN[layout],
+      photoMode: st.view === 'photo',
+      photo: { src: ph(phKey), alt: 'Ascend setup similar to this plan', style: 'opacity:' + (st.view === 'photo' ? 1 : 0) + ';pointer-events:none' },
+      setPlan: function () { set({ view: 'plan' }); }, setPhoto: function () { set({ view: 'photo' }); },
+      planPressed: st.view === 'plan' ? 'true' : 'false', photoPressed: st.view === 'photo' ? 'true' : 'false',
+      shown: (st.shown || 0).toLocaleString('en-GB'),
+      chooser: st.chooser && !st.sent, chooserMain: st.chooserView === 'main', chooserPacks: st.chooserView === 'packs',
+      starts: starts, packCards: packCards,
+      skip: function () { set({ chooser: false }); }, backStart: function () { set({ chooserView: 'main' }); },
+      sent: st.sent, notSent: !st.sent,
+      c1: chap(1, g + ' guests · ' + (standingMode ? 'drinks & dancing' : 'sit-down meal')),
+      c2: chap(2, slabel(C) + ' · £' + C.price.toLocaleString('en-GB') + (packActive ? ' · ' + pack.name + ' package' : '')),
+      c3: chap(3, LAYN[layout] + ' · ' + counterText),
+      c4: chap(4, extrasCount ? extrasCount + ' added' : 'Lining, lighting, carpet, chandeliers…'),
+      c5: chap(5, st.date ? 'Date set · ready to send' : 'Date, postcode and your details'),
+      guests: g,
+      inc: function () { set({ guests: Math.min(120, st.guests + 5) }); }, dec: function () { set({ guests: Math.max(10, st.guests - 5) }); },
+      onGuests: function (e) { set({ guests: Number(e.target.value) }); },
+      seatedStr: standingMode ? 'false' : 'true', standingStr: standingMode ? 'true' : 'false',
+      seatedTick: standingMode ? '' : '✓', standingTick: standingMode ? '✓' : '',
+      setSeated: function () { set({ mode: 'seated', layout: st.layout === 'drinks' ? 'round' : st.layout }); },
+      setStanding: function () { set({ mode: 'standing', layout: 'drinks' }); },
+      pickRec: function () { set({ size: rec.id }); },
+      recPressed: C.id === rec.id ? 'true' : 'false', recTick: C.id === rec.id ? '✓' : '',
+      recImg: ph(widthPhoto(rec)), recLabel: slabel(rec), recCap: 'Holds ' + geo(rec).cap + ' with ' + LAYN[layout].toLowerCase() + ' · official: seats ' + rec.seat + ', stands ' + rec.stand, recPrice: rec.price.toLocaleString('en-GB'),
+      groups: groups,
+      lay: { round: layBtn('round'), banquet: layBtn('banquet'), drinks: layBtn('drinks'), ceremony: layBtn('ceremony') },
+      layoutNote: (st.layout === 'round' && w < 4 ? 'Round tables need a 4m+ wide marquee, so we’ve drawn banquet rows. ' : '') + 'We’ll need about ' + (chairsQ ? chairsQ + ' chairs' : 'no chairs') + (roundUsed ? ', ' + roundUsed + ' round tables' : '') + (trestleQ ? ', ' + trestleQ + ' trestle tables' : '') + (poseurQ ? ', ' + poseurQ + ' poseur tables' : '') + '. Added to your estimate automatically.',
+      over: over, overText: 'With ' + LAYN[layout].toLowerCase() + ', a ' + slabel(C) + ' holds ' + cap + '. You have ' + g + '.',
+      extras: extras, swatches: swatches, chairs: chairs,
+      chandImg: ph('chandelier'), chN: st.chN,
+      chInc: function () { set({ chN: Math.min(6, st.chN + 1), view: 'plan' }); }, chDec: function () { set({ chN: Math.max(0, st.chN - 1) }); },
+      upPrice: st.up ? '4 lights · £60' : '£15 a light',
+      date: st.date, period: st.period, postcode: st.postcode, name: st.name, email: st.email, phone: st.phone, notes: st.notes, terms: st.terms,
+      onDate: function (e) { set({ date: e.target.value }); }, onPeriod: function (e) { set({ period: e.target.value }); },
+      onPostcode: function (e) { set({ postcode: e.target.value.toUpperCase(), delChecked: false }); },
+      onName: function (e) { set({ name: e.target.value }); }, onEmail: function (e) { set({ email: e.target.value }); },
+      onPhone: function (e) { set({ phone: e.target.value }); }, onNotes: function (e) { set({ notes: e.target.value }); },
+      onTerms: function () { set({ terms: !st.terms }); },
+      checkDel: function () { set({ delChecked: true }); },
+      delShow: delShow, delText: delText,
+      delStyle: 'border-radius:8px;padding:10px 12px;font-size:14px;font-weight:700;' + (inArea ? 'background:#EAF1E8;color:#2F6B3F' : 'background:#FBF2DE;color:#8A5A00'),
+      delLine: delShow ? (inArea ? '£[rate]' : 'Manual quote') : 'Add postcode',
+      err: err, send: doSend,
+      sendCta: function () { if (st.chap < 5) set({ chap: 5, priceOpen: false }); else doSend(); },
+      sendLabel: st.sent ? 'Plan sent' : (st.chap < 5 ? 'Send plan' : 'Send to Ascend'),
+      firstName: (st.name || '').trim() ? ', ' + st.name.trim().split(' ')[0] : '',
+      restart: function () { set({ sent: false, tried: false, chooser: true, chooserView: 'main', chap: 1, terms: false }); },
+      lines: lines, deposit: money(total * 0.4),
+      priceOpen: st.priceOpen, priceStr: st.priceOpen ? 'true' : 'false', togglePrice: function () { set({ priceOpen: !st.priceOpen }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Your day, in your garden</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Albert+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCF8F3}
+a{color:#2A2321}a:hover{color:#8A6416}
+button{font-family:'Albert Sans',system-ui,sans-serif;cursor:pointer;color:#2A2321}
+.gd{font-family:'Gilda Display',Georgia,serif;font-weight:400}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+.wrap{max-width:1300px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.h2{margin:0;font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:clamp(36px,3.8vw,56px);line-height:1.08;letter-spacing:-.005em}
+.rule{display:flex;align-items:center;gap:14px;color:#CD9B2D}
+.rule::before,.rule::after{content:"";height:1px;width:48px;background:currentColor;opacity:.7}
+.arch{border-radius:999px 999px 6px 6px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 30px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid transparent;text-decoration:none;transition:background-color .3s,color .3s,border-color .3s,box-shadow .4s}
+.btn-gold{background:#CD9B2D;color:#2A2321}.btn-gold:hover{background:#D9AC48;color:#2A2321;box-shadow:0 12px 30px rgba(205,155,45,.3)}
+.btn-ink{background:#2A2321;color:#FCF8F3}.btn-ink:hover{background:#4A3E3A;color:#FCF8F3}
+.btn-line{background:transparent;color:#2A2321;border-color:#C9B6AE}.btn-line:hover{border-color:#2A2321;color:#2A2321}
+.navl{background:none;border:0;padding:6px 0;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;position:relative;color:#2A2321}
+.navl::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:#CD9B2D;transition:left .35s,right .35s}
+.navl:hover::after,.navl[aria-expanded="true"]::after{left:0;right:0}
+.fadeUp{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mega{animation:megaIn .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease,transform 8s ease}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #E3CFC7;background:#FFFFFF;font-size:14px;transition:all .25s}
+.chip:hover{border-color:#8A6416}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.petal{position:absolute;width:10px;height:14px;border-radius:60% 0 60% 0;background:#EBC9C0;opacity:.0;animation:petal 16s linear infinite;pointer-events:none}
+@keyframes petal{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translate(80px,620px) rotate(320deg);opacity:0}}
+.occ{position:relative;border:0;padding:0;background:none;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.occ .im{width:100%;aspect-ratio:3/4;position:relative}
+.occ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.occ:hover img{transform:scale(1.06)}
+.occ .ring{position:absolute;inset:-8px;border:1px solid #E3CFC7;border-radius:999px 999px 10px 10px;transition:inset .5s,border-color .5s}
+.occ:hover .ring{inset:-14px;border-color:#CD9B2D}
+.pcard{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pcard .im{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#F4E9E4}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover img{transform:scale(1.05)}
+.qa{position:absolute;left:14px;right:14px;bottom:14px;min-height:46px;border-radius:999px;border:0;background:rgba(252,248,243,.94);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .35s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .qa,.qa:focus{opacity:1;transform:none}
+.qa:hover{background:#CD9B2D}
+@media (hover:none){.qa{opacity:1;transform:none}}
+.strip{display:flex;gap:16px;width:max-content;animation:strip 80s linear infinite}
+.stripwrap:hover .strip{animation-play-state:paused}
+@keyframes strip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;background:#2A2321;color:#FCF8F3;padding:10px 20px 10px 10px;border-radius:999px;font-size:14px;display:flex;gap:14px;align-items:center;animation:toastIn .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(42,35,33,.3)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.overlay{position:fixed;inset:0;background:rgba(42,35,33,.35);border:0;z-index:90;animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#FCF8F3;z-index:91;display:flex;flex-direction:column;animation:slideIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+details.faq{border-bottom:1px solid #EADBD4;padding:18px 0}
+details.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:'Gilda Display',Georgia,serif;font-size:21px}
+details.faq summary::after{content:"+";font-family:'Albert Sans',sans-serif;font-weight:300;font-size:22px;color:#8A6416;transition:transform .3s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:10px 0 0;color:#6E625D}
+@media (max-width:900px){.wrap{padding:0 20px}.navside{display:none !important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+
+<div style="font-family: 'Albert Sans', system-ui, sans-serif; font-weight: 400; color: #2A2321; font-size: 16px; line-height: 1.65; background: #FCF8F3; min-height: 100vh">
+
+  <!-- ============ HEADER: see-through, centred, solid on scroll ============ -->
+  <header onMouseLeave="{{ closeMenu }}" style="{{ headerStyle }}">
+    <div class="wrap" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; height: 108px">
+      <nav aria-label="Occasions" class="navside" style="display: flex; gap: 34px; align-items: center">
+        <a class="navl" href="#occasions">Weddings</a>
+        <a class="navl" href="#occasions">Mehndi</a>
+        <a class="navl" href="#occasions">Parties</a>
+      </nav>
+      <a href="#top" aria-label="Ascend Marquees home" style="display: flex; justify-content: center">
+        <img src="photos/logo.png" alt="Ascend Marquees" style="{{ logoStyle }}">
+      </a>
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 34px">
+        <nav aria-label="Shop and information" class="navside" style="display: flex; gap: 34px; align-items: center">
+          <span onMouseEnter="{{ menuEnter }}" style="display: inline-flex"><button type="button" class="navl" onClick="{{ menuClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="true">Shop</button></span>
+          <a class="navl" href="Info.html">Gallery</a>
+          <a class="navl" href="Info.html">Contact</a>
+        </nav>
+        <button type="button" onClick="{{ openBasket }}" aria-label="Open basket" style="display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase">
+          Basket <span style="min-width: 24px; height: 24px; border-radius: 999px; background: #CD9B2D; color: #2A2321; font-size: 12px; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center">{{ basketCount }}</span>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="mega" role="region" aria-label="Shop menu" style="position: absolute; left: 0; right: 0; top: 100%; background: #FCF8F3; border-top: 1px solid #EADBD4; box-shadow: 0 30px 60px rgba(42,35,33,.12)">
+        <div class="wrap" style="padding-top: 36px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.1fr); gap: 40px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px">
+            <sc-for list="{{ megaCats }}" as="m" hint-placeholder-count="6">
+              <a href="Shop.html" class="occ" style="text-decoration: none; gap: 10px">
+                <span class="im arch"><img src="{{ m.img }}" alt=""></span>
+                <span class="gd" style="font-size: 20px; line-height: 1.1">{{ m.label }}</span>
+                <span style="font-size: 13px; color: #6E625D; margin-top: -6px">{{ m.sub }}</span>
+              </a>
+            </sc-for>
+          </div>
+          <a href="Shop.html" style="position: relative; border-radius: 6px; overflow: hidden; min-height: 280px; color: #FCF8F3; text-decoration: none; display: flex; align-items: flex-end">
+            <img src="photos/mq-dusk.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,35,33,0) 30%, rgba(42,35,33,.8) 100%)"></span>
+            <span style="position: relative; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+              <span class="eyebrow" style="color: #E8C77A">Hold your date</span>
+              <span class="gd" style="font-size: 28px; line-height: 1.1">£100 secures it for 7 days</span>
+              <span style="font-size: 14px; color: #EDE3DC">Refundable while you decide.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ============ HERO: Plan your day ============ -->
+  <section id="top" style="position: relative; margin-top: -108px; padding-top: 108px; overflow: hidden; background: #F4E4DF">
+    <img src="photos/int-wedding.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; filter: blur(2px) saturate(.8)">
+    <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(252,248,243,.85) 0%, rgba(244,228,223,.6) 60%, rgba(252,248,243,1) 100%)"></span>
+    <span class="petal" style="left: 12%; top: 10%; animation-delay: 0s"></span>
+    <span class="petal" style="left: 46%; top: 6%; animation-delay: -5s"></span>
+    <span class="petal" style="left: 78%; top: 14%; animation-delay: -10s"></span>
+    <span class="petal" style="left: 30%; top: 2%; animation-delay: -13s"></span>
+
+    <div class="wrap" style="position: relative; padding-top: 48px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+      <div class="fadeUp" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+        <span class="rule eyebrow" style="color: #8A6416">Marquee hire for weddings &amp; celebrations</span>
+        <h1 class="gd" style="margin: 0; font-size: clamp(52px, 6vw, 92px); line-height: 1; letter-spacing: -0.01em">Your day,<br><em style="color: #8A6416">in your garden.</em></h1>
+        <p style="margin: 0; font-size: 18px; font-weight: 300; color: #4E4440; max-width: 460px">Tell us a little about your celebration and we'll suggest the marquee, the look and a starting price. Then shop everything to go inside it.</p>
+
+        <div style="background: rgba(255,255,255,.75); backdrop-filter: blur(10px); border: 1px solid #EADBD4; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 560px">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span class="eyebrow" style="color: #6E625D">How many guests?</span>
+            <div style="display: flex; align-items: center; gap: 16px">
+              <input type="range" min="20" max="95" step="5" value="{{ guests }}" onChange="{{ setGuests }}" aria-label="Number of seated guests" style="flex: 1; accent-color: #CD9B2D">
+              <span class="gd" aria-live="polite" style="font-size: 34px; min-width: 64px; text-align: right">{{ guests }}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span class="eyebrow" style="color: #6E625D">Choose the feeling</span>
+            <div role="group" aria-label="Style" style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{ styles }}" as="s" hint-placeholder-count="3">
+                <button type="button" class="chip" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-top: 1px solid #EADBD4; padding-top: 16px">
+            <div style="display: flex; flex-direction: column">
+              <span style="font-size: 13px; color: #6E625D">We'd suggest a</span>
+              <span class="gd" style="font-size: 30px; line-height: 1.1">{{ planSize }} marquee</span>
+              <span style="font-size: 13px; color: #6E625D">{{ planIncl }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end">
+              <span style="font-size: 13px; color: #6E625D">from</span>
+              <span class="gd" style="font-size: 40px; line-height: 1; color: #8A6416">£{{ planPrice }}</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a class="btn btn-ink" href="Shop.html">Build this marquee</a>
+            <a class="btn btn-line" href="https://wa.me/447502250577">Ask on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 420px; min-width: 0; position: relative; display: flex; justify-content: center">
+        <div class="arch float" style="position: relative; width: min(470px, 100%); aspect-ratio: 3/4; box-shadow: 0 40px 80px rgba(122,75,71,.22); background: #EAD7D0">
+          <sc-for list="{{ heroImgs }}" as="h" hint-placeholder-count="3">
+            <img class="heroimg" src="{{ h.img }}" alt="{{ h.alt }}" style="{{ h.style }}">
+          </sc-for>
+        </div>
+        <span aria-hidden="true" class="arch" style="position: absolute; width: min(470px, 100%); aspect-ratio: 3/4; border: 1px solid #CD9B2D; transform: translate(18px, 18px); pointer-events: none"></span>
+        <div style="position: absolute; left: 0; bottom: 36px; background: #FCF8F3; border-radius: 16px; padding: 14px 18px; box-shadow: 0 18px 40px rgba(42,35,33,.14); display: flex; flex-direction: column; max-width: 220px">
+          <span class="eyebrow" style="color: #8A6416; font-size: 10px">{{ styleName }}</span>
+          <span class="gd" style="font-size: 19px; line-height: 1.2">{{ styleLine }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFFERS (quiet) ============ -->
+  <section class="wrap" style="padding-top: 24px; padding-bottom: 96px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #EADBD4; border-bottom: 1px solid #EADBD4">
+      <a href="Shop.html" style="padding: 28px 24px 28px 0; text-decoration: none; display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #8A6416">Packages</span><span class="gd" style="font-size: 24px; line-height: 1.15">Everything set up, from £495</span><span style="font-size: 14px; color: #6E625D">Marquee, furniture &amp; lighting together.</span></a>
+      <a href="Shop.html" style="padding: 28px 24px; border-left: 1px solid #EADBD4; text-decoration: none; display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #8A6416">Hold your date</span><span class="gd" style="font-size: 24px; line-height: 1.15">£100 for 7 days</span><span style="font-size: 14px; color: #6E625D">A refundable holding deposit.</span></a>
+      <a href="Shop.html" style="padding: 28px 24px; border-left: 1px solid #EADBD4; text-decoration: none; display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #8A6416">Spread the cost</span><span class="gd" style="font-size: 24px; line-height: 1.15">Monthly payment plans</span><span style="font-size: 14px; color: #6E625D">By standing order or card.</span></a>
+      <a href="https://wa.me/447502250577" style="padding: 28px 0 28px 24px; border-left: 1px solid #EADBD4; text-decoration: none; display: flex; flex-direction: column; gap: 6px"><span class="eyebrow" style="color: #8A6416">Free consultation</span><span class="gd" style="font-size: 24px; line-height: 1.15">15 minutes, on us</span><span style="font-size: 14px; color: #6E625D">Send a photo of your garden.</span></a>
+    </div>
+  </section>
+
+  <!-- ============ OCCASIONS ============ -->
+  <section id="occasions" class="wrap" style="padding-bottom: 110px; display: flex; flex-direction: column; gap: 56px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+      <span class="rule eyebrow" style="color: #8A6416">For every celebration</span>
+      <h2 class="h2">The moments we dress</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 44px 34px; width: 100%">
+      <sc-for list="{{ occasions }}" as="o" hint-placeholder-count="4">
+        <a href="Shop.html" class="occ" style="text-decoration: none">
+          <span class="im"><span class="ring" aria-hidden="true"></span><span class="arch" style="position: absolute; inset: 0"><img src="{{ o.img }}" alt=""></span></span>
+          <span class="gd" style="font-size: 28px; line-height: 1.1">{{ o.label }}</span>
+          <span style="font-size: 14px; color: #6E625D; margin-top: -8px; max-width: 240px">{{ o.sub }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEES BY GUESTS ============ -->
+  <section style="background: #F4E4DF">
+    <div class="wrap" style="padding-top: 100px; padding-bottom: 100px; display: flex; flex-direction: column; gap: 44px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow" style="color: #8A6416">The marquees</span><h2 class="h2">Sized to your guest list</h2></div>
+        <a class="btn btn-line" href="Shop.html">All 14 sizes</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+        <sc-for list="{{ sizeCards }}" as="z" hint-placeholder-count="5">
+          <a href="Shop.html" class="pcard" style="text-decoration: none; background: #FCF8F3; padding: 12px 12px 20px; border-radius: 6px">
+            <span class="im arch" style="aspect-ratio: 4/5"><img src="{{ z.img }}" alt="" style="object-fit: cover"></span>
+            <span class="eyebrow" style="color: #8A6416; text-align: center">{{ z.band }}</span>
+            <span class="gd" style="font-size: 26px; text-align: center; line-height: 1">{{ z.label }}</span>
+            <span style="text-align: center; font-size: 14px; color: #6E625D">Seats {{ z.seat }} · from <strong style="color: #2A2321; font-weight: 500">£{{ z.price }}</strong></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section class="wrap" style="padding-top: 110px; padding-bottom: 110px; display: flex; flex-direction: column; gap: 52px">
+    <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+      <span class="rule eyebrow" style="color: #8A6416">Packages</span>
+      <h2 class="h2">Chosen to go together</h2>
+      <p style="margin: 0; color: #6E625D; max-width: 520px; font-weight: 300">Every package is a 3-day hire with delivery, setup and collection included.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+      <sc-for list="{{ packs }}" as="k" hint-placeholder-count="4">
+        <article style="{{ k.cardStyle }}">
+          <div class="arch" style="aspect-ratio: 1/1; position: relative"><img src="{{ k.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+          <sc-if value="{{ k.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="eyebrow" style="align-self: center; color: #8A6416; font-size: 10px">{{ k.badge }}</span></sc-if>
+          <span class="gd" style="font-size: 30px; text-align: center; line-height: 1">{{ k.name }}</span>
+          <span style="text-align: center; font-size: 13px; color: #6E625D; margin-top: -6px">{{ k.sizes }}</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; text-align: center; color: #4E4440">
+            <sc-for list="{{ k.incl }}" as="i" hint-placeholder-count="3"><li>{{ i.t }}</li></sc-for>
+          </ul>
+          <div style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #EADBD4">
+            <span><span style="font-size: 13px; color: #6E625D">from</span> <span class="gd" style="font-size: 34px">£{{ k.price }}</span></span>
+            <button type="button" class="btn btn-gold" onClick="{{ k.add }}" style="min-height: 44px; padding: 0 22px; font-size: 11px">{{ k.addLabel }}</button>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ FINISHING TOUCHES ============ -->
+  <section style="background: #2A2321; color: #FCF8F3">
+    <div class="wrap" style="padding-top: 100px; padding-bottom: 100px; display: flex; flex-direction: column; gap: 44px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 14px"><span class="eyebrow" style="color: #E8C77A">Finishing touches</span><h2 class="h2" style="color: #FCF8F3">Dress the room</h2></div>
+        <a class="btn btn-gold" href="Shop.html">Shop furniture &amp; lighting</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 34px 22px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+          <article class="pcard">
+            <div class="im"><img src="{{ p.img }}" alt="{{ p.name }}" style="{{ p.imgStyle }}"><button type="button" class="qa" onClick="{{ p.add }}">{{ p.addLabel }}</button></div>
+            <span class="gd" style="font-size: 22px; line-height: 1.15">{{ p.name }}</span>
+            <span style="font-size: 14px; color: #CDBFB8; margin-top: -6px">£{{ p.price }} {{ p.unit }}</span>
+          </article>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #9E918B">Equipment prices shown are samples until Ascend's price list is confirmed.</span>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS + REVIEW ============ -->
+  <section class="wrap" style="padding-top: 110px; padding-bottom: 110px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+    <div style="flex: 1 1 400px; position: relative; display: flex; justify-content: center">
+      <div class="arch" style="width: min(420px, 100%); aspect-ratio: 3/4; position: relative"><img src="photos/chiavari-set.jpg" alt="Limewash Chiavari chairs around a dressed round table" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+      <figure style="position: absolute; right: 0; bottom: -24px; margin: 0; background: #FCF8F3; border: 1px solid #EADBD4; border-radius: 16px; padding: 22px; max-width: 280px; box-shadow: 0 20px 40px rgba(42,35,33,.12); display: flex; flex-direction: column; gap: 8px">
+        <span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 4px">★★★★★</span>
+        <blockquote class="gd" style="margin: 0; font-size: 18px; line-height: 1.35">“[A couple's review from Ascend's Google or Add To Event profile.]”</blockquote>
+        <figcaption style="font-size: 13px; color: #6E625D">[Names] · [Wedding, area]</figcaption>
+      </figure>
+    </div>
+    <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 28px">
+      <span class="eyebrow" style="color: #8A6416">How booking works</span>
+      <h2 class="h2">Nothing to pay until we've said yes.</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <li style="display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid #EADBD4"><span class="gd" style="font-size: 30px; color: #CD9B2D; line-height: 1">I</span><span><span class="gd" style="font-size: 22px">Choose your marquee &amp; extras</span><br><span style="color: #6E625D; font-weight: 300">Prices are shown up front.</span></span></li>
+        <li style="display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid #EADBD4"><span class="gd" style="font-size: 30px; color: #CD9B2D; line-height: 1">II</span><span><span class="gd" style="font-size: 22px">Send your booking request</span><br><span style="color: #6E625D; font-weight: 300">With your date and postcode; delivery is priced by distance.</span></span></li>
+        <li style="display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid #EADBD4"><span class="gd" style="font-size: 30px; color: #CD9B2D; line-height: 1">III</span><span><span class="gd" style="font-size: 22px">We confirm, you pay 40%</span><br><span style="color: #6E625D; font-weight: 300">A secure payment link once we've checked your date and garden.</span></span></li>
+        <li style="display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 18px 0; border-top: 1px solid #EADBD4; border-bottom: 1px solid #EADBD4"><span class="gd" style="font-size: 30px; color: #CD9B2D; line-height: 1">IV</span><span><span class="gd" style="font-size: 22px">We build, you celebrate</span><br><span style="color: #6E625D; font-weight: 300">Balance due 2 weeks before setup. We collect afterwards.</span></span></li>
+      </ol>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: #6E625D">
+        <span>£5m public liability</span><span>Rated to 60mph winds</span><span>Set up 7 days a week</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REFER A FRIEND ============ -->
+  <section class="wrap" style="padding-bottom: 110px">
+    <div style="position: relative; border-radius: 24px; overflow: hidden; min-height: 320px; display: flex; align-items: center; background: #F4E4DF">
+      <img src="photos/dinner.jpg" alt="" style="position: absolute; right: 0; top: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover">
+      <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #F4E4DF 48%, rgba(244,228,223,0) 70%)"></span>
+      <div style="position: relative; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 14px; max-width: 520px">
+        <span class="eyebrow" style="color: #8A6416">Refer a friend</span>
+        <span class="gd" style="font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08">Refer a friend and get [Reward].</span>
+        <span style="color: #4E4440; font-weight: 300">When someone you refer books with Ascend, we'll say thank you.</span>
+        <a class="btn btn-ink" href="Info.html" style="align-self: flex-start">Find out more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY STRIP ============ -->
+  <section style="padding-bottom: 100px; display: flex; flex-direction: column; gap: 36px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+      <span class="rule eyebrow" style="color: #8A6416">Recent celebrations</span>
+      <h2 class="h2">Real gardens, real days</h2>
+    </div>
+    <div class="stripwrap" style="overflow: hidden">
+      <div class="strip">
+        <sc-for list="{{ strip }}" as="g" hint-placeholder-count="10">
+          <img src="{{ g.img }}" alt="Ascend marquee setup" style="{{ g.style }}">
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center"><a class="btn btn-line" href="Info.html">View the gallery</a></div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="wrap" style="padding-bottom: 110px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px"><span class="eyebrow" style="color: #8A6416">Good to know</span><h2 class="h2">Questions couples ask</h2></div>
+    <div style="flex: 2 1 520px; border-top: 1px solid #EADBD4">
+      <details class="faq" open><summary>What if it rains on the day?</summary><p>Our marquees are fully watertight and rated to 60mph winds, far beyond a gazebo.</p></details>
+      <details class="faq"><summary>How much is the deposit?</summary><p>40%, and only once we've confirmed your booking. The balance is due 2 weeks before setup, and monthly payment plans are available.</p></details>
+      <details class="faq"><summary>When do you set up?</summary><p>Seven days a week. Your setup date is confirmed once the deposit is paid; the take-down date 1–2 weeks before the event.</p></details>
+      <details class="faq"><summary>Will it fit our garden?</summary><p>Send us a photo on WhatsApp and we'll recommend the right size, free.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background: #F4E4DF; border-top: 1px solid #EADBD4">
+    <div class="wrap" style="padding-top: 72px; padding-bottom: 36px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+      <img src="photos/logo.png" alt="Ascend Marquees" style="height: 110px; width: auto">
+      <span class="gd" style="font-size: 26px">Your day, in your garden.</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+        <a class="btn btn-ink" href="https://wa.me/447502250577">WhatsApp us</a>
+        <a class="btn btn-line" href="tel:07502250577">07502 250577</a>
+      </div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: center">
+        <a class="navl" href="Shop.html">Shop</a><a class="navl" href="Info.html">Gallery</a><a class="navl" href="Info.html">Delivery</a><a class="navl" href="Info.html">Hire terms</a><a class="navl" href="Info.html">Contact</a>
+      </nav>
+      <span style="font-size: 14px; color: #6E625D; max-width: 720px">London · North &amp; North West London · Hertfordshire · Edgware · Borehamwood · Barnet · Harrow · Stanmore · Watford · Wembley</span>
+      <span style="font-size: 12px; color: #8C7F79">© Ascend Marquees &amp; Event Hire · [Email address] · Photos © Ascend Marquees</span>
+    </div>
+  </footer>
+
+  <!-- ============ BASKET DRAWER + TOAST ============ -->
+  <sc-if value="{{ basketOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" onClick="{{ closeBasket }}" aria-label="Close basket"></button>
+    <aside class="drawer" role="dialog" aria-label="Your basket">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 26px 28px; border-bottom: 1px solid #EADBD4">
+        <span class="gd" style="font-size: 28px">Your basket</span>
+        <button type="button" onClick="{{ closeBasket }}" aria-label="Close basket" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E3CFC7; background: transparent; font-size: 18px">×</button>
+      </div>
+      <div style="flex: 1; overflow-y: auto; padding: 8px 28px">
+        <sc-if value="{{ basketEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 32px 0; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
+            <div class="arch" style="width: 200px; aspect-ratio: 3/4; position: relative"><img src="photos/mq-garden.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+            <span class="gd" style="font-size: 22px">Nothing here yet.</span>
+            <a class="btn btn-ink" href="Shop.html">Start shopping</a>
+          </div>
+        </sc-if>
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+          <div style="display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #F0E4DE">
+            <img src="{{ l.img }}" alt="" style="width: 64px; height: 64px; object-fit: cover; border-radius: 999px">
+            <span style="flex: 1; display: flex; flex-direction: column"><span class="gd" style="font-size: 18px">{{ l.name }}</span><span style="font-size: 13px; color: #6E625D">Qty {{ l.qty }}</span></span>
+            <span style="font-weight: 500">£{{ l.total }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ basketFull }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 22px 28px 28px; border-top: 1px solid #EADBD4; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><span>Subtotal</span><span class="gd" style="font-size: 30px">£{{ subtotal }}</span></div>
+          <a class="btn btn-ink" href="Shop.html">Request booking</a>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><img src="{{ toastImg }}" alt="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover">{{ toast }}</div>
+  </sc-if>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scrolled: false, menu: false, guests: 60, style: 'romantic', basket: [], basketOpen: false, toast: '', toastImg: '', added: '' };
+  }
+  componentDidMount() {
+    var self = this;
+    this._onScroll = function () {
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var s = y > 40;
+      if (s !== self.state.scrolled) self.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function img(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+    function set(o) { self.setState(o); }
+
+    var SIZES = [
+      { id: '3x6', w: 3, l: 6, price: 350, seat: '16', seatMax: 16, lining: 60 },
+      { id: '4x4', w: 4, l: 4, price: 325, seat: '12', seatMax: 12, lining: 40 },
+      { id: '4x6', w: 4, l: 6, price: 400, seat: '24', seatMax: 24, lining: 60 },
+      { id: '4x8', w: 4, l: 8, price: 450, seat: '30', seatMax: 30, lining: 80 },
+      { id: '3x12', w: 3, l: 12, price: 725, seat: '28–30', seatMax: 30, lining: 120 },
+      { id: '4x10', w: 4, l: 10, price: 550, seat: '40', seatMax: 40, lining: 100 },
+      { id: '4x12', w: 4, l: 12, price: 650, seat: '50', seatMax: 50, lining: 120 },
+      { id: '4x14', w: 4, l: 14, price: 795, seat: '55–60', seatMax: 60, lining: 140 },
+      { id: '4x16', w: 4, l: 16, price: 895, seat: '60–65', seatMax: 65, lining: 160 },
+      { id: '6x6', w: 6, l: 6, price: 650, seat: '35–40', seatMax: 40, lining: 90 },
+      { id: '6x8', w: 6, l: 8, price: 795, seat: '45–50', seatMax: 50, lining: 120 },
+      { id: '6x10', w: 6, l: 10, price: 895, seat: '65–70', seatMax: 70, lining: 150 },
+      { id: '6x12', w: 6, l: 12, price: 995, seat: '80–85', seatMax: 85, lining: 180 },
+      { id: '6x14', w: 6, l: 14, price: 1095, seat: '90–95', seatMax: 95, lining: 180 }
+    ];
+    function label(s) { return s.w + ' × ' + s.l + 'm'; }
+    var fits = SIZES.filter(function (s) { return s.seatMax >= st.guests; }).sort(function (a, b) { return a.price - b.price; });
+    var size = fits.length ? fits[0] : SIZES[SIZES.length - 1];
+
+    var STYLES = [
+      { id: 'classic', label: 'Classic', img: 'int-round', alt: 'Lined marquee with round tables', line: 'Pleated lining, round tables, Chiavari chairs', incl: 'With pleated roof lining', extra: 0 },
+      { id: 'romantic', label: 'Romantic', img: 'int-wedding', alt: 'Lined wedding marquee with chandeliers', line: 'Soft lining, chandeliers, floral tables', incl: 'With lining and lighting', extra: 40 },
+      { id: 'evening', label: 'Evening glow', img: 'int-festoon', alt: 'Marquee with festoon lights and long tables', line: 'Festoon lights, long banquet tables', incl: 'With lining and festoon lighting', extra: 40 }
+    ];
+    var cur = STYLES.filter(function (s) { return s.id === st.style; })[0] || STYLES[1];
+    var styles = STYLES.map(function (s) {
+      var on = s.id === st.style;
+      return { label: s.label, pressed: on ? 'true' : 'false', pick: function () { set({ style: s.id }); },
+        style: on ? 'background:#2A2321;color:#FCF8F3;border-color:#2A2321' : '' };
+    });
+    var heroImgs = STYLES.map(function (s) {
+      var on = s.id === st.style;
+      return { img: img(s.img), alt: s.alt, style: 'opacity:' + (on ? 1 : 0) + ';transform:scale(' + (on ? 1.05 : 1) + ')' };
+    });
+
+    var PRODUCTS = [
+      { id: 'chiavari', name: 'Limewash Chiavari chair', price: 4.5, unit: 'per chair', img: 'chiavari', contain: true, step: 10 },
+      { id: 'round', name: '5ft round table', price: 9, unit: 'per table', img: 'round-tables', step: 1 },
+      { id: 'chandelier', name: 'Crystal chandelier', price: 45, unit: 'each', img: 'chandelier', step: 1 },
+      { id: 'cover', name: 'White table linen', price: 5, unit: 'per cover', img: 'table-setting', step: 1 },
+      { id: 'fairy', name: 'Fairy light canopy', price: 60, unit: 'per marquee', img: 'fairy', step: 1 },
+      { id: 'festoon', name: 'Festoon lights, 10m', price: 25, unit: 'per 10m', img: 'festoon', step: 1 },
+      { id: 'dance', name: 'Black & white dance floor', price: 150, unit: 'from', img: 'dancefloor', step: 1 },
+      { id: 'whitecastle', name: 'White bouncy castle', price: 120, unit: 'per hire', img: 'bouncy-white', step: 1 }
+    ];
+    function addLine(key, name, im, unit, qty) {
+      var b = st.basket.slice(), found = false;
+      for (var i = 0; i < b.length; i++) if (b[i].key === key) { b[i] = Object.assign({}, b[i], { qty: b[i].qty + qty }); found = true; }
+      if (!found) b.push({ key: key, name: name, img: im, unit: unit, qty: qty });
+      set({ basket: b, toast: qty + ' × ' + name + ' added to your basket', toastImg: img(im), added: key });
+      clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '', added: '' }); }, 2600);
+    }
+    var products = PRODUCTS.map(function (p) {
+      return { name: p.name, price: fmt(p.price), unit: p.unit, img: img(p.img),
+        imgStyle: p.contain ? 'object-fit:contain;padding:10%;box-sizing:border-box;background:#F6EEE9' : 'object-fit:cover',
+        add: function () { addLine(p.id, p.name, p.img, p.price, p.step); },
+        addLabel: st.added === p.id ? 'Added' : (p.step === 10 ? 'Add 10' : 'Quick add') };
+    });
+
+    var PACKS = [
+      { id: 'pk-ess', name: 'Essential', price: 495, img: 'int-small', sizes: '3×6m – 4×6m', incl: ['Carpet & roof lining', 'One lighting option', '20 white fanback chairs'] },
+      { id: 'pk-std', name: 'Standard', price: 595, img: 'int-festoon', badge: 'Most popular', sizes: '4×6m or 4×8m', incl: ['A chandelier', '30 fanback chairs', '4 trestle tables & covers'] },
+      { id: 'pk-pre', name: 'Premium', price: 865, img: 'int-wedding', sizes: '4×8m – 6×6m', incl: ['2 chandeliers or string lights', '2 uplighters', '40 Limewash Chiavari chairs', '5 trestle tables'] },
+      { id: 'pk-lrg', name: 'Large Event', price: 1295, img: 'int-banquet', sizes: '6×8m – 6×12m', incl: ['Pleated lining', '50 Chiavari chairs', '6 trestle tables'] }
+    ];
+    var packs = PACKS.map(function (k) {
+      return { name: k.name, price: fmt(k.price), sizes: k.sizes, img: img(k.img), badge: k.badge || '', hasBadge: !!k.badge,
+        incl: k.incl.map(function (t) { return { t: t }; }),
+        cardStyle: 'display:flex;flex-direction:column;gap:14px;padding:18px 18px 24px;border-radius:999px 999px 12px 12px;' + (k.badge ? 'background:#F4E4DF;border:1px solid #CD9B2D' : 'background:#FFFFFF;border:1px solid #EADBD4'),
+        add: function () { addLine(k.id, k.name + ' package', k.img, k.price, 1); },
+        addLabel: st.added === k.id ? 'Added' : 'Add to basket' };
+    });
+
+    var BANDS = [['20–30 guests', '4x6', 'mq-small'], ['30–50 guests', '4x8', 'mq-garden'], ['50–70 guests', '4x10', 'mq-house'], ['70–90 guests', '6x10', 'mq-side'], ['90–110 guests', '6x12', 'mq-lawn']];
+    var sizeCards = BANDS.map(function (b) {
+      var s = SIZES.filter(function (x) { return x.id === b[1]; })[0];
+      return { band: b[0], label: label(s), seat: s.seat, price: fmt(s.price), img: img(b[2]) };
+    });
+
+    var occasions = [
+      { label: 'Weddings', sub: 'Lined, lit and set for dinner under the same roof', img: img('int-wedding') },
+      { label: 'Mehndi', sub: 'Colour, staging and room for the whole family', img: img('mehndi') },
+      { label: 'Celebrations', sub: 'Birthdays, anniversaries and garden parties', img: img('night-garden') },
+      { label: 'Little ones', sub: 'Bouncy castles and soft play for the children', img: img('bouncy-white') }
+    ];
+    var megaCats = [
+      { label: 'Marquees', sub: '14 sizes from £325', img: img('mq-garden') },
+      { label: 'Packages', sub: 'from £495', img: img('int-wedding') },
+      { label: 'Chairs', sub: 'Chiavari & fanback', img: img('chiavari-set') },
+      { label: 'Tables & linen', sub: 'Round, trestle, poseur', img: img('round-tables') },
+      { label: 'Lighting', sub: 'Chandeliers to festoon', img: img('chandelier') },
+      { label: 'Extras', sub: 'Dance floor, castles, PA', img: img('dancefloor') }
+    ];
+    var stripNames = ['int-wedding', 'chiavari-set', 'mq-dusk', 'dinner', 'mehndi', 'int-festoon', 'table-setting', 'garden-wide', 'chandelier-lounge', 'night-garden'];
+    var strip = stripNames.concat(stripNames).map(function (n, i) {
+      return { img: img(n), style: 'height:340px;width:260px;object-fit:cover;flex:0 0 auto;' + (i % 3 === 0 ? 'border-radius:999px 999px 6px 6px' : 'border-radius:6px') };
+    });
+
+    var subtotal = 0;
+    var lines = st.basket.map(function (l) { subtotal += l.unit * l.qty; return { name: l.name, qty: l.qty, total: fmt(l.unit * l.qty), img: img(l.img) }; });
+
+    var solid = st.scrolled || st.menu;
+    return {
+      headerStyle: 'position:sticky;top:0;z-index:70;transition:background-color .4s,box-shadow .4s,border-color .4s;border-bottom:1px solid ' + (solid ? '#EADBD4' : 'transparent') + ';background:' + (solid ? 'rgba(252,248,243,.97)' : 'transparent') + ';box-shadow:' + (solid ? '0 8px 30px rgba(42,35,33,.06)' : 'none'),
+      logoStyle: 'width:auto;display:block;transition:height .4s;height:' + (st.scrolled ? '72px' : '96px'),
+      menuOpen: st.menu, menuExpanded: st.menu ? 'true' : 'false',
+      menuEnter: function () { if (!st.menu) { self._menuAt = Date.now(); set({ menu: true }); } },
+      menuClick: function () { var now = Date.now(); if (st.menu && now - (self._menuAt || 0) > 400) set({ menu: false }); else { self._menuAt = now; set({ menu: true }); } },
+      closeMenu: function () { if (st.menu) set({ menu: false }); },
+      megaCats: megaCats,
+      guests: st.guests, setGuests: function (e) { set({ guests: Number(e.target.value) }); },
+      styles: styles, heroImgs: heroImgs, styleName: cur.label, styleLine: cur.line,
+      planSize: label(size), planIncl: 'Seats ' + size.seat + ' · ' + cur.incl,
+      planPrice: fmt(size.price + size.lining + cur.extra),
+      occasions: occasions, sizeCards: sizeCards, packs: packs, products: products, strip: strip,
+      basketCount: st.basket.length, basketOpen: st.basketOpen,
+      openBasket: function () { set({ basketOpen: true, toast: '' }); }, closeBasket: function () { set({ basketOpen: false }); },
+      basketEmpty: st.basket.length === 0, basketFull: st.basket.length > 0, lines: lines, subtotal: fmt(subtotal),
+      hasToast: !!st.toast, toast: st.toast, toastImg: st.toastImg || img('mq-garden')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend | Marquee &amp; event hire</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC}
+a{color:#7A1F2B}a:hover{color:#16181D}
+button{font-family:'Hanken Grotesk',sans-serif;cursor:pointer}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-optical-sizing:auto}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+
+/* load-in */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:inline-block;animation:lineUp 1.3s cubic-bezier(.2,.75,.1,1) both}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+.fade{animation:fadeUp 1.2s cubic-bezier(.2,.75,.1,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* festoon */
+.swag{transform-box:fill-box;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(.3deg)}}
+.bulb{animation:bulbOn 1.6s ease both,twinkle 4.8s ease-in-out infinite}
+@keyframes bulbOn{0%{opacity:.06}40%{opacity:1}55%{opacity:.3}70%{opacity:1}100%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.68}}
+
+/* marquee line drawing */
+.draw path,.draw line{stroke-dasharray:1400;animation:draw 3s cubic-bezier(.6,.1,.2,1) both .9s}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.win{animation:winOn 1.6s ease both 3.4s}
+@keyframes winOn{from{opacity:0}to{opacity:1}}
+
+/* fireflies */
+.fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#F2B652;box-shadow:0 0 14px 4px rgba(242,182,82,.5);animation:drift 15s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0);opacity:.15}25%{opacity:.95}50%{transform:translate(46px,-64px);opacity:.45}75%{transform:translate(-24px,-30px);opacity:.9}}
+.cue{animation:cue 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* scroll-driven */
+@supports (animation-timeline: view()){
+  .rise{animation:riseIn linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+  .grow{animation:growX linear both;animation-timeline:view();animation-range:entry 30% cover 50%}
+  .drift-up{animation:par linear both;animation-timeline:view();animation-range:cover}
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes par{from{transform:translateY(40px)}to{transform:translateY(-40px)}}
+.grow{transform-origin:left center}
+
+/* links & buttons */
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1);padding-bottom:3px}
+.ul:hover{background-size:100% 1px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 28px;text-decoration:none;font-weight:600;font-size:16px;border-radius:2px;transition:box-shadow .4s,background-color .3s,color .3s}
+.btn .arr{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-lantern{background:#F2B652;color:#16181D}
+.btn-lantern:hover{color:#16181D;box-shadow:0 0 0 6px rgba(242,182,82,.16),0 0 48px rgba(242,182,82,.4)}
+.btn-ink{background:#16181D;color:#F5F2EC}
+.btn-ink:hover{color:#F5F2EC;background:#7A1F2B}
+.btn-line{border:1px solid currentColor;color:inherit}
+
+/* occasions */
+.occ{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:24px;padding:30px 0;border-top:1px solid #D6CEBF;color:#16181D;text-decoration:none;position:relative}
+.occ:hover{color:#16181D}
+.occ h3{transition:transform .6s cubic-bezier(.2,.7,.1,1),color .3s}
+.occ:hover h3{transform:translateX(20px);color:#7A1F2B;font-style:italic}
+.occ .peek{position:absolute;right:140px;top:50%;width:280px;height:190px;transform:translateY(-50%) rotate(-4deg) scale(.8);opacity:0;transition:all .55s cubic-bezier(.2,.7,.1,1);pointer-events:none;z-index:2;box-shadow:0 24px 48px rgba(22,24,29,.18)}
+.occ:hover .peek{opacity:1;transform:translateY(-50%) rotate(-4deg) scale(1)}
+.occ .go{width:52px;height:52px;border:1px solid #16181D;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background-color .3s,color .3s,transform .5s}
+.occ:hover .go{background:#16181D;color:#F5F2EC;transform:rotate(-45deg)}
+
+/* photo slot: marquee-canvas stripes until real photos arrive */
+.photo{position:relative;overflow:hidden;background:repeating-linear-gradient(100deg,#E3DBCB 0 22px,#ECE6DA 22px 44px);display:flex;align-items:flex-end}
+.photo span{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#4A463F;background:#F5F2EC;padding:6px 9px;margin:14px}
+
+/* planner */
+.gridpaper{background-color:#FBF9F4;background-image:linear-gradient(#E7E1D5 1px,transparent 1px),linear-gradient(90deg,#E7E1D5 1px,transparent 1px);background-size:20px 20px}
+.seat{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#7A1F2B;transition:left .6s cubic-bezier(.2,.75,.1,1),top .6s cubic-bezier(.2,.75,.1,1)}
+.guest{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#7A1F2B;opacity:.85;transition:left .6s cubic-bezier(.2,.75,.1,1),top .6s cubic-bezier(.2,.75,.1,1)}
+.tbl{position:absolute;background:#E8DFCC;border:1.5px solid #16181D;transition:all .6s cubic-bezier(.2,.75,.1,1)}
+.pos{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid #16181D;background:#E8DFCC;transition:left .6s,top .6s}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid #D6CEBF;background:transparent;font-size:16px;color:#16181D;text-align:left}
+.box{width:20px;height:20px;border:1.5px solid #16181D;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .25s}
+
+/* hire rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px}
+.item{scroll-snap-align:start;background:#FBF9F4;border:1px solid #E0D8C9;padding:28px;display:flex;flex-direction:column;gap:18px;min-height:340px;text-decoration:none;color:#16181D;transition:transform .5s cubic-bezier(.2,.7,.1,1),background-color .3s}
+.item:hover{transform:translateY(-6px);background:#FFFFFF;color:#16181D}
+.item svg *{stroke-dasharray:420}
+.item:hover svg *{animation:redraw 1.3s cubic-bezier(.6,.1,.2,1) both}
+@keyframes redraw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+
+.leader{flex:1;border-bottom:1.5px dotted #8B8476;transform:translateY(-6px);min-width:24px}
+.twk{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFE3A3;box-shadow:0 0 16px 5px rgba(242,182,82,.55);animation:twinkle 3.2s ease-in-out infinite}
+
+@media (max-width:760px){
+  .occ{grid-template-columns:44px minmax(0,1fr)}
+  .occ .peek,.occ .go{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #16181D; font-size: 17px; line-height: 1.6; background: #F5F2EC">
+
+  <!-- ===== Header (blends over dark and light) ===== -->
+  <header style="position: sticky; top: 0; z-index: 60; mix-blend-mode: difference; color: #FFFFFF; height: 88px">
+    <div style="max-width: 1320px; height: 88px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <a href="#top" style="color: #FFFFFF; text-decoration: none; display: flex; align-items: baseline; gap: 12px">
+        <span class="serif" style="font-size: 30px; font-style: italic; font-weight: 500; letter-spacing: -0.01em">Ascend</span>
+        <span class="mono" style="font-size: 10px">Marquees &amp; event hire</span>
+      </a>
+      <nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px">
+        <a class="ul" href="#planner" style="color: #FFFFFF">Planner</a>
+        <a class="ul" href="#occasions" style="color: #FFFFFF">Occasions</a>
+        <a class="ul" href="#packages" style="color: #FFFFFF">Packages</a>
+        <a class="ul" href="#hire" style="color: #FFFFFF">Hire</a>
+        <a class="ul" href="#how" style="color: #FFFFFF">How it works</a>
+      </nav>
+      <a class="btn btn-line" href="#planner" style="min-height: 44px; padding: 0 20px; font-size: 14px; color: #FFFFFF">Plan your marquee</a>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="top" style="position: relative; margin-top: -88px; background: #0F1218; color: #F5F2EC; overflow: hidden; min-height: 920px; display: flex; flex-direction: column">
+
+    <!-- festoon -->
+    <svg aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMin slice" style="position: absolute; left: 0; top: 84px; width: 100%; height: 200px">
+      <defs>
+        <radialGradient id="halo"><stop offset="0" stop-color="#F2B652" stop-opacity="0.7"></stop><stop offset="1" stop-color="#F2B652" stop-opacity="0"></stop></radialGradient>
+      </defs>
+      <g class="swag">
+        <path d="M0 20 Q360 170 720 20 Q1080 170 1440 20" stroke="#353B46" stroke-width="2" fill="none"></path>
+        <g class="bulb" style="animation-delay: 0.40s, 2.6s"><line x1="90" y1="52.8" x2="90" y2="62" stroke="#353B46" stroke-width="1.5"></line><circle cx="90" cy="70" r="28" fill="url(#halo)"></circle><circle cx="90" cy="70" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.49s, 3.3s"><line x1="180" y1="76.3" x2="180" y2="85" stroke="#353B46" stroke-width="1.5"></line><circle cx="180" cy="93" r="28" fill="url(#halo)"></circle><circle cx="180" cy="93" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.58s, 4.0s"><line x1="270" y1="90.3" x2="270" y2="99" stroke="#353B46" stroke-width="1.5"></line><circle cx="270" cy="107" r="28" fill="url(#halo)"></circle><circle cx="270" cy="107" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.67s, 4.7s"><line x1="360" y1="95" x2="360" y2="104" stroke="#353B46" stroke-width="1.5"></line><circle cx="360" cy="112" r="28" fill="url(#halo)"></circle><circle cx="360" cy="112" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.76s, 2.9s"><line x1="450" y1="90.3" x2="450" y2="99" stroke="#353B46" stroke-width="1.5"></line><circle cx="450" cy="107" r="28" fill="url(#halo)"></circle><circle cx="450" cy="107" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.85s, 3.6s"><line x1="540" y1="76.3" x2="540" y2="85" stroke="#353B46" stroke-width="1.5"></line><circle cx="540" cy="93" r="28" fill="url(#halo)"></circle><circle cx="540" cy="93" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 0.94s, 4.3s"><line x1="630" y1="52.8" x2="630" y2="62" stroke="#353B46" stroke-width="1.5"></line><circle cx="630" cy="70" r="28" fill="url(#halo)"></circle><circle cx="630" cy="70" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.03s, 2.7s"><line x1="810" y1="52.8" x2="810" y2="62" stroke="#353B46" stroke-width="1.5"></line><circle cx="810" cy="70" r="28" fill="url(#halo)"></circle><circle cx="810" cy="70" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.12s, 3.4s"><line x1="900" y1="76.3" x2="900" y2="85" stroke="#353B46" stroke-width="1.5"></line><circle cx="900" cy="93" r="28" fill="url(#halo)"></circle><circle cx="900" cy="93" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.21s, 4.1s"><line x1="990" y1="90.3" x2="990" y2="99" stroke="#353B46" stroke-width="1.5"></line><circle cx="990" cy="107" r="28" fill="url(#halo)"></circle><circle cx="990" cy="107" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.30s, 4.8s"><line x1="1080" y1="95" x2="1080" y2="104" stroke="#353B46" stroke-width="1.5"></line><circle cx="1080" cy="112" r="28" fill="url(#halo)"></circle><circle cx="1080" cy="112" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.39s, 3.0s"><line x1="1170" y1="90.3" x2="1170" y2="99" stroke="#353B46" stroke-width="1.5"></line><circle cx="1170" cy="107" r="28" fill="url(#halo)"></circle><circle cx="1170" cy="107" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.48s, 3.7s"><line x1="1260" y1="76.3" x2="1260" y2="85" stroke="#353B46" stroke-width="1.5"></line><circle cx="1260" cy="93" r="28" fill="url(#halo)"></circle><circle cx="1260" cy="93" r="6.5" fill="#FFE3A3"></circle></g>
+        <g class="bulb" style="animation-delay: 1.57s, 4.4s"><line x1="1350" y1="52.8" x2="1350" y2="62" stroke="#353B46" stroke-width="1.5"></line><circle cx="1350" cy="70" r="28" fill="url(#halo)"></circle><circle cx="1350" cy="70" r="6.5" fill="#FFE3A3"></circle></g>
+      </g>
+    </svg>
+
+    <!-- fireflies -->
+    <span class="fly" aria-hidden="true" style="left: 12%; top: 62%; animation-delay: 0s"></span>
+    <span class="fly" aria-hidden="true" style="left: 28%; top: 78%; animation-delay: -4s"></span>
+    <span class="fly" aria-hidden="true" style="left: 54%; top: 70%; animation-delay: -8s"></span>
+    <span class="fly" aria-hidden="true" style="left: 71%; top: 46%; animation-delay: -2s"></span>
+    <span class="fly" aria-hidden="true" style="left: 86%; top: 64%; animation-delay: -11s"></span>
+    <span class="fly" aria-hidden="true" style="left: 64%; top: 86%; animation-delay: -6s"></span>
+
+    <div style="position: relative; flex: 1; max-width: 1320px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 300px 40px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px; padding-bottom: 72px">
+        <span class="mono fade" style="font-size: 12px; color: #F2B652; animation-delay: .2s">Marquee &amp; event hire · North London &amp; Hertfordshire</span>
+        <h1 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(60px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.035em">
+          <span class="ln"><span style="animation-delay: .35s">Bring the</span></span>
+          <span class="ln"><span style="animation-delay: .5s">celebration</span></span>
+          <span class="ln"><span style="animation-delay: .65s; font-style: italic; color: #F2B652">home.</span></span>
+        </h1>
+        <p class="fade" style="margin: 0; max-width: 500px; font-size: 19px; color: #C9C6BE; animation-delay: 1s">Marquees, lighting, furniture and heating for weddings, Mehndis, birthdays and company events. We build it in your garden, then take it all away.</p>
+        <div class="fade" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; animation-delay: 1.15s">
+          <a class="btn btn-lantern" href="#planner">Plan your marquee <span class="arr" aria-hidden="true">→</span></a>
+          <a class="ul" href="#packages" style="color: #F5F2EC; font-weight: 500">Packages from £495</a>
+        </div>
+      </div>
+
+      <!-- marquee drawing -->
+      <div style="flex: 1 1 420px; min-width: 0; position: relative; display: flex; justify-content: flex-end">
+        <div aria-hidden="true" style="position: absolute; right: 8%; bottom: 0; width: 70%; height: 60%; background: radial-gradient(closest-side, rgba(242,182,82,.22), rgba(242,182,82,0)); filter: blur(8px)"></div>
+        <svg class="draw" role="img" aria-label="Line drawing of a lit marquee" viewBox="0 0 560 320" style="position: relative; width: 100%; max-width: 560px; height: auto; overflow: visible">
+          <g fill="none" stroke="#E9E2D2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 300 H560"></path>
+            <path d="M20 160 L280 58 L540 160"></path>
+            <path d="M280 58 V34 M280 34 L302 41 L280 48"></path>
+            <path d="M40 152 V300 M520 152 V300"></path>
+            <path d="M40 160 Q160 176 280 160 Q400 176 520 160"></path>
+            <path d="M70 280 V212 Q90 188 110 212 V280 Z"></path>
+            <path d="M140 280 V212 Q160 188 180 212 V280 Z"></path>
+            <path d="M380 280 V212 Q400 188 420 212 V280 Z"></path>
+            <path d="M450 280 V212 Q470 188 490 212 V280 Z"></path>
+            <path d="M236 300 V184 Q280 162 324 184 V300"></path>
+            <path d="M236 184 Q262 236 248 300 M324 184 Q298 236 312 300"></path>
+            <path d="M40 300 L18 314 M520 300 L542 314"></path>
+          </g>
+          <g class="win" fill="#F2B652" style="filter: drop-shadow(0 0 14px rgba(242,182,82,.7))">
+            <path d="M73 278 V213 Q90 192 107 213 V278 Z" opacity=".85"></path>
+            <path d="M143 278 V213 Q160 192 177 213 V278 Z" opacity=".85"></path>
+            <path d="M383 278 V213 Q400 192 417 213 V278 Z" opacity=".85"></path>
+            <path d="M453 278 V213 Q470 192 487 213 V278 Z" opacity=".85"></path>
+            <path d="M252 298 Q264 236 240 188 Q280 168 320 188 Q296 236 308 298 Z" opacity=".95"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- hero footer -->
+    <div style="position: relative; border-top: 1px solid #262B34">
+      <div style="max-width: 1320px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; justify-content: space-between">
+        <div class="mono" style="display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 11px; color: #A9A69E">
+          <span>£5m public liability</span><span>Rated to 60mph winds</span><span>Set up 7 days a week</span><span>40% deposit · payment plans</span>
+        </div>
+        <span class="mono" style="font-size: 11px; color: #A9A69E; display: flex; align-items: center; gap: 12px">Scroll <span class="cue" style="display: inline-block; width: 1px; height: 28px; background: #F2B652"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 The idea ===== -->
+  <section style="background: #F5F2EC">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 150px 40px 130px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 56px">
+      <span class="mono rise" style="font-size: 12px; color: #6B655B">01 · The idea</span>
+      <div class="rise" style="grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+        <p class="serif" style="margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.14; letter-spacing: -0.02em">Every good party needs a room. <em style="color: #7A1F2B">We bring one</em> to your garden, lined, lit, carpeted and furnished, so all that's left is to open the doors.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; border-top: 1px solid #D6CEBF; padding-top: 28px">
+          <div><div class="serif" style="font-size: 44px; line-height: 1">14</div><div style="font-size: 15px; color: #5E5A52; margin-top: 8px">marquee sizes, from 3×6m to 6×14m</div></div>
+          <div><div class="serif" style="font-size: 44px; line-height: 1">110</div><div style="font-size: 15px; color: #5E5A52; margin-top: 8px">standing guests in our largest single marquee</div></div>
+          <div><div class="serif" style="font-size: 44px; line-height: 1">3 days</div><div style="font-size: 15px; color: #5E5A52; margin-top: 8px">standard hire, with delivery, setup &amp; collection on packages</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 Planner ===== -->
+  <section id="planner" style="background: #ECE7DD">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 130px 40px; display: flex; flex-direction: column; gap: 56px">
+      <div class="rise" style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+          <span class="mono" style="font-size: 12px; color: #6B655B">02 · The planner</span>
+          <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.03em">How much marquee <em>do you need?</em></h2>
+        </div>
+        <p style="margin: 0; max-width: 360px; color: #5E5A52">Move the slider. We'll pick the size and draw it to scale, with every guest in their seat.</p>
+      </div>
+
+      <div class="rise" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+
+        <!-- controls -->
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+          <div role="group" aria-label="Type of event" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #16181D">
+            <button type="button" onClick="{{ setSeated }}" aria-pressed="{{ seatedPressed }}" style="{{ seatedBtn }}">Sit-down meal</button>
+            <button type="button" onClick="{{ setStanding }}" aria-pressed="{{ standingPressed }}" style="{{ standingBtn }}">Drinks &amp; dancing</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+              <div style="display: flex; align-items: baseline; gap: 14px">
+                <span class="serif" aria-live="polite" style="font-size: 112px; line-height: 0.85; letter-spacing: -0.04em">{{ guests }}</span>
+                <span style="font-size: 18px; color: #5E5A52">guests</span>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <button type="button" onClick="{{ dec }}" aria-label="Fewer guests" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #16181D; background: transparent; font-size: 22px; color: #16181D">−</button>
+                <button type="button" onClick="{{ inc }}" aria-label="More guests" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #16181D; background: transparent; font-size: 22px; color: #16181D">+</button>
+              </div>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px">
+              <span class="mono" style="font-size: 11px; color: #6B655B">Guest count</span>
+              <input type="range" min="10" max="120" step="5" value="{{ guests }}" onChange="{{ setGuests }}" style="width: 100%; accent-color: #7A1F2B; height: 28px">
+            </label>
+          </div>
+
+          <div style="border-top: 1px solid #16181D; padding-top: 22px; display: flex; flex-direction: column; gap: 6px">
+            <span class="mono" style="font-size: 11px; color: #6B655B">We'd suggest</span>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+              <span class="serif" style="font-size: 52px; line-height: 1; letter-spacing: -0.02em">{{ sizeLabel }}</span>
+              <span style="font-size: 18px">from <strong>£{{ price }}</strong></span>
+            </div>
+            <span style="font-size: 15px; color: #5E5A52">{{ capText }}</span>
+            <sc-if value="{{ over }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 15px; color: #7A1F2B; margin-top: 6px">{{ overText }}</span>
+            </sc-if>
+          </div>
+
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{ addons }}" as="a" hint-placeholder-count="3">
+              <button type="button" class="toggle" onClick="{{ a.toggle }}" aria-pressed="{{ a.pressed }}">
+                <span style="display: flex; align-items: center; gap: 14px">
+                  <span class="box" style="{{ a.boxStyle }}" aria-hidden="true">{{ a.tick }}</span>
+                  {{ a.name }}
+                </span>
+                <span style="color: #5E5A52">+£{{ a.price }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <span style="font-weight: 600">Your marquee</span>
+            <span class="serif" style="font-size: 40px; letter-spacing: -0.02em">£{{ total }}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <a class="btn btn-ink" href="#how" style="justify-content: space-between">Request this marquee <span class="arr" aria-hidden="true">→</span></a>
+            <a class="ul" href="https://wa.me/447502250577" style="align-self: flex-start; font-size: 15px">Not sure? WhatsApp us a photo of your garden</a>
+          </div>
+        </div>
+
+        <!-- plan -->
+        <div class="gridpaper" style="flex: 999 1 560px; min-width: 0; border: 1px solid #D6CEBF; position: relative; display: flex; flex-direction: column">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 18px 22px; border-bottom: 1px solid #E0D9CC">
+            <span class="mono" style="font-size: 11px; color: #5E5A52">Floor plan · {{ sizeLabel }} · {{ modeLabel }}</span>
+            <span class="mono" style="font-size: 11px; color: #5E5A52">1 square = 0.5 m</span>
+          </div>
+          <div style="flex: 1; min-height: 460px; overflow-x: auto; display: flex; align-items: center; justify-content: center; padding: 70px 60px">
+            <div style="{{ planStyle }}">
+              <!-- dimensions -->
+              <div class="mono" style="position: absolute; left: 0; right: 0; top: -36px; display: flex; align-items: center; gap: 10px; font-size: 11px; color: #16181D">
+                <span style="flex: 1; height: 1px; background: #16181D"></span>{{ lenLabel }}<span style="flex: 1; height: 1px; background: #16181D"></span>
+              </div>
+              <div class="mono" style="position: absolute; top: 0; bottom: 0; left: -40px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; color: #16181D">
+                <span style="flex: 1; width: 1px; background: #16181D"></span><span style="writing-mode: vertical-rl; transform: rotate(180deg)">{{ widLabel }}</span><span style="flex: 1; width: 1px; background: #16181D"></span>
+              </div>
+              <div class="mono" style="position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); font-size: 10px; color: #5E5A52; white-space: nowrap">↑ Entrance</div>
+
+              <sc-for list="{{ tables }}" as="t" hint-placeholder-count="3">
+                <span class="tbl" style="{{ t.style }}"></span>
+              </sc-for>
+              <sc-if value="{{ standing }}" hint-placeholder-val="{{ false }}">
+                <span class="tbl" style="{{ barStyle }}"></span>
+                <span class="mono" style="{{ barLabelStyle }}">Bar</span>
+              </sc-if>
+              <sc-for list="{{ poseurs }}" as="p" hint-placeholder-count="0">
+                <span class="pos" style="{{ p.style }}"></span>
+              </sc-for>
+              <sc-for list="{{ seats }}" as="s" hint-placeholder-count="40">
+                <span class="{{ s.cls }}" style="{{ s.style }}"></span>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 16px 22px; border-top: 1px solid #E0D9CC; font-size: 14px; color: #5E5A52">
+            <span style="display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #7A1F2B"></span>One guest</span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 9px; background: #E8DFCC; border: 1.5px solid #16181D"></span>{{ tableLegend }}</span>
+            <span>Illustrative layout. We confirm the plan after seeing your site.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 Occasions ===== -->
+  <section id="occasions" style="background: #F5F2EC">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 140px 40px; display: flex; flex-direction: column; gap: 48px">
+      <div class="rise" style="display: flex; flex-direction: column; gap: 18px">
+        <span class="mono" style="font-size: 12px; color: #6B655B">03 · Occasions</span>
+        <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.03em">For the days <em>worth</em> a marquee.</h2>
+      </div>
+      <div class="rise" style="border-bottom: 1px solid #D6CEBF">
+        <a class="occ" href="#planner">
+          <span class="mono" style="font-size: 12px; color: #6B655B">01</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em">Weddings</h3>
+            <span style="color: #5E5A52; font-size: 16px">Lined marquees, chandeliers and Chiavari chairs.</span>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+          <span class="photo peek" aria-hidden="true"><span>Photo · wedding marquee</span></span>
+        </a>
+        <a class="occ" href="#planner">
+          <span class="mono" style="font-size: 12px; color: #6B655B">02</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em">Mehndi &amp; religious ceremonies</h3>
+            <span style="color: #5E5A52; font-size: 16px">Room for the whole family, the stage and the décor.</span>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+          <span class="photo peek" aria-hidden="true"><span>Photo · Mehndi stage</span></span>
+        </a>
+        <a class="occ" href="#planner">
+          <span class="mono" style="font-size: 12px; color: #6B655B">03</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em">Birthdays &amp; garden parties</h3>
+            <span style="color: #5E5A52; font-size: 16px">Milestones, christenings, Eid, or just a very good summer.</span>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+          <span class="photo peek" aria-hidden="true"><span>Photo · garden party</span></span>
+        </a>
+        <a class="occ" href="#planner">
+          <span class="mono" style="font-size: 12px; color: #6B655B">04</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <h3 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em">Corporate &amp; launches</h3>
+            <span style="color: #5E5A52; font-size: 16px">Staff parties, product launches and exhibitions.</span>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+          <span class="photo peek" aria-hidden="true"><span>Photo · corporate event</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 Packages (menu card) ===== -->
+  <section id="packages" style="background: #0F1218; color: #F5F2EC; position: relative; overflow: hidden">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 140px 40px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+      <div class="rise" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <span class="mono" style="font-size: 12px; color: #F2B652">04 · Packages</span>
+        <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.03em">The set <em style="color: #F2B652">menu.</em></h2>
+        <p style="margin: 0; color: #C9C6BE; max-width: 400px">Marquee, furniture and lighting chosen to go together. Every package is a 3-day hire with delivery, setup and collection included.</p>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px">
+          <span class="twk"></span><span class="twk" style="animation-delay: -1s"></span><span class="twk" style="animation-delay: -2s"></span>
+        </div>
+      </div>
+
+      <div class="rise" style="flex: 1 1 560px; min-width: 0; background: #F5F2EC; color: #16181D; padding: 14px; transform: rotate(-1deg); box-shadow: 0 40px 80px rgba(0,0,0,.45)">
+        <div style="border: 1px solid #16181D; outline: 1px solid #16181D; outline-offset: -7px; padding: 56px clamp(24px, 5vw, 64px); display: flex; flex-direction: column; gap: 36px">
+          <div style="text-align: center; display: flex; flex-direction: column; gap: 6px">
+            <span class="mono" style="font-size: 11px; color: #6B655B">Ascend · Marquee packages</span>
+            <span class="serif" style="font-size: 44px; font-style: italic; line-height: 1">Packages</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: baseline; gap: 12px"><span class="serif" style="font-size: 28px">Essential</span><span class="leader"></span><span class="serif" style="font-size: 24px">from £495</span></div>
+            <span style="font-size: 15px; color: #5E5A52; font-style: italic">3×6m, 4×4m or 4×6m · carpet &amp; roof lining · one lighting option · 20 white fanback chairs</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span class="mono" style="font-size: 10px; color: #7A1F2B">House favourite</span>
+            <div style="display: flex; align-items: baseline; gap: 12px"><span class="serif" style="font-size: 28px">Standard</span><span class="leader"></span><span class="serif" style="font-size: 24px">from £595</span></div>
+            <span style="font-size: 15px; color: #5E5A52; font-style: italic">4×6m or 4×8m · a chandelier · 30 fanback chairs · 4 trestle tables with covers</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: baseline; gap: 12px"><span class="serif" style="font-size: 28px">Premium</span><span class="leader"></span><span class="serif" style="font-size: 24px">from £865</span></div>
+            <span style="font-size: 15px; color: #5E5A52; font-style: italic">4×8m, 4×10m or 6×6m · 2 chandeliers or string lights · 2 uplighters · 40 Limewash Chiavari chairs · 5 trestles</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; align-items: baseline; gap: 12px"><span class="serif" style="font-size: 28px">Large Event</span><span class="leader"></span><span class="serif" style="font-size: 24px">from £1,295</span></div>
+            <span style="font-size: 15px; color: #5E5A52; font-style: italic">6×8m to 6×12m · pleated lining · 50 Chiavari chairs · 6 trestle tables</span>
+          </div>
+
+          <div style="border-top: 1px solid #D6CEBF; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+            <span style="font-size: 13px; color: #5E5A52; max-width: 320px">Final price depends on size and location. Dance floor &amp; PA available as add-ons.</span>
+            <a class="btn btn-ink" href="#planner" style="min-height: 48px; padding: 0 22px; font-size: 15px">Choose a package <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 Hire ===== -->
+  <section id="hire" style="background: #F5F2EC">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 140px 40px 120px; display: flex; flex-direction: column; gap: 48px">
+      <div class="rise" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+          <span class="mono" style="font-size: 12px; color: #6B655B">05 · Furniture &amp; extras</span>
+          <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.03em">Everything <em>to fill it.</em></h2>
+        </div>
+        <p style="margin: 0; max-width: 340px; color: #5E5A52">Hire with your marquee or on its own, for a party at home or at a venue.</p>
+      </div>
+
+      <div class="rail rise" role="list">
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M38 18 H82 M44 18 V60 M54 18 V60 M66 18 V60 M76 18 V60 M33 62 H87 M38 62 L35 106 M82 62 L85 106 M36 86 H84"></path></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Chiavari &amp; fanback chairs</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">Limewash Chiavari, white fanback, folding</span>
+        </a>
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M16 48 Q60 32 104 48 Q60 64 16 48 Z M16 48 Q18 88 26 102 M104 48 Q102 88 94 102 M26 102 Q60 112 94 102"></path></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Tables &amp; linen</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">5ft round, 6ft trestle, poseur, covers</span>
+        </a>
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M60 8 V36 M60 44 Q30 44 26 62 M60 44 Q90 44 94 62 M60 44 Q46 54 44 70 M60 44 Q74 54 76 70 M26 62 V50 M94 62 V50 M44 70 V58 M76 70 V58 M60 40 V84 M52 36 H68 Q68 44 60 44 Q52 44 52 36"></path><circle cx="60" cy="90" r="4"></circle></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Chandeliers</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">Plus uplighters and fairy lights</span>
+        </a>
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M4 30 Q60 76 116 30 M27 42 V50 M60 49 V57 M93 42 V50"></path><circle cx="27" cy="57" r="6"></circle><circle cx="60" cy="64" r="6"></circle><circle cx="93" cy="57" r="6"></circle></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Festoon lighting</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">Warm string lights, inside and out</span>
+        </a>
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M28 44 H84 V96 H28 Z M38 58 H74 M38 68 H74 M38 78 H74 M84 58 Q108 58 108 36 V18"></path><circle cx="40" cy="102" r="5"></circle><circle cx="72" cy="102" r="5"></circle></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Heating</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">Automated diesel heaters for cold nights</span>
+        </a>
+        <a class="item" href="#hire" role="listitem">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" fill="none" stroke="#16181D" stroke-width="1.6" stroke-linecap="round"><path d="M14 96 H106 L92 48 H28 Z M45 48 L38 96 M60 48 V96 M75 48 L82 96 M24 64 H96 M19 80 H101"></path></svg>
+          <span class="serif" style="font-size: 30px; line-height: 1.05">Dance floor &amp; staging</span>
+          <span style="font-size: 15px; color: #5E5A52; margin-top: auto">Plus PA, carpet, toilets and inflatables</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 How it goes ===== -->
+  <section id="how" style="background: #ECE7DD">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 140px 40px; display: flex; flex-direction: column; gap: 64px">
+      <div class="rise" style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+        <span class="mono" style="font-size: 12px; color: #6B655B">06 · How it goes</span>
+        <h2 class="serif" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 0.98; letter-spacing: -0.03em">From first message <em>to last dance.</em></h2>
+      </div>
+      <div style="position: relative">
+        <span class="grow" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #16181D"></span>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px; position: relative">
+          <li class="rise" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 15px; height: 15px; border-radius: 50%; background: #7A1F2B; box-shadow: 0 0 0 6px #ECE7DD"></span>
+            <span class="mono" style="font-size: 11px; color: #6B655B">Today</span>
+            <span class="serif" style="font-size: 26px; line-height: 1.15">Send your request</span>
+            <span style="font-size: 15px; color: #5E5A52">Choose your marquee and extras. Nothing to pay yet.</span>
+          </li>
+          <li class="rise" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 15px; height: 15px; border-radius: 50%; background: #16181D; box-shadow: 0 0 0 6px #ECE7DD"></span>
+            <span class="mono" style="font-size: 11px; color: #6B655B">Next</span>
+            <span class="serif" style="font-size: 26px; line-height: 1.15">We confirm</span>
+            <span style="font-size: 15px; color: #5E5A52">We check your date and site, then send a secure link for the 40% deposit.</span>
+          </li>
+          <li class="rise" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 15px; height: 15px; border-radius: 50%; background: #16181D; box-shadow: 0 0 0 6px #ECE7DD"></span>
+            <span class="mono" style="font-size: 11px; color: #6B655B">2 weeks before</span>
+            <span class="serif" style="font-size: 26px; line-height: 1.15">Balance &amp; setup day</span>
+            <span style="font-size: 15px; color: #5E5A52">Pay the balance, or spread it with a monthly plan.</span>
+          </li>
+          <li class="rise" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 15px; height: 15px; border-radius: 50%; background: #16181D; box-shadow: 0 0 0 6px #ECE7DD"></span>
+            <span class="mono" style="font-size: 11px; color: #6B655B">Setup</span>
+            <span class="serif" style="font-size: 26px; line-height: 1.15">We build it</span>
+            <span style="font-size: 15px; color: #5E5A52">Marquee up, lined, lit, carpeted and furnished.</span>
+          </li>
+          <li class="rise" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="width: 15px; height: 15px; border-radius: 50%; background: #F2B652; box-shadow: 0 0 0 6px #ECE7DD, 0 0 22px 6px rgba(242,182,82,.6)"></span>
+            <span class="mono" style="font-size: 11px; color: #6B655B">After</span>
+            <span class="serif" style="font-size: 26px; line-height: 1.15">We take it away</span>
+            <span style="font-size: 15px; color: #5E5A52">Taken down and collected. Nothing for you to tidy.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Review ===== -->
+  <section style="background: #F5F2EC">
+    <div class="rise" style="max-width: 1100px; margin: 0 auto; padding: 150px 40px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+      <span class="serif" aria-hidden="true" style="font-size: 160px; line-height: 0.6; color: #7A1F2B; height: 70px">“</span>
+      <blockquote class="serif" style="margin: 0; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.2; letter-spacing: -0.015em">[A real client review goes here. We'll use Ascend's own Google and Add To Event reviews.]</blockquote>
+      <span class="mono" style="font-size: 12px; color: #6B655B">[Client name] · [Event, area]</span>
+    </div>
+  </section>
+
+  <!-- ===== Final CTA ===== -->
+  <section style="background: #0F1218; color: #F5F2EC; position: relative; overflow: hidden">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 140px 40px 120px; display: flex; flex-direction: column; gap: 36px; align-items: flex-start">
+      <div aria-hidden="true" style="display: flex; gap: 34px">
+        <span class="twk"></span><span class="twk" style="animation-delay: -.6s"></span><span class="twk" style="animation-delay: -1.2s"></span><span class="twk" style="animation-delay: -1.8s"></span><span class="twk" style="animation-delay: -2.4s"></span><span class="twk" style="animation-delay: -3s"></span>
+      </div>
+      <h2 class="serif rise" style="margin: 0; font-weight: 400; font-size: clamp(48px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.035em; max-width: 1000px">Send us a photo <em style="color: #F2B652">of your garden.</em></h2>
+      <p class="rise" style="margin: 0; font-size: 19px; color: #C9C6BE; max-width: 520px">We'll tell you which marquee fits and what it will cost. No forms, no obligation.</p>
+      <div class="rise" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+        <a class="btn btn-lantern" href="https://wa.me/447502250577">WhatsApp a photo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="tel:07502250577" style="color: #F5F2EC">Call 07502 250577</a>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer style="border-top: 1px solid #262B34">
+      <div style="max-width: 1320px; margin: 0 auto; padding: 64px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; font-size: 15px; color: #A9A69E">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="mono" style="font-size: 11px; color: #F5F2EC">Contact</span>
+          <a class="ul" href="tel:07502250577" style="color: #F5F2EC; align-self: flex-start">07502 250577</a>
+          <span>[Email address]</span>
+          <span>Based in North London</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="mono" style="font-size: 11px; color: #F5F2EC">Hire</span>
+          <a class="ul" href="#planner" style="color: #A9A69E; align-self: flex-start">Marquee sizes &amp; prices</a>
+          <a class="ul" href="#packages" style="color: #A9A69E; align-self: flex-start">Packages</a>
+          <a class="ul" href="#hire" style="color: #A9A69E; align-self: flex-start">Furniture &amp; extras</a>
+          <a class="ul" href="#how" style="color: #A9A69E; align-self: flex-start">Payment plans</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="mono" style="font-size: 11px; color: #F5F2EC">Areas</span>
+          <span>London, North &amp; North West London, Hertfordshire, Edgware, Borehamwood, Barnet, Harrow, Stanmore, Watford, Wembley</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="mono" style="font-size: 11px; color: #F5F2EC">Good to know</span>
+          <a class="ul" href="#how" style="color: #A9A69E; align-self: flex-start">Delivery &amp; collection</a>
+          <a class="ul" href="#how" style="color: #A9A69E; align-self: flex-start">FAQs</a>
+          <a class="ul" href="#how" style="color: #A9A69E; align-self: flex-start">Hire terms</a>
+          <a class="ul" href="https://www.instagram.com/ascend_marquees" style="color: #A9A69E; align-self: flex-start">Instagram</a>
+        </div>
+      </div>
+      <div class="serif drift-up" aria-hidden="true" style="font-size: clamp(120px, 24vw, 360px); font-style: italic; line-height: 0.8; letter-spacing: -0.05em; color: #1C2029; padding: 40px 24px 0; white-space: nowrap; text-align: center; user-select: none">Ascend</div>
+    </footer>
+  </section>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { guests: 60, mode: 'seated', lining: true, lighting: true, carpet: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var S = 40; // px per metre
+    var SIZES = [
+      { label: '3 × 6 m', w: 3, l: 6, price: 350, seat: '16', stand: '20', seatMax: 16, standMax: 20, lining: 60, carpet: 25 },
+      { label: '3 × 12 m', w: 3, l: 12, price: 725, seat: '28–30', stand: '35–40', seatMax: 30, standMax: 40, lining: 120, carpet: 65 },
+      { label: '4 × 4 m', w: 4, l: 4, price: 325, seat: '12', stand: '20', seatMax: 12, standMax: 20, lining: 40, carpet: 25 },
+      { label: '4 × 6 m', w: 4, l: 6, price: 400, seat: '24', stand: '30', seatMax: 24, standMax: 30, lining: 60, carpet: 35 },
+      { label: '4 × 8 m', w: 4, l: 8, price: 450, seat: '30', stand: '40', seatMax: 30, standMax: 40, lining: 80, carpet: 45 },
+      { label: '4 × 10 m', w: 4, l: 10, price: 550, seat: '40', stand: '50–55', seatMax: 40, standMax: 55, lining: 100, carpet: 55 },
+      { label: '4 × 12 m', w: 4, l: 12, price: 650, seat: '50', stand: '60', seatMax: 50, standMax: 60, lining: 120, carpet: 65 },
+      { label: '4 × 14 m', w: 4, l: 14, price: 795, seat: '55–60', stand: '70', seatMax: 60, standMax: 70, lining: 140, carpet: 75 },
+      { label: '4 × 16 m', w: 4, l: 16, price: 895, seat: '60–65', stand: '80–90', seatMax: 65, standMax: 90, lining: 160, carpet: 85 },
+      { label: '6 × 6 m', w: 6, l: 6, price: 650, seat: '35–40', stand: '40–45', seatMax: 40, standMax: 45, lining: 90, carpet: 50 },
+      { label: '6 × 8 m', w: 6, l: 8, price: 795, seat: '45–50', stand: '50–55', seatMax: 50, standMax: 55, lining: 120, carpet: 60 },
+      { label: '6 × 10 m', w: 6, l: 10, price: 895, seat: '65–70', stand: '75–85', seatMax: 70, standMax: 85, lining: 150, carpet: 70 },
+      { label: '6 × 12 m', w: 6, l: 12, price: 995, seat: '80–85', stand: '90–100', seatMax: 85, standMax: 100, lining: 180, carpet: 85 },
+      { label: '6 × 14 m', w: 6, l: 14, price: 1095, seat: '90–95', stand: '100–110', seatMax: 95, standMax: 110, lining: 180, carpet: 85 }
+    ];
+    var seated = st.mode === 'seated';
+    var g = st.guests;
+    var capKey = seated ? 'seatMax' : 'standMax';
+    var fits = SIZES.filter(function (s) { return s[capKey] >= g; })
+      .sort(function (a, b) { return (a.price - b.price) || (a.w * a.l - b.w * b.l); });
+    var over = fits.length === 0;
+    var cur = over ? SIZES[13] : fits[0];
+    var maxCap = seated ? 95 : 110;
+
+    // ---- floor plan geometry (metres → px)
+    var tables = [], seats = [], poseurs = [];
+    var barStyle = '', barLabelStyle = '';
+    if (seated) {
+      var rows = cur.w >= 6 ? 3 : (cur.w >= 4 ? 2 : 1);
+      var len = Math.max(cur.l - 2, 2);
+      var x0 = (cur.l - len) / 2;
+      var n = Math.floor(len / 0.6);
+      var gap = len / n;
+      var slots = [];
+      for (var i = 0; i < rows; i++) {
+        var cy = cur.w * (i + 1) / (rows + 1);
+        tables.push({ style: 'left:' + (x0 * S) + 'px;top:' + ((cy - 0.38) * S) + 'px;width:' + (len * S) + 'px;height:' + (0.76 * S) + 'px' });
+      }
+      for (var j = 0; j < n; j++) {
+        for (var r = 0; r < rows; r++) {
+          var cyr = cur.w * (r + 1) / (rows + 1);
+          slots.push({ x: x0 + gap * (j + 0.5), y: cyr - 0.6 });
+          slots.push({ x: x0 + gap * (j + 0.5), y: cyr + 0.6 });
+        }
+      }
+      var take = Math.min(g, slots.length);
+      for (var k = 0; k < take; k++) {
+        seats.push({ cls: 'seat', style: 'left:' + (slots[k].x * S) + 'px;top:' + (slots[k].y * S) + 'px' });
+      }
+    } else {
+      var usableL = cur.l - 1.3;
+      barStyle = 'left:' + ((cur.l - 0.9) * S) + 'px;top:' + (cur.w * 0.2 * S) + 'px;width:' + (0.5 * S) + 'px;height:' + (cur.w * 0.6 * S) + 'px';
+      barLabelStyle = 'position:absolute;font-size:10px;left:' + ((cur.l - 0.9) * S - 30) + 'px;top:' + (cur.w * 0.5 * S - 7) + 'px;color:#16181D';
+      for (var px = 1.4; px < usableL; px += 2.6) {
+        for (var py = 1.3; py < cur.w - 0.6; py += 2.4) {
+          poseurs.push({ style: 'left:' + (px * S) + 'px;top:' + (py * S) + 'px' });
+        }
+      }
+      var shown = Math.min(g, cur.standMax);
+      for (var q = 0; q < shown; q++) {
+        var u = Math.abs(Math.sin((q + 1) * 12.9898) * 43758.5453) % 1;
+        var v = Math.abs(Math.sin((q + 1) * 78.233) * 12543.123) % 1;
+        seats.push({ cls: 'guest', style: 'left:' + ((0.35 + u * (usableL - 0.5)) * S) + 'px;top:' + ((0.3 + v * (cur.w - 0.6)) * S) + 'px' });
+      }
+    }
+
+    // ---- add-ons
+    var ADD = [
+      { key: 'lining', name: 'Pleated roof lining', price: cur.lining },
+      { key: 'lighting', name: 'Lighting', price: 40 },
+      { key: 'carpet', name: 'Carpet & underlay', price: cur.carpet }
+    ];
+    var addons = ADD.map(function (a) {
+      var on = !!st[a.key];
+      return {
+        name: a.name, price: a.price, pressed: on ? 'true' : 'false', tick: on ? '✓' : '',
+        boxStyle: on ? 'background:#16181D;color:#F5F2EC;font-size:13px' : 'background:transparent;color:#16181D;font-size:13px',
+        toggle: function () { var u = {}; u[a.key] = !st[a.key]; self.setState(u); }
+      };
+    });
+    var total = cur.price + ADD.reduce(function (s, a) { return s + (st[a.key] ? a.price : 0); }, 0);
+
+    var segOn = 'min-height:52px;border:0;background:#16181D;color:#F5F2EC;font-size:15px;font-weight:600';
+    var segOff = 'min-height:52px;border:0;background:transparent;color:#16181D;font-size:15px;font-weight:500';
+
+    return {
+      guests: g,
+      setGuests: function (e) { self.setState({ guests: Number(e.target.value) }); },
+      inc: function () { self.setState({ guests: Math.min(120, st.guests + 5) }); },
+      dec: function () { self.setState({ guests: Math.max(10, st.guests - 5) }); },
+      setSeated: function () { self.setState({ mode: 'seated' }); },
+      setStanding: function () { self.setState({ mode: 'standing' }); },
+      seatedPressed: seated ? 'true' : 'false',
+      standingPressed: seated ? 'false' : 'true',
+      seatedBtn: seated ? segOn : segOff,
+      standingBtn: seated ? segOff : segOn,
+      modeLabel: seated ? 'Seated' : 'Standing',
+      standing: !seated,
+      sizeLabel: cur.label,
+      price: cur.price.toLocaleString('en-GB'),
+      capText: 'Seats ' + cur.seat + ' · stands ' + cur.stand,
+      over: over,
+      overText: 'Over ' + maxCap + ' guests? We join marquees together. Call us and we’ll plan it with you.',
+      lenLabel: cur.l + ' m',
+      widLabel: cur.w + ' m',
+      planStyle: 'position:relative;flex:0 0 auto;width:' + (cur.l * S) + 'px;height:' + (cur.w * S) + 'px;border:2px solid #16181D;background:rgba(255,255,255,.6);transition:width .7s cubic-bezier(.2,.75,.1,1),height .7s cubic-bezier(.2,.75,.1,1)',
+      tables: tables, seats: seats, poseurs: poseurs,
+      barStyle: barStyle, barLabelStyle: barLabelStyle,
+      tableLegend: seated ? 'Trestle table' : 'Poseur table / bar',
+      addons: addons,
+      total: total.toLocaleString('en-GB')
+    };
+  }
+}
+</script>
+</body>
+</html>

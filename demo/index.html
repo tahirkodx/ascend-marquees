@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Marquees | Website design demo</title>
+<link rel="icon" href="photos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF7F1;color:#22201C;font-family:Karla,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header{background:#23362C;color:#FAF7F1;padding:48px 0 56px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.top{display:flex;align-items:center;gap:18px}
+.top img{width:64px;height:64px;object-fit:contain;background:#FAF7F1;border-radius:50%;padding:6px}
+h1{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,48px);margin:28px 0 10px;line-height:1.1}
+.lead{max-width:680px;color:#D9D3C4;font-size:18px;margin:0}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#CD9B2D}
+section{padding:56px 0 8px}
+h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:30px;margin:6px 0 4px}
+.note{color:#6A6358;margin:0 0 22px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3DACB;border-radius:12px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card div{padding:16px 18px 18px}
+.card strong{display:block;font-size:17px}
+.card span{color:#6A6358;font-size:14px}
+.latest{background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:4px;vertical-align:middle;margin-left:8px}
+footer{margin-top:64px;padding:28px 0;border-top:1px solid #E3DACB;color:#6A6358;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><img src="photos/logo.png" alt="Ascend Marquees logo"><span class="kick">Website design demo</span></div>
+    <h1>Ascend Marquees: new hire shop and booking site</h1>
+    <p class="lead">Clickable design pages for the new website. Every button, menu, basket and form works, so you can try the full journey from browsing to sending a booking request. No real bookings or payments are made.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="kick">Latest</span>
+    <h2>Version 5 · Plan-first hire shop <span class="latest">Current</span></h2>
+    <p class="note">Start with the homepage and follow the links, or open any page directly. Equipment prices, delivery rates and reviews are placeholders until Ascend supplies them.</p>
+    <div class="grid">
+      <a class="card" href="V5-Home.html"><img src="photos/hero.jpg" alt=""><div><strong>Homepage</strong><span>Mega menus, offers, size finder, packages and best sellers</span></div></a>
+      <a class="card" href="V5-Planner.html"><img src="photos/mq-garden.jpg" alt=""><div><strong>Plan my marquee</strong><span>Visual builder: guests, size, layout and extras on a garden plan</span></div></a>
+      <a class="card" href="V5-Shop.html"><img src="photos/chiavari-set.jpg" alt=""><div><strong>Hire shop</strong><span>Categories, filters, search, basket and booking request</span></div></a>
+      <a class="card" href="V5-Product.html"><img src="photos/chiavari.jpg" alt=""><div><strong>Product page</strong><span>Gallery, date picker, quantities and matching add-ons</span></div></a>
+      <a class="card" href="V5-Checkout.html"><img src="photos/int-wedding.jpg" alt=""><div><strong>Checkout</strong><span>Basket, delivery, details, review, approval and deposit</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kick">Earlier rounds</span>
+    <h2>Version 4 · Four homepage directions</h2>
+    <p class="note">Four different looks explored side by side before Version 5.</p>
+    <div class="grid">
+      <a class="card" href="V4-Luxe.html"><img src="photos/night-garden.jpg" alt=""><div><strong>A · Dark luxury</strong><span>See-through header over full-screen photography</span></div></a>
+      <a class="card" href="V4-Retail.html"><img src="photos/int-round.jpg" alt=""><div><strong>B · Bright retail</strong><span>Classic shop header with mega menus</span></div></a>
+      <a class="card" href="V4-Story.html"><img src="photos/party-lights.jpg" alt=""><div><strong>C · Scroll story</strong><span>Build your celebration as you scroll</span></div></a>
+      <a class="card" href="V4-Wedding.html"><img src="photos/mq-dusk.jpg" alt=""><div><strong>D · Soft wedding</strong><span>Centred header, gentle wedding feel</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Version 3 · Online hire shop</h2>
+    <p class="note">The first full shop and booking flow.</p>
+    <div class="grid">
+      <a class="card" href="Shop.html"><img src="photos/mq-lawn.jpg" alt=""><div><strong>Hire shop</strong><span>Home, listing, product, marquee builder, basket and checkout</span></div></a>
+      <a class="card" href="Info.html"><img src="photos/garden-wide.jpg" alt=""><div><strong>Information pages</strong><span>About, gallery, reviews, delivery, hire terms and contact</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Version 2 · Night garden</h2>
+    <div class="grid">
+      <a class="card" href="Home.html"><img src="photos/green-lights.jpg" alt=""><div><strong>Homepage</strong><span>Dark, evening-lit direction</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Version 1 · First layout</h2>
+    <div class="grid">
+      <a class="card" href="Main.html"><img src="photos/mq-house.jpg" alt=""><div><strong>Homepage</strong><span>First homepage layout</span></div></a>
+      <a class="card" href="Marquees.html"><img src="photos/mq-side.jpg" alt=""><div><strong>Build your marquee</strong><span>Size and add-on builder</span></div></a>
+      <a class="card" href="Equipment.html"><img src="photos/round-tables.jpg" alt=""><div><strong>Equipment category</strong><span>Furniture and equipment listing</span></div></a>
+      <a class="card" href="Product.html"><img src="photos/fanback.jpg" alt=""><div><strong>Product page</strong><span>Single item with quantity and date</span></div></a>
+      <a class="card" href="Basket.html"><img src="photos/dinner.jpg" alt=""><div><strong>Basket and booking request</strong><span>Review the basket and send the request</span></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Ascend Marquees &amp; Event Hire · Design demo, not the live website. Photos © Ascend Marquees; heater photo “Patio heater”, Wikimedia Commons, CC BY 2.0.</div>
+</footer>
+</body>
+</html>
