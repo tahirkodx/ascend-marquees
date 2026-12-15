@@ -114,6 +114,14 @@ details.fq p{margin:10px 0 0;color:#6A6358}
 .megaX:hover{border-color:#22201C}
 .mega{max-height:calc(100vh - 140px);overflow-y:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.ann span:first-child{opacity:1}}
+
+/* scroll progress running along the scalloped valance */
+.scrollProg{position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:3;overflow:hidden}
+.scrollProgFill{position:absolute;left:0;top:0;height:14px;width:var(--progPx,0px);transition:width .35s cubic-bezier(.2,.7,.2,1);background:linear-gradient(90deg,#23362C 0,#23362C 35%,#4C8A62 50%,#23362C 65%,#23362C 100%) 0 0/440px 100% repeat-x;-webkit-mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;animation:progSheen 3s linear infinite}
+.scrollTip{position:absolute;top:0;left:calc(var(--progPx,0px) - 22px);width:22px;height:14px;background:radial-gradient(circle at 50% 0,#CD9B2D 9.5px,transparent 10px);opacity:var(--progOn,0);transition:left .35s cubic-bezier(.2,.7,.2,1),opacity .3s;animation:tipPulse 1.6s ease-in-out infinite}
+@keyframes progSheen{to{background-position:440px 0}}
+@keyframes tipPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(205,155,45,0))}50%{filter:drop-shadow(0 1px 4px rgba(205,155,45,.9))}}
+@media (prefers-reduced-motion:reduce){.scrollProgFill,.scrollTip{animation:none;transition:none}}
 </style>
 </helmet>
 
@@ -205,6 +213,7 @@ details.fq p{margin:10px 0 0;color:#6A6358}
         <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
       </nav>
     </sc-if>
+    <div class="scrollProg" aria-hidden="true" style="top: 100%"><div class="scrollProgFill"></div><div class="scrollTip"></div></div>
   </header>
 
   <!-- event bar -->
@@ -613,6 +622,30 @@ details.fq p{margin:10px 0 0;color:#6A6358}
 <div id="app"></div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
+  _progOn() {
+    var self = this, root = document.documentElement;
+    this._progUpd = function () {
+      if (self._progRaf) return;
+      self._progRaf = requestAnimationFrame(function () {
+        self._progRaf = 0;
+        var max = Math.max(1, root.scrollHeight - window.innerHeight);
+        var y = window.scrollY || root.scrollTop || 0;
+        var p = Math.min(1, Math.max(0, y / max));
+        var n = Math.round(p * Math.ceil((root.clientWidth || window.innerWidth || 1440) / 22));
+        root.style.setProperty('--progPx', (n * 22) + 'px');
+        root.style.setProperty('--progOn', n > 0 ? '1' : '0');
+      });
+    };
+    window.addEventListener('scroll', this._progUpd, { passive: true });
+    window.addEventListener('resize', this._progUpd);
+    this._progUpd();
+  }
+  _progOff() {
+    window.removeEventListener('scroll', this._progUpd);
+    window.removeEventListener('resize', this._progUpd);
+    if (this._progRaf) cancelAnimationFrame(this._progRaf);
+  }
+
   constructor(props) {
     super(props);
     this.state = { mob: false,
@@ -622,7 +655,8 @@ class Component extends DCLogic {
       step: 1, del: '', terms: false, termsHint: false
     };
   }
-  componentWillUnmount() { clearTimeout(this._t); }
+  componentDidMount() { this._progOn(); }
+  componentWillUnmount() { this._progOff(); clearTimeout(this._t); }
   componentDidUpdate(pp, ps) {
     var s = this.state;
     if (ps.screen !== s.screen || ps.pid !== s.pid || ps.cat !== s.cat || ps.step !== s.step) {
@@ -631,7 +665,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     var self = this, st = this.state;
-    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
     function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
     function set(o) { self.setState(o); }
     function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }

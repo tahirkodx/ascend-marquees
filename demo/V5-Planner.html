@@ -122,6 +122,14 @@ input[type=range]{accent-color:#23362C}
 @media (max-width:980px){.deskNav{display:none !important}.mobBtn{display:inline-flex}.hideSm{display:none !important}}
 @media (max-width:760px){.planTxt{display:none}.wrap{padding:0 14px}.seat{width:6px;height:6px;margin:-3px 0 0 -3px}.ppl{width:6px;height:6px;margin:-3px 0 0 -3px}.lbls{display:none}.startGrid{grid-template-columns:minmax(0,1fr) !important}.startCard img{aspect-ratio:16/6}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+
+/* scroll progress running along the scalloped valance */
+.scrollProg{position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:3;overflow:hidden}
+.scrollProgFill{position:absolute;left:0;top:0;height:14px;width:var(--progPx,0px);transition:width .35s cubic-bezier(.2,.7,.2,1);background:linear-gradient(90deg,#23362C 0,#23362C 35%,#4C8A62 50%,#23362C 65%,#23362C 100%) 0 0/440px 100% repeat-x;-webkit-mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;animation:progSheen 3s linear infinite}
+.scrollTip{position:absolute;top:0;left:calc(var(--progPx,0px) - 22px);width:22px;height:14px;background:radial-gradient(circle at 50% 0,#CD9B2D 9.5px,transparent 10px);opacity:var(--progOn,0);transition:left .35s cubic-bezier(.2,.7,.2,1),opacity .3s;animation:tipPulse 1.6s ease-in-out infinite}
+@keyframes progSheen{to{background-position:440px 0}}
+@keyframes tipPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(205,155,45,0))}50%{filter:drop-shadow(0 1px 4px rgba(205,155,45,.9))}}
+@media (prefers-reduced-motion:reduce){.scrollProgFill,.scrollTip{animation:none;transition:none}}
 </style>
 </helmet>
 
@@ -158,7 +166,7 @@ input[type=range]{accent-color:#23362C}
         </a>
       </div>
     </div>
-    <div class="valance" style="background-color: #F1EBDF"></div>
+    <div class="valance" style="background-color: #F1EBDF; position: relative"><div class="scrollProg" aria-hidden="true"><div class="scrollProgFill"></div><div class="scrollTip"></div></div></div>
     <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="mobPanel" aria-label="Menu">
         <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
@@ -540,6 +548,30 @@ input[type=range]{accent-color:#23362C}
 <div id="app"></div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
+  _progOn() {
+    var self = this, root = document.documentElement;
+    this._progUpd = function () {
+      if (self._progRaf) return;
+      self._progRaf = requestAnimationFrame(function () {
+        self._progRaf = 0;
+        var max = Math.max(1, root.scrollHeight - window.innerHeight);
+        var y = window.scrollY || root.scrollTop || 0;
+        var p = Math.min(1, Math.max(0, y / max));
+        var n = Math.round(p * Math.ceil((root.clientWidth || window.innerWidth || 1440) / 22));
+        root.style.setProperty('--progPx', (n * 22) + 'px');
+        root.style.setProperty('--progOn', n > 0 ? '1' : '0');
+      });
+    };
+    window.addEventListener('scroll', this._progUpd, { passive: true });
+    window.addEventListener('resize', this._progUpd);
+    this._progUpd();
+  }
+  _progOff() {
+    window.removeEventListener('scroll', this._progUpd);
+    window.removeEventListener('resize', this._progUpd);
+    if (this._progRaf) cancelAnimationFrame(this._progRaf);
+  }
+
   constructor(props) {
     super(props);
     this.state = { mob: false, chooser: true, chooserView: 'main', chap: 1, guests: 60, mode: 'seated', size: '', layout: 'round', chair: 'chiavari',
@@ -547,9 +579,9 @@ class Component extends DCLogic {
       packId: '', view: 'plan', date: '', period: '3', postcode: '', delChecked: false, name: '', email: '', phone: '', notes: '', terms: false,
       tried: false, sent: false, priceOpen: false, shown: 0 };
   }
-  componentDidMount() { this.tween(); }
+  componentDidMount() { this.tween(); this._progOn(); }
   componentDidUpdate() { this.tween(); }
-  componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); }
+  componentWillUnmount() { this._progOff(); if (this._raf) cancelAnimationFrame(this._raf); }
   tween() {
     var self = this, target = this._target || 0;
     if (this.state.shown === target || this._animating) return;
@@ -566,7 +598,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     var self = this, st = this.state;
-    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-garden.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/chiavari-set.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
     function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
     function set(o) { self.setState(o); }
     function money(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
