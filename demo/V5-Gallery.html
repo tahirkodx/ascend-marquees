@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend Events | Gallery</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#22201C}a:hover{color:#8A6416}
+button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
+input,select,textarea{font-family:Karla,system-ui,sans-serif}
+.mc{font-family:Marcellus,Georgia,serif;font-weight:400}
+.kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.08}
+.valance{height:14px;background:radial-gradient(circle at 50% 0,#FFFFFF 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-size:15px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s}
+.btn-g{background:#23362C;color:#FFFFFF}.btn-g:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C;box-shadow:0 10px 26px rgba(205,155,45,.3)}
+.btn-o{background:transparent;color:#22201C;border-color:#22201C}.btn-o:hover{background:#22201C;color:#FFFFFF}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.screen{animation:inUp .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ann{position:relative;height:20px;overflow:hidden;flex:1;min-width:260px}
+.ann span{position:absolute;left:0;right:0;opacity:0;animation:ann 20s infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ann{0%{opacity:0;transform:translateY(8px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-8px)}}
+.hdr{position:sticky;top:0;z-index:70;background:#FAF7F1}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 2px rgba(34,32,28,.08));pointer-events:none}
+.navb{background:none;border:0;padding:0 13px;height:80px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:6px;position:relative}
+.navb::before{content:"";position:absolute;left:13px;right:13px;bottom:22px;height:2px;background:#CD9B2D;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.navb[aria-expanded="true"]::before,.navb:hover::before,.navb[aria-current="true"]::before{transform:scaleX(1)}
+.navb svg{transition:transform .3s}.navb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#FAF7F1;border-top:1px solid #E3DACB;box-shadow:0 34px 60px rgba(34,32,28,.14);z-index:80;animation:megaIn .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.megain{max-width:1320px;margin:0 auto;padding:32px 40px 40px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1.2fr);gap:40px}
+.ml{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #ECE4D6;padding:10px 0;font-size:15px;text-align:left;transition:color .2s,padding .25s}
+.ml:hover{color:#8A6416;padding-left:6px}
+.mcard{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.mcard .im{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover img{transform:scale(1.06)}
+.offer{position:relative;border-radius:10px;overflow:hidden;color:#FFFFFF;display:block;background:#23362C;min-height:300px;text-decoration:none}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.offer .in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(180deg,rgba(20,28,23,0) 30%,rgba(20,28,23,.85) 100%)}
+.icon{width:46px;height:46px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:border-color .2s}
+.icon:hover{border-color:#22201C}
+.count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.ev{height:40px;border:1px solid #E3DACB;border-radius:6px;padding:0 12px;font-size:14px;background:#FFFFFF;color:#22201C;box-sizing:border-box}
+.field{font-size:15px;padding:0 14px;height:48px;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF;color:#22201C;box-sizing:border-box;width:100%}
+.field:focus,.ev:focus{outline:2px solid #CD9B2D;outline-offset:0}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740}
+.fbtn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;border:0;background:none;padding:0 10px;border-radius:6px;font-size:15px;text-align:left;transition:background-color .2s}
+.fbtn:hover{background:#F1EBDF}
+.fbtn[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{min-height:38px;padding:0 14px;border-radius:20px;border:1px solid #E3DACB;background:#FFFFFF;font-size:14px;transition:border-color .2s,background-color .2s}
+.chip:hover{border-color:#22201C}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tile{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.tilebtn{position:absolute;inset:0;border:0;background:none;padding:0;display:block}
+.tilebtn img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.cover{object-fit:cover}.contain{object-fit:contain;padding:10%;box-sizing:border-box;background:#F4EFE6}
+.card:hover .tilebtn img.one{transform:scale(1.05)}
+.tilebtn img.two{opacity:0}.card:hover .tilebtn img.two{opacity:1}
+.badge{position:absolute;top:12px;left:12px;background:#FFFFFF;color:#22201C;font-size:12px;font-weight:700;padding:6px 10px;border-radius:20px;z-index:2;pointer-events:none}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:6px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s;z-index:2}
+.card:hover .qa,.qa:focus{opacity:1;transform:none}.qa:hover{background:#CD9B2D;color:#22201C}
+@media (hover:none){.qa{opacity:1;transform:none}}
+.ttl{background:none;border:0;padding:0;text-align:left;font-family:Marcellus,Georgia,serif;font-size:20px;line-height:1.2}
+.ttl:hover{color:#8A6416}
+.stepper{display:inline-flex;align-items:center;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF}
+.stepper button{width:42px;height:42px;border:0;background:transparent;font-size:18px}
+.stepper button:hover{background:#F1EBDF}
+.stepper span{min-width:44px;text-align:center;font-weight:700}
+details.fq{border-bottom:1px solid #E3DACB;padding:16px 0}
+details.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:Marcellus,Georgia,serif;font-size:20px}
+details.fq summary::after{content:"+";font-family:Karla,sans-serif;font-size:22px;line-height:1;transition:transform .25s}
+details.fq[open] summary::after{transform:rotate(45deg)}
+details.fq p{margin:10px 0 0;color:#6A6358}
+.overlay{position:fixed;inset:0;background:rgba(34,32,28,.4);border:0;z-index:90;animation:fadeIn .25s both}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:#FFFFFF;z-index:91;display:flex;flex-direction:column;animation:slide .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:-20px 0 60px rgba(34,32,28,.2)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;background:#23362C;color:#FFFFFF;padding:10px 18px 10px 10px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;animation:toast .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.banner{position:relative;border-radius:14px;overflow:hidden;background:#23362C;color:#FFFFFF;min-height:260px;display:flex;align-items:flex-end}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.sizecard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#22201C}
+.sizecard .im{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#ECE4D6}
+.sizecard img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sizecard:hover img{transform:scale(1.05)}
+@media (max-width:760px){.megain{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1060px){}
+@media (max-width:760px){.wrap{padding:0 18px}.navb{height:52px}.navb::before{bottom:10px}}
+
+.mobBtn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E3DACB;border-radius:22px;background:#FFFFFF;font-weight:700;font-size:14px;color:#22201C;cursor:pointer}
+.mobPanel{border-top:1px solid #E3DACB;background:#FAF7F1;padding:6px 18px 20px;animation:mobIn .25s ease both}
+@keyframes mobIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mobPanel a{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #ECE4D6;text-decoration:none;font-family:Marcellus,Georgia,serif;font-size:22px;color:#22201C}
+@media (max-width:980px){.deskNav{display:none !important}.mobBtn{display:inline-flex}.hideSm{display:none !important}}
+@media (max-width:760px){.heroCol{min-height:440px !important}.planTxt{display:none}}
+.megaShade{position:fixed;inset:0;z-index:-1;background:rgba(34,32,28,.28);border:0;padding:0;cursor:default;animation:mobIn .2s ease both}
+.megaX{position:absolute;top:14px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.megaX:hover{border-color:#22201C}
+.mega{max-height:calc(100vh - 140px);overflow-y:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.ann span:first-child{opacity:1}}
+
+/* marquee valance: fabric swags under the header that sway like a curtain on scroll */
+.drape{position:absolute;left:0;right:0;top:calc(100% - 1px);height:40px;overflow:hidden;pointer-events:none;z-index:3;display:flex;align-items:flex-start;filter:drop-shadow(0 3px 3px rgba(34,32,28,.11))}
+.drape i{flex:0 0 22px;height:15px;transform-origin:50% 0;background:linear-gradient(#FAF7F1,#FAF7F1) 0 0/100% 1px no-repeat,radial-gradient(circle at 50% 1px,#FAF7F1 9.5px,transparent 10px) 0 0/22px 15px no-repeat;will-change:transform}
+.hdr::after{display:none}
+/* info pages (About, Contact, Gallery, Delivery, Terms) */
+.valance.l{background-image:radial-gradient(circle at 50% 0,#F1EBDF 9.5px,transparent 10px)}
+.valance.g{background-image:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px)}
+.btn-ol{background:transparent;color:#FFFFFF;border-color:rgba(250,247,241,.6)}.btn-ol:hover{background:#FFFFFF;color:#23362C}
+.bin{padding:40px}
+.ctaRow{display:flex;flex-wrap:wrap;gap:10px}
+.panel{background:#FFFFFF;border:1px solid #E3DACB;border-radius:12px;padding:28px}
+.gal{border-radius:10px;overflow:hidden;background:#ECE4D6}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.areas li{padding:7px 14px;border-radius:20px;background:#FFFFFF;border:1px solid #E3DACB;font-size:14px}
+.ico{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#F1EBDF;display:flex;align-items:center;justify-content:center;color:#23362C}
+.stars{color:#CD9B2D;letter-spacing:4px}
+.sec{padding-top:80px;padding-bottom:80px}
+@media (max-width:760px){.bin{padding:26px 20px}.ctaRow .btn{flex:1 1 100%}.panel{padding:20px}.sec{padding-top:52px;padding-bottom:56px}.banner{border-radius:12px}}
+
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:12px}
+.gitem{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:#ECE4D6;display:block;width:100%;height:100%;text-align:left;color:#FFFFFF;animation:inUp .5s cubic-bezier(.2,.7,.2,1) both}
+.gitem.tall{grid-row:span 2}.gitem.wide{grid-column:span 2}
+.gitem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gitem:hover img{transform:scale(1.05)}
+.gitem .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,rgba(20,28,23,0) 0%,rgba(20,28,23,.82) 100%);font-size:14px;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.gitem:hover .cap,.gitem:focus-visible .cap{opacity:1;transform:none}
+.gitem:focus-visible{outline:3px solid #CD9B2D;outline-offset:2px}
+@media (hover:none){.gitem .cap{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{min-height:44px;padding:0 16px;font-size:15px}
+.chips .chip span{opacity:.7;margin-left:6px;font-size:13px}
+.lb{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 84px;box-sizing:border-box;animation:fadeIn .25s both}
+.lbShade{position:absolute;inset:0;background:rgba(16,22,18,.92);border:0;padding:0;cursor:default}
+.lbFig{position:relative;margin:0;display:flex;flex-direction:column;gap:14px;max-width:1100px;width:100%}
+.lbFig img{width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:8px;display:block;animation:fadeIn .35s both}
+.lbNav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(250,247,241,.45);background:rgba(20,28,23,.55);color:#FFFFFF;display:flex;align-items:center;justify-content:center;z-index:2}
+.lbNav:hover{background:#FFFFFF;color:#23362C}
+.lbX{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(250,247,241,.45);background:rgba(20,28,23,.55);color:#FFFFFF;font-size:24px;line-height:1;z-index:2}
+.lbX:hover{background:#FFFFFF;color:#23362C}
+@media (max-width:980px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}}
+@media (max-width:760px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.gitem .cap{font-size:13px;padding:24px 10px 8px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}.chips .chip{flex:0 0 auto}
+.lb{padding:64px 12px 92px}.lbFig img{max-height:calc(100vh - 240px)}.lbNav{top:auto;bottom:22px;transform:none}.lbPrev{left:calc(50% - 64px) !important}.lbNext{right:calc(50% - 64px) !important}.lbX{top:10px;right:10px}}
+
+
+/* phone refinement (G): only applies at 760px and under */
+.mbar{display:none}
+@media (max-width:760px){
+.ubar{padding-top:7px !important;padding-bottom:7px !important;flex-wrap:nowrap !important;justify-content:center !important}
+.ubar .ann{display:none}
+.ubar .ucontact{flex-wrap:nowrap !important;gap:18px !important;align-items:center}
+.ucontact a{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.logoImg{height:54px !important}
+.fbot{padding-bottom:96px !important}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #E3DACB;box-shadow:0 -8px 24px rgba(34,32,28,.08)}
+.mbar .btn{flex:1;min-height:48px;padding:0 14px}
+.mbarBasket{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF;font-size:15px;font-weight:700;color:#22201C}
+.mbarCount{min-width:22px;height:22px;border-radius:11px;background:#23362C;color:#FFFFFF;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box}
+.toast{bottom:84px;max-width:calc(100% - 28px);box-sizing:border-box}
+}
+</style>
+</helmet>
+
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FFFFFF; min-height: 100vh">
+
+  <!-- utility -->
+  <div style="background: #23362C; color: #E7E0D0; font-size: 14px">
+    <div class="wrap ubar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap">
+      <div class="ann">
+        <span style="animation-delay: 0s"><strong style="color: #E3BC5E">£100 holds your date</strong> for 7 days, fully refundable</span>
+        <span style="animation-delay: 5s"><strong style="color: #E3BC5E">Spread the cost</strong> with monthly payment plans</span>
+        <span style="animation-delay: 10s"><strong style="color: #E3BC5E">Packages from £495</strong>, delivered and set up for you</span>
+        <span style="animation-delay: 15s"><strong style="color: #E3BC5E">Free 15-minute consultation</strong>: send us a photo of your garden</span>
+      </div>
+      <span class="ucontact" style="display: flex; gap: 22px; flex-wrap: wrap">
+        <a href="V5-About.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">About us</a>
+        <a href="V5-Gallery.html" class="hideSm" style="color: #FFFFFF; text-decoration: none; font-weight: 700" aria-current="page">Gallery</a>
+        <a href="V5-Delivery.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">Delivery</a>
+        <a href="V5-Contact.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">Contact</a>
+        <a href="tel:07502250577" style="color: #E7E0D0; text-decoration: none">07502 250577</a>
+        <a href="https://wa.me/447502250577" style="color: #E3BC5E; text-decoration: none; font-weight: 700">WhatsApp us</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="hdr" onMouseLeave="{{ closeMenu }}">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; padding: 8px 0"><img class="logoImg" src="{{ img.logo }}" alt="Ascend Marquees" style="height: 62px; width: auto; display: block"></a>
+      <nav aria-label="Shop categories" class="deskNav" style="display: flex; flex-wrap: wrap">
+        <template data-sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+          <div onMouseEnter="{{ g.enter }}">
+            <button type="button" class="navb" onClick="{{ g.toggle }}" aria-expanded="{{ g.expanded }}" aria-current="{{ g.current }}">{{ g.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+            <template data-sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="megaShade" onClick="{{ closeMenu }}" aria-label="Close menu"></button>
+              <div class="mega" role="region" aria-label="{{ g.label }}">
+                <button type="button" class="megaX" onClick="{{ closeMenu }}" aria-label="Close menu">×</button>
+                <div class="megain">
+                  <div style="display: flex; flex-direction: column; gap: 20px">
+                    <template data-sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="2">
+                      <div style="display: flex; flex-direction: column">
+                        <span class="kick" style="margin-bottom: 4px">{{ col.title }}</span>
+                        <template data-sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+                          <a class="ml" href="V5-Shop.html" style="text-decoration: none"><span>{{ l.label }}</span><span style="color: #6A6358; font-size: 14px">{{ l.sub }}</span></a>
+                        </template>
+                      </div>
+                    </template>
+                    <a href="V5-Shop.html" style="align-self: flex-start; font-weight: 700; color: #8A6416">{{ g.allLabel }} →</a>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+                    <template data-sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+                      <a class="mcard" href="V5-Shop.html" style="text-decoration: none">
+                        <span class="im"><img src="{{ c.img }}" alt=""></span>
+                        <span class="mc" style="font-size: 19px; line-height: 1.2">{{ c.name }}</span>
+                        <span style="font-size: 14px; color: #6A6358; margin-top: -6px">{{ c.price }}</span>
+                      </a>
+                    </template>
+                  </div>
+                  <a class="offer" href="V5-Planner.html">
+                    <img src="{{ g.offer.img }}" alt="">
+                    <span class="in">
+                      <span class="kick" style="color: #E3BC5E">{{ g.offer.kick }}</span>
+                      <span class="mc" style="font-size: 26px; line-height: 1.1">{{ g.offer.title }}</span>
+                      <span style="font-size: 14px; color: #E7E0D0">{{ g.offer.text }}</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button type="button" class="mobBtn" onClick="{{ toggleMob }}" aria-expanded="{{ mobStr }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+        <label class="hideSm" style="position: relative; display: flex; align-items: center">
+          <span style="position: absolute; left: 14px; display: flex" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A6358" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+          <input type="search" aria-label="Search the hire shop" placeholder="Search the shop" value="{{ search }}" onChange="{{ onSearch }}" style="height: 46px; width: 210px; border: 1px solid #E3DACB; border-radius: 23px; background: #FFFFFF; padding: 0 16px 0 38px; font-size: 14px; box-sizing: border-box">
+        </label>
+        <a href="V5-Planner.html" class="btn btn-gold" style="min-height: 46px; padding: 0 18px">Plan<span class="planTxt">&nbsp;my marquee</span></a>
+        <button type="button" class="icon" onClick="{{ openDrawer }}" aria-label="Basket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg><span class="count">{{ count }}</span></button>
+      </div>
+    </div>
+      <template data-sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+      <nav class="mobPanel" aria-label="Menu">
+        <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Furniture <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Lighting &amp; heating <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
+        <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
+        <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-About.html">About us <span aria-hidden="true">→</span></a>
+        <a href="V5-Gallery.html" aria-current="page">Gallery <span aria-hidden="true">→</span></a>
+        <a href="V5-Delivery.html">Delivery &amp; collection <span aria-hidden="true">→</span></a>
+        <a href="V5-Contact.html">Contact us <span aria-hidden="true">→</span></a>
+        <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
+        <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
+      </nav>
+    </template>
+    <div class="drape" aria-hidden="true"><template data-sc-for list="{{ swags }}" as="s" hint-placeholder-count="80"><i></i></template></div>
+  </header>
+
+  <main class="screen">
+    <!-- hero -->
+    <section class="wrap" style="padding-top: 28px">
+      <div class="banner" style="min-height: 300px">
+        <img src="{{ img.hero }}" alt="">
+        <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,28,23,.86) 0%, rgba(20,28,23,.4) 65%, rgba(20,28,23,.1) 100%)"></span>
+        <div class="bin" style="position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+          <nav aria-label="Breadcrumb" style="font-size: 14px; color: #E7E0D0"><a href="V5-Home.html" style="color: #E7E0D0">Home</a> / Gallery</nav>
+          <h1 class="mc" style="margin: 0; font-size: clamp(38px, 4vw, 58px); line-height: 1.02">Gallery</h1>
+          <p style="margin: 0; color: #E7E0D0">Marquees, interiors and parties we have set up across London and Hertfordshire. Tap any photo to see it larger.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- grid -->
+    <section class="wrap" style="padding-top: 36px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap">
+        <div class="chips" role="group" aria-label="Filter photos">
+          <template data-sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+            <button type="button" class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}">{{ f.label }}<span>{{ f.count }}</span></button>
+          </template>
+        </div>
+        <span role="status" style="color: #6A6358; font-size: 15px">{{ shown }}</span>
+      </div>
+      <div class="ggrid">
+        <template data-sc-for list="{{ photos }}" as="p" hint-placeholder-count="12">
+          <button type="button" class="{{ p.cls }}" onClick="{{ p.open }}" aria-label="{{ p.aria }}">
+            <img src="{{ p.img }}" alt="">
+            <span class="cap">{{ p.cap }}</span>
+          </button>
+        </template>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #6A6358">[More photos from recent events to be added by Ascend.]</p>
+    </section>
+
+    <!-- cta -->
+    <section style="background: #23362C; color: #FFFFFF">
+      <div class="valance"></div>
+      <div class="wrap sec" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 44px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <span class="kick" style="color: #E3BC5E">Your event</span>
+          <h2 class="h2" style="color: #FFFFFF">Planning something similar?</h2>
+          <p style="margin: 0; color: #C9C1AE">Pick a marquee size and the extras you liked, and send it to us. We check everything and reply with an approved plan or suggested changes. Nothing to pay until then.</p>
+          <div class="ctaRow"><a href="V5-Planner.html" class="btn btn-gold">Plan my marquee</a><a href="V5-Shop.html" class="btn btn-ol">Browse the hire shop</a></div>
+          <a href="https://wa.me/447502250577" style="color: #E3BC5E; font-weight: 700; align-self: flex-start">Or WhatsApp us a photo of your garden →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div class="gal" style="aspect-ratio: 3 / 4"><img src="{{ img.chandelier }}" alt="Chandelier inside a lined marquee"></div>
+          <div class="gal" style="aspect-ratio: 3 / 4; margin-top: 40px"><img src="{{ img.night }}" alt="Garden party under festoon lights"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- lightbox -->
+  <template data-sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="lbShade" onClick="{{ close }}" aria-label="Close photo viewer"></button>
+      <button type="button" class="lbX" onClick="{{ close }}" aria-label="Close photo viewer">×</button>
+      <button type="button" class="lbNav lbPrev" onClick="{{ prev }}" aria-label="Previous photo" style="left: 18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <button type="button" class="lbNav lbNext" onClick="{{ next }}" aria-label="Next photo" style="right: 18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      <figure class="lbFig">
+        <img src="{{ cur.img }}" alt="{{ cur.cap }}">
+        <figcaption style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #E7E0D0; font-size: 15px"><span><strong style="color: #FFFFFF">{{ cur.cap }}</strong> · {{ cur.tag }}</span><span>{{ cur.pos }}</span></figcaption>
+      </figure>
+    </div>
+  </template>
+
+
+  <!-- footer -->
+  <footer style="background: #23362C; color: #C9C1AE">
+    <div class="valance"></div>
+    <div class="wrap" style="padding-top: 56px; padding-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; font-size: 15px">
+      <div style="display: flex; flex-direction: column; gap: 10px"><img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 86px; width: auto; align-self: flex-start"><span>Marquee &amp; event hire, based in North London.</span><a href="tel:07502250577" style="color: #FFFFFF">07502 250577</a><a href="https://wa.me/447502250577" style="color: #E3BC5E">WhatsApp us</a></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Hire shop</span><a href="V5-Shop.html" style="color: #C9C1AE; text-decoration: none">Marquees &amp; packages</a><a href="V5-Shop.html" style="color: #C9C1AE; text-decoration: none">Chairs</a><a href="V5-Shop.html" style="color: #C9C1AE; text-decoration: none">Tables &amp; linen</a><a href="V5-Shop.html" style="color: #C9C1AE; text-decoration: none">Lighting</a></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Help</span><a href="V5-Planner.html" style="color: #C9C1AE">Plan my marquee</a><a href="V5-Delivery.html" style="color: #C9C1AE">Delivery &amp; collection</a><a href="V5-Terms.html" style="color: #C9C1AE">Hire terms &amp; conditions</a><a href="V5-About.html" style="color: #C9C1AE">About us</a><a href="V5-Gallery.html" style="color: #C9C1AE">Gallery</a><a href="V5-Contact.html" style="color: #C9C1AE">Contact us</a></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Areas we cover</span><span>London · North &amp; North West London · Hertfordshire · Edgware · Borehamwood · Barnet · Harrow · Stanmore · Watford · Wembley</span></div>
+    </div>
+    <div class="wrap fbot" style="padding-top: 16px; padding-bottom: 24px; border-top: 1px solid rgba(250,247,241,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #9E968A"><span>© Ascend Marquees &amp; Event Hire · Photos © Ascend Marquees; heater photo “Patio heater”, Wikimedia Commons, CC BY 2.0 · Equipment prices shown are samples until Ascend's price list is loaded.</span><span>Visa · Mastercard · Apple Pay</span></div>
+  </footer>
+
+  <!-- phone action bar (hidden on desktop) -->
+  <nav class="mbar" aria-label="Quick actions">
+    <a href="V5-Planner.html" class="btn btn-gold">Plan my marquee</a>
+    <button type="button" class="mbarBasket" onClick="{{ openDrawer }}" aria-label="Basket, {{ count }} items"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg>Basket<span class="mbarCount">{{ count }}</span></button>
+  </nav>
+
+  <!-- basket drawer -->
+  <template data-sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="overlay" onClick="{{ closeDrawer }}" aria-label="Close basket"></button>
+    <aside class="drawer" role="dialog" aria-label="Your basket">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 1px solid #E3DACB"><span class="mc" style="font-size: 26px">Your basket ({{ count }})</span><button type="button" class="icon" onClick="{{ closeDrawer }}" aria-label="Close basket">×</button></div>
+      <div style="flex: 1; overflow-y: auto; padding: 6px 26px">
+        <div style="padding: 26px 0; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><img src="{{ img.garden }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px"><span class="mc" style="font-size: 22px">Nothing here yet.</span><a class="btn btn-g" href="V5-Shop.html">Browse the hire shop</a></div>
+      </div>
+    </aside>
+  </template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  _swagList() { if (!this.__sw) { this.__sw = []; for (var i = 0; i < 150; i++) this.__sw.push({ i: i }); } return this.__sw; }
+  _drapeOn() {
+    var self = this, root = document.documentElement;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = [], N = 0, y = [], vy = [], r = [], vr = [], rel = [];
+    var lastY = window.scrollY || 0, vel = 0, t0 = performance.now(), idle = 0;
+    function grab() {
+      var box = document.querySelector('.drape'); if (!box) return false;
+      els = box.querySelectorAll('i'); N = Math.min(els.length, Math.ceil((box.clientWidth || 1440) / 22) + 1);
+      var c = (N - 1) / 2;
+      for (var i = 0; i < N; i++) { y[i] = still ? 0 : -1; vy[i] = 0; r[i] = 0; vr[i] = 0; rel[i] = Math.abs(i - c) * 9; }
+      return true;
+    }
+    if (!grab()) return;
+    function frame(now) {
+      self._drRaf = 0;
+      var t = now - t0, sy = window.scrollY || 0, dy = sy - lastY; lastY = sy;
+      vel += (dy - vel) * 0.25;
+      var drop = Math.min(0.6, Math.abs(vel) * 0.04), sway = Math.max(-9, Math.min(9, -vel * 0.35));
+      var moving = false;
+      for (var i = 0; i < N; i++) {
+        if (t < rel[i]) { moving = true; continue; }
+        var wave = 0.55 + 0.45 * Math.sin(i * 0.42 - t * 0.012);
+        var ty = drop * wave, tr = sway * (0.6 + 0.4 * Math.sin(i * 0.31 - t * 0.009));
+        var cy = (i > 0 ? y[i - 1] : y[i]) + (i < N - 1 ? y[i + 1] : y[i]) - 2 * y[i];
+        var cr = (i > 0 ? r[i - 1] : r[i]) + (i < N - 1 ? r[i + 1] : r[i]) - 2 * r[i];
+        vy[i] = (vy[i] + (ty - y[i]) * 0.09 + cy * 0.06) * 0.86;
+        vr[i] = (vr[i] + (tr - r[i]) * 0.08 + cr * 0.05) * 0.87;
+        y[i] += vy[i]; r[i] += vr[i];
+        if (Math.abs(vy[i]) + Math.abs(vr[i]) > 0.002 || Math.abs(y[i] - ty) > 0.002) moving = true;
+        els[i].style.transform = 'skewX(' + r[i].toFixed(2) + 'deg) scaleY(' + (1 + y[i]).toFixed(3) + ')';
+      }
+      if (moving || Math.abs(vel) > 0.05) { idle = 0; self._drRaf = requestAnimationFrame(frame); }
+    }
+    this._drKick = function () { if (!self._drRaf) { lastY = window.scrollY || 0; self._drRaf = requestAnimationFrame(frame); } };
+    this._drSize = function () { grab(); for (var i = 0; i < els.length; i++) els[i].style.transform = ''; };
+    if (still) return;
+    for (var k = 0; k < N; k++) els[k].style.transform = 'scaleY(0)';
+    window.addEventListener('scroll', this._drKick, { passive: true });
+    window.addEventListener('resize', this._drSize);
+    this._drRaf = requestAnimationFrame(frame);
+  }
+  _drapeOff() {
+    if (this._drKick) window.removeEventListener('scroll', this._drKick);
+    if (this._drSize) window.removeEventListener('resize', this._drSize);
+    if (this._drRaf) cancelAnimationFrame(this._drRaf);
+  }
+
+  constructor(props) {
+    super(props);
+    this.state = { mob: false, menu: '', search: '', drawer: false, filter: 'all', open: -1 };
+  }
+  componentDidMount() { this._drapeOn(); }
+  componentWillUnmount() { this._drapeOff(); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    function set(o) { self.setState(o); }
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB'); }
+
+    // ---- mega menu (same groups as V5-Shop; every link opens the hire shop)
+    var PR = {
+      chiavari: ['Limewash Chiavari chair', 4.5, 'per chair', 'chiavari-set'], fanback: ['White fanback folding chair', 2.5, 'per chair', 'int-long'],
+      round: ['5ft round table', 9, 'per table', 'round-tables'], trestle: ['6ft trestle table', 7, 'per table', 'int-banquet'],
+      poseur: ['Poseur table', 12, 'per table', 'corporate'], cover: ['White table linen', 5, 'per cover', 'table-setting'],
+      chandelier: ['Crystal chandelier', 45, 'each', 'chandelier'], uplighter: ['Colour LED uplighting', 15, 'per light', 'uplight'],
+      festoon: ['Festoon lights, 10m', 25, 'per 10m', 'festoon'], fairy: ['Fairy light canopy', 60, 'per marquee', 'fairy'],
+      heater: ['Marquee heater', 120, 'per hire', 'heater'], dance: ['Black & white dance floor', 150, 'from', 'dancefloor'],
+      stage: ['Stage & DJ platform', 180, 'from', 'stage'], pa: ['PA system', 95, 'per hire', 'pa'],
+      bouncy: ['Classic bouncy castle', 85, 'per hire', 'bouncy'], whitecastle: ['White bouncy castle', 120, 'per hire', 'bouncy-white'],
+      softplay: ['Soft play & toddler package', 110, 'per hire', 'softplay']
+    };
+    function pl(id) { var p = PR[id]; return { label: p[0], sub: '£' + fmt(p[1]) }; }
+    function pc(id) { var p = PR[id]; return { name: p[0], price: '£' + fmt(p[1]) + ' ' + p[2], img: ph(p[3]) }; }
+    var PACKS = [{ name: 'Essential', price: 495 }, { name: 'Standard', price: 595 }, { name: 'Premium', price: 865 }, { name: 'Large Event', price: 1295 }];
+    var G = [
+      { id: 'mq', label: 'Marquees', allLabel: 'All sizes & packages',
+        cols: [{ title: 'Marquees', links: [{ label: '3m wide', sub: 'from £350' }, { label: '4m wide', sub: 'from £325' }, { label: '6m wide', sub: 'from £650' }] }, { title: 'Packages', links: PACKS.map(function (k) { return { label: k.name, sub: 'from £' + k.price }; }) }],
+        cards: [{ name: '4 × 8m marquee', price: '£450 · seats 30', img: ph('mq-garden') }, { name: '6 × 10m marquee', price: '£895 · seats 65–70', img: ph('mq-lawn') }, { name: 'Premium package', price: 'from £865', img: ph('int-wedding') }],
+        offer: { img: ph('mq-dusk'), kick: 'Plan my marquee', title: 'Size, layout and extras in minutes', text: 'Send it to Ascend for review.' } },
+      { id: 'fu', label: 'Furniture', allLabel: 'All furniture',
+        cols: [{ title: 'Seating', links: [pl('chiavari'), pl('fanback')] }, { title: 'Tables & linen', links: [pl('round'), pl('trestle'), pl('poseur'), pl('cover')] }],
+        cards: [pc('chiavari'), pc('round'), pc('poseur')], offer: { img: ph('dinner'), kick: 'Free consultation', title: 'Plan the seating with us', text: 'A free 15-minute call.' } },
+      { id: 'li', label: 'Lighting & heating', allLabel: 'All lighting',
+        cols: [{ title: 'Lighting', links: [pl('chandelier'), pl('uplighter'), pl('festoon'), pl('fairy')] }, { title: 'Heating', links: [pl('heater')] }],
+        cards: [pc('chandelier'), pc('uplighter'), pc('festoon')], offer: { img: ph('heater'), kick: 'Winter events', title: 'A warm marquee in December', text: 'Ducted diesel heaters.' } },
+      { id: 'ex', label: 'Party extras', allLabel: 'All extras',
+        cols: [{ title: 'Floors & staging', links: [pl('dance'), pl('stage')] }, { title: 'Fun & sound', links: [pl('whitecastle'), pl('bouncy'), pl('softplay'), pl('pa')] }],
+        cards: [pc('dance'), pc('whitecastle'), pc('softplay')], offer: { img: ph('party-lights'), kick: 'Refer a friend', title: 'Share the party', text: '[Reward] when a friend books.' } }
+    ];
+    var groups = G.map(function (g) {
+      var op = st.menu === g.id;
+      return { label: g.label, cols: g.cols, cards: g.cards, offer: g.offer, allLabel: g.allLabel, open: op, expanded: op ? 'true' : 'false', current: 'false',
+        enter: function () { if (st.menu !== g.id) { self._at = Date.now(); set({ menu: g.id }); } },
+        toggle: function () { var n = Date.now(); if (op && n - (self._at || 0) > 450) set({ menu: '' }); else { self._at = n; set({ menu: g.id }); } } };
+    });
+    var AREAS = ['London', 'North London', 'North West London', 'Hertfordshire', 'Edgware', 'Borehamwood', 'Barnet', 'Harrow', 'Stanmore', 'Watford', 'Wembley'].map(function (a) { return { name: a }; });
+    var base = { swags: this._swagList(),
+      mobOpen: st.mob, mobStr: st.mob ? 'true' : 'false', toggleMob: function () { set({ mob: !st.mob }); },
+      groups: groups, closeMenu: function () { if (st.menu) set({ menu: '' }); },
+      search: st.search, onSearch: function (e) { set({ search: e.target.value }); },
+      count: 0, drawer: st.drawer, openDrawer: function () { set({ drawer: true, menu: '' }); }, closeDrawer: function () { set({ drawer: false }); },
+      areas: AREAS
+    };
+
+
+    var F = [['all', 'All'], ['wed', 'Weddings'], ['meh', 'Mehndi & cultural'], ['corp', 'Corporate'], ['party', 'Parties'], ['int', 'Interiors']];
+    var FL = {}; F.forEach(function (f) { FL[f[0]] = f[1]; });
+    var PH = [
+      ['int-wedding', 'Lined marquee laid for a wedding dinner', ['wed', 'int'], 'tall'],
+      ['mq-dusk', 'Marquee lit up at dusk', ['wed'], 'wide'],
+      ['mehndi', 'Colour lighting for a Mehndi', ['meh'], 'tall'],
+      ['chiavari-set', 'Chiavari chairs and place settings', ['wed'], ''],
+      ['corporate', 'Drinks reception for a company event', ['corp'], ''],
+      ['night-garden', 'Garden party under festoon lights', ['party'], 'wide'],
+      ['int-festoon', 'Festoon lights over banquet tables', ['int', 'party'], ''],
+      ['uplight-purple', 'Purple uplighting for the evening', ['meh', 'party'], ''],
+      ['mq-lawn', 'Long marquee on a lawn', ['wed', 'corp'], 'wide'],
+      ['chandelier', 'Crystal chandelier in a lined roof', ['int', 'wed'], 'tall'],
+      ['stage', 'Raised stage and DJ platform', ['meh', 'party'], ''],
+      ['dancefloor', 'Black and white dance floor', ['party', 'wed'], ''],
+      ['int-banquet', 'Banquet layout with trestle tables', ['corp', 'int'], ''],
+      ['bouncy-white', 'White bouncy castle in a garden', ['party'], ''],
+      ['green-lights', 'Coloured lighting inside a marquee', ['meh', 'int'], ''],
+      ['int-round', 'Round tables set for dinner', ['wed', 'int'], ''],
+      ['poseur', 'Poseur tables for a drinks reception', ['corp'], ''],
+      ['fairy', 'Fairy light canopy', ['int'], 'wide'],
+      ['mq-house', 'Marquee beside the house', ['party'], ''],
+      ['table-setting', 'Table setting with white linen', ['wed'], ''],
+      ['pa', 'PA and staging for speeches', ['corp'], ''],
+      ['chandelier-lounge', 'Lounge area under chandeliers', ['int', 'wed'], '']
+    ];
+    var list = PH.filter(function (p) { return st.filter === 'all' || p[2].indexOf(st.filter) > -1; });
+    var filters = F.map(function (f) {
+      var n = f[0] === 'all' ? PH.length : PH.filter(function (p) { return p[2].indexOf(f[0]) > -1; }).length;
+      return { label: f[1], count: n, pressed: st.filter === f[0] ? 'true' : 'false', pick: function () { set({ filter: f[0], open: -1 }); } };
+    });
+    var photos = list.map(function (p, i) {
+      return { img: ph(p[0]), cap: p[1], aria: 'Open photo: ' + p[1], cls: 'gitem' + (p[3] ? ' ' + p[3] : ''), open: function () { set({ open: i }); } };
+    });
+    var N = list.length, oi = st.open, has = oi > -1 && oi < N, c = has ? list[oi] : null;
+    return Object.assign(base, {
+      img: { logo: ph('logo'), garden: ph('garden-wide'), hero: ph('int-festoon'), chandelier: ph('chandelier-lounge'), night: ph('night-garden') },
+      filters: filters, photos: photos, shown: N + (N === 1 ? ' photo' : ' photos'),
+      lbOpen: has,
+      cur: c ? { img: ph(c[0]), cap: c[1], key: c[0], tag: c[2].map(function (t) { return FL[t]; }).join(', '), pos: (oi + 1) + ' of ' + N } : { img: '', cap: '', key: '', tag: '', pos: '' },
+      close: function () { set({ open: -1 }); },
+      prev: function () { set({ open: (oi - 1 + N) % N }); },
+      next: function () { set({ open: (oi + 1) % N }); }
+    });
+  }
+}
+</script>
+</body>
+</html>

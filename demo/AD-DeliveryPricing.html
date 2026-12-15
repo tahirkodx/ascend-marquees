@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Delivery pricing</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:680px}
+.ph-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.saved{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1F5A33}
+.dirty{font-size:13px;font-weight:700;color:#6B4C0C}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.unit{position:relative;display:block}
+.unit span{position:absolute;top:0;bottom:0;display:flex;align-items:center;color:#6A6358;font-size:15px;pointer-events:none}
+.unit .pre{left:12px}.unit .suf{right:12px}
+.unit .inp.lp{padding-left:28px}.unit .inp.rp{padding-right:52px}
+.bands{display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr)) 44px;gap:8px;align-items:center}
+.bhead{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358}
+.bnum{font-size:13px;font-weight:700;color:#6A6358}
+.errs{margin:0;padding:12px 14px 12px 34px;border-radius:8px;background:#F8EAE7;border:1px solid #E2B9B1;color:#6E1F17;font-size:14px}
+.errs li{margin:2px 0}
+.okline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1F5A33}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 130px auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #EFEAE0}
+.srow:last-child{border-bottom:0}
+.srow .nm{font-weight:700;line-height:1.3}
+.srow .nm small{display:block;font-weight:400;font-size:12px;color:#6A6358}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.addrow .fld{flex:1 1 180px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.achip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 4px 0 12px;border-radius:18px;background:#FCF4DE;border:1px solid #E9CF8C;color:#4A3508;font-size:14px;font-weight:700}
+.achip button{width:30px;height:30px;border:0;border-radius:50%;background:none;color:#4A3508;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.achip button:hover{background:#F3E2B3}
+.res{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:10px;border:1px solid #E6E0D4;background:#FAF8F3}
+.res-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res-g div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.res-g span{font-size:12px;font-weight:700;color:#6A6358}
+.res-g strong{font-size:18px}
+.res-m{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:8px;background:#FCF4DE;border:1px solid #E9CF8C;color:#4A3508;font-size:14px}
+.method{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:8px;background:#F6F4EF;font-size:14px}
+.method svg{flex:none;color:#23362C;margin-top:2px}
+@media (max-width:1180px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+.ph-r{width:100%}.ph-r .btn{flex:1 1 auto}
+.brow{grid-template-columns:20px repeat(3,minmax(0,1fr)) 44px;gap:6px}
+.srow{grid-template-columns:minmax(0,1fr) 110px 44px}
+.srow .tg{grid-column:1 / 3}
+.res-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.brow .unit .inp.rp{padding-right:30px}.brow .unit .suf{right:8px;font-size:13px}.brow .unit .inp.lp{padding-left:22px}.brow .unit .pre{left:8px}.brow .inp{padding-left:8px}
+}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Delivery pricing</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Settings</span><span aria-hidden="true">/</span><span>Delivery pricing</span></nav>
+          <p style="margin-top: 6px">How the website prices delivery, setup and collection. Customers see the charge in the booking flow once they enter a postcode. You can still change it on any request before approving.</p>
+        </div>
+        <div class="ph-r">
+          <template data-sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><span class="dirty">Unsaved changes</span></template>
+          <template data-sc-if value="{{ savedMsg }}" hint-placeholder-val="{{ false }}"><span class="saved" role="status"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Saved. The website uses the new prices now.</span></template>
+          <button type="button" class="btn btn-s" onClick="{{ reset }}" disabled="{{ clean }}">Discard</button>
+          <button type="button" class="btn btn-p" onClick="{{ save }}" disabled="{{ clean }}">Save changes</button>
+        </div>
+      </div>
+      <template data-sc-if value="{{ saveErr }}" hint-placeholder-val="{{ false }}">
+        <p class="err" role="alert" style="margin: 0">Fix the distance band problems below before saving.</p>
+      </template>
+
+      <div class="grid2">
+        <div class="col">
+          <!-- BANDS -->
+          <section class="card" aria-labelledby="bd-h">
+            <div class="card-h"><h2 class="card-t" id="bd-h">Distance bands</h2><span class="sample">Sample rates</span></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 16px">
+              <div class="method">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+                <span><strong>Priced by driving distance.</strong> The website asks Google Maps for the driving distance from your operating base to the customer's postcode, then uses the band it falls in. Subject to the mapping service being available; if it isn't, the request is marked for a manual quote.</span>
+              </div>
+              <div class="bands" role="group" aria-label="Distance bands">
+                <div class="brow bhead" aria-hidden="true"><span>#</span><span>Over (miles)</span><span>Up to (miles)</span><span>Charge</span><span></span></div>
+                <template data-sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+                  <div class="brow">
+                    <span class="bnum">{{ b.n }}</span>
+                    <label><span class="sr">{{ b.fromLabel }}</span><span class="unit"><input class="inp rp num" type="number" min="0" step="0.5" value="{{ b.from }}" onInput="{{ b.onFrom }}" aria-invalid="{{ b.fromBad }}"><span class="suf">mi</span></span></label>
+                    <label><span class="sr">{{ b.toLabel }}</span><span class="unit"><input class="inp rp num" type="number" min="0" step="0.5" value="{{ b.to }}" onInput="{{ b.onTo }}" aria-invalid="{{ b.toBad }}"><span class="suf">mi</span></span></label>
+                    <label><span class="sr">{{ b.chLabel }}</span><span class="unit"><span class="pre">£</span><input class="inp lp num" type="number" min="0" step="1" value="{{ b.charge }}" onInput="{{ b.onCharge }}" aria-invalid="{{ b.chBad }}"></span></label>
+                    <button type="button" class="ibtn" aria-label="{{ b.rmLabel }}" onClick="{{ b.remove }}" disabled="{{ b.only }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                  </div>
+                </template>
+              </div>
+              <div><button type="button" class="btn btn-s" onClick="{{ addBand }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add a band</button></div>
+              <template data-sc-if value="{{ hasErrs }}" hint-placeholder-val="{{ false }}">
+                <ul class="errs" role="alert">
+                  <template data-sc-for list="{{ errs }}" as="e" hint-placeholder-count="2"><li>{{ e.t }}</li></template>
+                </ul>
+              </template>
+              <template data-sc-if value="{{ noErrs }}" hint-placeholder-val="{{ true }}">
+                <span class="okline"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Bands cover 0 to {{ coverTo }} miles with no gaps or overlaps.</span>
+              </template>
+              <p class="hint" style="margin: 0">A band covers distances over its first number, up to and including its second. The next band should start where the last one ends.</p>
+            </div>
+          </section>
+
+          <!-- SPECIAL CHARGES -->
+          <section class="card" aria-labelledby="sp-h">
+            <div class="card-h"><h2 class="card-t" id="sp-h">Special charges</h2><span class="sample">Sample amounts</span></div>
+            <div class="card-b">
+              <p class="hint" style="margin: 0 0 6px">Added on top of the band charge. Weekend and out-of-hours charges apply from the setup and collection times. Difficult access and congestion zone are added by staff when reviewing a request.</p>
+              <template data-sc-for list="{{ specials }}" as="s" hint-placeholder-count="4">
+                <div class="srow">
+                  <span class="nm">{{ s.name }}<small>{{ s.help }}</small></span>
+                  <label><span class="sr">{{ s.amtLabel }}</span><span class="unit"><span class="pre">£</span><input class="inp lp num" type="number" min="0" step="1" value="{{ s.amount }}" onInput="{{ s.onAmount }}"></span></label>
+                  <span class="tgl-row tg"><button type="button" class="tgl" role="switch" aria-checked="{{ s.on }}" aria-label="{{ s.tglLabel }}" onClick="{{ s.toggle }}"></button><span style="font-size: 13px; min-width: 24px">{{ s.onText }}</span></span>
+                  <button type="button" class="ibtn" aria-label="{{ s.rmLabel }}" onClick="{{ s.remove }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                </div>
+              </template>
+            </div>
+            <div class="card-b" style="border-top: 1px solid #EFEAE0">
+              <div class="addrow">
+                <label class="fld">New charge name<input class="inp" type="text" placeholder="e.g. Bank holiday delivery" value="{{ ns.name }}" onInput="{{ ns.onName }}" aria-invalid="{{ ns.bad }}"></label>
+                <label class="fld" style="flex: 0 1 140px">Amount<span class="unit"><span class="pre">£</span><input class="inp lp num" type="number" min="0" step="1" value="{{ ns.amount }}" onInput="{{ ns.onAmount }}"></span></label>
+                <button type="button" class="btn btn-s" onClick="{{ ns.add }}">Add charge</button>
+              </div>
+              <template data-sc-if value="{{ ns.bad }}" hint-placeholder-val="{{ false }}"><p class="err" style="margin: 8px 0 0">Give the charge a name and an amount.</p></template>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <!-- BASE -->
+          <section class="card" aria-labelledby="bs-h">
+            <div class="card-h"><h2 class="card-t" id="bs-h">Operating base</h2></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 12px">
+              <label class="fld">Base postcode<input class="inp" type="text" autocomplete="off" value="{{ base }}" onInput="{{ onBase }}"><span class="hint">Where vans leave from. All distances are measured from here. One base for the business.</span></label>
+            </div>
+          </section>
+
+          <!-- LIMITS -->
+          <section class="card" aria-labelledby="lm-h">
+            <div class="card-h"><h2 class="card-t" id="lm-h">Order and distance limits</h2></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 16px">
+              <label class="fld">Minimum order value<span class="unit"><span class="pre">£</span><input class="inp lp num" type="number" min="0" step="1" value="{{ minOrder }}" onInput="{{ onMin }}"></span><span class="hint">Before delivery. Smaller baskets can't be sent as a request.</span></label>
+              <label class="fld">Maximum delivery distance<span class="unit"><input class="inp rp num" type="number" min="1" step="1" value="{{ maxDist }}" onInput="{{ onMax }}" aria-invalid="{{ maxBad }}"><span class="suf">mi</span></span></label>
+              <div class="fld"><span id="bey-l">Further than the maximum</span>
+                <div class="seg" role="group" aria-labelledby="bey-l">
+                  <button type="button" aria-pressed="{{ beyManual }}" onClick="{{ pickManual }}">Ask for a manual quote</button>
+                  <button type="button" aria-pressed="{{ beyNo }}" onClick="{{ pickNo }}">Don't accept the request</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TEST -->
+          <section class="card" aria-labelledby="ts-h">
+            <div class="card-h"><h2 class="card-t" id="ts-h">Test a postcode</h2></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+              <div class="addrow">
+                <label class="fld">Customer postcode<input class="inp" type="text" placeholder="e.g. AL1 3TQ" value="{{ testPc }}" onInput="{{ onTestPc }}" aria-invalid="{{ testBad }}"></label>
+                <button type="button" class="btn btn-p" onClick="{{ runTest }}">Check price</button>
+              </div>
+              <template data-sc-if value="{{ testBad }}" hint-placeholder-val="{{ false }}"><span class="err">Enter a full UK postcode, e.g. AL1 3TQ.</span></template>
+              <div class="chips" aria-label="Try a sample postcode">
+                <template data-sc-for list="{{ samples }}" as="x" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{ x.pick }}">{{ x.pc }}</button></template>
+              </div>
+              <template data-sc-if value="{{ res.show }}" hint-placeholder-val="{{ true }}">
+                <div class="res" role="status">
+                  <strong>{{ res.pc }}</strong>
+                  <div class="res-g">
+                    <div><span>Driving distance</span><strong class="num">{{ res.dist }}</strong></div>
+                    <div><span>Band</span><strong>{{ res.band }}</strong></div>
+                    <div><span>Charge</span><strong class="num">{{ res.charge }}</strong></div>
+                  </div>
+                  <template data-sc-if value="{{ res.manual }}" hint-placeholder-val="{{ false }}">
+                    <div class="res-m"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg><span>{{ res.why }}</span></div>
+                  </template>
+                  <span class="hint">{{ res.note }}</span>
+                </div>
+              </template>
+            </div>
+          </section>
+
+          <!-- MANUAL QUOTE AREAS -->
+          <section class="card" aria-labelledby="mq-h">
+            <div class="card-h"><h2 class="card-t" id="mq-h">Manual-quote locations</h2></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+              <p class="hint" style="margin: 0">Postcode areas or districts that always get a manual quote, whatever the distance. For example tricky access, ferries or areas you price by hand. The customer can still send the request.</p>
+              <ul class="chips" style="list-style: none; margin: 0; padding: 0" aria-label="Manual-quote postcodes">
+                <template data-sc-for list="{{ areas }}" as="a" hint-placeholder-count="5"><li class="achip">{{ a.code }}<button type="button" aria-label="{{ a.rmLabel }}" onClick="{{ a.remove }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li></template>
+              </ul>
+              <div class="addrow">
+                <label class="fld">Add an area or district<input class="inp" type="text" placeholder="e.g. SG8 or LU" value="{{ newArea }}" onInput="{{ onNewArea }}" aria-invalid="{{ areaBad }}"></label>
+                <button type="button" class="btn btn-s" onClick="{{ addArea }}">Add</button>
+              </div>
+              <template data-sc-if value="{{ areaBad }}" hint-placeholder-val="{{ false }}"><span class="err">{{ areaErr }}</span></template>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 12px">Final rates supplied by Ascend. All charges here are sample values for the design. Distances in the test tool are sample figures; the live site uses Google Maps.</p>
+    </main>
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span><button type="button" onClick="{{ hideToast }}">Close</button></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  initial() {
+    return {
+      base: '[Base postcode]', minOrder: '150', maxDist: '40', beyond: 'manual',
+      bands: [
+        { id: 1, from: '0', to: '5', charge: '45' }, { id: 2, from: '5', to: '10', charge: '65' }, { id: 3, from: '10', to: '15', charge: '85' },
+        { id: 4, from: '15', to: '25', charge: '120' }, { id: 5, from: '25', to: '40', charge: '160' }
+      ],
+      specials: [
+        { id: 1, name: 'Weekend delivery or collection', help: 'Saturday or Sunday', amount: '25', on: true },
+        { id: 2, name: 'Out-of-hours setup or collection', help: 'Before 8am or after 6pm', amount: '40', on: true },
+        { id: 3, name: 'Difficult access', help: 'Long carry, steps, no van access', amount: '30', on: true },
+        { id: 4, name: 'Congestion or low-emission zone', help: 'Central London charging zones', amount: '18', on: false }
+      ],
+      areas: ['SG8', 'LU', 'MK', 'EC', 'WC']
+    };
+  }
+  constructor(props) {
+    super(props);
+    var i = this.initial();
+    this.state = Object.assign({ nav: false, saved: JSON.stringify(i), savedMsg: false, saveErr: false, ns: { name: '', amount: '', err: false }, newArea: '', areaErr: '', testPc: 'AL1 3TQ', testErr: false, tested: 'AL1 3TQ', nextId: 10, toast: '' }, i);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { o.savedMsg = false; o.saveErr = false; self.setState(o); }
+    function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+    var cur = { base: st.base, minOrder: st.minOrder, maxDist: st.maxDist, beyond: st.beyond, bands: st.bands, specials: st.specials, areas: st.areas };
+    var clean = JSON.stringify(cur) === st.saved;
+
+    // validate bands (sorted by start)
+    var errs = [], bad = {};
+    var sorted = st.bands.map(function (b, i) { return { b: b, i: i, f: num(b.from), t: num(b.to), c: num(b.charge) }; });
+    sorted.forEach(function (x) {
+      if (x.f === null || x.f < 0) { errs.push('Band ' + (x.i + 1) + ': enter a start distance.'); bad[x.b.id + 'f'] = 1; }
+      if (x.t === null) { errs.push('Band ' + (x.i + 1) + ': enter an end distance.'); bad[x.b.id + 't'] = 1; }
+      else if (x.f !== null && x.t <= x.f) { errs.push('Band ' + (x.i + 1) + ': the end must be more than the start.'); bad[x.b.id + 't'] = 1; }
+      if (x.c === null || x.c < 0) { errs.push('Band ' + (x.i + 1) + ': enter a charge.'); bad[x.b.id + 'c'] = 1; }
+    });
+    var ok = sorted.filter(function (x) { return x.f !== null && x.t !== null && x.t > x.f; }).sort(function (a, b) { return a.f - b.f; });
+    if (ok.length && ok[0].f > 0) { errs.push('Gap: nothing covers 0 to ' + ok[0].f + ' miles.'); bad[ok[0].b.id + 'f'] = 1; }
+    for (var k = 1; k < ok.length; k++) {
+      var p = ok[k - 1], c = ok[k];
+      if (c.f > p.t) { errs.push('Gap: nothing covers ' + p.t + ' to ' + c.f + ' miles (between bands ' + (p.i + 1) + ' and ' + (c.i + 1) + ').'); bad[c.b.id + 'f'] = 1; }
+      if (c.f < p.t) { errs.push('Overlap: bands ' + (p.i + 1) + ' and ' + (c.i + 1) + ' both cover ' + c.f + ' to ' + Math.min(p.t, c.t) + ' miles.'); bad[c.b.id + 'f'] = 1; }
+    }
+    var maxD = num(st.maxDist), coverTo = ok.length ? ok[ok.length - 1].t : 0;
+    if (maxD !== null && ok.length && coverTo < maxD) errs.push('Gap: no band covers ' + coverTo + ' to ' + maxD + ' miles, up to your maximum distance.');
+    var maxBad = maxD === null || maxD <= 0;
+    if (maxBad) errs.push('Enter a maximum delivery distance.');
+
+    function updBand(id, key, v) { set({ bands: self.state.bands.map(function (b) { if (b.id !== id) return b; var n = Object.assign({}, b); n[key] = v; return n; }) }); }
+    var bands = st.bands.map(function (b, i) {
+      var n = i + 1;
+      return { n: n, from: b.from, to: b.to, charge: b.charge,
+        fromBad: bad[b.id + 'f'] ? 'true' : 'false', toBad: bad[b.id + 't'] ? 'true' : 'false', chBad: bad[b.id + 'c'] ? 'true' : 'false',
+        fromLabel: 'Band ' + n + ' over, miles', toLabel: 'Band ' + n + ' up to, miles', chLabel: 'Band ' + n + ' charge, pounds', rmLabel: 'Remove band ' + n,
+        only: st.bands.length < 2,
+        onFrom: function (e) { updBand(b.id, 'from', e.target.value); }, onTo: function (e) { updBand(b.id, 'to', e.target.value); }, onCharge: function (e) { updBand(b.id, 'charge', e.target.value); },
+        remove: function () { set({ bands: self.state.bands.filter(function (x) { return x.id !== b.id; }) }); } };
+    });
+    function addBand() {
+      var last = self.state.bands[self.state.bands.length - 1], f = last ? (num(last.to) || 0) : 0;
+      set({ bands: self.state.bands.concat([{ id: self.state.nextId, from: String(f), to: String(f + 10), charge: '' }]), nextId: self.state.nextId + 1 });
+    }
+
+    // specials
+    function updSp(id, fn) { set({ specials: self.state.specials.map(function (s) { if (s.id !== id) return s; var n = Object.assign({}, s); fn(n); return n; }) }); }
+    var specials = st.specials.map(function (s) {
+      return { name: s.name, help: s.help, amount: s.amount, on: s.on ? 'true' : 'false', onText: s.on ? 'On' : 'Off',
+        amtLabel: s.name + ' amount, pounds', tglLabel: 'Use ' + s.name, rmLabel: 'Remove ' + s.name,
+        onAmount: function (e) { var v = e.target.value; updSp(s.id, function (n) { n.amount = v; }); },
+        toggle: function () { updSp(s.id, function (n) { n.on = !n.on; }); },
+        remove: function () { set({ specials: self.state.specials.filter(function (x) { return x.id !== s.id; }) }); } };
+    });
+    var ns = {
+      name: st.ns.name, amount: st.ns.amount, bad: st.ns.err,
+      onName: function (e) { set({ ns: Object.assign({}, self.state.ns, { name: e.target.value, err: false }) }); },
+      onAmount: function (e) { set({ ns: Object.assign({}, self.state.ns, { amount: e.target.value, err: false }) }); },
+      add: function () {
+        var n = self.state.ns;
+        if (!n.name.trim() || num(n.amount) === null) { set({ ns: Object.assign({}, n, { err: true }) }); return; }
+        set({ specials: self.state.specials.concat([{ id: self.state.nextId, name: n.name.trim(), help: 'Added by staff', amount: n.amount, on: true }]), nextId: self.state.nextId + 1, ns: { name: '', amount: '', err: false } });
+      }
+    };
+
+    // manual areas
+    var areas = st.areas.map(function (a) { return { code: a, rmLabel: 'Remove ' + a + ' from manual-quote locations', remove: function () { set({ areas: self.state.areas.filter(function (x) { return x !== a; }) }); } }; });
+    function addArea() {
+      var v = self.state.newArea.trim().toUpperCase().replace(/\s+/g, '');
+      if (!/^[A-Z]{1,2}([0-9][0-9A-Z]?)?$/.test(v)) { set({ areaErr: 'Enter a postcode area (e.g. LU) or district (e.g. SG8).' }); return; }
+      if (self.state.areas.indexOf(v) >= 0) { set({ areaErr: v + ' is already on the list.' }); return; }
+      set({ areas: self.state.areas.concat([v]), newArea: '', areaErr: '' });
+    }
+
+    // test a postcode (sample distances; live site uses Google Maps)
+    var KNOWN = { AL13TQ: 9.4, EN52PJ: 8.1, WD171HP: 6.2, HP11BB: 14.2, SG12AR: 18.7, N128NP: 22.4, AL35NE: 12.3, SG87AB: 31.6, EN54QT: 7.6, WD173EZ: 6.8 };
+    var res = { show: false };
+    if (st.tested) {
+      var key = st.tested.toUpperCase().replace(/\s+/g, '');
+      var dist = KNOWN[key];
+      if (dist === undefined) { var h = 0; for (var j = 0; j < key.length; j++) h = (h * 31 + key.charCodeAt(j)) % 997; dist = Math.round((3 + (h % 270) / 10) * 10) / 10; }
+      var outward = key.slice(0, key.length - 3), area = (outward.match(/^[A-Z]+/) || [''])[0];
+      var hitArea = st.areas.filter(function (a) { return a === outward || a === area; })[0];
+      var band = null;
+      ok.forEach(function (x) { if (dist > x.f && dist <= x.t || (x.f === 0 && dist === 0)) band = x; });
+      var tooFar = maxD !== null && dist > maxD;
+      var manual = !!hitArea || tooFar || !band;
+      var pretty = key.slice(0, key.length - 3) + ' ' + key.slice(-3);
+      res = {
+        show: true, pc: pretty, dist: dist + ' miles',
+        band: band ? 'Band ' + (band.i + 1) + ' (' + band.f + ' to ' + band.t + ' mi)' : 'None',
+        charge: manual ? (tooFar && st.beyond === 'no' ? 'Not accepted' : 'Manual quote') : '£' + band.c,
+        manual: manual,
+        why: hitArea ? pretty + ' is in a manual-quote location (' + hitArea + '). The customer can send the request and you price delivery when reviewing it.' : tooFar ? 'Further than your maximum of ' + maxD + ' miles. ' + (st.beyond === 'no' ? 'The website will not accept this request.' : 'The customer can send the request for a manual quote.') : 'No band covers this distance. Check the bands.',
+        note: 'Minimum order £' + (st.minOrder || '0') + ' before delivery. Special charges are added on top where they apply.'
+      };
+    }
+    var testBad = st.testErr;
+    var SAMPLES = ['AL1 3TQ', 'WD17 1HP', 'SG1 2AR', 'SG8 7AB', 'N12 8NP'];
+
+    return {
+      shell: shell,
+      clean: clean, dirty: !clean, savedMsg: st.savedMsg, saveErr: st.saveErr,
+      save: function () {
+        if (errs.length) { self.setState({ saveErr: true }); return; }
+        self.setState({ saved: JSON.stringify(cur), savedMsg: true, saveErr: false });
+      },
+      reset: function () { var i = JSON.parse(self.state.saved); set(i); },
+      bands: bands, addBand: addBand, errs: errs.map(function (t) { return { t: t }; }), hasErrs: errs.length > 0, noErrs: errs.length === 0, coverTo: coverTo,
+      specials: specials, ns: ns,
+      base: st.base, onBase: function (e) { set({ base: e.target.value }); },
+      minOrder: st.minOrder, onMin: function (e) { set({ minOrder: e.target.value }); },
+      maxDist: st.maxDist, onMax: function (e) { set({ maxDist: e.target.value }); }, maxBad: maxBad ? 'true' : 'false',
+      beyManual: st.beyond === 'manual' ? 'true' : 'false', beyNo: st.beyond === 'no' ? 'true' : 'false',
+      pickManual: function () { set({ beyond: 'manual' }); }, pickNo: function () { set({ beyond: 'no' }); },
+      areas: areas, newArea: st.newArea, onNewArea: function (e) { set({ newArea: e.target.value, areaErr: '' }); }, addArea: addArea, areaBad: !!st.areaErr, areaErr: st.areaErr,
+      testPc: st.testPc, onTestPc: function (e) { self.setState({ testPc: e.target.value, testErr: false }); },
+      testBad: testBad,
+      runTest: function () {
+        var v = self.state.testPc.toUpperCase().replace(/\s+/g, '');
+        if (!/^[A-Z]{1,2}[0-9][0-9A-Z]?[0-9][A-Z]{2}$/.test(v)) { self.setState({ testErr: true }); return; }
+        self.setState({ tested: v, testErr: false });
+      },
+      samples: SAMPLES.map(function (pc) { return { pc: pc, pick: function () { self.setState({ testPc: pc, tested: pc, testErr: false }); } }; }),
+      res: res,
+      toast: st.toast, hideToast: function () { self.setState({ toast: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

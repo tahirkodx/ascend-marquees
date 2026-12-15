@@ -14,17 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAF7F1}
+body{margin:0;background:#FFFFFF}
 a{color:#22201C}a:hover{color:#8A6416}
 button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
 input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
 .mar{font-family:Marcellus,Georgia,serif;font-weight:400}
 .wrap{max-width:1360px;margin:0 auto;padding:0 32px;box-sizing:border-box}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6416}
-.valance{height:14px;background:radial-gradient(circle at 50% 0,#FAF7F1 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
+.valance{height:14px;background:radial-gradient(circle at 50% 0,#FFFFFF 9.5px,transparent 10px) 0 0/22px 14px repeat-x}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid transparent;font-size:15px;font-weight:700;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s,transform .15s,opacity .2s}
 .btn:active{transform:scale(.98)}
-.btn-green{background:#23362C;color:#FAF7F1}.btn-green:hover{background:#2F4639;color:#FAF7F1}
+.btn-green{background:#23362C;color:#FFFFFF}.btn-green:hover{background:#2F4639;color:#FFFFFF}
 .btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DBAD46;color:#22201C}
 .btn-line{background:#FFFFFF;color:#22201C;border-color:#D6CCBA}.btn-line:hover{border-color:#22201C;color:#22201C}
 .field{width:100%;box-sizing:border-box;height:46px;padding:0 13px;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF;font-size:15px}
@@ -75,16 +75,16 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
 .ruler i{flex:1;height:2px;background:rgba(255,255,255,.85)}
 .rulerV{flex-direction:column}
 .rulerV i{width:2px;height:auto;flex:1}
-.tag{position:absolute;background:#FAF7F1;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+.tag{position:absolute;background:#FFFFFF;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
 .lbls{position:absolute;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
 .seg2{display:flex;background:rgba(250,247,241,.95);border-radius:22px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .seg2 button{border:0;background:transparent;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:700}
-.seg2 button[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.seg2 button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
 
 /* overlays on stage */
 .shade{position:absolute;inset:0;background:rgba(35,54,44,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;animation:pop .35s both;z-index:10}
-.startCard{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:#FAF7F1;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.startCard{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:#FFFFFF;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
 .startCard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
 .startCard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 
@@ -99,7 +99,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
 .tile[aria-pressed="true"]{border-color:#23362C;box-shadow:0 0 0 1px #23362C}
 .tile img{width:100%;height:84px;object-fit:cover;display:block}
 .tick{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:1.5px solid #D6CCBA;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.tile[aria-pressed="true"] .tick{background:#23362C;border-color:#23362C;color:#FAF7F1}
+.tile[aria-pressed="true"] .tick{background:#23362C;border-color:#23362C;color:#FFFFFF}
 .chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 11px;border-radius:8px;border:1.5px solid #E3DACB;background:#FFFFFF;font-size:13px;min-width:84px;transition:all .2s}
 .chip:hover{border-color:#B9AA8D}
 .mini{display:inline-flex;align-items:center;border:1px solid #D6CCBA;border-radius:6px;background:#FFFFFF}
@@ -111,7 +111,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif;color:#22201C}
 .rbtn{width:46px;height:46px;border-radius:50%;border:1px solid #D6CCBA;background:#FFFFFF;font-size:22px}
 .rbtn:hover{border-color:#22201C}
 input[type=range]{accent-color:#23362C}
-.pbar{position:sticky;bottom:0;z-index:20;background:#23362C;color:#FAF7F1;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -10px 30px rgba(35,54,44,.2)}
+.pbar{position:sticky;bottom:0;z-index:20;background:#23362C;color:#FFFFFF;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -10px 30px rgba(35,54,44,.2)}
 .pover{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:#FFFFFF;color:#22201C;border:1px solid #E3DACB;border-radius:12px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.2);animation:pop .3s both}
 
 .mobBtn{display:none;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E3DACB;border-radius:22px;background:#FFFFFF;font-weight:700;font-size:14px;color:#22201C;cursor:pointer}
@@ -123,23 +123,50 @@ input[type=range]{accent-color:#23362C}
 @media (max-width:760px){.planTxt{display:none}.wrap{padding:0 14px}.seat{width:6px;height:6px;margin:-3px 0 0 -3px}.ppl{width:6px;height:6px;margin:-3px 0 0 -3px}.lbls{display:none}.startGrid{grid-template-columns:minmax(0,1fr) !important}.startCard img{aspect-ratio:16/6}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 
-/* scroll progress running along the scalloped valance */
-.scrollProg{position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:3;overflow:hidden}
-.scrollProgFill{position:absolute;left:0;top:0;height:14px;width:var(--progPx,0px);transition:width .35s cubic-bezier(.2,.7,.2,1);background:linear-gradient(90deg,#23362C 0,#23362C 35%,#4C8A62 50%,#23362C 65%,#23362C 100%) 0 0/440px 100% repeat-x;-webkit-mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;animation:progSheen 3s linear infinite}
-.scrollTip{position:absolute;top:0;left:calc(var(--progPx,0px) - 22px);width:22px;height:14px;background:radial-gradient(circle at 50% 0,#CD9B2D 9.5px,transparent 10px);opacity:var(--progOn,0);transition:left .35s cubic-bezier(.2,.7,.2,1),opacity .3s;animation:tipPulse 1.6s ease-in-out infinite}
-@keyframes progSheen{to{background-position:440px 0}}
-@keyframes tipPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(205,155,45,0))}50%{filter:drop-shadow(0 1px 4px rgba(205,155,45,.9))}}
-@media (prefers-reduced-motion:reduce){.scrollProgFill,.scrollTip{animation:none;transition:none}}
+/* marquee valance: fabric swags under the header that sway like a curtain on scroll */
+.drape{position:absolute;left:0;right:0;top:calc(100% - 1px);height:40px;overflow:hidden;pointer-events:none;z-index:3;display:flex;align-items:flex-start;filter:drop-shadow(0 3px 3px rgba(34,32,28,.11))}
+.drape i{flex:0 0 22px;height:15px;transform-origin:50% 0;background:linear-gradient(#FAF7F1,#FAF7F1) 0 0/100% 1px no-repeat,radial-gradient(circle at 50% 1px,#FAF7F1 9.5px,transparent 10px) 0 0/22px 15px no-repeat;will-change:transform}
+.hdr::after{display:none}
+/* phone refinement (G): only applies at 760px and under */
+.mbar{display:none}
+@media (max-width:760px){
+.ubar{flex-wrap:nowrap !important;justify-content:center !important;padding-top:7px !important;padding-bottom:7px !important}
+.ubar .promo{display:none}
+.ucontact a{display:inline-flex;align-items:center;min-height:30px}
+.logoImg{height:52px !important}
+.hdrRow{padding-top:8px !important;padding-bottom:6px !important}
+.plIntro{margin-bottom:14px !important}
+.plIntro h1{font-size:28px !important}
+.plIntro>span{font-size:13px !important}
+.shade{position:fixed;inset:0;z-index:80;align-items:flex-start;overflow-y:auto;padding:20px 14px 28px;background:rgba(35,54,44,.82)}
+.shade .mar{font-size:24px !important}
+.shadeSkip{min-height:44px;padding:0 16px !important}
+.seg2 button{min-height:38px;padding:6px 10px;font-size:12px}
+.seg2{top:8px !important;right:8px !important}
+.stage .stEst,.stage .hideM{display:none !important}
+.stage .tag{font-size:11px !important;padding:4px 9px !important}
+.legend{gap:6px 14px !important;font-size:12px !important}
+.legend .note{margin-left:0 !important;flex-basis:100%}
+.field{font-size:16px;height:48px}
+.mini button{width:44px;height:44px}
+.sw{width:36px;height:36px}
+.chapH{min-height:60px}
+.one1{grid-template-columns:minmax(0,1fr) !important}
+.pbar .btn{min-height:48px !important}
+.plFoot{padding-bottom:110px !important}
+.flinks{gap:4px 16px !important}
+.flinks a{min-height:32px;display:inline-flex;align-items:center}
+}
 </style>
 </helmet>
 
-<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.55; background: #FAF7F1; min-height: 100vh">
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.55; background: #FFFFFF; min-height: 100vh">
 
   <!-- utility bar -->
   <div style="background: #23362C; color: #EDE6D6; font-size: 13px">
-    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; padding-top: 9px; padding-bottom: 9px">
-      <span><span style="color: #E2B85A; font-weight: 700">Hold your date for £100</span> · refundable, valid for 7 days</span>
-      <span style="display: flex; gap: 20px">
+    <div class="wrap ubar" style="display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; padding-top: 9px; padding-bottom: 9px">
+      <span class="promo"><span style="color: #E2B85A; font-weight: 700">Hold your date for £100</span> · refundable, valid for 7 days</span>
+      <span class="ucontact" style="display: flex; gap: 20px">
         <a href="tel:07502250577" style="color: #EDE6D6; text-decoration: none">07502 250577</a>
         <a href="https://wa.me/447502250577" style="color: #E2B85A; text-decoration: none; font-weight: 700">WhatsApp us</a>
       </span>
@@ -148,8 +175,8 @@ input[type=range]{accent-color:#23362C}
 
   <!-- header -->
   <header style="position: sticky; top: 0; z-index: 50; background: #FAF7F1">
-    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px">
-      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center"><img src="{{ logo }}" alt="Ascend Marquees" style="height: 60px; width: auto; display: block"></a>
+    <div class="wrap hdrRow" style="display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px">
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center"><img class="logoImg" src="{{ logo }}" alt="Ascend Marquees" style="height: 60px; width: auto; display: block"></a>
       <nav aria-label="Shop" class="deskNav" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; font-weight: 500">
         <a href="V5-Shop.html" style="text-decoration: none">Marquees</a>
         <a href="V5-Shop.html" style="text-decoration: none">Packages</a>
@@ -166,8 +193,8 @@ input[type=range]{accent-color:#23362C}
         </a>
       </div>
     </div>
-    <div class="valance" style="background-color: #F1EBDF; position: relative"><div class="scrollProg" aria-hidden="true"><div class="scrollProgFill"></div><div class="scrollTip"></div></div></div>
-    <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="height: 14px; background: #F1EBDF; position: relative"><div class="drape lin" style="top: 0" aria-hidden="true"><template data-sc-for list="{{ swags }}" as="s" hint-placeholder-count="80"><i></i></template></div></div>
+    <template data-sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="mobPanel" aria-label="Menu">
         <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
         <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
@@ -176,14 +203,19 @@ input[type=range]{accent-color:#23362C}
         <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
         <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
         <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-About.html">About us <span aria-hidden="true">→</span></a>
+        <a href="V5-Gallery.html">Gallery <span aria-hidden="true">→</span></a>
+        <a href="V5-Delivery.html">Delivery &amp; collection <span aria-hidden="true">→</span></a>
+        <a href="V5-Contact.html">Contact us <span aria-hidden="true">→</span></a>
+        <a href="V5-Terms.html">Hire terms <span aria-hidden="true">→</span></a>
         <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
         <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
       </nav>
-    </sc-if>
+    </template>
   </header>
 
   <main class="wrap" style="padding-top: 22px; padding-bottom: 60px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; margin-bottom: 18px">
+    <div class="plIntro" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; margin-bottom: 18px">
       <div style="display: flex; flex-direction: column; gap: 4px">
         <span class="eyebrow">Marquee planner</span>
         <h1 class="mar" style="margin: 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05">Plan your marquee and see it drawn to scale.</h1>
@@ -210,31 +242,31 @@ input[type=range]{accent-color:#23362C}
 
           <!-- marquee -->
           <div class="pe floor" style="{{ floorStyle }}"></div>
-          <sc-if value="{{ show.uplight }}" hint-placeholder-val="{{ false }}">
-            <sc-for list="{{ glows }}" as="gl" hint-placeholder-count="4"><div class="pe glow" style="{{ gl.style }}"></div></sc-for>
-          </sc-if>
-          <sc-if value="{{ show.dance }}" hint-placeholder-val="{{ false }}"><div class="pe dance" style="{{ danceStyle }}"></div></sc-if>
-          <sc-if value="{{ show.stage }}" hint-placeholder-val="{{ false }}"><div class="pe platform" style="{{ stageStyle }}">STAGE</div></sc-if>
-          <sc-if value="{{ show.bar }}" hint-placeholder-val="{{ false }}"><div class="pe bar" style="{{ barStyle }}"></div></sc-if>
-          <sc-if value="{{ show.pa }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ show.uplight }}" hint-placeholder-val="{{ false }}">
+            <template data-sc-for list="{{ glows }}" as="gl" hint-placeholder-count="4"><div class="pe glow" style="{{ gl.style }}"></div></template>
+          </template>
+          <template data-sc-if value="{{ show.dance }}" hint-placeholder-val="{{ false }}"><div class="pe dance" style="{{ danceStyle }}"></div></template>
+          <template data-sc-if value="{{ show.stage }}" hint-placeholder-val="{{ false }}"><div class="pe platform" style="{{ stageStyle }}">STAGE</div></template>
+          <template data-sc-if value="{{ show.bar }}" hint-placeholder-val="{{ false }}"><div class="pe bar" style="{{ barStyle }}"></div></template>
+          <template data-sc-if value="{{ show.pa }}" hint-placeholder-val="{{ false }}">
             <div class="pe spk" style="{{ spk1 }}"></div><div class="pe spk" style="{{ spk2 }}"></div>
-          </sc-if>
-          <sc-for list="{{ tables }}" as="t" hint-placeholder-count="6"><div class="{{ t.cls }}" style="{{ t.style }}"></div></sc-for>
-          <sc-for list="{{ seats }}" as="s" hint-placeholder-count="40"><span class="{{ s.cls }}" style="{{ s.style }}"></span></sc-for>
-          <sc-if value="{{ show.lining }}" hint-placeholder-val="{{ true }}"><div class="pe lining" style="{{ liningStyle }}"></div></sc-if>
-          <sc-if value="{{ show.lighting }}" hint-placeholder-val="{{ true }}">
-            <sc-for list="{{ lights }}" as="lt" hint-placeholder-count="10"><span class="pe twk" style="{{ lt.style }}"></span></sc-for>
-          </sc-if>
-          <sc-for list="{{ chands }}" as="ch" hint-placeholder-count="0">
+          </template>
+          <template data-sc-for list="{{ tables }}" as="t" hint-placeholder-count="6"><div class="{{ t.cls }}" style="{{ t.style }}"></div></template>
+          <template data-sc-for list="{{ seats }}" as="s" hint-placeholder-count="40"><span class="{{ s.cls }}" style="{{ s.style }}"></span></template>
+          <template data-sc-if value="{{ show.lining }}" hint-placeholder-val="{{ true }}"><div class="pe lining" style="{{ liningStyle }}"></div></template>
+          <template data-sc-if value="{{ show.lighting }}" hint-placeholder-val="{{ true }}">
+            <template data-sc-for list="{{ lights }}" as="lt" hint-placeholder-count="10"><span class="pe twk" style="{{ lt.style }}"></span></template>
+          </template>
+          <template data-sc-for list="{{ chands }}" as="ch" hint-placeholder-count="0">
             <svg class="pe chand" style="{{ ch.style }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#E3BC5E"></circle><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4" stroke="#E3BC5E" stroke-width="1.6" stroke-linecap="round"></path></svg>
-          </sc-for>
+          </template>
           <div class="pe walls" style="{{ wallStyle }}"></div>
-          <sc-for list="{{ windows }}" as="w" hint-placeholder-count="8"><span class="pe win" style="{{ w.style }}"></span></sc-for>
+          <template data-sc-for list="{{ windows }}" as="w" hint-placeholder-count="8"><span class="pe win" style="{{ w.style }}"></span></template>
           <div class="pe entrance" style="{{ entranceStyle }}">IN</div>
-          <sc-if value="{{ show.heater }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ show.heater }}" hint-placeholder-val="{{ false }}">
             <div class="pe duct" style="{{ ductStyle }}"></div>
             <div class="pe heater" style="{{ heaterStyle }}"></div>
-          </sc-if>
+          </template>
 
           <!-- rulers & counter -->
           <div class="pe ruler" style="{{ rulerH }}"><i></i><span>{{ lenLabel }}</span><i></i></div>
@@ -243,74 +275,74 @@ input[type=range]{accent-color:#23362C}
 
           <!-- photo view -->
           <img class="photo" src="{{ photo.src }}" alt="{{ photo.alt }}" style="{{ photo.style }}">
-          <sc-if value="{{ photoMode }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ photoMode }}" hint-placeholder-val="{{ false }}">
             <span class="tag" style="left: 16px; bottom: 16px">Real Ascend setup similar to your plan</span>
-          </sc-if>
+          </template>
 
           <!-- stage chrome -->
           <div style="position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 5">
             <span class="tag" style="position: static">{{ sizeLabel }} marquee</span>
-            <span class="tag" style="position: static; background: #23362C; color: #FAF7F1">{{ layoutLabel }}</span>
+            <span class="tag hideM" style="position: static; background: #23362C; color: #FFFFFF">{{ layoutLabel }}</span>
           </div>
           <div class="seg2" role="group" aria-label="View" style="position: absolute; top: 14px; right: 14px; z-index: 5">
             <button type="button" onClick="{{ setPlan }}" aria-pressed="{{ planPressed }}">Plan view</button>
             <button type="button" onClick="{{ setPhoto }}" aria-pressed="{{ photoPressed }}">Photo view</button>
           </div>
-          <div class="tag" style="right: 14px; bottom: 14px; z-index: 5; font-size: 15px; padding: 9px 14px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 12px; color: #6A6358; font-weight: 500">Estimate</span><span class="mar" style="font-size: 22px">£{{ shown }}</span></div>
+          <div class="tag stEst" style="right: 14px; bottom: 14px; z-index: 5; font-size: 15px; padding: 9px 14px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 12px; color: #6A6358; font-weight: 500">Estimate</span><span class="mar" style="font-size: 22px">£{{ shown }}</span></div>
 
           <!-- start chooser -->
-          <sc-if value="{{ chooser }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ chooser }}" hint-placeholder-val="{{ false }}">
             <div class="shade">
               <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 16px">
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #FAF7F1">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #FFFFFF">
                   <span class="mar" style="font-size: 28px">How would you like to start?</span>
-                  <button type="button" onClick="{{ skip }}" style="border: 0; background: rgba(250,247,241,.15); color: #FAF7F1; padding: 8px 14px; border-radius: 20px; font-weight: 700">Skip</button>
+                  <button type="button" class="shadeSkip" onClick="{{ skip }}" style="border: 0; background: rgba(250,247,241,.15); color: #FFFFFF; padding: 8px 14px; border-radius: 20px; font-weight: 700">Skip</button>
                 </div>
-                <sc-if value="{{ chooserMain }}" hint-placeholder-val="{{ true }}">
+                <template data-sc-if value="{{ chooserMain }}" hint-placeholder-val="{{ true }}">
                   <div class="startGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
-                    <sc-for list="{{ starts }}" as="s" hint-placeholder-count="3">
+                    <template data-sc-for list="{{ starts }}" as="s" hint-placeholder-count="3">
                       <button type="button" class="startCard" onClick="{{ s.pick }}">
                         <img src="{{ s.img }}" alt="">
                         <span style="padding: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mar" style="font-size: 21px">{{ s.title }}</span><span style="font-size: 14px; color: #6A6358">{{ s.text }}</span></span>
                       </button>
-                    </sc-for>
+                    </template>
                   </div>
-                </sc-if>
-                <sc-if value="{{ chooserPacks }}" hint-placeholder-val="{{ false }}">
+                </template>
+                <template data-sc-if value="{{ chooserPacks }}" hint-placeholder-val="{{ false }}">
                   <div class="startGrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-                    <sc-for list="{{ packCards }}" as="p" hint-placeholder-count="4">
+                    <template data-sc-for list="{{ packCards }}" as="p" hint-placeholder-count="4">
                       <button type="button" class="startCard" onClick="{{ p.pick }}" style="flex-direction: row; align-items: stretch">
                         <img src="{{ p.img }}" alt="" style="width: 40%; aspect-ratio: auto">
                         <span style="padding: 12px 14px; display: flex; flex-direction: column; gap: 2px"><span class="mar" style="font-size: 21px">{{ p.name }}</span><span style="font-size: 13px; color: #6A6358">{{ p.sizes }}</span><span style="font-weight: 700; margin-top: 4px">from £{{ p.price }}</span></span>
                       </button>
-                    </sc-for>
+                    </template>
                   </div>
-                  <button type="button" onClick="{{ backStart }}" style="align-self: flex-start; border: 0; background: none; color: #FAF7F1; text-decoration: underline; font-weight: 700">← Other ways to start</button>
-                </sc-if>
+                  <button type="button" onClick="{{ backStart }}" style="align-self: flex-start; border: 0; background: none; color: #FFFFFF; text-decoration: underline; font-weight: 700">← Other ways to start</button>
+                </template>
               </div>
             </div>
-          </sc-if>
+          </template>
 
           <!-- sent ribbon -->
-          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
             <div class="pop" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(250,247,241,.96); border-radius: 14px; padding: 18px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.3); z-index: 8">
               <span class="eyebrow">Plan sent to Ascend</span>
               <div class="mar" style="font-size: 26px">ASC-[ref] · Pending review</div>
             </div>
-          </sc-if>
+          </template>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: #6A6358; align-items: center">
+        <div class="legend" style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: #6A6358; align-items: center">
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #CD9B2D"></span>Guest seated</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #9A9180"></span>Empty seat</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: #F4EEDF; border: 1px solid #C9BEA8"></span>Table</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFE3A0; box-shadow: 0 0 6px 2px rgba(242,182,82,.6)"></span>Lighting</span>
-          <span style="margin-left: auto; font-style: italic">Illustration only. Ascend confirms the final layout</span>
+          <span class="note" style="margin-left: auto; font-style: italic">Illustrative. Ascend confirms the final layout</span>
         </div>
       </div>
 
       <!-- ===== DOCK ===== -->
       <div class="dockPad" style="display: flex; flex-direction: column; gap: 12px">
-        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <template data-sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-direction: column; gap: 12px">
 
             <!-- 1 Guests -->
@@ -320,7 +352,7 @@ input[type=range]{accent-color:#23362C}
                 <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Guests</span><span style="font-size: 13px; color: #6A6358">{{ c1.sum }}</span></span>
                 <span aria-hidden="true" style="{{ c1.chev }}">⌄</span>
               </button>
-              <sc-if value="{{ c1.show }}" hint-placeholder-val="{{ true }}">
+              <template data-sc-if value="{{ c1.show }}" hint-placeholder-val="{{ true }}">
                 <div class="chapB" style="display: flex; flex-direction: column; gap: 16px">
                   <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
                     <button type="button" class="rbtn" onClick="{{ dec }}" aria-label="Fewer guests">−</button>
@@ -340,7 +372,7 @@ input[type=range]{accent-color:#23362C}
                   </div>
                   <button type="button" class="btn btn-green" onClick="{{ c2.go }}">Next: your marquee</button>
                 </div>
-              </sc-if>
+              </template>
             </section>
 
             <!-- 2 Marquee -->
@@ -350,7 +382,7 @@ input[type=range]{accent-color:#23362C}
                 <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Marquee</span><span style="font-size: 13px; color: #6A6358">{{ c2.sum }}</span></span>
                 <span aria-hidden="true" style="{{ c2.chev }}">⌄</span>
               </button>
-              <sc-if value="{{ c2.show }}" hint-placeholder-val="{{ false }}">
+              <template data-sc-if value="{{ c2.show }}" hint-placeholder-val="{{ false }}">
                 <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
                   <button type="button" class="tile" onClick="{{ pickRec }}" aria-pressed="{{ recPressed }}" style="flex-direction: row; align-items: stretch">
                     <img src="{{ recImg }}" alt="" style="width: 38%; height: auto; min-height: 110px">
@@ -362,19 +394,19 @@ input[type=range]{accent-color:#23362C}
                     </span>
                     <span class="tick" aria-hidden="true">{{ recTick }}</span>
                   </button>
-                  <sc-for list="{{ groups }}" as="gr" hint-placeholder-count="3">
+                  <template data-sc-for list="{{ groups }}" as="gr" hint-placeholder-count="3">
                     <div style="display: flex; flex-direction: column; gap: 6px">
                       <span style="font-size: 12px; font-weight: 700; color: #6A6358">{{ gr.label }}</span>
                       <div style="display: flex; flex-wrap: wrap; gap: 6px">
-                        <sc-for list="{{ gr.sizes }}" as="z" hint-placeholder-count="5">
+                        <template data-sc-for list="{{ gr.sizes }}" as="z" hint-placeholder-count="5">
                           <button type="button" class="chip" onClick="{{ z.pick }}" aria-pressed="{{ z.pressed }}" style="{{ z.style }}"><span style="font-weight: 700">{{ z.label }}</span><span style="font-size: 12px; opacity: .8">£{{ z.price }} · {{ z.cap }}</span><span style="{{ z.tagStyle }}">{{ z.tag }}</span></button>
-                        </sc-for>
+                        </template>
                       </div>
                     </div>
-                  </sc-for>
+                  </template>
                   <button type="button" class="btn btn-green" onClick="{{ c3.go }}">Next: layout</button>
                 </div>
-              </sc-if>
+              </template>
             </section>
 
             <!-- 3 Layout -->
@@ -384,7 +416,7 @@ input[type=range]{accent-color:#23362C}
                 <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Layout</span><span style="font-size: 13px; color: #6A6358">{{ c3.sum }}</span></span>
                 <span aria-hidden="true" style="{{ c3.chev }}">⌄</span>
               </button>
-              <sc-if value="{{ c3.show }}" hint-placeholder-val="{{ false }}">
+              <template data-sc-if value="{{ c3.show }}" hint-placeholder-val="{{ false }}">
                 <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
                   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
                     <button type="button" class="tile" onClick="{{ lay.round.pick }}" aria-pressed="{{ lay.round.pressed }}" style="padding: 12px; gap: 6px">
@@ -405,12 +437,12 @@ input[type=range]{accent-color:#23362C}
                     </button>
                   </div>
                   <div style="background: #F1EBDF; border-radius: 8px; padding: 10px 12px; font-size: 14px">{{ layoutNote }}</div>
-                  <sc-if value="{{ over }}" hint-placeholder-val="{{ false }}">
+                  <template data-sc-if value="{{ over }}" hint-placeholder-val="{{ false }}">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #F6E4E1; color: #A1322A; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 700"><span>{{ overText }}</span><button type="button" class="btn btn-line" onClick="{{ pickRec }}" style="min-height: 36px; padding: 0 12px; font-size: 13px">Use {{ recLabel }}</button></div>
-                  </sc-if>
+                  </template>
                   <button type="button" class="btn btn-green" onClick="{{ c4.go }}">Next: extras</button>
                 </div>
-              </sc-if>
+              </template>
             </section>
 
             <!-- 4 Extras -->
@@ -420,16 +452,16 @@ input[type=range]{accent-color:#23362C}
                 <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Extras</span><span style="font-size: 13px; color: #6A6358">{{ c4.sum }}</span></span>
                 <span aria-hidden="true" style="{{ c4.chev }}">⌄</span>
               </button>
-              <sc-if value="{{ c4.show }}" hint-placeholder-val="{{ false }}">
+              <template data-sc-if value="{{ c4.show }}" hint-placeholder-val="{{ false }}">
                 <div class="chapB" style="display: flex; flex-direction: column; gap: 14px">
                   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-                    <sc-for list="{{ extras }}" as="x" hint-placeholder-count="8">
+                    <template data-sc-for list="{{ extras }}" as="x" hint-placeholder-count="8">
                       <button type="button" class="tile" onClick="{{ x.toggle }}" aria-pressed="{{ x.pressed }}">
                         <img src="{{ x.img }}" alt="">
                         <span style="padding: 8px 9px 10px; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 700; font-size: 14px">{{ x.name }}</span><span style="font-size: 12px; color: #6A6358">{{ x.price }}</span></span>
                         <span class="tick" aria-hidden="true">{{ x.tick }}</span>
                       </button>
-                    </sc-for>
+                    </template>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
                     <div class="tile" style="flex-direction: row; align-items: center; gap: 10px; padding: 8px; cursor: default">
@@ -440,25 +472,25 @@ input[type=range]{accent-color:#23362C}
                     <div class="tile" style="flex-direction: column; gap: 6px; padding: 10px; cursor: default">
                       <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700; font-size: 14px">Colour uplighting</span><span style="font-size: 12px; color: #6A6358">{{ upPrice }}</span></span>
                       <span style="display: flex; gap: 8px">
-                        <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5"><button type="button" class="sw" onClick="{{ sw.pick }}" aria-pressed="{{ sw.pressed }}" aria-label="{{ sw.label }}" style="{{ sw.style }}"></button></sc-for>
+                        <template data-sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5"><button type="button" class="sw" onClick="{{ sw.pick }}" aria-pressed="{{ sw.pressed }}" aria-label="{{ sw.label }}" style="{{ sw.style }}"></button></template>
                       </span>
                     </div>
                   </div>
                   <div style="display: flex; flex-direction: column; gap: 6px">
                     <span style="font-size: 12px; font-weight: 700; color: #6A6358">Chair style</span>
                     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-                      <sc-for list="{{ chairs }}" as="c" hint-placeholder-count="2">
+                      <template data-sc-for list="{{ chairs }}" as="c" hint-placeholder-count="2">
                         <button type="button" class="tile" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="flex-direction: row; align-items: center; gap: 10px; padding: 8px">
                           <img src="{{ c.img }}" alt="" style="width: 52px; height: 52px; border-radius: 6px; object-fit: contain; background: #F4EFE6">
                           <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 700; font-size: 14px">{{ c.name }}</span><span style="font-size: 12px; color: #6A6358">{{ c.price }}</span></span>
                           <span class="tick" aria-hidden="true">{{ c.tick }}</span>
                         </button>
-                      </sc-for>
+                      </template>
                     </div>
                   </div>
                   <button type="button" class="btn btn-green" onClick="{{ c5.go }}">Next: date &amp; send</button>
                 </div>
-              </sc-if>
+              </template>
             </section>
 
             <!-- 5 Date & send -->
@@ -468,37 +500,37 @@ input[type=range]{accent-color:#23362C}
                 <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mar" style="font-size: 21px">Your date &amp; send</span><span style="font-size: 13px; color: #6A6358">{{ c5.sum }}</span></span>
                 <span aria-hidden="true" style="{{ c5.chev }}">⌄</span>
               </button>
-              <sc-if value="{{ c5.show }}" hint-placeholder-val="{{ false }}">
+              <template data-sc-if value="{{ c5.show }}" hint-placeholder-val="{{ false }}">
                 <div class="chapB" style="display: flex; flex-direction: column; gap: 12px">
                   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-                    <label class="lbl">Event date<input class="field" type="date" value="{{ date }}" onChange="{{ onDate }}"><sc-if value="{{ err.date }}" hint-placeholder-val="{{ false }}"><span class="err">Choose your event date</span></sc-if></label>
+                    <label class="lbl">Event date<input class="field" type="date" value="{{ date }}" onChange="{{ onDate }}"><template data-sc-if value="{{ err.date }}" hint-placeholder-val="{{ false }}"><span class="err">Choose your event date</span></template></label>
                     <label class="lbl">Hire period<select class="field" value="{{ period }}" onChange="{{ onPeriod }}"><option value="3">3 days (standard)</option><option value="long">Longer: we'll quote</option></select></label>
                   </div>
                   <div style="display: flex; gap: 8px; align-items: flex-end">
                     <label class="lbl" style="flex: 1">Event postcode<input class="field" type="text" placeholder="e.g. HA8 7AB" value="{{ postcode }}" onChange="{{ onPostcode }}"></label>
                     <button type="button" class="btn btn-line" onClick="{{ checkDel }}" style="min-height: 46px">Check delivery</button>
                   </div>
-                  <sc-if value="{{ delShow }}" hint-placeholder-val="{{ false }}">
+                  <template data-sc-if value="{{ delShow }}" hint-placeholder-val="{{ false }}">
                     <div class="pop" style="{{ delStyle }}">{{ delText }}</div>
-                  </sc-if>
-                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-                    <label class="lbl">Your name<input class="field" type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}"><sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><span class="err">Add your name</span></sc-if></label>
+                  </template>
+                  <div class="one1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                    <label class="lbl">Your name<input class="field" type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}"><template data-sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><span class="err">Add your name</span></template></label>
                     <label class="lbl">Mobile<input class="field" type="tel" autocomplete="tel" value="{{ phone }}" onChange="{{ onPhone }}"></label>
                   </div>
-                  <label class="lbl">Email<input class="field" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"><sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><span class="err">Add a valid email so we can reply</span></sc-if></label>
+                  <label class="lbl">Email<input class="field" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"><template data-sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><span class="err">Add a valid email so we can reply</span></template></label>
                   <label class="lbl">Anything else? (access, slopes, power, timings)<textarea class="field" rows="2" value="{{ notes }}" onChange="{{ onNotes }}" style="height: auto; padding: 10px 13px; resize: vertical"></textarea></label>
                   <a href="https://wa.me/447502250577" style="display: flex; align-items: center; gap: 10px; background: #EAF1E8; border-radius: 8px; padding: 10px 12px; text-decoration: none; font-size: 14px"><strong style="color: #2F6B3F">Send us a photo of your garden on WhatsApp</strong><span style="color: #4A453E">so we can confirm the fit</span></a>
                   <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ terms }}" onChange="{{ onTerms }}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #23362C"><span>I accept the hire terms. Ascend may approve, amend or decline this plan; nothing is charged now.</span></label>
-                  <sc-if value="{{ err.terms }}" hint-placeholder-val="{{ false }}"><span class="err">Please accept the hire terms</span></sc-if>
+                  <template data-sc-if value="{{ err.terms }}" hint-placeholder-val="{{ false }}"><span class="err">Please accept the hire terms</span></template>
                   <button type="button" class="btn btn-gold" onClick="{{ send }}" style="min-height: 52px">Send my plan to Ascend</button>
                 </div>
-              </sc-if>
+              </template>
             </section>
           </div>
-        </sc-if>
+        </template>
 
         <!-- confirmation -->
-        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <template data-sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
           <section class="chap fadeUp" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; border-color: #23362C">
             <span class="eyebrow">Plan received</span>
             <h2 class="mar" style="margin: 0; font-size: 30px; line-height: 1.1">Thank you{{ firstName }}. Your plan is with Ascend.</h2>
@@ -511,22 +543,22 @@ input[type=range]{accent-color:#23362C}
             </ol>
             <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn btn-line" onClick="{{ restart }}">Plan another marquee</button><a href="V5-Shop.html" class="btn btn-green">Browse the hire shop</a></div>
           </section>
-        </sc-if>
+        </template>
 
         <!-- price bar -->
         <div class="pbar">
-          <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
+          <template data-sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}">
             <div class="pover" role="dialog" aria-label="Price breakdown">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><span class="mar" style="font-size: 20px">Your estimate</span><button type="button" onClick="{{ togglePrice }}" aria-label="Close breakdown" style="border: 0; background: none; font-size: 20px">×</button></div>
-              <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+              <template data-sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
                 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; border-bottom: 1px solid #F1EBDF"><span>{{ l.name }} <span style="color: #6A6358">{{ l.meta }}</span></span><strong>{{ l.amt }}</strong></div>
-              </sc-for>
+              </template>
               <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; color: #6A6358"><span>Delivery &amp; collection</span><span>{{ delLine }}</span></div>
               <div style="display: flex; justify-content: space-between; font-size: 14px; padding-top: 6px"><span>40% deposit, only after approval</span><strong>£{{ deposit }}</strong></div>
               <p style="margin: 8px 0 0; font-size: 12px; color: #6A6358">Equipment prices are samples until Ascend's price list is added. Marquee and add-on prices are real.</p>
             </div>
-          </sc-if>
-          <button type="button" onClick="{{ togglePrice }}" aria-expanded="{{ priceStr }}" style="border: 0; background: none; color: #FAF7F1; text-align: left; display: flex; flex-direction: column; line-height: 1.15">
+          </template>
+          <button type="button" onClick="{{ togglePrice }}" aria-expanded="{{ priceStr }}" style="border: 0; background: none; color: #FFFFFF; text-align: left; display: flex; flex-direction: column; line-height: 1.15">
             <span style="font-size: 12px; color: #C9C1AE">Estimated total · see breakdown ⌃</span>
             <span class="mar" style="font-size: 30px">£{{ shown }}</span>
           </button>
@@ -537,8 +569,9 @@ input[type=range]{accent-color:#23362C}
   </main>
 
   <footer style="background: #23362C; color: #DCD4C3; font-size: 13px">
-    <div class="valance" style="background-color: #FAF7F1; transform: scaleY(-1)"></div>
-    <div class="wrap" style="padding-top: 26px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between">
+    <div class="valance" style="background-color: #FFFFFF; transform: scaleY(-1)"></div>
+    <div class="wrap plFoot" style="padding-top: 26px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between">
+      <nav class="flinks" aria-label="Help" style="display: flex; flex-wrap: wrap; gap: 6px 18px; flex-basis: 100%"><a href="V5-About.html" style="color: #DCD4C3">About us</a><a href="V5-Gallery.html" style="color: #DCD4C3">Gallery</a><a href="V5-Delivery.html" style="color: #DCD4C3">Delivery &amp; collection</a><a href="V5-Contact.html" style="color: #DCD4C3">Contact us</a><a href="V5-Terms.html" style="color: #DCD4C3">Hire terms &amp; conditions</a></nav>
       <span>© Ascend Marquees &amp; Event Hire · North London &amp; Hertfordshire</span>
       <span>07502 250577 · <a href="https://wa.me/447502250577" style="color: #E2B85A">WhatsApp</a></span>
     </div>
@@ -548,28 +581,52 @@ input[type=range]{accent-color:#23362C}
 <div id="app"></div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
-  _progOn() {
+  _swagList() { if (!this.__sw) { this.__sw = []; for (var i = 0; i < 150; i++) this.__sw.push({ i: i }); } return this.__sw; }
+  _drapeOn() {
     var self = this, root = document.documentElement;
-    this._progUpd = function () {
-      if (self._progRaf) return;
-      self._progRaf = requestAnimationFrame(function () {
-        self._progRaf = 0;
-        var max = Math.max(1, root.scrollHeight - window.innerHeight);
-        var y = window.scrollY || root.scrollTop || 0;
-        var p = Math.min(1, Math.max(0, y / max));
-        var n = Math.round(p * Math.ceil((root.clientWidth || window.innerWidth || 1440) / 22));
-        root.style.setProperty('--progPx', (n * 22) + 'px');
-        root.style.setProperty('--progOn', n > 0 ? '1' : '0');
-      });
-    };
-    window.addEventListener('scroll', this._progUpd, { passive: true });
-    window.addEventListener('resize', this._progUpd);
-    this._progUpd();
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = [], N = 0, y = [], vy = [], r = [], vr = [], rel = [];
+    var lastY = window.scrollY || 0, vel = 0, t0 = performance.now(), idle = 0;
+    function grab() {
+      var box = document.querySelector('.drape'); if (!box) return false;
+      els = box.querySelectorAll('i'); N = Math.min(els.length, Math.ceil((box.clientWidth || 1440) / 22) + 1);
+      var c = (N - 1) / 2;
+      for (var i = 0; i < N; i++) { y[i] = still ? 0 : -1; vy[i] = 0; r[i] = 0; vr[i] = 0; rel[i] = Math.abs(i - c) * 9; }
+      return true;
+    }
+    if (!grab()) return;
+    function frame(now) {
+      self._drRaf = 0;
+      var t = now - t0, sy = window.scrollY || 0, dy = sy - lastY; lastY = sy;
+      vel += (dy - vel) * 0.25;
+      var drop = Math.min(0.6, Math.abs(vel) * 0.04), sway = Math.max(-9, Math.min(9, -vel * 0.35));
+      var moving = false;
+      for (var i = 0; i < N; i++) {
+        if (t < rel[i]) { moving = true; continue; }
+        var wave = 0.55 + 0.45 * Math.sin(i * 0.42 - t * 0.012);
+        var ty = drop * wave, tr = sway * (0.6 + 0.4 * Math.sin(i * 0.31 - t * 0.009));
+        var cy = (i > 0 ? y[i - 1] : y[i]) + (i < N - 1 ? y[i + 1] : y[i]) - 2 * y[i];
+        var cr = (i > 0 ? r[i - 1] : r[i]) + (i < N - 1 ? r[i + 1] : r[i]) - 2 * r[i];
+        vy[i] = (vy[i] + (ty - y[i]) * 0.09 + cy * 0.06) * 0.86;
+        vr[i] = (vr[i] + (tr - r[i]) * 0.08 + cr * 0.05) * 0.87;
+        y[i] += vy[i]; r[i] += vr[i];
+        if (Math.abs(vy[i]) + Math.abs(vr[i]) > 0.002 || Math.abs(y[i] - ty) > 0.002) moving = true;
+        els[i].style.transform = 'skewX(' + r[i].toFixed(2) + 'deg) scaleY(' + (1 + y[i]).toFixed(3) + ')';
+      }
+      if (moving || Math.abs(vel) > 0.05) { idle = 0; self._drRaf = requestAnimationFrame(frame); }
+    }
+    this._drKick = function () { if (!self._drRaf) { lastY = window.scrollY || 0; self._drRaf = requestAnimationFrame(frame); } };
+    this._drSize = function () { grab(); for (var i = 0; i < els.length; i++) els[i].style.transform = ''; };
+    if (still) return;
+    for (var k = 0; k < N; k++) els[k].style.transform = 'scaleY(0)';
+    window.addEventListener('scroll', this._drKick, { passive: true });
+    window.addEventListener('resize', this._drSize);
+    this._drRaf = requestAnimationFrame(frame);
   }
-  _progOff() {
-    window.removeEventListener('scroll', this._progUpd);
-    window.removeEventListener('resize', this._progUpd);
-    if (this._progRaf) cancelAnimationFrame(this._progRaf);
+  _drapeOff() {
+    if (this._drKick) window.removeEventListener('scroll', this._drKick);
+    if (this._drSize) window.removeEventListener('resize', this._drSize);
+    if (this._drRaf) cancelAnimationFrame(this._drRaf);
   }
 
   constructor(props) {
@@ -579,9 +636,9 @@ class Component extends DCLogic {
       packId: '', view: 'plan', date: '', period: '3', postcode: '', delChecked: false, name: '', email: '', phone: '', notes: '', terms: false,
       tried: false, sent: false, priceOpen: false, shown: 0 };
   }
-  componentDidMount() { this.tween(); this._progOn(); }
+  componentDidMount() { this.tween(); this._drapeOn(); }
   componentDidUpdate() { this.tween(); }
-  componentWillUnmount() { this._progOff(); if (this._raf) cancelAnimationFrame(this._raf); }
+  componentWillUnmount() { this._drapeOff(); if (this._raf) cancelAnimationFrame(this._raf); }
   tween() {
     var self = this, target = this._target || 0;
     if (this.state.shown === target || this._animating) return;
@@ -767,7 +824,7 @@ class Component extends DCLogic {
     function chap(n, sum) {
       var open = st.chap === n && !st.sent, done = st.chap > n;
       return { open: open ? 'true' : 'false', show: open, sum: sum, go: function () { set({ chap: n, priceOpen: false }); },
-        num: open ? 'background:#23362C;color:#FAF7F1' : done ? 'background:#CD9B2D;color:#22201C' : 'background:#F1EBDF;color:#6A6358',
+        num: open ? 'background:#23362C;color:#FFFFFF' : done ? 'background:#CD9B2D;color:#22201C' : 'background:#F1EBDF;color:#6A6358',
         chev: 'font-size:20px;color:#6A6358;transition:transform .3s;transform:rotate(' + (open ? '180deg' : '0deg') + ')' };
     }
     var LAYN = { round: 'Round tables', banquet: 'Banquet rows', drinks: 'Drinks & dancing', ceremony: 'Ceremony rows' };
@@ -778,7 +835,7 @@ class Component extends DCLogic {
         return { label: slabel(s), price: s.price.toLocaleString('en-GB'), cap: (standingMode ? sc + ' standing' : sc + ' seated') + ' here', pressed: on ? 'true' : 'false',
           pick: function () { set({ size: s.id }); }, tag: fit ? 'Fits' : 'Too small',
           tagStyle: 'font-size:11px;font-weight:700;margin-top:2px;color:' + (on ? '#E3BC5E' : (fit ? '#2F6B3F' : '#A1322A')),
-          style: on ? 'border-color:#23362C;background:#23362C;color:#FAF7F1' : (fit ? '' : 'opacity:.75') };
+          style: on ? 'border-color:#23362C;background:#23362C;color:#FFFFFF' : (fit ? '' : 'opacity:.75') };
       }) };
     });
     function layBtn(id) { var on = st.layout === id; return { pressed: on ? 'true' : 'false', tick: on ? '✓' : '', pick: function () { set({ layout: id, mode: id === 'drinks' ? 'standing' : 'seated' }); } }; }
@@ -828,7 +885,7 @@ class Component extends DCLogic {
     var over = g > cap;
     var counterText = layout === 'drinks' ? (over ? cap + ' of ' + g + ' guests fit' : g + ' guests · room for ' + cap) : (over ? cap + ' of ' + g + ' guests seated' : g + ' of ' + cap + ' seats filled');
 
-    return {
+    return { swags: this._swagList(),
       mobOpen: st.mob, mobStr: st.mob ? 'true' : 'false', toggleMob: function () { set({ mob: !st.mob }); },
       logo: ph('logo'),
       stageAria: 'Illustrative plan: ' + slabel(C) + ' marquee, ' + LAYN[layout] + ', ' + g + ' guests',

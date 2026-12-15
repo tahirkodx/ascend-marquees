@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Users and roles</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ad .btn-p,.ad .btn-p:hover{color:#FFFFFF}.ad .btn-danger{color:#8A2A20}.ad .btn-danger:hover{color:#FFFFFF}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:660px}
+.ph-r{display:flex;flex-wrap:wrap;gap:10px}
+.gt{font-size:14px}
+.gt-r{display:grid;align-items:center;border-bottom:1px solid #EFEAE0}
+.gt-r>span{padding:12px 14px;min-width:0}
+.gt-h{background:#FAF8F3;border-bottom:1px solid #E6E0D4}
+.gt-h>span{padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;white-space:nowrap}
+.gt-r:not(.gt-h):hover{background:#FBFAF6}
+.gt-r.off{background:#FBFAF7;color:#6A6358}
+.gt-users{min-width:1100px}.gt-users .gt-r{grid-template-columns:minmax(160px,1fr) minmax(180px,1.1fr) 96px 140px 120px 350px}
+.uname{display:flex;align-items:center;gap:10px;font-weight:700}
+.uav{flex:none;width:34px;height:34px;border-radius:50%;background:#F1EBDF;color:#23362C;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.you{font-size:11px;font-weight:700;color:#6A6358;background:#EEEAE2;border-radius:4px;padding:2px 6px;margin-left:4px}
+.acts{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:8px 12px}
+.acts .lnk{font-size:13px;min-height:34px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.role{padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.role h3{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.role h3 span{font-size:12px;font-weight:700;color:#6A6358}
+.role p{margin:0;font-size:14px;color:#4D4740}
+.mx th,.mx td{text-align:left}
+.mx td:first-child{font-weight:700;white-space:nowrap}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.lv i{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.lv-full i{background:#23362C;color:#FFFFFF}
+.lv-part i{background:#BFDDC7;color:#173F27}
+.lv-view i{background:#DCE6F5;color:#1E4573}
+.lv-none{color:#6A6358;font-weight:400}
+.lv-none i{background:#EEEAE2;color:#55504A}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px;color:#4D4740}
+.sec{list-style:none;margin:0;padding:6px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sec li{display:flex;gap:12px;align-items:flex-start;padding:10px 20px;font-size:14px}
+.sec svg{flex:none;color:#2F6B3F;margin-top:2px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.rdesc{margin:0;font-size:13px;color:#4D4740;background:#F6F4EF;border-radius:8px;padding:10px 12px}
+.mstack{display:flex;flex-direction:column;gap:14px}
+@media (max-width:1180px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.roles{grid-template-columns:minmax(0,1fr)}.ph-r{width:100%}.ph-r .btn{flex:1 1 auto}.sec li,.legend{padding-left:16px;padding-right:16px}.modal-f .btn{flex:1 1 auto}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Users &amp; roles</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Settings</span><span aria-hidden="true">/</span><span>Users &amp; roles</span></nav>
+          <p style="margin-top: 6px">Staff who can sign in to this admin. Each person has their own login and a role that decides what they can see and change. Customers never sign in here. <span class="sample">Sample data</span></p>
+        </div>
+        <div class="ph-r">
+          <button type="button" class="btn btn-p" onClick="{{ openInvite }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Invite user</button>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="ul-t">
+        <div class="card-h"><h2 class="card-t" id="ul-t">Users</h2><span class="muted" style="font-size: 13px">{{ countText }}</span></div>
+        <div class="tbox">
+          <div class="gt gt-users" role="table" aria-label="Admin users">
+            <div class="gt-r gt-h" role="row"><span role="columnheader">Name</span><span role="columnheader">Email</span><span role="columnheader">Role</span><span role="columnheader">Last active</span><span role="columnheader">Status</span><span role="columnheader" style="text-align: right">Actions</span></div>
+            <template data-sc-for list="{{ users }}" as="u" hint-placeholder-count="8">
+              <div class="{{ u.rowCls }}" role="row">
+                <span role="cell" class="uname"><span class="uav" aria-hidden="true">{{ u.ini }}</span><span>{{ u.name }}<template data-sc-if value="{{ u.me }}" hint-placeholder-val="{{ false }}"><span class="you">You</span></template></span></span>
+                <span role="cell" style="overflow-wrap: anywhere">{{ u.email }}</span>
+                <span role="cell" style="font-weight: 700">{{ u.role }}</span>
+                <span role="cell" style="white-space: nowrap">{{ u.last }}</span>
+                <span role="cell"><span class="{{ u.pill }}">{{ u.status }}</span></span>
+                <span role="cell" class="acts">
+                  <template data-sc-if value="{{ u.canReset }}" hint-placeholder-val="{{ true }}"><button type="button" class="lnk" aria-label="{{ u.resetL }}" onClick="{{ u.reset }}">Reset password</button></template>
+                  <template data-sc-if value="{{ u.invited }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" aria-label="{{ u.resendL }}" onClick="{{ u.resend }}">Resend invite</button></template>
+                  <template data-sc-if value="{{ u.canEdit }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-s btn-sm" aria-label="{{ u.editL }}" onClick="{{ u.edit }}">Change role</button></template>
+                  <template data-sc-if value="{{ u.canDeact }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-danger btn-sm" aria-label="{{ u.deactL }}" onClick="{{ u.deact }}">{{ u.deactText }}</button></template>
+                  <template data-sc-if value="{{ u.isOff }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-s btn-sm" aria-label="{{ u.reactL }}" onClick="{{ u.react }}">Reactivate</button></template>
+                  <template data-sc-if value="{{ u.locked }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12px">{{ u.lockText }}</span></template>
+                </span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ro-t" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 id="ro-t" style="margin: 0; font-size: 18px; font-weight: 700">Roles</h2>
+        <div class="roles">
+          <template data-sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+            <div class="card role"><h3>{{ r.name }}<span>{{ r.count }}</span></h3><p>{{ r.desc }}</p></div>
+          </template>
+        </div>
+      </section>
+
+      <div class="lower">
+        <section class="card" aria-labelledby="mx-t">
+          <div class="card-h"><h2 class="card-t" id="mx-t">What each role can do</h2></div>
+          <div class="tbox">
+            <table class="tbl mx" style="min-width: 640px">
+              <thead><tr><th scope="col">Area</th><th scope="col">Owner</th><th scope="col">Manager</th><th scope="col">Staff</th><th scope="col">View only</th></tr></thead>
+              <tbody>
+                <tr><td>Bookings</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-part"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Update, can't approve</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td></tr>
+                <tr><td>Payments and refunds</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td></tr>
+                <tr><td>Products and inventory</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-part"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Update stock only</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td></tr>
+                <tr><td>Customers</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-part"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>View and update</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td></tr>
+                <tr><td>Website content</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td></tr>
+                <tr><td>Settings</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-view"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></i>View</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td></tr>
+                <tr><td>Users</td><td><span class="lv lv-full"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i>Full</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td><td><span class="lv lv-none"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"></path></svg></i>No access</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="legend"><span><strong>Full:</strong> view, change and delete</span><span><strong>View:</strong> read only</span><span><strong>No access:</strong> hidden from the menu and blocked</span></div>
+          <div class="card-f muted">A suggested starting point. Ascend confirms the final permissions before launch.</div>
+        </section>
+
+        <section class="card" aria-labelledby="hw-t">
+          <div class="card-h"><h2 class="card-t" id="hw-t">How access works</h2></div>
+          <ul class="sec">
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>Everyone signs in with their own email and password. No shared logins.</span></li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>Every page and action checks the person's role on the server, not just the menu.</span></li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>Deactivated users are signed out straight away. Their past actions stay in booking and payment history.</span></li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>Invite and password reset links work once and expire after [Link expiry].</span></li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>There is always at least one Owner. Only an Owner can invite users or change roles.</span></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <template data-sc-if value="{{ modalInvite }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="iv-t">
+        <div class="modal-h"><h2 class="modal-t" id="iv-t">Invite a user</h2><button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="modal-b mstack">
+          <label class="fld">Name<input class="inp" type="text" value="{{ f.name }}" onInput="{{ fName }}" aria-invalid="{{ nameBad }}"><template data-sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}"><span class="err">{{ nameErr }}</span></template></label>
+          <label class="fld">Email<input class="inp" type="email" value="{{ f.email }}" onInput="{{ fEmail }}" aria-invalid="{{ emailBad }}"><template data-sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span class="err">{{ emailErr }}</span></template></label>
+          <label class="fld">Role
+            <select class="inp" value="{{ f.role }}" onChange="{{ fRole }}"><option>Manager</option><option>Staff</option><option>View only</option><option>Owner</option></select>
+          </label>
+          <p class="rdesc">{{ roleDesc }}</p>
+          <p class="hint" style="margin: 0">They get an email with a link to set their own password.</p>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-s" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-p" onClick="{{ sendInvite }}">Send invite</button>
+        </div>
+      </section>
+    </template>
+
+    <template data-sc-if value="{{ modalEdit }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="ed-t">
+        <div class="modal-h"><h2 class="modal-t" id="ed-t">Change role for {{ target.name }}</h2><button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="modal-b mstack">
+          <label class="fld">Role
+            <select class="inp" value="{{ f.role }}" onChange="{{ fRole }}"><option>Owner</option><option>Manager</option><option>Staff</option><option>View only</option></select>
+          </label>
+          <p class="rdesc">{{ roleDesc }}</p>
+          <p class="hint" style="margin: 0">The change applies the next time they open a page.</p>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-s" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-p" onClick="{{ saveRole }}">Save role</button>
+        </div>
+      </section>
+    </template>
+
+    <template data-sc-if value="{{ modalDeact }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <section class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dc-t" aria-describedby="dc-d">
+        <div class="modal-h"><h2 class="modal-t" id="dc-t">{{ deactTitle }}</h2></div>
+        <div class="modal-b"><p id="dc-d" style="margin: 0">{{ deactBody }}</p></div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-s" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-danger" onClick="{{ confirmDeact }}">{{ deactBtn }}</button>
+        </div>
+      </section>
+    </template>
+
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1740}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      nav: false, modal: '', target: '', f: { name: '', email: '', role: 'Staff' }, tried: false, toast: '',
+      // SAMPLE users
+      users: [
+        { id: 'u2', name: '[Staff name]', email: '[Staff email]', role: 'Owner', last: 'Now', status: 'Active', me: true },
+        { id: 'u3', name: 'Sam K.', email: 'sam.k@example.com', role: 'Manager', last: 'Yesterday, 17:40', status: 'Active' },
+        { id: 'u4', name: 'Leah B.', email: 'leah.b@example.com', role: 'Staff', last: 'Today, 08:05', status: 'Active' },
+        { id: 'u5', name: 'Ben A.', email: 'ben.a@example.com', role: 'Staff', last: '11 Dec 2026', status: 'Active' },
+        { id: 'u6', name: 'Nina P.', email: 'nina.p@example.com', role: 'View only', last: '2 Dec 2026', status: 'Active' },
+        { id: 'u7', name: 'Joe T.', email: 'joe.t@example.com', role: 'Staff', last: 'Invite sent 13 Dec', status: 'Invited' },
+        { id: 'u8', name: 'Chris W.', email: 'chris.w@example.com', role: 'Staff', last: '30 Sep 2026', status: 'Deactivated' }
+      ]
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    function toast(t) { set({ toast: t }); clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 4000); }
+    function upd(id, o) { set({ users: self.state.users.map(function (u) { return u.id === id ? Object.assign({}, u, o) : u; }) }); }
+    var DESC = {
+      'Owner': 'Everything, including settings, payments, refunds and users. Keep this to the business owner.',
+      'Manager': 'Runs day-to-day bookings: approve, amend and decline requests, take payments and refunds, edit products and website content.',
+      'Staff': 'Works on bookings and customers, updates stock. Cannot approve requests, refund or change settings.',
+      'View only': 'Can look at bookings, payments, products and customers but cannot change anything. Useful for a bookkeeper.'
+    };
+    var PILL = { Active: 'pill p-approved', Invited: 'pill p-pending', Deactivated: 'pill p-off' };
+    var owners = st.users.filter(function (u) { return u.role === 'Owner' && u.status === 'Active'; }).length;
+    var users = st.users.map(function (u) {
+      var off = u.status === 'Deactivated', inv = u.status === 'Invited';
+      var lastOwner = u.role === 'Owner' && owners <= 1;
+      var locked = !off && (u.me || lastOwner);
+      return {
+        name: u.name, email: u.email, role: u.role, last: u.last, status: u.status, pill: PILL[u.status], me: !!u.me,
+        ini: u.name.charAt(0) === '[' ? '?' : u.name.split(' ').map(function (p) { return p.charAt(0); }).join('').slice(0, 2),
+        rowCls: off ? 'gt-r off' : 'gt-r',
+        canReset: u.status === 'Active', invited: inv, isOff: off,
+        canEdit: !off && !lastOwner, canDeact: !off && !locked, locked: locked,
+        lockText: u.me ? 'Your account' : 'Last Owner',
+        deactText: inv ? 'Cancel invite' : 'Deactivate',
+        resetL: 'Send a password reset link to ' + u.name, resendL: 'Resend invite to ' + u.name, editL: 'Change role for ' + u.name,
+        deactL: (inv ? 'Cancel invite for ' : 'Deactivate ') + u.name, reactL: 'Reactivate ' + u.name,
+        reset: function () { toast('Password reset link sent to ' + u.email); },
+        resend: function () { upd(u.id, { last: 'Invite sent today' }); toast('Invite sent again to ' + u.email); },
+        edit: function () { set({ modal: 'edit', target: u.id, f: { name: u.name, email: u.email, role: u.role } }); },
+        deact: function () { set({ modal: 'deact', target: u.id }); },
+        react: function () { upd(u.id, { status: 'Active', last: '30 Sep 2026' }); toast(u.name + ' can sign in again'); }
+      };
+    });
+    var roleCount = {}; st.users.forEach(function (u) { if (u.status !== 'Deactivated') roleCount[u.role] = (roleCount[u.role] || 0) + 1; });
+    var roles = ['Owner', 'Manager', 'Staff', 'View only'].map(function (r) { var n = roleCount[r] || 0; return { name: r, desc: DESC[r], count: n + (n === 1 ? ' user' : ' users') }; });
+    var tgt = null; st.users.forEach(function (u) { if (u.id === st.target) tgt = u; });
+    var f = st.f;
+    var nameErr = st.tried && !f.name.trim() ? 'Enter their name.' : '';
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim());
+    var dup = st.users.some(function (u) { return u.email.toLowerCase() === f.email.trim().toLowerCase(); });
+    var emailErr = st.tried ? (!emailOk ? 'Enter a valid email address.' : (dup ? 'This email already has a login.' : '')) : '';
+    var active = st.users.filter(function (u) { return u.status === 'Active'; }).length;
+    var invitedN = st.users.filter(function (u) { return u.status === 'Invited'; }).length;
+    var isInv = tgt && tgt.status === 'Invited';
+    return {
+      shell: shell,
+      users: users, roles: roles,
+      countText: active + ' active · ' + invitedN + ' invited',
+      openInvite: function () { set({ modal: 'invite', target: '', f: { name: '', email: '', role: 'Staff' }, tried: false }); },
+      closeModal: function () { set({ modal: '', target: '' }); },
+      modalInvite: st.modal === 'invite', modalEdit: st.modal === 'edit' && !!tgt, modalDeact: st.modal === 'deact' && !!tgt,
+      f: f, roleDesc: DESC[f.role],
+      nameErr: nameErr, nameBad: nameErr ? 'true' : 'false', emailErr: emailErr, emailBad: emailErr ? 'true' : 'false',
+      fName: function (e) { set({ f: Object.assign({}, self.state.f, { name: e.target.value }) }); },
+      fEmail: function (e) { set({ f: Object.assign({}, self.state.f, { email: e.target.value }) }); },
+      fRole: function (e) { set({ f: Object.assign({}, self.state.f, { role: e.target.value }) }); },
+      sendInvite: function () {
+        var x = self.state.f;
+        var ok = x.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.email.trim()) && !self.state.users.some(function (u) { return u.email.toLowerCase() === x.email.trim().toLowerCase(); });
+        if (!ok) { set({ tried: true }); return; }
+        set({ users: self.state.users.concat([{ id: 'u' + Date.now(), name: x.name.trim(), email: x.email.trim(), role: x.role, last: 'Invite sent today', status: 'Invited' }]), modal: '', tried: false });
+        toast('Invite sent to ' + x.email.trim());
+      },
+      target: tgt || {},
+      saveRole: function () { var r = self.state.f.role, nm = tgt.name; upd(tgt.id, { role: r }); set({ modal: '', target: '' }); toast(nm + ' is now ' + (r === 'View only' ? 'View only' : 'a' + (r === 'Owner' ? 'n ' : ' ') + r)); },
+      deactTitle: tgt ? (isInv ? 'Cancel the invite for ' + tgt.name + '?' : 'Deactivate ' + tgt.name + '?') : '',
+      deactBody: isInv ? 'The link in their email will stop working. You can invite them again later.' : 'They will be signed out straight away and can no longer sign in. Their past actions stay in the records. You can reactivate them later.',
+      deactBtn: isInv ? 'Cancel invite' : 'Deactivate user',
+      confirmDeact: function () {
+        var nm = tgt.name;
+        if (isInv) { set({ users: self.state.users.filter(function (u) { return u.id !== tgt.id; }), modal: '', target: '' }); toast('Invite for ' + nm + ' cancelled'); }
+        else { upd(tgt.id, { status: 'Deactivated', last: 'Today' }); set({ modal: '', target: '' }); toast(nm + ' has been deactivated'); }
+      },
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

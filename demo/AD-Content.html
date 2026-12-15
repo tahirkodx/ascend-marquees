@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Website content</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ad .btn-p,.ad .btn-p:hover{color:#FFFFFF}.ad .btn-danger{color:#8A2A20}.ad .btn-danger:hover{color:#FFFFFF}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:680px}
+.savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px 12px 20px}
+.savebar .st{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-right:auto}
+.savebar .dot{width:9px;height:9px;border-radius:50%;background:#2F6B3F}
+.savebar .dot.dirty{background:#CD9B2D}
+.cols{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.pnav{display:flex;flex-direction:column;padding:8px}
+.pnav button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;font-weight:700;color:#4D4740}
+.pnav button:hover{background:#F6F4EF}
+.pnav button[aria-current="true"]{background:#F1EBDF;color:#22201C}
+.pnav small{font-weight:400;color:#6A6358;font-size:12px;white-space:nowrap}
+.stack{display:flex;flex-direction:column;gap:16px}
+.sec{border:1px solid #E6E0D4;border-radius:8px;background:#FCFBF8}
+.sec-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #EFEAE0}
+.sec-h strong{font-size:13px;margin-right:auto;color:#4D4740}
+.sec-b{padding:12px;display:flex;flex-direction:column;gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FCF4DE;border:1px solid #E9CF8C;color:#4D3A0B;font-size:14px}
+.info{font-size:13px;color:#4D4740;background:#F1EBDF;border-radius:8px;padding:10px 12px;margin:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.g2 .full{grid-column:1 / -1}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pkb{position:relative;display:flex;flex-direction:column;gap:0;padding:0;border:2px solid #E6E0D4;border-radius:10px;overflow:hidden;background:#FFFFFF;text-align:left}
+.pkb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pkb span{padding:8px 10px 10px;font-size:14px;font-weight:700;display:flex;flex-direction:column}
+.pkb small{font-weight:400;color:#6A6358;font-size:12px}
+.pkb[aria-pressed="true"]{border-color:#23362C}
+.pkb i{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:2px solid #B8AFA0;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF}
+.pkb[aria-pressed="true"] i{background:#23362C;border-color:#23362C}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 20px;border:2px dashed #D9D1C1;border-radius:10px;background:#FCFBF8;text-align:center;color:#4D4740;font-size:14px}
+.drop svg{color:#8A6416}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gi{border:1px solid #E6E0D4;border-radius:10px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;min-width:0}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gi-b{padding:10px;display:flex;flex-direction:column;gap:8px}
+.gi-cap{font-size:13px;font-weight:700;line-height:1.3}
+.gi-a{display:flex;gap:6px;align-items:center}
+.gi-a .pos{font-size:12px;color:#6A6358;margin-right:auto}
+.gi .inp{height:38px;font-size:14px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 18px;padding:14px 20px;border-bottom:1px solid #EFEAE0}
+.rl li:last-child{border-bottom:0}
+.rl li.off{background:#FBFAF7}
+.rl li.off .rv-m{opacity:.7}
+.rv-m{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.rv-who{font-weight:700;font-size:15px}
+.rv-q{color:#4D4740;font-style:italic}
+.stars{display:inline-flex;gap:2px}
+.stars .on{color:#B07F1A}
+.stars .off{color:#D9D1C1}
+.rate{display:flex;flex-wrap:wrap;gap:6px}
+.rate button{min-width:44px;min-height:40px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-weight:700;font-size:14px}
+.rate button[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.fq{list-style:none;margin:0;padding:0}
+.fq>li{padding:14px 20px;border-bottom:1px solid #EFEAE0}
+.fq>li:last-child{border-bottom:0}
+.fq-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px}
+.fq-n{width:24px;font-size:13px;font-weight:700;color:#6A6358;padding-top:2px}
+.fq-m{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.fq-m strong{font-size:15px}
+.fq-m span{color:#4D4740}
+.fq-a{display:flex;gap:6px;align-items:center}
+.fq-ed{margin-top:12px;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:8px;background:#FCFBF8;border:1px solid #E6E0D4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ach{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 4px 0 12px;border-radius:18px;background:#F1EBDF;font-size:14px;font-weight:700}
+.ach button{width:30px;height:30px;border:0;border-radius:50%;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ach button:hover{background:#E3DACB}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}
+.addrow .inp{flex:1 1 200px;width:auto}
+.hours{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center}
+.hours label{font-size:14px;font-weight:700;color:#4D4740}
+.vlink{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:1180px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.pnav{flex-direction:row;flex-wrap:wrap}.pnav button{flex:1 1 calc(50% - 4px)}}
+@media (max-width:760px){.pnav small{display:none}.g2{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.savebar{padding:12px 16px}.savebar .btn{flex:1 1 0}.rl li,.fq>li{padding-left:16px;padding-right:16px}.hours{grid-template-columns:90px minmax(0,1fr)}.gi-a .ibtn{width:40px;height:40px}}
+@media (max-width:420px){.gal{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Website content</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Website</span><span aria-hidden="true">/</span><span>Content</span></nav>
+          <p style="margin-top: 6px">Edit the words and photos on the website. Products, prices and categories are edited in <a href="AD-Products.html">Catalogue</a>. Changes go live when you save.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Content sections">
+        <template data-sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" class="tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></template>
+      </div>
+
+      <section class="card savebar" aria-label="Save changes">
+        <span class="st" role="status"><span class="{{ dotCls }}" aria-hidden="true"></span>{{ saveText }}</span>
+        <button type="button" class="btn btn-s" disabled="{{ clean }}" onClick="{{ discard }}">Discard</button>
+        <button type="button" class="btn btn-p" disabled="{{ clean }}" onClick="{{ save }}">Save changes</button>
+      </section>
+
+      <!-- PAGES -->
+      <template data-sc-if value="{{ tabPages }}" hint-placeholder-val="{{ true }}">
+        <div class="cols">
+          <nav class="card pnav" aria-label="Pages">
+            <template data-sc-for list="{{ pageNav }}" as="p" hint-placeholder-count="4"><button type="button" aria-current="{{ p.on }}" onClick="{{ p.pick }}">{{ p.label }}<small>{{ p.n }}</small></button></template>
+          </nav>
+          <section class="card" aria-labelledby="pg-t">
+            <div class="card-h">
+              <h2 class="card-t" id="pg-t">{{ pg.label }} page</h2>
+              <a class="btn btn-s btn-sm vlink" href="{{ pg.href }}">View page<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a>
+            </div>
+            <div class="card-b stack">
+              <template data-sc-if value="{{ pg.isTerms }}" hint-placeholder-val="{{ false }}">
+                <div class="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg><span>Placeholder wording. Ascend to supply or approve the final hire terms before this page goes live.</span></div>
+              </template>
+              <template data-sc-if value="{{ pg.isContact }}" hint-placeholder-val="{{ false }}">
+                <p class="info">Phone, WhatsApp, email, address and opening hours on this page come from <button type="button" class="lnk" onClick="{{ goBiz }}">Business details</button>.</p>
+              </template>
+              <label class="fld">Headline<input class="inp" type="text" value="{{ pg.headline }}" onInput="{{ pg.onHead }}"></label>
+              <label class="fld">Intro<textarea class="inp" rows="3" value="{{ pg.intro }}" onInput="{{ pg.onIntro }}"></textarea></label>
+              <div class="stack" style="gap: 12px">
+                <strong style="font-size: 13px; color: #4D4740">Sections</strong>
+                <template data-sc-for list="{{ pg.sections }}" as="s" hint-placeholder-count="3">
+                  <div class="sec">
+                    <div class="sec-h">
+                      <strong>Section {{ s.n }}</strong>
+                      <button type="button" class="ibtn" aria-label="{{ s.upL }}" disabled="{{ s.first }}" onClick="{{ s.up }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+                      <button type="button" class="ibtn" aria-label="{{ s.downL }}" disabled="{{ s.last }}" onClick="{{ s.down }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+                      <button type="button" class="ibtn" aria-label="{{ s.delL }}" onClick="{{ s.del }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                    </div>
+                    <div class="sec-b">
+                      <label class="fld">Heading<input class="inp" type="text" value="{{ s.h }}" onInput="{{ s.onH }}"></label>
+                      <label class="fld">Text<textarea class="inp" rows="3" value="{{ s.t }}" onInput="{{ s.onT }}"></textarea></label>
+                    </div>
+                  </div>
+                </template>
+                <button type="button" class="btn btn-s" style="align-self: flex-start" onClick="{{ pg.addSec }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add section</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </template>
+
+      <!-- HOMEPAGE -->
+      <template data-sc-if value="{{ tabHome }}" hint-placeholder-val="{{ false }}">
+        <section class="card" aria-labelledby="hh-t">
+          <div class="card-h"><h2 class="card-t" id="hh-t">Hero</h2><a class="btn btn-s btn-sm vlink" href="V5-Home.html">View page<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div>
+          <div class="card-b g2">
+            <label class="fld full">Hero headline<input class="inp" type="text" value="{{ home.headline }}" onInput="{{ onHHead }}"><span class="hint">Keep it short: it shows on two lines on a phone.</span></label>
+            <label class="fld full">Hero line<textarea class="inp" rows="2" style="min-height: 70px" value="{{ home.line }}" onInput="{{ onHLine }}"></textarea></label>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="fp-t">
+          <div class="card-h"><h2 class="card-t" id="fp-t">Featured packages</h2><span class="muted" style="font-size: 13px">{{ featCount }} of 4 shown on the homepage</span></div>
+          <div class="card-b">
+            <div class="pk" role="group" aria-labelledby="fp-t">
+              <template data-sc-for list="{{ pkgs }}" as="k" hint-placeholder-count="4">
+                <button type="button" class="pkb" aria-pressed="{{ k.on }}" onClick="{{ k.toggle }}"><img src="{{ k.img }}" alt=""><span>{{ k.name }}<small>{{ k.sub }}</small></span><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></i></button>
+              </template>
+            </div>
+            <p class="hint" style="margin: 10px 0 0">Packages and prices come from the catalogue. Pick at least one.</p>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="pb-t">
+          <div class="card-h"><h2 class="card-t" id="pb-t">Promo bar</h2><span class="muted" style="font-size: 13px">Messages rotate along the top of every page. Leave one blank to skip it.</span></div>
+          <div class="card-b g2">
+            <template data-sc-for list="{{ promos }}" as="m" hint-placeholder-count="4"><label class="fld">Message {{ m.n }}<input class="inp" type="text" value="{{ m.v }}" onInput="{{ m.on }}"></label></template>
+          </div>
+        </section>
+      </template>
+
+      <!-- GALLERY -->
+      <template data-sc-if value="{{ tabGallery }}" hint-placeholder-val="{{ false }}">
+        <section class="card" aria-labelledby="gl-t">
+          <div class="card-h"><h2 class="card-t" id="gl-t">Gallery photos</h2><a class="btn btn-s btn-sm vlink" href="V5-Gallery.html">View page<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div>
+          <div class="card-b stack">
+            <div class="drop">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v4h16v-4"></path></svg>
+              <strong>Drag photos here</strong>
+              <span class="muted">JPG or PNG. Landscape photos work best.</span>
+              <button type="button" class="btn btn-s btn-sm">Choose files</button>
+            </div>
+            <div class="gal">
+              <template data-sc-for list="{{ gal }}" as="g" hint-placeholder-count="12">
+                <div class="gi">
+                  <img src="{{ g.src }}" alt="{{ g.alt }}">
+                  <div class="gi-b">
+                    <span class="gi-cap">{{ g.alt }}</span>
+                    <label class="fld"><span class="sr">Category for {{ g.alt }}</span>
+                      <select class="inp" value="{{ g.tag }}" onChange="{{ g.setTag }}"><option value="wed">Weddings</option><option value="meh">Mehndi &amp; cultural</option><option value="corp">Corporate</option><option value="party">Parties</option><option value="int">Interiors</option></select>
+                    </label>
+                    <div class="gi-a">
+                      <span class="pos num">{{ g.pos }}</span>
+                      <button type="button" class="ibtn" aria-label="{{ g.leftL }}" disabled="{{ g.first }}" onClick="{{ g.left }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                      <button type="button" class="ibtn" aria-label="{{ g.rightL }}" disabled="{{ g.last }}" onClick="{{ g.right }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+                      <button type="button" class="ibtn" aria-label="{{ g.delL }}" onClick="{{ g.del }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </section>
+      </template>
+
+      <!-- REVIEWS -->
+      <template data-sc-if value="{{ tabReviews }}" hint-placeholder-val="{{ false }}">
+        <p class="info">Only add real reviews, copied word for word from Google or Add To Event, with the customer's first name and initial.</p>
+        <section class="card" aria-labelledby="rv-t">
+          <div class="card-h"><h2 class="card-t" id="rv-t">Reviews</h2><span class="muted" style="font-size: 13px">{{ revCount }}</span></div>
+          <ul class="rl">
+            <template data-sc-for list="{{ revs }}" as="r" hint-placeholder-count="4">
+              <li class="{{ r.cls }}">
+                <div class="rv-m">
+                  <span class="rv-who">{{ r.name }}</span>
+                  <span class="muted" style="font-size: 13px">{{ r.meta }}</span>
+                  <span class="stars" role="img" aria-label="{{ r.rateL }}"><template data-sc-for list="{{ r.stars }}" as="s" hint-placeholder-count="5"><svg class="{{ s.cls }}" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></template></span>
+                  <span class="rv-q">{{ r.quote }}</span>
+                </div>
+                <div class="tgl-row" style="min-height: 36px"><button type="button" class="tgl" role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.tglL }}" onClick="{{ r.toggle }}"></button><span style="font-weight: 400; font-size: 13px; min-width: 52px">{{ r.stateText }}</span></div>
+              </li>
+            </template>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="ar-t">
+          <div class="card-h"><h2 class="card-t" id="ar-t">Add a review</h2><a class="btn btn-s btn-sm vlink" href="V5-Home.html">Where it shows<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div>
+          <div class="card-b g2">
+            <label class="fld">Name<input class="inp" type="text" placeholder="First name and initial" value="{{ rf.name }}" onInput="{{ rfName }}" aria-invalid="{{ rfNameBad }}"><template data-sc-if value="{{ rfNameErr }}" hint-placeholder-val="{{ false }}"><span class="err">{{ rfNameErr }}</span></template></label>
+            <label class="fld">Event<input class="inp" type="text" placeholder="For example: Garden wedding" value="{{ rf.event }}" onInput="{{ rfEvent }}"></label>
+            <label class="fld">Area<input class="inp" type="text" placeholder="For example: St Albans" value="{{ rf.area }}" onInput="{{ rfArea }}"></label>
+            <div class="fld"><span id="rt-l">Rating</span>
+              <div class="rate" role="group" aria-labelledby="rt-l"><template data-sc-for list="{{ rates }}" as="x" hint-placeholder-count="5"><button type="button" aria-pressed="{{ x.on }}" aria-label="{{ x.label }}" onClick="{{ x.pick }}">{{ x.n }}</button></template></div>
+            </div>
+            <label class="fld full">Review text<textarea class="inp" rows="3" value="{{ rf.quote }}" onInput="{{ rfQuote }}" aria-invalid="{{ rfQuoteBad }}"></textarea><template data-sc-if value="{{ rfQuoteErr }}" hint-placeholder-val="{{ false }}"><span class="err">{{ rfQuoteErr }}</span></template></label>
+            <div class="full" style="display: flex; justify-content: flex-end"><button type="button" class="btn btn-p" onClick="{{ addReview }}">Add review</button></div>
+          </div>
+        </section>
+      </template>
+
+      <!-- FAQS -->
+      <template data-sc-if value="{{ tabFaqs }}" hint-placeholder-val="{{ false }}">
+        <section class="card" aria-labelledby="fq-t">
+          <div class="card-h"><h2 class="card-t" id="fq-t">Questions and answers</h2><button type="button" class="btn btn-s btn-sm" onClick="{{ addFaq }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add question</button></div>
+          <p class="muted" style="margin: 0; padding: 12px 20px 0; font-size: 13px">Shown on the homepage and the delivery page, in this order.</p>
+          <ol class="fq">
+            <template data-sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+              <li>
+                <div class="fq-row">
+                  <span class="fq-n num">{{ f.n }}</span>
+                  <div class="fq-m"><strong>{{ f.q }}</strong><span>{{ f.a }}</span></div>
+                  <div class="fq-a">
+                    <button type="button" class="ibtn" aria-label="{{ f.upL }}" disabled="{{ f.first }}" onClick="{{ f.up }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+                    <button type="button" class="ibtn" aria-label="{{ f.downL }}" disabled="{{ f.last }}" onClick="{{ f.down }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+                    <button type="button" class="btn btn-s btn-sm" aria-expanded="{{ f.open }}" aria-label="{{ f.editL }}" onClick="{{ f.edit }}">{{ f.editText }}</button>
+                  </div>
+                </div>
+                <template data-sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                  <div class="fq-ed">
+                    <label class="fld">Question<input class="inp" type="text" value="{{ f.q }}" onInput="{{ f.onQ }}"></label>
+                    <label class="fld">Answer<textarea class="inp" rows="3" value="{{ f.a }}" onInput="{{ f.onA }}"></textarea></label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+                      <button type="button" class="btn btn-danger btn-sm" onClick="{{ f.del }}">Delete question</button>
+                      <button type="button" class="btn btn-p btn-sm" onClick="{{ f.edit }}">Done</button>
+                    </div>
+                  </div>
+                </template>
+              </li>
+            </template>
+          </ol>
+        </section>
+      </template>
+
+      <!-- BUSINESS DETAILS -->
+      <template data-sc-if value="{{ tabBiz }}" hint-placeholder-val="{{ false }}">
+        <p class="info">Used in the header, footer, contact page, emails and the admin top bar. Change them here and they update everywhere.</p>
+        <section class="card" aria-labelledby="bz-t">
+          <div class="card-h"><h2 class="card-t" id="bz-t">Business and contact</h2><a class="btn btn-s btn-sm vlink" href="V5-Contact.html">View contact page<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div>
+          <div class="card-b g2">
+            <label class="fld">Business name<input class="inp" type="text" value="{{ biz.name }}" onInput="{{ bName }}"></label>
+            <label class="fld">Email<input class="inp" type="email" placeholder="[Business email]" value="{{ biz.email }}" onInput="{{ bEmail }}"></label>
+            <label class="fld">Phone<input class="inp" type="tel" value="{{ biz.phone }}" onInput="{{ bPhone }}"></label>
+            <label class="fld">WhatsApp number<input class="inp" type="tel" value="{{ biz.wa }}" onInput="{{ bWa }}"><span class="hint">With country code, no spaces. Used for the WhatsApp buttons.</span></label>
+            <label class="fld">Address<textarea class="inp" rows="3" style="min-height: 84px" placeholder="[Registered address]" value="{{ biz.addr }}" onInput="{{ bAddr }}"></textarea></label>
+            <label class="fld">Operating base postcode<input class="inp" type="text" placeholder="[Base postcode]" value="{{ biz.base }}" onInput="{{ bBase }}"><span class="hint">Delivery distances are measured from here. Set the rates in <a href="AD-DeliveryPricing.html">Delivery pricing</a>.</span></label>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="ac-t">
+          <div class="card-h"><h2 class="card-t" id="ac-t">Areas covered</h2></div>
+          <div class="card-b stack">
+            <ul class="chips" style="list-style: none; margin: 0; padding: 0">
+              <template data-sc-for list="{{ areas }}" as="a" hint-placeholder-count="4"><li class="ach">{{ a.name }}<button type="button" aria-label="{{ a.delL }}" onClick="{{ a.del }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li></template>
+            </ul>
+            <div class="addrow">
+              <label class="sr" for="area-in">Add an area</label>
+              <input id="area-in" class="inp" type="text" placeholder="Town or district, for example Harrow" value="{{ areaDraft }}" onInput="{{ onArea }}">
+              <button type="button" class="btn btn-s" disabled="{{ areaEmpty }}" onClick="{{ addArea }}">Add area</button>
+            </div>
+            <span class="hint">Shown in the footer and on the delivery page. Delivery prices still come from the distance bands.</span>
+          </div>
+        </section>
+        <div class="g2" style="gap: 24px">
+          <section class="card" aria-labelledby="oh-t">
+            <div class="card-h"><h2 class="card-t" id="oh-t">Opening hours</h2></div>
+            <div class="card-b hours">
+              <template data-sc-for list="{{ hours }}" as="h" hint-placeholder-count="7"><label for="{{ h.id }}">{{ h.day }}</label><input id="{{ h.id }}" class="inp" type="text" placeholder="[Hours]" value="{{ h.v }}" onInput="{{ h.on }}"></template>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="sl-t">
+            <div class="card-h"><h2 class="card-t" id="sl-t">Social links</h2></div>
+            <div class="card-b stack">
+              <label class="fld">Instagram<input class="inp" type="url" placeholder="[Instagram URL]" value="{{ biz.ig }}" onInput="{{ bIg }}"></label>
+              <label class="fld">Facebook<input class="inp" type="url" placeholder="[Facebook URL]" value="{{ biz.fb }}" onInput="{{ bFb }}"></label>
+              <label class="fld">TikTok<input class="inp" type="url" placeholder="[TikTok URL]" value="{{ biz.tt }}" onInput="{{ bTt }}"></label>
+              <span class="hint">Leave blank to hide the icon in the footer.</span>
+            </div>
+          </section>
+        </div>
+      </template>
+    </main>
+
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span><template data-sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}">Undo</button></template></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1690}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ nav: false, tab: 'pages', page: 'about', faqOpen: -1, toast: '', undoG: null }, this.init());
+  }
+  init() {
+    function S(h, t) { return { h: h, t: t }; }
+    return {
+      dirty: false, areaDraft: '', rf: { name: '', event: '', area: '', rating: 5, quote: '' }, rfTried: false,
+      pages: {
+        about: { headline: 'Marquee and event hire, delivered and built by our team', intro: 'Ascend Events hires marquees, furniture, lighting, heating and party extras across London and Hertfordshire. We deliver it, set it up and collect it after your event.',
+          sections: [S('Our story', 'Ascend Events started in [Founded year] when [Founder name] [one or two lines on how the business began].'), S('A local hire company that does the whole job', '[A short paragraph on the team, site visits and how set-up works.]'), S('London and Hertfordshire', 'We deliver across London and Hertfordshire. Check your postcode on the delivery page.')] },
+        delivery: { headline: 'Delivery & collection', intro: 'Delivery is priced by driving distance from our base to your postcode. You see the price before you send your booking request.',
+          sections: [S('Priced by driving distance', '[Rate per mile] from [Base postcode]. Minimum order [Minimum order]. Further away, we quote by hand.'), S('What happens on the day', 'We deliver and build [Set-up timing] and collect [Collection timing]. You do not need to be there for collection.'), S('Access', 'Tell us about gates, steps, slopes or parking when you send your plan.')] },
+        terms: { headline: 'Hire terms and conditions', intro: '[Placeholder wording for Ascend to supply or approve.]',
+          sections: [S('1. Bookings and approval', '[How requests are reviewed, approved, amended or declined.]'), S('2. Deposits and payments', '[Deposit %] to confirm, balance due [Balance due date].'), S('3. Security deposit', '[Security deposit terms and when it is refunded.]'), S('4. Cancellations', '[Cancellation terms]'), S('5. Delivery and access', '[Access requirements]'), S('6. Setup and ground conditions', '[Ground conditions and pegging]')] },
+        contact: { headline: 'Contact us', intro: 'Call, WhatsApp or send us a message with your date and postcode.',
+          sections: [S('Send us a message', 'Tell us your date, postcode and what you have in mind. We reply within [Reply time].'), S('Where we deliver', 'London and Hertfordshire.')] }
+      },
+      home: { headline: 'Plan it. See it. Book it.', line: 'Marquees, furniture, lighting and heating, priced online and delivered, built and collected by us. How would you like to start?',
+        feat: { 'pk-ess': true, 'pk-std': true, 'pk-pre': true, 'pk-lrg': true },
+        promo: ['£100 holds your date for 7 days, fully refundable', 'Spread the cost with monthly payment plans', 'Packages from £495, delivered and set up for you', 'Free 15-minute consultation: send us a photo of your garden'] },
+      gal: [['mq-dusk', 'Marquee lit up at dusk', 'wed'], ['int-wedding', 'Wedding marquee interior', 'wed'], ['mehndi', 'Mehndi set-up', 'meh'], ['int-festoon', 'Festoon lights inside a marquee', 'int'], ['corporate', 'Corporate event', 'corp'], ['bouncy-white', 'White bouncy castle in a garden', 'party'], ['green-lights', 'Coloured lighting inside a marquee', 'meh'], ['int-round', 'Round tables set for dinner', 'wed'], ['poseur', 'Poseur tables for a drinks reception', 'corp'], ['fairy', 'Fairy light canopy', 'int'], ['mq-house', 'Marquee beside the house', 'party'], ['chandelier-lounge', 'Lounge area under chandeliers', 'int']],
+      revs: [
+        { name: 'Priya S.', event: 'Winter wedding', area: 'St Albans', rating: 5, quote: '[Paste the review text from Google]', on: true },
+        { name: 'Harjit B.', event: 'Mehndi', area: 'Stevenage', rating: 5, quote: '[Paste the review text from Google]', on: true },
+        { name: 'Sophie T.', event: '40th birthday', area: 'Finchley', rating: 5, quote: '[Paste the review text from Add To Event]', on: true },
+        { name: 'Mark L.', event: 'Office party', area: 'Watford', rating: 4, quote: '[Paste the review text from Google]', on: false }
+      ],
+      faqs: [
+        { q: 'How much is the deposit?', a: '40% secures your date, and we only ask for it once we’ve confirmed your plan. The balance is due 2 weeks before setup. Monthly payment plans are available.' },
+        { q: 'What if my garden is an odd shape?', a: 'Send us a photo on WhatsApp with your plan. We’ll suggest the right size, or amend your plan before you pay anything.' },
+        { q: 'Will it survive bad weather?', a: 'Our marquees are fully watertight and rated to 60mph winds.' },
+        { q: 'When do you set up and collect?', a: 'Seven days a week. Setup is confirmed once the deposit is paid; collection 1–2 weeks before the event.' },
+        { q: 'How is delivery priced?', a: 'By driving distance from our North London base to your postcode, shown before you send your plan.' }
+      ],
+      biz: { name: 'Ascend Events', email: '', phone: '07502 250577', wa: '447502250577', addr: '', base: '', ig: '', fb: '', tt: '' },
+      areas: ['London', 'Hertfordshire'],
+      hours: ['', '', '', '', '', '', '']
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    function edit(o) { o.dirty = true; self.setState(o); }
+    function toast(t, undoG) { set({ toast: t, undoG: undoG || null }); clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '', undoG: null }); }, 4000); }
+    function swap(a, i, j) { a = a.slice(); var t = a[i]; a[i] = a[j]; a[j] = t; return a; }
+
+    var TABS = [['pages', 'Pages'], ['home', 'Homepage'], ['gallery', 'Gallery'], ['reviews', 'Reviews'], ['faqs', 'FAQs'], ['biz', 'Business details']];
+    var tabs = TABS.map(function (t) { return { label: t[1], on: st.tab === t[0] ? 'true' : 'false', pick: function () { set({ tab: t[0], faqOpen: -1 }); } }; });
+
+    // Pages
+    var PG = [['about', 'About', 'V5-About.dc.html'], ['delivery', 'Delivery & collection', 'V5-Delivery.dc.html'], ['terms', 'Hire terms', 'V5-Terms.dc.html'], ['contact', 'Contact details', 'V5-Contact.dc.html']];
+    var pageNav = PG.map(function (p) { return { label: p[1], n: st.pages[p[0]].sections.length + ' sections', on: st.page === p[0] ? 'true' : 'false', pick: function () { set({ page: p[0] }); } }; });
+    var pid = st.page, P = st.pages[pid], meta = PG.filter(function (p) { return p[0] === pid; })[0];
+    function setPage(fn) { var all = Object.assign({}, self.state.pages); var cp = Object.assign({}, all[pid]); cp.sections = cp.sections.slice(); fn(cp); all[pid] = cp; edit({ pages: all }); }
+    var secs = P.sections.map(function (s, i) {
+      var n = P.sections.length;
+      return { n: i + 1, h: s.h, t: s.t, first: i === 0, last: i === n - 1,
+        upL: 'Move section ' + (i + 1) + ' up', downL: 'Move section ' + (i + 1) + ' down', delL: 'Remove section ' + (i + 1),
+        up: function () { setPage(function (c) { c.sections = swap(c.sections, i, i - 1); }); },
+        down: function () { setPage(function (c) { c.sections = swap(c.sections, i, i + 1); }); },
+        del: function () { setPage(function (c) { c.sections.splice(i, 1); }); },
+        onH: function (e) { var v = e.target.value; setPage(function (c) { c.sections[i] = { h: v, t: c.sections[i].t }; }); },
+        onT: function (e) { var v = e.target.value; setPage(function (c) { c.sections[i] = { h: c.sections[i].h, t: v }; }); } };
+    });
+    var pg = { label: meta[1], href: meta[2], headline: P.headline, intro: P.intro, sections: secs, isTerms: pid === 'terms', isContact: pid === 'contact',
+      onHead: function (e) { var v = e.target.value; setPage(function (c) { c.headline = v; }); },
+      onIntro: function (e) { var v = e.target.value; setPage(function (c) { c.intro = v; }); },
+      addSec: function () { setPage(function (c) { c.sections.push({ h: '', t: '' }); }); } };
+
+    // Homepage
+    var H = st.home;
+    function setHome(fn) { var h = Object.assign({}, self.state.home); h.feat = Object.assign({}, h.feat); h.promo = h.promo.slice(); fn(h); edit({ home: h }); }
+    var PK = [['pk-ess', 'Essential', '3×6m to 4×6m · £495', 'int-small'], ['pk-std', 'Standard', '4×6m or 4×8m · £595', 'int-festoon'], ['pk-pre', 'Premium', '4×8m to 6×6m · £865', 'int-wedding'], ['pk-lrg', 'Large Event', '6×8m to 6×12m · £1,295', 'int-banquet']];
+    var featCount = PK.filter(function (k) { return H.feat[k[0]]; }).length;
+    var pkgs = PK.map(function (k) { return { name: k[1] + ' package', sub: k[2], img: ph(k[3]), on: H.feat[k[0]] ? 'true' : 'false',
+      toggle: function () { if (H.feat[k[0]] && featCount === 1) { toast('Keep at least one package on the homepage'); return; } setHome(function (h) { h.feat[k[0]] = !h.feat[k[0]]; }); } }; });
+    var promos = H.promo.map(function (v, i) { return { n: i + 1, v: v, on: function (e) { var x = e.target.value; setHome(function (h) { h.promo[i] = x; }); } }; });
+
+    // Gallery
+    var G = st.gal;
+    var gal = G.map(function (g, i) {
+      return { src: ph(g[0]), alt: g[1], tag: g[2], pos: (i + 1) + ' of ' + G.length, first: i === 0, last: i === G.length - 1,
+        leftL: 'Move ' + g[1] + ' earlier', rightL: 'Move ' + g[1] + ' later', delL: 'Remove ' + g[1],
+        left: function () { edit({ gal: swap(self.state.gal, i, i - 1) }); },
+        right: function () { edit({ gal: swap(self.state.gal, i, i + 1) }); },
+        del: function () { var before = self.state.gal; edit({ gal: before.filter(function (x, j) { return j !== i; }) }); toast('Photo removed from the gallery', before); },
+        setTag: function (e) { var v = e.target.value; edit({ gal: self.state.gal.map(function (x, j) { return j === i ? [x[0], x[1], v] : x; }) }); } };
+    });
+
+    // Reviews
+    function stars(n) { var a = []; for (var i = 1; i <= 5; i++) a.push({ cls: i <= n ? 'on' : 'off' }); return a; }
+    var revs = st.revs.map(function (r, i) {
+      return { name: r.name, meta: [r.event, r.area].filter(Boolean).join(' · '), quote: r.quote, stars: stars(r.rating), rateL: r.rating + ' out of 5 stars',
+        on: r.on, stateText: r.on ? 'Showing' : 'Hidden', cls: r.on ? '' : 'off', tglL: 'Show the review from ' + r.name + ' on the website',
+        toggle: function () { edit({ revs: self.state.revs.map(function (x, j) { return j === i ? Object.assign({}, x, { on: !x.on }) : x; }) }); } };
+    });
+    var shownRevs = st.revs.filter(function (r) { return r.on; }).length;
+    var rf = st.rf;
+    function rset(k) { return function (e) { var o = Object.assign({}, self.state.rf); o[k] = e.target.value; set({ rf: o }); }; }
+    var rfNameErr = st.rfTried && !rf.name.trim() ? 'Enter the customer’s name.' : '';
+    var rfQuoteErr = st.rfTried && !rf.quote.trim() ? 'Paste the review text.' : '';
+    var rates = [1, 2, 3, 4, 5].map(function (n) { return { n: n, label: n + (n === 1 ? ' star' : ' stars'), on: rf.rating === n ? 'true' : 'false', pick: function () { set({ rf: Object.assign({}, self.state.rf, { rating: n }) }); } }; });
+
+    // FAQs
+    var faqs = st.faqs.map(function (f, i) {
+      var n = st.faqs.length, open = st.faqOpen === i;
+      function upd(k, v) { edit({ faqs: self.state.faqs.map(function (x, j) { if (j !== i) return x; var o = Object.assign({}, x); o[k] = v; return o; }) }); }
+      return { n: i + 1, q: f.q || 'New question', a: f.a, first: i === 0, last: i === n - 1, open: open,
+        editText: open ? 'Close' : 'Edit', editL: (open ? 'Close ' : 'Edit ') + 'question ' + (i + 1),
+        upL: 'Move question ' + (i + 1) + ' up', downL: 'Move question ' + (i + 1) + ' down',
+        up: function () { edit({ faqs: swap(self.state.faqs, i, i - 1), faqOpen: -1 }); },
+        down: function () { edit({ faqs: swap(self.state.faqs, i, i + 1), faqOpen: -1 }); },
+        edit: function () { set({ faqOpen: open ? -1 : i }); },
+        del: function () { edit({ faqs: self.state.faqs.filter(function (x, j) { return j !== i; }), faqOpen: -1 }); toast('Question deleted'); },
+        onQ: function (e) { upd('q', e.target.value); }, onA: function (e) { upd('a', e.target.value); } };
+    });
+
+    // Business
+    function bset(k) { return function (e) { var o = Object.assign({}, self.state.biz); o[k] = e.target.value; edit({ biz: o }); }; }
+    var areas = st.areas.map(function (a, i) { return { name: a, delL: 'Remove ' + a, del: function () { edit({ areas: self.state.areas.filter(function (x, j) { return j !== i; }) }); } }; });
+    var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var hours = DAYS.map(function (d, i) { return { id: 'hr-' + i, day: d, v: st.hours[i], on: function (e) { var h = self.state.hours.slice(); h[i] = e.target.value; edit({ hours: h }); } }; });
+
+    return {
+      shell: shell,
+      tabs: tabs,
+      tabPages: st.tab === 'pages', tabHome: st.tab === 'home', tabGallery: st.tab === 'gallery', tabReviews: st.tab === 'reviews', tabFaqs: st.tab === 'faqs', tabBiz: st.tab === 'biz',
+      clean: !st.dirty, dotCls: st.dirty ? 'dot dirty' : 'dot', saveText: st.dirty ? 'Unsaved changes' : 'All changes saved',
+      save: function () { set({ dirty: false }); toast('Saved. The website is up to date.'); },
+      discard: function () { set(Object.assign({ faqOpen: -1 }, self.init())); toast('Changes discarded'); },
+      pageNav: pageNav, pg: pg, goBiz: function () { set({ tab: 'biz' }); },
+      home: H, onHHead: function (e) { var v = e.target.value; setHome(function (h) { h.headline = v; }); }, onHLine: function (e) { var v = e.target.value; setHome(function (h) { h.line = v; }); },
+      pkgs: pkgs, featCount: featCount, promos: promos,
+      gal: gal,
+      revs: revs, revCount: shownRevs + ' of ' + st.revs.length + ' showing on the website',
+      rf: rf, rfName: rset('name'), rfEvent: rset('event'), rfArea: rset('area'), rfQuote: rset('quote'), rates: rates,
+      rfNameErr: rfNameErr, rfNameBad: rfNameErr ? 'true' : 'false', rfQuoteErr: rfQuoteErr, rfQuoteBad: rfQuoteErr ? 'true' : 'false',
+      addReview: function () {
+        var f = self.state.rf; if (!f.name.trim() || !f.quote.trim()) { set({ rfTried: true }); return; }
+        edit({ revs: [Object.assign({}, f, { on: true })].concat(self.state.revs), rf: { name: '', event: '', area: '', rating: 5, quote: '' }, rfTried: false });
+        toast('Review added and showing');
+      },
+      faqs: faqs,
+      addFaq: function () { var n = self.state.faqs.length; edit({ faqs: self.state.faqs.concat([{ q: '', a: '' }]), faqOpen: n }); },
+      biz: st.biz, bName: bset('name'), bEmail: bset('email'), bPhone: bset('phone'), bWa: bset('wa'), bAddr: bset('addr'), bBase: bset('base'), bIg: bset('ig'), bFb: bset('fb'), bTt: bset('tt'),
+      areas: areas, areaDraft: st.areaDraft, areaEmpty: !st.areaDraft.trim(),
+      onArea: function (e) { set({ areaDraft: e.target.value }); },
+      addArea: function () { var v = self.state.areaDraft.trim(); if (!v) return; edit({ areas: self.state.areas.concat([v]), areaDraft: '' }); },
+      hours: hours,
+      toast: st.toast, canUndo: !!st.undoG,
+      undo: function () { clearTimeout(self._t); set({ gal: self.state.undoG, undoG: null, toast: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

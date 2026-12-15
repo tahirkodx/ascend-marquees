@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Inventory</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:680px}
+.ph-r{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.stat span{font-size:13px;font-weight:700;color:#4D4740}
+.stat strong{font-size:26px;line-height:1.15}
+.stat small{font-size:12px;color:#6A6358}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.bar .fld{flex:1 1 220px}
+.bar-st{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;border-bottom:1px solid #EFEAE0}
+.srch{position:relative}
+.srch svg{position:absolute;left:12px;top:12px;color:#6A6358;pointer-events:none}
+.srch .inp{padding-left:38px}
+.count{padding:10px 20px;font-size:13px;color:#6A6358;border-bottom:1px solid #EFEAE0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #D9D1C1}
+.thumb{width:44px;height:44px;border-radius:8px;overflow:hidden;background:#F4EFE6;flex:none;border:1px solid #EFEAE0}
+.thumb img{width:100%;height:100%;display:block}
+.thumb img.cover{object-fit:cover}.thumb img.contain{object-fit:contain;padding:3px}
+.pcell{display:flex;align-items:center;gap:12px;min-width:230px}
+.pbtn{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:14px;color:#22201C;line-height:1.3;text-decoration:underline;text-decoration-color:#D9D1C1;text-underline-offset:3px}
+.pbtn:hover{color:#8A6416;text-decoration-color:currentColor}
+.psub{display:block;font-size:12px;color:#6A6358;margin-top:2px}
+.tbl td.c,.tbl th.c{text-align:center}
+.av{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.av-n{font-size:16px;min-width:28px;text-align:right}
+tr.lv-low td{background:#FFF9EA}
+tr.lv-none td,tr.lv-short td{background:#FBF0EE}
+tr.sel td{background:#F1EBDF !important}
+tr.sel .pbtn{text-decoration-color:#CD9B2D}
+.zero{color:#8F877B}
+.empty{padding:40px 20px;text-align:center;color:#6A6358;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dt-h{display:flex;align-items:center;gap:14px;min-width:0}
+.dt-h .thumb{width:56px;height:56px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.dcol{padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.dcol+.dcol{border-left:1px solid #EFEAE0}
+.sub-t{margin:0;font-size:14px;font-weight:700;color:#22201C}
+.eq{list-style:none;margin:0;padding:0;border:1px solid #EFEAE0;border-radius:8px;overflow:hidden}
+.eq li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 14px;border-bottom:1px solid #EFEAE0;font-size:14px}
+.eq li:last-child{border-bottom:0}
+.eq li small{display:block;font-size:12px;color:#6A6358}
+.eq .op{color:#6A6358;font-weight:700;width:14px;display:inline-block}
+.eq .tot{background:#23362C;color:#FFFFFF;font-weight:700;font-size:15px}
+.eq .tot small{color:#D8E2D9}
+.eq .tot.bad{background:#8A2A20}
+.eq .v{font-weight:700;white-space:nowrap}
+.refs{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.refs a{font-weight:700}
+.note{margin:0;padding:10px 12px;border-radius:8px;background:#F6F4EF;font-size:13px;color:#4D4740}
+.note.warn{background:#FCF4DE;color:#5C420B;border:1px solid #E9CF8C}
+.frm{display:flex;flex-direction:column;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mlist li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 12px;border-radius:8px;background:#F6F4EF}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid #EFEAE0;font-size:13px}
+.log li:last-child{border-bottom:0}
+.log-q{grid-row:span 2;align-self:start;min-width:48px;height:26px;padding:0 8px;border-radius:13px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.q-add{background:#BFDDC7;color:#173F27}.q-dmg{background:#EBC6BF;color:#6E1F17}.q-mnt{background:#DCE6F5;color:#1E4573}.q-ret{background:#23362C;color:#FFFFFF}.q-cnt{background:#EEEAE2;color:#55504A}
+.log-t{font-weight:700;color:#22201C}
+.log-m{color:#6A6358}
+@media (max-width:1180px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dcol:nth-child(3){grid-column:1 / -1;border-left:0;border-top:1px solid #EFEAE0}}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.bar,.chips{padding-left:16px;padding-right:16px}.bar .fld{flex:1 1 100%}.count{padding:10px 16px}.ph-r{width:100%}.ph-r .btn{flex:1 1 auto}.dgrid{grid-template-columns:minmax(0,1fr)}.dcol{padding:16px}.dcol+.dcol{border-left:0;border-top:1px solid #EFEAE0}.row2{grid-template-columns:minmax(0,1fr)}.chips .chip{min-height:44px}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Inventory</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Catalogue</span><span aria-hidden="true">/</span><span>Inventory</span></nav>
+          <p style="margin-top: 6px">How many of each item you own, and how many are free on a date. Pending requests and payment holds count as provisional, confirmed bookings as out. Damaged units and units in maintenance can't be booked.</p>
+        </div>
+        <div class="ph-r">
+          <a class="btn btn-s" href="AD-Availability.html">Availability calendar</a>
+          <button type="button" class="btn btn-p" onClick="{{ exportCsv }}">Export stock list</button>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Stock summary">
+        <div class="card stat"><span>Units owned</span><strong class="num">{{ sum.owned }}</strong><small>{{ sum.items }} tracked items</small></div>
+        <div class="card stat"><span>Out on hire</span><strong class="num">{{ sum.out }}</strong><small>Confirmed, {{ dateLabel }}</small></div>
+        <div class="card stat"><span>Damaged or in maintenance</span><strong class="num">{{ sum.off }}</strong><small>Blocked from booking</small></div>
+        <div class="card stat"><span>Low or none free</span><strong class="num">{{ sum.low }}</strong><small>Items, {{ dateLabel }}</small></div>
+      </section>
+
+      <section class="card" aria-labelledby="inv-h">
+        <div class="card-h">
+          <h2 class="card-t" id="inv-h">Stock by item</h2>
+          <span class="sample">Sample data</span>
+        </div>
+        <div class="bar">
+          <label class="fld">Search
+            <span class="srch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="inp" type="search" placeholder="Item name" value="{{ q }}" onInput="{{ onQ }}"></span>
+          </label>
+          <div class="bar-st">
+            <span id="dt-l">Stock on</span>
+            <div class="seg" role="group" aria-labelledby="dt-l">
+              <template data-sc-for list="{{ dates }}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></template>
+            </div>
+          </div>
+          <div class="bar-st">
+            <span id="lw-l">Show</span>
+            <div class="seg" role="group" aria-labelledby="lw-l">
+              <button type="button" aria-pressed="{{ allOn }}" onClick="{{ showAll }}">All items</button>
+              <button type="button" aria-pressed="{{ lowOn }}" onClick="{{ showLow }}">Low or none free</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <template data-sc-for list="{{ cats }}" as="c" hint-placeholder-count="8"><button type="button" class="chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></template>
+        </div>
+        <div class="count">
+          <span>Showing {{ shown }} of {{ sum.items }} items · {{ dateLong }}</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px 14px"><span class="key"><span class="sw" style="background: #FFF9EA; border-color: #E9CF8C"></span>Low: a quarter or less free</span><span class="key"><span class="sw" style="background: #FBF0EE; border-color: #E2B9B1"></span>None free or short</span></span>
+        </div>
+        <template data-sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+          <div class="tbox">
+            <table class="tbl" style="min-width: 960px">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col" class="r">Owned</th><th scope="col">Available</th><th scope="col" class="r">Reserved, pending</th><th scope="col" class="r">Confirmed out</th><th scope="col" class="r">Damaged</th><th scope="col" class="r">In maintenance</th><th scope="col"><span class="sr">Manage</span></th></tr>
+              </thead>
+              <tbody>
+                <template data-sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+                  <tr class="{{ r.cls }}">
+                    <td>
+                      <div class="pcell">
+                        <span class="thumb"><img class="{{ r.fit }}" src="{{ r.img }}" alt=""></span>
+                        <span><button type="button" class="pbtn" onClick="{{ r.pick }}" aria-label="{{ r.pickLabel }}">{{ r.name }}</button><span class="psub">{{ r.catLabel }}</span></span>
+                      </div>
+                    </td>
+                    <td class="r num">{{ r.owned }}</td>
+                    <td>
+                      <span class="av"><span class="av-n num">{{ r.avail }}</span>
+                        <template data-sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><span class="pill {{ r.tagCls }}">{{ r.tag }}</span></template>
+                      </span>
+                    </td>
+                    <td class="r num {{ r.pendCls }}">{{ r.pend }}</td>
+                    <td class="r num {{ r.confCls }}">{{ r.conf }}</td>
+                    <td class="r num {{ r.dmgCls }}">{{ r.dmg }}</td>
+                    <td class="r num {{ r.mntCls }}">{{ r.mnt }}</td>
+                    <td class="r"><button type="button" class="btn btn-s btn-sm" onClick="{{ r.pick }}" aria-label="{{ r.manageLabel }}">Manage</button></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </template>
+        <template data-sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+          <div class="empty"><strong style="color: #22201C">No items match these filters.</strong><button type="button" class="btn btn-s" onClick="{{ clear }}">Clear filters</button></div>
+        </template>
+      </section>
+
+      <section class="card" aria-labelledby="dt-h" id="item">
+        <div class="card-h">
+          <div class="dt-h">
+            <span class="thumb"><img class="{{ sel.fit }}" src="{{ sel.img }}" alt=""></span>
+            <div style="min-width: 0">
+              <h2 class="card-t" id="dt-h">{{ sel.name }}</h2>
+              <span class="muted" style="font-size: 13px">{{ sel.catLabel }} · {{ sel.owned }} owned · {{ sel.bookableToday }} bookable today</span>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="AD-ProductEdit.html">Edit product</a>
+        </div>
+        <div class="dgrid">
+          <div class="dcol">
+            <h3 class="sub-t">How available is worked out</h3>
+            <div class="seg" role="group" aria-label="Date to check" style="align-self: flex-start">
+              <template data-sc-for list="{{ ddates }}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></template>
+            </div>
+            <p class="muted" style="margin: 0; font-size: 13px">For {{ ddateLong }}</p>
+            <ul class="eq">
+              <li><span>Owned</span><span class="v num">{{ sel.owned }}</span></li>
+              <li><span><span class="op">−</span>Damaged</span><span class="v num">{{ sel.dmg }}</span></li>
+              <li><span><span class="op">−</span>In maintenance<small>{{ sel.mntNote }}</small></span><span class="v num">{{ sel.mnt }}</span></li>
+              <li><span><span class="op">−</span>Confirmed bookings</span><span class="v num">{{ sel.conf }}</span></li>
+              <li><span><span class="op">−</span>Pending requests and payment holds<small>Provisional, released if declined or the hold ends</small></span><span class="v num">{{ sel.pend }}</span></li>
+              <li class="{{ sel.totCls }}"><span>Available to book<small>{{ sel.totNote }}</small></span><span class="v num" style="font-size: 20px">{{ sel.avail }}</span></li>
+            </ul>
+            <div>
+              <p class="sub-t" style="margin-bottom: 6px">Bookings using it on this date</p>
+              <template data-sc-if value="{{ sel.hasRefs }}" hint-placeholder-val="{{ true }}">
+                <div class="refs"><template data-sc-for list="{{ sel.refs }}" as="b" hint-placeholder-count="2"><a href="AD-BookingDetail.html">{{ b.label }}</a></template></div>
+              </template>
+              <template data-sc-if value="{{ sel.noRefs }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">None on this date.</p></template>
+            </div>
+          </div>
+
+          <div class="dcol">
+            <h3 class="sub-t">Update stock</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="Stock action">
+              <template data-sc-for list="{{ acts }}" as="a" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{ a.on }}" onClick="{{ a.pick }}">{{ a.label }}</button></template>
+            </div>
+            <div class="frm">
+              <template data-sc-if value="{{ f.isRet }}" hint-placeholder-val="{{ false }}">
+                <div class="bar-st">
+                  <span id="from-l">Return from</span>
+                  <div class="seg" role="group" aria-labelledby="from-l" style="align-self: flex-start">
+                    <button type="button" aria-pressed="{{ f.fromDmg }}" onClick="{{ f.pickDmg }}">Damaged ({{ sel.dmgAll }})</button>
+                    <button type="button" aria-pressed="{{ f.fromMnt }}" onClick="{{ f.pickMnt }}">Maintenance ({{ sel.mntAll }})</button>
+                  </div>
+                </div>
+              </template>
+              <div class="row2">
+                <label class="fld">Quantity
+                  <input class="inp num" type="number" min="1" inputmode="numeric" value="{{ f.qty }}" onInput="{{ f.onQty }}" aria-invalid="{{ f.qtyBad }}">
+                </label>
+                <template data-sc-if value="{{ f.isMnt }}" hint-placeholder-val="{{ false }}">
+                  <label class="fld">Back in stock on
+                    <input class="inp" type="date" value="{{ f.until }}" onInput="{{ f.onUntil }}" aria-invalid="{{ f.dateBad }}">
+                  </label>
+                </template>
+              </div>
+              <label class="fld">{{ f.noteLabel }}
+                <input class="inp" type="text" placeholder="{{ f.notePh }}" value="{{ f.note }}" onInput="{{ f.onNote }}" aria-invalid="{{ f.noteBad }}">
+              </label>
+              <template data-sc-if value="{{ f.isMnt }}" hint-placeholder-val="{{ false }}">
+                <p class="note warn"><strong>Booking restriction:</strong> {{ f.restrict }}</p>
+              </template>
+              <template data-sc-if value="{{ f.isDmg }}" hint-placeholder-val="{{ false }}">
+                <p class="note">Damaged units are blocked from every date until you return them to stock.</p>
+              </template>
+              <template data-sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert" style="margin: 0">{{ f.err }}</p></template>
+              <button type="button" class="btn btn-p" style="align-self: flex-start" onClick="{{ f.submit }}">{{ f.button }}</button>
+            </div>
+            <div>
+              <p class="sub-t" style="margin-bottom: 8px">In maintenance now</p>
+              <template data-sc-if value="{{ sel.hasMaint }}" hint-placeholder-val="{{ true }}">
+                <ul class="mlist"><template data-sc-for list="{{ sel.maint }}" as="m" hint-placeholder-count="1"><li><span><strong>{{ m.qty }}</strong> · {{ m.note }}</span><span class="muted" style="white-space: nowrap">Back {{ m.until }}</span></li></template></ul>
+              </template>
+              <template data-sc-if value="{{ sel.noMaint }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0; font-size: 13px">Nothing in maintenance.</p></template>
+            </div>
+          </div>
+
+          <div class="dcol">
+            <h3 class="sub-t">Stock log</h3>
+            <ul class="log">
+              <template data-sc-for list="{{ sel.log }}" as="l" hint-placeholder-count="4">
+                <li><span class="log-q {{ l.cls }}">{{ l.qty }}</span><span class="log-t">{{ l.what }}</span><span class="log-m">{{ l.date }} · {{ l.by }}<template data-sc-if value="{{ l.hasNote }}" hint-placeholder-val="{{ true }}"> · {{ l.note }}</template></span></li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <p class="muted" style="margin: 0; font-size: 12px">Quantities, bookings and log entries are sample data. Marquee packages draw on the frames, chairs and tables above, so they have no stock line of their own.</p>
+    </main>
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nav: false, q: '', cat: 'all', low: false, date: 'today', ddate: 'j12', pid: 'chiavari', act: 'damage', from: 'dmg', qty: '', note: '', until: '2027-01-15', err: '', ovr: {}, logs: {}, toast: '' };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    function toast(t) { clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 4000); return t; }
+    // ---- shared SAMPLE model (same in Inventory, Availability, Reservations, Reports). Today in the sample: Tue 15 Dec 2026.
+    var CATS = [
+      { id: 'marquees', label: 'Marquees' }, { id: 'chairs', label: 'Chairs' }, { id: 'tables', label: 'Tables & linen' },
+      { id: 'lighting', label: 'Lighting' }, { id: 'heating', label: 'Heating' }, { id: 'flooring', label: 'Floors & staging' }, { id: 'extras', label: 'Inflatables & sound' }
+    ];
+    function catLabel(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label; return ''; }
+    // Products and prices from the V5-Shop catalogue. Quantities owned match AD-Products (sample).
+    var PROD = [
+      { id: 'marquee', cat: 'marquees', name: 'Frame marquee', unit: 'frames', owned: 9, dmg: 0, maint: [{ qty: 1, until: '2026-12-22', note: 'Frame weld repair' }], img: 'mq-garden' },
+      { id: 'chiavari', cat: 'chairs', name: 'Limewash Chiavari chair', owned: 200, dmg: 2, maint: [{ qty: 8, until: '2027-01-08', note: 'Re-finish limewash' }], price: 4.5, img: 'chiavari', contain: true },
+      { id: 'fanback', cat: 'chairs', name: 'White fanback folding chair', owned: 300, dmg: 5, maint: [], price: 2.5, img: 'fanback', contain: true },
+      { id: 'round', cat: 'tables', name: '5ft round table', owned: 30, dmg: 0, maint: [], price: 9, img: 'round-tables' },
+      { id: 'trestle', cat: 'tables', name: '6ft trestle table', owned: 40, dmg: 1, maint: [], price: 7, img: 'trestle', contain: true },
+      { id: 'poseur', cat: 'tables', name: 'Poseur table', owned: 12, dmg: 0, maint: [], price: 12, img: 'poseur', contain: true },
+      { id: 'cover', cat: 'tables', name: 'White table linen', owned: 80, dmg: 3, maint: [], price: 5, img: 'table-setting' },
+      { id: 'chandelier', cat: 'lighting', name: 'Crystal chandelier', owned: 8, dmg: 0, maint: [{ qty: 1, until: '2027-01-05', note: 'Rewire and test' }], price: 45, img: 'chandelier' },
+      { id: 'uplighter', cat: 'lighting', name: 'Colour LED uplighting', owned: 24, dmg: 2, maint: [], price: 15, img: 'uplight' },
+      { id: 'festoon', cat: 'lighting', name: 'Festoon lights, 10m', owned: 20, dmg: 0, maint: [{ qty: 2, until: '2026-12-18', note: 'PAT test' }], price: 25, img: 'festoon' },
+      { id: 'fairy', cat: 'lighting', name: 'Fairy light canopy', owned: 4, dmg: 1, maint: [{ qty: 1, until: '2027-01-12', note: 'Replace bulbs' }], price: 60, img: 'fairy' },
+      { id: 'heater', cat: 'heating', name: 'Marquee heater', owned: 6, dmg: 1, maint: [{ qty: 3, until: '2027-01-20', note: 'Annual service' }], price: 120, img: 'heater' },
+      { id: 'dance', cat: 'flooring', name: 'Black & white dance floor', owned: 2, dmg: 0, maint: [], price: 150, img: 'dancefloor' },
+      { id: 'stage', cat: 'flooring', name: 'Stage & DJ platform', owned: 2, dmg: 0, maint: [], price: 180, img: 'stage' },
+      { id: 'pa', cat: 'extras', name: 'PA system', owned: 3, dmg: 0, maint: [], price: 95, img: 'pa' },
+      { id: 'bouncy', cat: 'extras', name: 'Classic bouncy castle', owned: 2, dmg: 0, maint: [{ qty: 1, until: '2027-01-04', note: 'Annual safety test' }], price: 85, img: 'bouncy' },
+      { id: 'whitecastle', cat: 'extras', name: 'White bouncy castle', owned: 1, dmg: 0, maint: [], price: 120, img: 'bouncy-white' },
+      { id: 'softplay', cat: 'extras', name: 'Soft play & toddler package', owned: 2, dmg: 0, maint: [], price: 110, img: 'softplay' }
+    ];
+    var PBY = {}; PROD.forEach(function (p) { PBY[p.id] = p; });
+    var MQP = { '3×6m': 350, '4×6m': 400, '4×8m': 450, '4×10m': 550, '6×6m': 650, '6×8m': 795, '6×12m': 995 };
+    // st: completed | confirmed | held (approved, payment link out) | pending | amended | declined | cancelled | expired | released
+    var BK = [
+      { ref: 'ASC-2030', who: 'James W.', pc: 'N12', town: 'Finchley', occ: 'Garden party', st: 'completed', del: '2026-10-09', ev1: '2026-10-10', ev2: '2026-10-10', col: '2026-10-11', mq: '6×6m', items: { marquee: 1, fanback: 40, round: 5, cover: 5 }, dlv: 55, paid: 'all' },
+      { ref: 'ASC-2031', who: 'Nadia H.', pc: 'EN5', town: 'Barnet', occ: 'Birthday', st: 'completed', del: '2026-10-23', ev1: '2026-10-24', ev2: '2026-10-24', col: '2026-10-25', mq: '4×6m', items: { marquee: 1, bouncy: 1, trestle: 3 }, dlv: 45, paid: 'all' },
+      { ref: 'ASC-2034', who: 'Sophie T.', pc: 'N12', town: 'Finchley', occ: 'Bonfire party', st: 'cancelled', del: '2026-11-05', ev1: '2026-11-06', ev2: '2026-11-06', col: '2026-11-07', mq: '3×6m', items: { marquee: 1, heater: 1 }, dlv: 50, paid: 'dep', refund: true },
+      { ref: 'ASC-2032', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Engagement', st: 'completed', del: '2026-11-06', ev1: '2026-11-07', ev2: '2026-11-07', col: '2026-11-08', mq: '4×8m', items: { marquee: 1, chiavari: 30, festoon: 2 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2033', who: 'Mark L.', pc: 'WD17', town: 'Watford', occ: 'Office lunch', st: 'completed', del: '2026-11-13', ev1: '2026-11-14', ev2: '2026-11-14', col: '2026-11-15', mq: '4×6m', items: { marquee: 1, poseur: 6, pa: 1 }, dlv: 50, paid: 'all' },
+      { ref: 'ASC-2035', who: 'Grace M.', pc: 'AL3', town: 'St Albans', occ: 'Christening', st: 'completed', del: '2026-11-27', ev1: '2026-11-28', ev2: '2026-11-28', col: '2026-11-29', mq: '4×8m', items: { marquee: 1, fanback: 30, round: 4, cover: 4 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2036', who: 'Leah K.', pc: 'EN5', town: 'Barnet', occ: 'Party', st: 'released', del: '2026-12-04', ev1: '2026-12-05', ev2: '2026-12-05', col: '2026-12-06', mq: '3×6m', items: { marquee: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2037', who: 'Chris N.', pc: 'SG1', town: 'Stevenage', occ: 'Birthday', st: 'expired', del: '2026-12-11', ev1: '2026-12-12', ev2: '2026-12-12', col: '2026-12-13', mq: '4×6m', items: { marquee: 1, fanback: 20 }, dlv: 70, paid: 'none' },
+      { ref: 'ASC-2039', who: 'Mark L.', pc: 'WD17', town: 'Watford', occ: 'Office party', st: 'confirmed', del: '2026-12-15', ev1: '2026-12-16', ev2: '2026-12-17', col: '2026-12-18', mq: '4×10m', items: { marquee: 1, poseur: 6, heater: 1 }, dlv: 50, paid: 'dep' },
+      { ref: 'ASC-2040', who: 'Sophie T.', pc: 'N12', town: 'Finchley', occ: '40th birthday', st: 'confirmed', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '3×6m', items: { marquee: 1, festoon: 2, pa: 1 }, dlv: 50, paid: 'all' },
+      { ref: 'ASC-2041', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Winter wedding', st: 'confirmed', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '6×8m', items: { marquee: 1, chiavari: 50, heater: 2 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2044', who: 'Omar F.', pc: 'HP1', town: 'Hemel Hempstead', occ: 'Engagement', st: 'held', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '4×8m', items: { marquee: 1, fanback: 30, round: 4 }, dlv: 75, paid: 'none' },
+      { ref: 'ASC-2043', who: 'Daniel O.', pc: 'EN5', town: 'Barnet', occ: 'Family party', st: 'confirmed', del: '2026-12-19', ev1: '2026-12-20', ev2: '2026-12-21', col: '2026-12-22', mq: '4×6m', items: { marquee: 1, bouncy: 1 }, dlv: 45, paid: 'dep' },
+      { ref: 'ASC-2053', who: 'Leah K.', pc: 'EN5', town: 'Barnet', occ: 'Christmas party', st: 'pending', del: '2026-12-19', ev1: '2026-12-20', ev2: '2026-12-20', col: '2026-12-21', mq: '4×6m', items: { marquee: 1, bouncy: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2045', who: 'Harjit B.', pc: 'SG1', town: 'Stevenage', occ: 'Mehndi', st: 'held', del: '2026-12-20', ev1: '2026-12-21', ev2: '2026-12-22', col: '2026-12-23', mq: '6×12m', items: { marquee: 1, stage: 1, uplighter: 8, heater: 2 }, dlv: 70, paid: 'none' },
+      { ref: 'ASC-2038', who: 'Ruth D.', pc: 'SG1', town: 'Stevenage', occ: 'Family party', st: 'confirmed', del: '2026-12-26', ev1: '2026-12-27', ev2: '2026-12-27', col: '2026-12-28', mq: '4×8m', items: { marquee: 1, fanback: 40, trestle: 6, festoon: 1 }, dlv: 70, paid: 'dep' },
+      { ref: 'ASC-2049', who: 'Nadia H.', pc: 'EN5', town: 'Barnet', occ: 'New Year party', st: 'held', del: '2026-12-30', ev1: '2026-12-31', ev2: '2026-12-31', col: '2027-01-01', mq: '4×6m', items: { marquee: 1, heater: 1, festoon: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2046', who: 'Grace M.', pc: 'AL3', town: 'St Albans', occ: 'Birthday', st: 'pending', del: '2027-01-08', ev1: '2027-01-09', ev2: '2027-01-10', col: '2027-01-11', mq: '4×8m', items: { marquee: 1, fanback: 40, round: 5 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2047', who: 'Tom R.', pc: 'WD17', town: 'Watford', occ: 'Party', st: 'pending', del: '2027-01-15', ev1: '2027-01-16', ev2: '2027-01-17', col: '2027-01-18', mq: '6×6m', items: { marquee: 1, chiavari: 40 }, dlv: 50, paid: 'none' },
+      { ref: 'ASC-2042', who: 'Hannah P.', pc: 'AL1', town: 'St Albans', occ: 'Birthday', st: 'amended', del: '2027-01-22', ev1: '2027-01-23', ev2: '2027-01-24', col: '2027-01-25', mq: '4×6m', items: { marquee: 1, round: 3, cover: 3 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2050', who: 'Ellie R.', pc: 'AL5', town: 'Harpenden', occ: 'Wedding', st: 'confirmed', del: '2027-06-11', ev1: '2027-06-12', ev2: '2027-06-13', col: '2027-06-14', mq: '6×12m', items: { marquee: 1, chiavari: 100, round: 12, cover: 12, chandelier: 4, dance: 1, uplighter: 12, festoon: 4 }, dlv: 75, paid: 'dep' },
+      { ref: 'ASC-2051', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Wedding', st: 'pending', del: '2027-06-11', ev1: '2027-06-12', ev2: '2027-06-12', col: '2027-06-13', mq: '4×10m', items: { marquee: 1, chiavari: 40, round: 5, cover: 5, chandelier: 2, festoon: 1 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2052', who: 'Ben A.', pc: 'N12', town: 'Finchley', occ: 'Wedding', st: 'pending', del: '2027-06-12', ev1: '2027-06-13', ev2: '2027-06-13', col: '2027-06-14', mq: '6×6m', items: { marquee: 1, chiavari: 18, fairy: 1, stage: 1 }, dlv: 50, paid: 'none' }
+    ];
+    function dnum(iso) { var p = iso.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
+    function diso(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MOL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function dlab(n, yr) { var d = new Date(n * 864e5); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MO[d.getUTCMonth()] + (yr ? ' ' + d.getUTCFullYear() : ''); }
+    var TODAY = dnum('2026-12-15');
+    function money(n) { return '£' + ((Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB')); }
+    BK.forEach(function (b) {
+      b.a = dnum(b.del); b.z = dnum(b.col); b.e1 = dnum(b.ev1); b.e2 = dnum(b.ev2);
+      var t = b.dlv;
+      Object.keys(b.items).forEach(function (k) { t += k === 'marquee' ? MQP[b.mq] : PBY[k].price * b.items[k]; });
+      b.total = t; b.deposit = Math.round(t * 0.4);
+      b.paidAmt = b.paid === 'all' ? t : b.paid === 'dep' ? b.deposit : 0;
+      b.refundAmt = b.refund ? b.paidAmt : 0;
+      b.itemText = Object.keys(b.items).map(function (k) { return k === 'marquee' ? b.mq + ' marquee' : (b.items[k] > 1 || PBY[k].owned > 1 ? b.items[k] + ' × ' : '') + PBY[k].name; }).join(', ');
+    });
+    var LIVE = { confirmed: 'conf', completed: 'conf', held: 'held', pending: 'pend', amended: 'pend' };
+    // kind of reservation a booking makes on stock: conf | held | pend | '' (none)
+    function kind(b) { return LIVE[b.st] || ''; }
+    function maintOn(p, n) { var t = 0; p.maint.forEach(function (m) { if (dnum(m.until) > n) t += m.qty; }); return t; }
+    function bookable(p, n) { return p.owned - p.dmg - maintOn(p, n); }
+    function demand(pid, n, withPend) {
+      var r = { conf: 0, held: 0, pend: 0, refs: [] };
+      BK.forEach(function (b) {
+        var k = kind(b); if (!k || !b.items[pid] || n < b.a || n > b.z) return;
+        if (k === 'pend' && !withPend) return;
+        r[k] += b.items[pid]; r.refs.push(b.ref);
+      });
+      r.total = r.conf + r.held + r.pend; return r;
+    }
+    // staff edits made on this screen
+    PROD.forEach(function (p) { var o = st.ovr[p.id]; if (o) { p.owned = o.owned; p.dmg = o.dmg; p.maint = o.maint; } });
+
+    var DATES = [{ id: 'today', n: TODAY, label: 'Today', long: 'today, Tue 15 Dec 2026' }, { id: 'd19', n: dnum('2026-12-19'), label: 'Sat 19 Dec', long: 'Sat 19 Dec 2026' }, { id: 'j12', n: dnum('2027-06-12'), label: 'Sat 12 Jun 2027', long: 'Sat 12 June 2027' }];
+    var D = DATES.filter(function (d) { return d.id === st.date; })[0];
+    var n = D.n;
+
+    function calc(p, n) {
+      var dm = demand(p.id, n, true), mn = maintOn(p, n), b = p.owned - p.dmg - mn, av = b - dm.total;
+      var lv = av < 0 ? 'short' : av === 0 ? 'none' : (av <= p.owned * 0.25 ? 'low' : 'ok');
+      return { p: p, dm: dm, mn: mn, bk: b, av: av, lv: lv };
+    }
+    var all = PROD.map(function (p) { return calc(p, n); });
+    var q = st.q.trim().toLowerCase();
+    var list = all.filter(function (c) {
+      if (st.cat !== 'all' && c.p.cat !== st.cat) return false;
+      if (st.low && c.lv === 'ok') return false;
+      if (q && c.p.name.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    function z(v) { return v ? '' : 'zero'; }
+    var rows = list.map(function (c) {
+      var p = c.p;
+      return {
+        name: p.name, catLabel: catLabel(p.cat), img: ph(p.img), fit: p.contain ? 'contain' : 'cover',
+        owned: p.owned, avail: c.av < 0 ? 0 : c.av,
+        hasTag: c.lv !== 'ok', tag: c.lv === 'low' ? 'Low' : c.lv === 'none' ? 'None free' : 'Short by ' + (-c.av), tagCls: c.lv === 'low' ? 'p-pending' : 'p-declined',
+        pend: c.dm.held + c.dm.pend, conf: c.dm.conf, dmg: p.dmg, mnt: c.mn,
+        pendCls: z(c.dm.held + c.dm.pend), confCls: z(c.dm.conf), dmgCls: z(p.dmg), mntCls: z(c.mn),
+        cls: (c.lv === 'ok' ? '' : 'lv-' + c.lv) + (p.id === st.pid ? ' sel' : ''),
+        pickLabel: 'Show stock detail for ' + p.name, manageLabel: 'Manage stock for ' + p.name,
+        pick: function () { set({ pid: p.id, err: '', qty: '', note: '' }); }
+      };
+    });
+    var sum = { items: PROD.length, owned: 0, out: 0, off: 0, low: 0 };
+    all.forEach(function (c) { sum.owned += c.p.owned; sum.out += c.dm.conf; sum.off += c.p.dmg + c.mn; if (c.lv !== 'ok') sum.low++; });
+    sum.owned = sum.owned.toLocaleString('en-GB');
+
+    // selected item
+    var DD = DATES.filter(function (d) { return d.id === st.ddate; })[0], dn = DD.n;
+    var S = calc(PBY[st.pid], dn), P = S.p;
+    var mAll = 0; P.maint.forEach(function (m) { mAll += m.qty; });
+    var future = P.maint.filter(function (m) { return dnum(m.until) <= dn; }).length && !S.mn;
+    var refs = BK.filter(function (b) { return kind(b) && b.items[P.id] && dn >= b.a && dn <= b.z; }).map(function (b) {
+      return { label: b.ref + ' · ' + b.items[P.id] + (kind(b) === 'conf' ? ' confirmed' : kind(b) === 'held' ? ' held' : ' pending') };
+    });
+    var baseLog = [];
+    if (P.id === 'chiavari') {
+      baseLog = [
+        { what: 'Sent to maintenance', qty: '8', cls: 'q-mnt', date: '10 Dec 2026', note: 'Re-finish limewash, back Fri 8 Jan' },
+        { what: 'Marked damaged', qty: '2', cls: 'q-dmg', date: '2 Dec 2026', note: 'Cracked back spindle, found after collection' },
+        { what: 'Stock added', qty: '+50', cls: 'q-add', date: '1 Nov 2026', note: 'New batch delivered' },
+        { what: 'Stock count', qty: '150', cls: 'q-cnt', date: '1 Sep 2026', note: 'Opening stock' }
+      ];
+    } else {
+      P.maint.forEach(function (m) { baseLog.push({ what: 'Sent to maintenance', qty: String(m.qty), cls: 'q-mnt', date: '8 Dec 2026', note: m.note + ', back ' + dlab(dnum(m.until), true) }); });
+      if (P.dmg) baseLog.push({ what: 'Marked damaged', qty: String(P.dmg), cls: 'q-dmg', date: '24 Nov 2026', note: 'Found at collection check' });
+      baseLog.push({ what: 'Stock count', qty: String(PROD.filter(function (x) { return x.id === P.id; })[0].owned), cls: 'q-cnt', date: '1 Sep 2026', note: 'Opening stock' });
+    }
+    var log = (st.logs[P.id] || []).concat(baseLog).map(function (l) { return Object.assign({ by: '[Staff name]' }, l, { hasNote: !!l.note }); });
+    var sel = {
+      name: P.name, catLabel: catLabel(P.cat), img: ph(P.img), fit: P.contain ? 'contain' : 'cover',
+      owned: P.owned, dmg: P.dmg, mnt: S.mn, conf: S.dm.conf, pend: S.dm.held + S.dm.pend, avail: S.av,
+      bookableToday: P.owned - P.dmg - maintOn(P, TODAY),
+      mntNote: future ? 'Units in maintenance are back before this date' : (S.mn ? 'Blocked until their return date' : 'None on this date'),
+      totCls: S.av < 0 ? 'tot bad' : 'tot',
+      totNote: S.av < 0 ? 'Short: more reserved than you have' : (P.owned + ' − ' + (P.dmg + S.mn) + ' out of service − ' + S.dm.total + ' reserved'),
+      refs: refs, hasRefs: refs.length > 0, noRefs: refs.length === 0,
+      maint: P.maint.map(function (m) { return { qty: m.qty, note: m.note, until: dlab(dnum(m.until), true) }; }),
+      hasMaint: P.maint.length > 0, noMaint: P.maint.length === 0,
+      dmgAll: P.dmg, mntAll: mAll, log: log
+    };
+
+    // stock action form
+    var ACTS = [{ id: 'add', l: 'Add stock' }, { id: 'damage', l: 'Mark damaged' }, { id: 'maint', l: 'Maintenance' }, { id: 'ret', l: 'Return to stock' }];
+    var acts = ACTS.map(function (a) { return { label: a.l, on: st.act === a.id, pick: function () { set({ act: a.id, err: '' }); } }; });
+    var qn = parseInt(st.qty, 10);
+    var untilN = st.until ? dnum(st.until) : 0;
+    var free = P.owned - P.dmg - maintOn(P, TODAY);
+    function submit() {
+      var e = '';
+      if (!(qn > 0)) e = 'Enter a quantity of 1 or more.';
+      else if ((st.act === 'damage' || st.act === 'maint') && qn > free) e = 'Only ' + free + ' units are in stock to move.';
+      else if (st.act === 'ret' && qn > (st.from === 'dmg' ? P.dmg : mAll)) e = 'There are only ' + (st.from === 'dmg' ? P.dmg : mAll) + ' to return.';
+      else if (st.act === 'maint' && !(untilN > TODAY)) e = 'Pick a return date after today.';
+      else if (st.act === 'damage' && !st.note.trim()) e = 'Add a short note about the damage.';
+      if (e) { set({ err: e }); return; }
+      var o = { owned: P.owned, dmg: P.dmg, maint: P.maint.map(function (m) { return Object.assign({}, m); }) }, entry;
+      if (st.act === 'add') { o.owned += qn; entry = { what: 'Stock added', qty: '+' + qn, cls: 'q-add' }; }
+      if (st.act === 'damage') { o.dmg += qn; entry = { what: 'Marked damaged', qty: String(qn), cls: 'q-dmg' }; }
+      if (st.act === 'maint') { o.maint.push({ qty: qn, until: st.until, note: st.note.trim() || 'Maintenance' }); entry = { what: 'Sent to maintenance, back ' + dlab(untilN, true), qty: String(qn), cls: 'q-mnt' }; }
+      if (st.act === 'ret') {
+        if (st.from === 'dmg') o.dmg -= qn;
+        else { var left = qn; o.maint = o.maint.map(function (m) { var t = Math.min(m.qty, left); left -= t; return Object.assign({}, m, { qty: m.qty - t }); }).filter(function (m) { return m.qty > 0; }); }
+        entry = { what: 'Returned to stock from ' + (st.from === 'dmg' ? 'damaged' : 'maintenance'), qty: String(qn), cls: 'q-ret' };
+      }
+      entry.date = 'Today 15 Dec 2026'; entry.note = st.note.trim();
+      var ov = Object.assign({}, st.ovr); ov[P.id] = o;
+      var lg = Object.assign({}, st.logs); lg[P.id] = [entry].concat(lg[P.id] || []);
+      set({ ovr: ov, logs: lg, qty: '', note: '', err: '', toast: toast(P.name + ': ' + entry.what.toLowerCase() + ' (' + qn + ')') });
+    }
+    var f = {
+      isRet: st.act === 'ret', isMnt: st.act === 'maint', isDmg: st.act === 'damage',
+      fromDmg: st.from === 'dmg', fromMnt: st.from === 'mnt',
+      pickDmg: function () { set({ from: 'dmg' }); }, pickMnt: function () { set({ from: 'mnt' }); },
+      qty: st.qty, until: st.until, note: st.note,
+      onQty: function (e) { set({ qty: e.target.value, err: '' }); }, onUntil: function (e) { set({ until: e.target.value, err: '' }); }, onNote: function (e) { set({ note: e.target.value, err: '' }); },
+      noteLabel: st.act === 'damage' ? 'What is damaged' : 'Note (optional)',
+      notePh: { add: 'e.g. New batch delivered', damage: 'e.g. Torn seat pad after ASC-2041', maint: 'e.g. Annual safety test', ret: 'e.g. Repaired and checked' }[st.act],
+      restrict: 'these ' + (qn > 0 ? qn + ' ' : '') + 'units are blocked from every booking until ' + (untilN > TODAY ? dlab(untilN, true) : 'the return date') + '. Requests for dates before then see fewer free. Staff can\'t allocate them in the meantime.',
+      button: { add: 'Add to stock', damage: 'Mark as damaged', maint: 'Send to maintenance', ret: 'Return to stock' }[st.act],
+      err: st.err, hasErr: !!st.err,
+      qtyBad: st.err && st.err.indexOf('uantit') + st.err.indexOf('only') + st.err.indexOf('Only') > -3 ? 'true' : 'false',
+      dateBad: st.err.indexOf('return date') >= 0 ? 'true' : 'false', noteBad: st.err.indexOf('note') >= 0 ? 'true' : 'false',
+      submit: submit
+    };
+
+    var cats = [{ id: 'all', label: 'All ' + PROD.length }].concat(CATS.map(function (c) { return { id: c.id, label: c.label + ' ' + PROD.filter(function (p) { return p.cat === c.id; }).length }; })).map(function (c) {
+      return { label: c.label, on: st.cat === c.id, pick: function () { set({ cat: c.id }); } };
+    });
+    return {
+      shell: shell, sum: sum, rows: rows, shown: rows.length, hasRows: rows.length > 0, noRows: rows.length === 0,
+      dates: DATES.map(function (d) { return { label: d.label, on: d.id === st.date, pick: function () { set({ date: d.id }); } }; }),
+      ddates: DATES.map(function (d) { return { label: d.label, on: d.id === st.ddate, pick: function () { set({ ddate: d.id }); } }; }), ddateLong: DD.long,
+      dateLabel: D.id === 'today' ? 'today' : D.label, dateLong: D.long,
+      q: st.q, onQ: function (e) { set({ q: e.target.value }); },
+      allOn: !st.low, lowOn: st.low, showAll: function () { set({ low: false }); }, showLow: function () { set({ low: true }); },
+      cats: cats, clear: function () { set({ q: '', cat: 'all', low: false }); },
+      sel: sel, acts: acts, f: f,
+      exportCsv: function () { set({ toast: toast('Stock list exported as CSV (' + D.label + ')') }); },
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

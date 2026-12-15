@@ -75,6 +75,10 @@
     if (node.nodeType !== 1) return null;
     var tag = node.localName;
     if (tag === 'helmet') return null;
+    // Repeats and branches are shipped as <template data-sc-for> / <template data-sc-if>
+    // so the HTML parser keeps them inside tables and selects.
+    if (tag === 'template' && node.hasAttribute('data-sc-for')) tag = 'sc-for';
+    else if (tag === 'template' && node.hasAttribute('data-sc-if')) tag = 'sc-if';
     var kids = compileChildren(node);
 
     if (tag === 'sc-if') {

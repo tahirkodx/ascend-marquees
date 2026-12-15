@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Booking ASC-2048</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.dh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.dh-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0 4px}
+.dh-t h2{margin:0;font-size:26px;font-weight:700;line-height:1.2}
+.dh-m{margin:0;font-size:14px;color:#6A6358}
+.dh-a{display:flex;flex-wrap:wrap;gap:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:0}
+.dl div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dl dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358}
+.dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.dl dd small{display:block;font-size:13px;font-weight:400;color:#6A6358}
+.banner{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid;font-size:14px}
+.banner svg{flex:none;margin-top:1px}
+.banner p{margin:0}
+.b-warn{background:#FCF4DE;border-color:#E9CF8C;color:#4A3508}
+.b-info{background:#E8EEF8;border-color:#B5C8E6;color:#1E3A5F}
+.b-ok{background:#E3F0E6;border-color:#A9CDB3;color:#173F27}
+.b-bad{background:#F8EAE7;border-color:#E2B9B1;color:#6E1F17}
+.dband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dstat{background:#FAF8F3;border:1px solid #EFEAE0;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dstat span{font-size:12px;font-weight:700;color:#6A6358}
+.dstat strong{font-size:17px;line-height:1.25}
+.drow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px}
+.av{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.av-ok{color:#1F5A33}
+.av-chk{color:#8A4B0C}
+.iname{font-weight:700;line-height:1.3}
+.iname small{display:block;font-weight:400;font-size:12px;color:#6A6358}
+.qin{width:76px;height:40px;padding:0 10px;border:1px solid #D9D1C1;border-radius:8px;font-size:15px;text-align:right}
+.qin:focus{outline:2px solid #CD9B2D;border-color:#CD9B2D}
+.sw{height:40px;max-width:230px}
+.tot{display:flex;flex-direction:column}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EFEAE0;font-size:14px}
+.trow:last-child{border-bottom:0}
+.trow.big{font-weight:700;font-size:16px}
+.trow.sub{color:#4D4740;padding-left:12px}
+.reqtxt{margin:0;padding:14px 16px;background:#FAF8F3;border-radius:8px;white-space:pre-line;font-size:14px;color:#22201C}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:#4D4740}
+.meta svg{vertical-align:-3px;margin-right:4px;color:#1F5A33}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;align-items:flex-start;gap:10px;font-size:14px}
+.sdot{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #CFC6B5;background:#FFFFFF;color:#FFFFFF;margin-top:1px}
+.sdot.done{background:#2F6B3F;border-color:#2F6B3F}
+.sdot.now{border-color:#CD9B2D;background:#FCF4DE}
+.steps small{display:block;color:#6A6358;font-size:12px}
+.linkbox{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px dashed #D9D1C1;border-radius:8px;background:#FAF8F3;font-size:13px;color:#4D4740;overflow-wrap:anywhere}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.note{padding:12px 14px;border-radius:8px;background:#FAF8F3;border:1px solid #EFEAE0;font-size:14px}
+.note-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12px;color:#6A6358;margin-bottom:4px}
+.note-h strong{color:#22201C}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 16px 22px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:8px;border-radius:50%;background:#CD9B2D}
+.tl li::after{content:"";position:absolute;left:7px;top:18px;bottom:2px;width:2px;background:#EFEAE0}
+.tl li:last-child{padding-bottom:0}
+.tl li:last-child::after{display:none}
+.tl small{display:block;font-size:12px;color:#6A6358}
+.diffw{color:#6A6358;text-decoration:line-through}
+.diffn{font-weight:700;color:#1E4573}
+.amend-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#DCE6F5;color:#1E4573;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mw{width:min(660px,calc(100% - 32px))}
+.mgrid{display:flex;flex-direction:column;gap:16px}
+.mrow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.mrow .fld{flex:1 1 160px}
+.due{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-radius:8px;background:#23362C;color:#FFFFFF}
+.due strong{font-size:24px}
+.email{border:1px solid #E6E0D4;border-radius:8px;overflow:hidden;font-size:14px}
+.email-h{padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #EFEAE0;font-size:13px;color:#4D4740;display:flex;flex-direction:column;gap:2px}
+.email-b{padding:14px;display:flex;flex-direction:column;gap:10px;color:#22201C}
+.email-b p{margin:0}
+.email-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:#CD9B2D;color:#22201C;font-weight:700}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:500;min-height:44px}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:#23362C;flex:none}
+@media (max-width:1180px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+.dh-a{width:100%}.dh-a .btn{flex:1 1 auto}
+.dl{grid-template-columns:minmax(0,1fr)}
+.dband{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dh-t h2{font-size:22px}
+.due strong{font-size:20px}
+}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Booking request</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="dh">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><a href="AD-Bookings.html">Booking requests</a><span aria-hidden="true">/</span><span>ASC-2048</span></nav>
+          <div class="dh-t"><h2>ASC-2048 · Priya S.</h2><span class="{{ pillCls }}">{{ statusText }}</span></div>
+          <p class="dh-m">Received Mon 14 Dec 2026, 16:42 from the website · Sat 12 June 2027 · {{ cur.hire }}</p>
+        </div>
+        <div class="dh-a">
+          <template data-sc-if value="{{ showDecide }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn btn-danger" onClick="{{ openDecline }}">Decline</button>
+            <button type="button" class="btn btn-s" onClick="{{ startAmend }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Amend</button>
+            <button type="button" class="btn btn-p" onClick="{{ openApprove }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>{{ approveLabel }}</button>
+          </template>
+          <template data-sc-if value="{{ isDeclined }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="btn btn-s" onClick="{{ reopen }}">Reopen request</button>
+          </template>
+          <template data-sc-if value="{{ isApproved }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="btn btn-s" onClick="{{ startAmend }}">Amend booking</button>
+            <button type="button" class="btn btn-p" onClick="{{ openPay }}">Record a payment</button>
+          </template>
+          <template data-sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ false }}">
+            <a class="btn btn-s" href="AD-Payments.html">View in Payments</a>
+            <button type="button" class="btn btn-p" onClick="{{ sendBalance }}">Send balance link</button>
+          </template>
+        </div>
+      </div>
+
+      <template data-sc-if value="{{ banner.show }}" hint-placeholder-val="{{ true }}">
+        <div class="{{ banner.cls }}" role="status">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.5"></path></svg>
+          <p><strong>{{ banner.title }}</strong> {{ banner.text }}</p>
+        </div>
+      </template>
+
+      <div class="grid2">
+        <div class="col">
+
+          <!-- EVENT AND DELIVERY -->
+          <section class="card" aria-labelledby="ev-h">
+            <div class="card-h"><h3 class="card-t" id="ev-h">Event and delivery</h3><span class="muted" style="font-size: 13px">From the customer's request</span></div>
+            <div class="card-b">
+              <template data-sc-if value="{{ viewMode }}" hint-placeholder-val="{{ true }}">
+                <dl class="dl">
+                  <div><dt>Event date</dt><dd>{{ cur.dateText }}</dd></div>
+                  <div><dt>Hire period</dt><dd>{{ cur.hire }}</dd></div>
+                  <div><dt>Setup</dt><dd>{{ cur.setupText }}</dd></div>
+                  <div><dt>Collection</dt><dd>{{ cur.collectText }}</dd></div>
+                  <div><dt>Event</dt><dd>Garden party<small>About 40 guests, seated</small></dd></div>
+                  <div><dt>Site</dt><dd>Lawn, rear garden<small>Access by side gate</small></dd></div>
+                </dl>
+              </template>
+              <template data-sc-if value="{{ amendMode }}" hint-placeholder-val="{{ false }}">
+                <div class="mrow">
+                  <label class="fld">Event date<input class="inp" type="date" value="{{ draft.date }}" onChange="{{ dOnDate }}"></label>
+                  <label class="fld">Hire period
+                    <select class="inp" value="{{ draft.hire }}" onChange="{{ dOnHire }}">
+                      <option value="3-day hire">3-day hire</option>
+                      <option value="5-day hire">5-day hire</option>
+                      <option value="7-day hire">7-day hire</option>
+                    </select>
+                  </label>
+                  <label class="fld">Setup day
+                    <select class="inp" value="{{ draft.setupOff }}" onChange="{{ dOnSetup }}">
+                      <option value="0">Morning of the event</option>
+                      <option value="1">Day before the event</option>
+                      <option value="2">Two days before the event</option>
+                    </select>
+                  </label>
+                </div>
+                <p class="hint" style="margin: 10px 0 0">Setup {{ draft.setupText }} · collection {{ draft.collectText }}</p>
+              </template>
+            </div>
+            <div class="card-b" style="border-top: 1px solid #EFEAE0">
+              <h4 style="margin: 0 0 12px; font-size: 14px">Delivery, setup and collection</h4>
+              <div class="dband">
+                <div class="dstat"><span>Postcode</span><strong>AL1 3TQ</strong></div>
+                <div class="dstat"><span>Driving distance</span><strong class="num">9.4 miles</strong></div>
+                <div class="dstat"><span>Distance band</span><strong>5 to 10 miles</strong></div>
+                <div class="dstat"><span>Charge</span><strong class="num">{{ delText }}</strong></div>
+              </div>
+              <template data-sc-if value="{{ viewMode }}" hint-placeholder-val="{{ true }}">
+                <div class="drow">
+                  <span class="tgl-row"><button type="button" class="tgl" role="switch" aria-checked="{{ delOv }}" aria-label="Override the delivery charge" onClick="{{ toggleOv }}"></button>Override charge</span>
+                  <template data-sc-if value="{{ delOv }}" hint-placeholder-val="{{ false }}">
+                    <label class="fld" style="flex: 0 1 160px">Charge (£)<input class="inp num" type="number" min="0" step="1" value="{{ delOvVal }}" onInput="{{ onOv }}" aria-invalid="{{ ovBad }}"></label>
+                  </template>
+                  <span class="tgl-row"><button type="button" class="tgl" role="switch" aria-checked="{{ manual }}" aria-label="Flag for a manual delivery quote" onClick="{{ toggleManual }}"></button>Needs a manual quote</span>
+                </div>
+                <template data-sc-if value="{{ ovBad }}" hint-placeholder-val="{{ false }}"><p class="err" style="margin: 8px 0 0">Enter a charge of £0 or more.</p></template>
+              </template>
+              <template data-sc-if value="{{ amendMode }}" hint-placeholder-val="{{ false }}">
+                <label class="fld" style="max-width: 200px">New delivery charge (£)<input class="inp num" type="number" min="0" step="1" value="{{ draft.del }}" onInput="{{ dOnDel }}"></label>
+              </template>
+              <p class="hint" style="margin: 10px 0 0">Driving distance from [Base postcode] by Google Maps, subject to the mapping service. Band charges are set in <a href="AD-DeliveryPricing.html">Delivery pricing</a>.</p>
+            </div>
+          </section>
+
+          <!-- ITEMS -->
+          <section class="card" aria-labelledby="it-h">
+            <div class="card-h"><h3 class="card-t" id="it-h">Items</h3>
+              <template data-sc-if value="{{ amendMode }}" hint-placeholder-val="{{ false }}"><span class="amend-tag">Editing amendment</span></template>
+              <template data-sc-if value="{{ viewMode }}" hint-placeholder-val="{{ true }}"><span class="muted" style="font-size: 13px">Availability is provisional until the booking is paid</span></template>
+            </div>
+            <template data-sc-if value="{{ viewMode }}" hint-placeholder-val="{{ true }}">
+              <div class="tbox">
+                <table class="tbl" style="min-width: 660px">
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Price</th><th scope="col" class="r">Line total</th><th scope="col">Availability</th></tr></thead>
+                  <tbody>
+                    <template data-sc-for list="{{ lines }}" as="l" hint-placeholder-count="6">
+                      <tr>
+                        <td><span class="iname">{{ l.name }}<small>{{ l.per }}</small></span></td>
+                        <td class="r num">{{ l.qty }}</td>
+                        <td class="r num">{{ l.unitText }}</td>
+                        <td class="r num" style="font-weight: 700">{{ l.totalText }}</td>
+                        <td>
+                          <template data-sc-if value="{{ l.ok }}" hint-placeholder-val="{{ true }}"><span class="av av-ok"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>{{ l.avText }}</span></template>
+                          <template data-sc-if value="{{ l.short }}" hint-placeholder-val="{{ false }}"><span class="av av-chk"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>{{ l.avText }}</span></template>
+                        </td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </template>
+            <template data-sc-if value="{{ amendMode }}" hint-placeholder-val="{{ false }}">
+              <div class="tbox">
+                <table class="tbl" style="min-width: 720px">
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Line total</th><th scope="col">Availability</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+                  <tbody>
+                    <template data-sc-for list="{{ dlines }}" as="l" hint-placeholder-count="6">
+                      <tr>
+                        <td>
+                          <label><span class="sr">{{ l.swapLabel }}</span>
+                            <select class="inp sw" value="{{ l.id }}" onChange="{{ l.swap }}">
+                              <template data-sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="12"><option value="{{ o.id }}">{{ o.label }}</option></template>
+                            </select>
+                          </label>
+                        </td>
+                        <td class="r"><label><span class="sr">{{ l.qtyLabel }}</span><input class="qin num" type="number" min="0" step="1" value="{{ l.qty }}" onInput="{{ l.setQty }}"></label></td>
+                        <td class="r num" style="font-weight: 700">{{ l.totalText }}</td>
+                        <td>
+                          <template data-sc-if value="{{ l.ok }}" hint-placeholder-val="{{ true }}"><span class="av av-ok">{{ l.avText }}</span></template>
+                          <template data-sc-if value="{{ l.short }}" hint-placeholder-val="{{ false }}"><span class="av av-chk">{{ l.avText }}</span></template>
+                        </td>
+                        <td class="r"><button type="button" class="ibtn" aria-label="{{ l.rmLabel }}" onClick="{{ l.remove }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-b" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border-top: 1px solid #EFEAE0">
+                <label class="fld" style="flex: 1 1 240px">Add an item
+                  <select class="inp" value="{{ addId }}" onChange="{{ onAddId }}">
+                    <template data-sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="12"><option value="{{ o.id }}">{{ o.label }}</option></template>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-s" onClick="{{ addLine }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add to booking</button>
+              </div>
+            </template>
+            <div class="card-b" style="border-top: 1px solid #EFEAE0">
+              <div class="tot" aria-label="Totals">
+                <template data-sc-for list="{{ totals }}" as="t" hint-placeholder-count="7">
+                  <div class="{{ t.cls }}"><span>{{ t.k }}</span><span class="num">{{ t.v }}</span></div>
+                </template>
+              </div>
+            </div>
+          </section>
+
+          <!-- AMENDMENT: diff and message -->
+          <template data-sc-if value="{{ amendMode }}" hint-placeholder-val="{{ false }}">
+            <section class="card" aria-labelledby="am-h" style="border-color: #B5C8E6">
+              <div class="card-h"><h3 class="card-t" id="am-h">Your changes</h3><span class="muted" style="font-size: 13px">What the customer will see</span></div>
+              <template data-sc-if value="{{ hasDiff }}" hint-placeholder-val="{{ true }}">
+                <div class="tbox">
+                  <table class="tbl" style="min-width: 520px">
+                    <thead><tr><th scope="col">What</th><th scope="col">Was</th><th scope="col">Now</th></tr></thead>
+                    <tbody>
+                      <template data-sc-for list="{{ diff }}" as="d" hint-placeholder-count="3">
+                        <tr><td style="font-weight: 700">{{ d.what }}</td><td class="diffw">{{ d.was }}</td><td class="diffn">{{ d.now }}</td></tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+              <template data-sc-if value="{{ noDiff }}" hint-placeholder-val="{{ false }}">
+                <p class="card-b muted" style="margin: 0">No changes yet. Change a quantity, swap an item, or change the dates or delivery charge.</p>
+              </template>
+              <div class="card-b" style="border-top: 1px solid #EFEAE0; display: flex; flex-direction: column; gap: 14px">
+                <label class="fld">Message to Priya
+                  <textarea class="inp" rows="4" onInput="{{ dOnMsg }}" value="{{ draft.msg }}" aria-invalid="{{ msgBad }}"></textarea>
+                  <span class="hint">Sent in the "Booking amended" email with the changes listed. Priya can accept or ask a question from her booking link.</span>
+                </label>
+                <template data-sc-if value="{{ msgBad }}" hint-placeholder-val="{{ false }}"><span class="err">Add a short message so Priya knows why it changed.</span></template>
+                <div class="btnrow" style="justify-content: flex-end">
+                  <button type="button" class="btn btn-ghost" onClick="{{ cancelAmend }}">Cancel</button>
+                  <button type="button" class="btn btn-p" onClick="{{ sendAmend }}" disabled="{{ noDiff }}">Send amendment to customer</button>
+                </div>
+              </div>
+            </section>
+          </template>
+
+          <!-- AMENDMENT SENT -->
+          <template data-sc-if value="{{ showAmendment }}" hint-placeholder-val="{{ false }}">
+            <section class="card" aria-labelledby="as-h">
+              <div class="card-h"><h3 class="card-t" id="as-h">Amendment sent</h3><span class="pill p-amended">Waiting for customer</span></div>
+              <div class="tbox">
+                <table class="tbl" style="min-width: 520px">
+                  <thead><tr><th scope="col">What</th><th scope="col">Was</th><th scope="col">Now</th></tr></thead>
+                  <tbody>
+                    <template data-sc-for list="{{ amendment.rows }}" as="d" hint-placeholder-count="3">
+                      <tr><td style="font-weight: 700">{{ d.what }}</td><td class="diffw">{{ d.was }}</td><td class="diffn">{{ d.now }}</td></tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-b" style="border-top: 1px solid #EFEAE0">
+                <p class="reqtxt">{{ amendment.msg }}</p>
+                <p class="hint" style="margin: 8px 0 0">Sent {{ amendment.when }} to priya.s@example.com. When Priya accepts, the payment request goes out on your approval settings.</p>
+              </div>
+            </section>
+          </template>
+
+          <!-- REQUIREMENTS -->
+          <section class="card" aria-labelledby="rq-h">
+            <div class="card-h"><h3 class="card-t" id="rq-h">Customer's additional requirements</h3></div>
+            <div class="card-b">
+              <p class="reqtxt">The lawn slopes a little towards the back fence. Side gate is about 1.1m wide, no step.
+Could the chandeliers go over the main table area?
+We'd like setup done by Friday afternoon if possible.</p>
+              <div class="meta">
+                <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Hire T&amp;Cs accepted Mon 14 Dec 2026, 16:42:08 (terms version [version])</span>
+                <span>Preferred contact: email</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <!-- CUSTOMER -->
+          <section class="card" aria-labelledby="cu-h">
+            <div class="card-h"><h3 class="card-t" id="cu-h">Customer</h3><a href="AD-Customers.html" style="font-size: 13px; font-weight: 700">Customer record</a></div>
+            <div class="card-b">
+              <dl class="dl" style="grid-template-columns: minmax(0, 1fr)">
+                <div><dt>Name</dt><dd>Priya S.</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:priya.s@example.com">priya.s@example.com</a></dd></div>
+                <div><dt>Phone</dt><dd>07700 900123</dd></div>
+                <div><dt>Delivery address</dt><dd>[House number and street], St Albans, AL1 3TQ</dd></div>
+                <div><dt>Previous bookings</dt><dd>1 · <a href="AD-Bookings.html">ASC-2041</a>, Sat 19 Dec 2026, confirmed</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <!-- PAYMENT REQUEST -->
+          <template data-sc-if value="{{ showLink }}" hint-placeholder-val="{{ false }}">
+            <section class="card" aria-labelledby="pr-h">
+              <div class="card-h"><h3 class="card-t" id="pr-h">Payment request</h3><span class="{{ link.pillCls }}">{{ link.pillText }}</span></div>
+              <div class="card-b" style="display: flex; flex-direction: column; gap: 16px">
+                <div class="due"><span>{{ link.what }}</span><strong class="num">{{ link.amountText }}</strong></div>
+                <ol class="steps" aria-label="Payment link status">
+                  <template data-sc-for list="{{ link.steps }}" as="s" hint-placeholder-count="3">
+                    <li><span class="{{ s.cls }}" aria-hidden="true"><template data-sc-if value="{{ s.done }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></template></span><span><strong>{{ s.label }}</strong><small>{{ s.sub }}</small></span></li>
+                  </template>
+                </ol>
+                <div class="linkbox"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>[booking-site]/pay/ASC-2048-[token]</span></div>
+                <p class="hint" style="margin: 0">{{ link.expiryText }} Card payments are taken by Stripe.</p>
+                <template data-sc-if value="{{ link.open }}" hint-placeholder-val="{{ true }}">
+                  <div class="btnrow">
+                    <button type="button" class="btn btn-s btn-sm" onClick="{{ copyLink }}">Copy link</button>
+                    <button type="button" class="btn btn-s btn-sm" onClick="{{ resend }}">Resend email</button>
+                    <button type="button" class="btn btn-p btn-sm" onClick="{{ openPay }}">Record manual payment</button>
+                  </div>
+                  <p class="hint" style="margin: 0">Paid by bank transfer, cash or another way? Record it here and the booking is confirmed the same as a card payment.</p>
+                </template>
+              </div>
+              <template data-sc-if value="{{ hasPayments }}" hint-placeholder-val="{{ false }}">
+                <div class="card-f">
+                  <template data-sc-for list="{{ payments }}" as="p" hint-placeholder-count="1">
+                    <div style="display: flex; justify-content: space-between; gap: 10px; padding: 4px 0"><span>{{ p.label }}<br><small class="muted">{{ p.sub }}</small></span><strong class="num">{{ p.amount }}</strong></div>
+                  </template>
+                </div>
+              </template>
+            </section>
+          </template>
+
+          <!-- NOTES -->
+          <section class="card" aria-labelledby="nt-h">
+            <div class="card-h"><h3 class="card-t" id="nt-h">Internal notes</h3><span class="muted" style="font-size: 12px">Staff only, never sent</span></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+              <ul class="notes">
+                <template data-sc-for list="{{ notes }}" as="n" hint-placeholder-count="2">
+                  <li class="note"><div class="note-h"><strong>{{ n.who }}</strong><span>{{ n.when }}</span></div>{{ n.text }}</li>
+                </template>
+              </ul>
+              <label class="fld">Add a note
+                <textarea class="inp" rows="3" placeholder="For the team, e.g. access, parking, what you agreed on the phone" value="{{ noteDraft }}" onInput="{{ onNote }}"></textarea>
+              </label>
+              <div><button type="button" class="btn btn-s" onClick="{{ addNote }}" disabled="{{ noteEmpty }}">Add note</button></div>
+            </div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section class="card" aria-labelledby="ac-h">
+            <div class="card-h"><h3 class="card-t" id="ac-h">Activity</h3></div>
+            <div class="card-b">
+              <ul class="tl">
+                <template data-sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+                  <li><strong>{{ a.t }}</strong><small>{{ a.s }}</small><template data-sc-if value="{{ a.hasD }}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 13px; color: #4D4740">{{ a.d }}</span></template></li>
+                </template>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 12px">Sample booking, matching the customer screens. Catalogue prices from the website. Deposit % and security deposit are sample settings from Payments.</p>
+    </main>
+
+    <!-- APPROVE MODAL -->
+    <template data-sc-if value="{{ mApprove }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <div class="modal mw" role="dialog" aria-modal="true" aria-labelledby="ap-t">
+        <div class="modal-h">
+          <h3 class="modal-t" id="ap-t">Approve ASC-2048 and send a payment link</h3>
+          <button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div class="modal-b mgrid">
+          <template data-sc-if value="{{ anyShort }}" hint-placeholder-val="{{ false }}">
+            <div class="banner b-warn"><p><strong>Stock is short.</strong> At least one item is short on these dates. Approving holds what is free. Consider amending first.</p></div>
+          </template>
+          <div class="fld"><span id="ap-pt">Ask the customer to pay</span>
+            <div class="seg" role="group" aria-labelledby="ap-pt">
+              <button type="button" aria-pressed="{{ ap.isDep }}" onClick="{{ ap.pickDep }}">Booking deposit</button>
+              <button type="button" aria-pressed="{{ ap.isFull }}" onClick="{{ ap.pickFull }}">Full payment</button>
+            </div>
+          </div>
+          <div class="mrow">
+            <template data-sc-if value="{{ ap.isDep }}" hint-placeholder-val="{{ true }}">
+              <label class="fld">Deposit (%)<input class="inp num" type="number" min="1" max="100" value="{{ ap.pct }}" onInput="{{ ap.onPct }}" aria-invalid="{{ ap.pctBad }}"><span class="hint">Default from Payments settings: 40% (sample)</span></label>
+            </template>
+            <label class="fld">Link expires after
+              <select class="inp" value="{{ ap.exp }}" onChange="{{ ap.onExp }}">
+                <option value="24h">24 hours</option>
+                <option value="48h">48 hours</option>
+                <option value="3d">3 days</option>
+                <option value="7d">7 days</option>
+              </select>
+              <span class="hint">Items are held until then. <a href="AD-Reservations.html">Reservation rules</a></span>
+            </label>
+          </div>
+          <label class="chk"><input type="checkbox" checked="{{ ap.sec }}" onChange="{{ ap.toggleSec }}"><span>Add the refundable security deposit (£{{ ap.secAmt }}) to this payment<br><span class="hint">Usually collected with the balance. Returned after collection once the equipment is checked.</span></span></label>
+          <div class="due"><span>Due now</span><strong class="num">{{ ap.dueText }}</strong></div>
+          <p class="hint" style="margin: -8px 0 0">{{ ap.breakdown }}</p>
+          <div class="fld"><span>Email preview</span>
+            <div class="email">
+              <div class="email-h"><span>To: priya.s@example.com</span><span>Subject: <strong style="color: #22201C">Good news: your booking is approved (ASC-2048)</strong></span></div>
+              <div class="email-b">
+                <p>Hi Priya,</p>
+                <p>Good news. Everything for Sat 12 June 2027 is booked in for you once you pay.</p>
+                <p>{{ ap.emailLine }}</p>
+                <span class="email-btn">{{ ap.btnText }}</span>
+                <p class="hint">The link works until {{ ap.expText }}. Card payments are taken securely by Stripe. Prefer bank transfer? Reply to this email.</p>
+              </div>
+            </div>
+            <span class="hint">Full design: <a href="V5-Emails.html">customer emails</a></span>
+          </div>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-ghost" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-p" onClick="{{ ap.send }}" disabled="{{ ap.pctBad }}">Approve and send link</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- DECLINE MODAL -->
+    <template data-sc-if value="{{ mDecline }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <div class="modal mw" role="dialog" aria-modal="true" aria-labelledby="dc-t">
+        <div class="modal-h">
+          <h3 class="modal-t" id="dc-t">Decline ASC-2048?</h3>
+          <button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div class="modal-b mgrid">
+          <p style="margin: 0">Nothing has been charged. Any provisional hold on the items is released.</p>
+          <label class="fld">Reason
+            <select class="inp" value="{{ dec.reason }}" onChange="{{ dec.onReason }}">
+              <template data-sc-for list="{{ reasons }}" as="r" hint-placeholder-count="5"><option value="{{ r.id }}">{{ r.label }}</option></template>
+            </select>
+            <span class="hint">Kept on the booking record and in Reports.</span>
+          </label>
+          <label class="fld">Message to Priya
+            <textarea class="inp" rows="5" value="{{ dec.msg }}" onInput="{{ dec.onMsg }}"></textarea>
+          </label>
+          <label class="chk"><input type="checkbox" checked="{{ dec.notify }}" onChange="{{ dec.toggleNotify }}"><span>Send the "Booking declined" email</span></label>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-ghost" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-danger" onClick="{{ dec.send }}">Decline request</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- MANUAL PAYMENT MODAL -->
+    <template data-sc-if value="{{ mPay }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close dialog" onClick="{{ closeModal }}"></button>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mp-t">
+        <div class="modal-h">
+          <h3 class="modal-t" id="mp-t">Record a manual payment</h3>
+          <button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div class="modal-b mgrid">
+          <div class="fld"><span id="mp-m">Paid by</span>
+            <div class="seg" role="group" aria-labelledby="mp-m">
+              <template data-sc-for list="{{ mp.methods }}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.label }}</button></template>
+            </div>
+          </div>
+          <div class="mrow">
+            <label class="fld">Amount (£)<input class="inp num" type="number" min="0" step="0.01" value="{{ mp.amount }}" onInput="{{ mp.onAmount }}" aria-invalid="{{ mp.bad }}"></label>
+            <label class="fld">Date received<input class="inp" type="date" value="{{ mp.date }}" onChange="{{ mp.onDate }}"></label>
+          </div>
+          <label class="fld">Reference (optional)<input class="inp" type="text" placeholder="e.g. bank reference" value="{{ mp.ref }}" onInput="{{ mp.onRef }}"></label>
+          <template data-sc-if value="{{ mp.bad }}" hint-placeholder-val="{{ false }}"><span class="err">Enter the amount received.</span></template>
+          <p class="hint" style="margin: 0">{{ mp.hint }}</p>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-ghost" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-p" onClick="{{ mp.save }}">Save payment</button>
+        </div>
+      </div>
+    </template>
+
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span><button type="button" onClick="{{ hideToast }}">Close</button></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"startState":{"editor":"enum","options":["pending","amend mode","approve dialog","amended","approved","link opened","confirmed","declined"],"default":"pending"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  cat() {
+    // Catalogue prices from V5-Shop. own = sample stock, held = other bookings on these dates (sample).
+    return {
+      mq410: { name: '4×10m marquee', price: 550, per: 'Frame marquee, per hire', own: 2, held: 0 },
+      mq48: { name: '4×8m marquee', price: 450, per: 'Frame marquee, per hire', own: 2, held: 1 },
+      mq412: { name: '4×12m marquee', price: 650, per: 'Frame marquee, per hire', own: 1, held: 0 },
+      mq66: { name: '6×6m marquee', price: 650, per: 'Frame marquee, per hire', own: 1, held: 0 },
+      chiav: { name: 'Limewash Chiavari chair', price: 4.5, per: 'Per chair, seat pad included', own: 200, held: 170 },
+      fan: { name: 'White fanback folding chair', price: 2.5, per: 'Per chair', own: 300, held: 60 },
+      round: { name: '5ft round table', price: 9, per: 'Per table', own: 30, held: 12 },
+      trestle: { name: '6ft trestle table', price: 7, per: 'Per table', own: 40, held: 10 },
+      linen: { name: 'White table linen', price: 5, per: 'Per cover', own: 80, held: 20 },
+      chand: { name: 'Crystal chandelier', price: 45, per: 'Each, installed by our team', own: 8, held: 2 },
+      festoon: { name: 'Festoon lights, 10m', price: 25, per: 'Per 10m set', own: 20, held: 4 },
+      uplight: { name: 'Colour LED uplighting', price: 15, per: 'Each', own: 24, held: 0 },
+      heater: { name: 'Marquee heater', price: 120, per: 'Per hire', own: 6, held: 0 },
+      dance: { name: 'Black & white dance floor', price: 150, per: 'From, per hire', own: 2, held: 1 }
+    };
+  }
+  orig() {
+    return { date: '2027-06-12', hire: '3-day hire', setupOff: 1, del: 65,
+      lines: [{ id: 'mq410', qty: 1 }, { id: 'chiav', qty: 40 }, { id: 'round', qty: 5 }, { id: 'linen', qty: 5 }, { id: 'chand', qty: 2 }, { id: 'festoon', qty: 1 }] };
+  }
+  amendedSample() {
+    var o = this.orig();
+    return { date: o.date, hire: o.hire, setupOff: 2, del: 65,
+      lines: [{ id: 'mq410', qty: 1 }, { id: 'chiav', qty: 30 }, { id: 'fan', qty: 10 }, { id: 'round', qty: 5 }, { id: 'linen', qty: 5 }, { id: 'chand', qty: 2 }, { id: 'festoon', qty: 1 }] };
+  }
+  sampleMsg() {
+    return 'Hi Priya, we can do your date, but we only have 30 Limewash Chiavari chairs free that weekend. We have added 10 white fanback chairs to make up the 40, and moved setup to Thursday so it is all done before Friday. The new total is a little lower. Any questions, just reply or call us on 07502 250577.';
+  }
+  dt(iso, add) {
+    var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + (add || 0));
+    var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return D[d.getDay()] + ' ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  money(n) { n = Math.round(n * 100) / 100; return '£' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')); }
+  sum(c) { var C = this.cat(), t = 0; c.lines.forEach(function (l) { t += C[l.id].price * l.qty; }); return t; }
+  diff(a, b) {
+    var C = this.cat(), self = this, rows = [];
+    if (a.date !== b.date) rows.push({ what: 'Event date', was: this.dt(a.date), now: this.dt(b.date) });
+    if (a.hire !== b.hire) rows.push({ what: 'Hire period', was: a.hire, now: b.hire });
+    if (a.setupOff !== b.setupOff || a.date !== b.date) {
+      var sw = this.dt(a.date, -a.setupOff), sn = this.dt(b.date, -b.setupOff);
+      if (sw !== sn) rows.push({ what: 'Setup day', was: sw, now: sn });
+    }
+    var qa = {}, qb = {}, ids = [];
+    a.lines.forEach(function (l) { qa[l.id] = (qa[l.id] || 0) + l.qty; if (ids.indexOf(l.id) < 0) ids.push(l.id); });
+    b.lines.forEach(function (l) { qb[l.id] = (qb[l.id] || 0) + l.qty; if (ids.indexOf(l.id) < 0) ids.push(l.id); });
+    ids.forEach(function (id) {
+      var x = qa[id] || 0, y = qb[id] || 0; if (x === y) return;
+      rows.push({ what: C[id].name, was: x ? x + ' × ' + C[id].name : 'Not in booking', now: y ? y + ' × ' + C[id].name : 'Removed' });
+    });
+    if (+a.del !== +b.del) rows.push({ what: 'Delivery charge', was: this.money(+a.del), now: this.money(+b.del) });
+    var ta = this.sum(a) + +a.del, tb = this.sum(b) + +b.del;
+    if (rows.length && ta !== tb) rows.push({ what: 'Hire total', was: this.money(ta), now: this.money(tb) });
+    return rows;
+  }
+  constructor(props) {
+    super(props);
+    var s = (props && props.startState) || 'pending';
+    var o = this.orig();
+    var st = {
+      nav: false, status: 'pending', mode: 'view', modal: '', cur: o, draft: null, addId: 'fan', msgErr: false,
+      amendment: null, delOv: false, delOvVal: '65', manual: false,
+      ap: { type: 'deposit', pct: '40', sec: false, exp: '48h' }, link: null,
+      dec: { reason: 'stock', msg: 'Hi Priya, thank you for your request. Sorry, we can\'t take this booking for Sat 12 June 2027 because we don\'t have enough of the items free that weekend. If another date works, call or WhatsApp us on 07502 250577.', notify: true },
+      mp: { method: 'bank', amount: '', date: '2026-12-15', ref: '', err: false }, payments: [],
+      notes: [
+        { who: '[Staff name]', when: 'Today 09:08', text: 'Called Priya about access. Side gate is fine for the frame bags, parking on the drive.' },
+        { who: '[Staff name 2]', when: 'Today 09:30', text: 'Only 30 Chiavari free that weekend (big wedding in HP1). Suggest 30 Chiavari plus 10 fanback, and set up Thursday as the Friday crew is on another job.' }
+      ],
+      noteDraft: '', events: [], toast: ''
+    };
+    var linkBase = { what: 'Booking deposit (40%)', amount: 392, sent: 'Today 10:42', opened: '', paid: '', exp: 'Thu 17 Dec, 10:42' };
+    if (s === 'amend mode') { st.mode = 'amend'; st.draft = Object.assign(this.amendedSample(), { msg: this.sampleMsg() }); }
+    if (s === 'approve dialog') st.modal = 'approve';
+    if (s === 'amended') {
+      var am = this.amendedSample();
+      st.status = 'amended'; st.amendment = { rows: this.diff(o, am), msg: this.sampleMsg(), when: 'today at 10:42' }; st.cur = am;
+      st.events = [{ t: 'Amendment sent to customer', s: 'Today 10:42', d: 'Email: Booking amended' }];
+    }
+    if (s === 'approved' || s === 'link opened' || s === 'confirmed') {
+      st.status = 'approved'; st.link = Object.assign({}, linkBase);
+      st.events = [{ t: 'Approved, payment link sent', s: 'Today 10:42', d: 'Booking deposit (40%), £392. Emails: Booking approved, Payment requested' }];
+    }
+    if (s === 'link opened' || s === 'confirmed') { st.link.opened = 'Today 11:05'; st.events.unshift({ t: 'Customer opened the payment link', s: 'Today 11:05', d: '' }); }
+    if (s === 'confirmed') {
+      st.status = 'confirmed'; st.link.paid = 'Today 11:09';
+      st.payments = [{ label: 'Booking deposit · Stripe card', sub: 'Today 11:09 · Visa ending 4242', amount: '£392' }];
+      st.events.unshift({ t: 'Deposit paid, booking confirmed', s: 'Today 11:09', d: '£392 by card (Stripe). Emails: Payment received, Booking confirmed' });
+    }
+    if (s === 'declined') {
+      st.status = 'declined'; st.declined = { reason: 'Not enough stock for the date', when: 'Today 10:42' };
+      st.events = [{ t: 'Declined', s: 'Today 10:42', d: 'Not enough stock for the date. Email: Booking declined' }];
+    }
+    this.state = st;
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    function toast(t, extra) { set(Object.assign({ toast: t }, extra || {})); clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 4000); }
+    var C = this.cat(), money = function (n) { return self.money(n); };
+    var NOW = 'Today 10:42';
+    function addEvent(list, t, d) { return [{ t: t, s: NOW, d: d || '' }].concat(list); }
+
+    // delivery charge in force
+    var ovNum = parseFloat(st.delOvVal), ovBad = st.delOv && (st.delOvVal === '' || isNaN(ovNum) || ovNum < 0);
+    var del = st.delOv && !ovBad ? ovNum : st.cur.del;
+    var cur = Object.assign({}, st.cur, { del: del });
+
+    function lineView(l) {
+      var c = C[l.id], free = c.own - c.held, left = free - l.qty;
+      return { id: l.id, name: c.name, per: c.per, qty: l.qty, unitText: money(c.price), totalText: money(c.price * l.qty),
+        ok: left >= 0, short: left < 0, avText: left >= 0 ? 'OK, ' + left + ' left' : 'Short by ' + (-left) + ' (' + free + ' free)' };
+    }
+    var lines = cur.lines.map(lineView);
+    var anyShort = lines.some(function (l) { return l.short; });
+
+    var amend = st.mode === 'amend' && st.draft;
+    var showC = amend ? Object.assign({}, st.draft, { del: parseFloat(st.draft.del) || 0, setupOff: +st.draft.setupOff }) : cur;
+    var items = this.sum(showC), hire = items + showC.del;
+    var pct = parseFloat(st.ap.pct) || 40, dep = Math.round(hire * pct / 100), bal = hire - dep;
+    var secAmt = 150;
+    var totals = [
+      { k: 'Items', v: money(items), cls: 'trow' },
+      { k: 'Delivery, setup and collection', v: st.manual && !amend ? 'Manual quote' : money(showC.del), cls: 'trow' },
+      { k: 'Hire total', v: money(hire), cls: 'trow big' },
+      { k: 'Booking deposit (' + pct + '%)', v: money(dep), cls: 'trow sub' },
+      { k: 'Balance, due 14 days before setup', v: money(bal), cls: 'trow sub' },
+      { k: 'Refundable security deposit (separate)', v: money(secAmt), cls: 'trow sub' }
+    ];
+
+    // amend mode
+    var dlines = [], diff = [], draftView = {};
+    if (amend) {
+      var d = st.draft;
+      function upd(fn) { var nd = Object.assign({}, self.state.draft); nd.lines = nd.lines.map(function (x) { return Object.assign({}, x); }); fn(nd); set({ draft: nd, msgErr: false }); }
+      dlines = d.lines.map(function (l, i) {
+        var v = lineView({ id: l.id, qty: +l.qty || 0 });
+        v.qty = l.qty;
+        v.swapLabel = 'Item ' + (i + 1); v.qtyLabel = 'Quantity of ' + C[l.id].name; v.rmLabel = 'Remove ' + C[l.id].name;
+        v.swap = function (e) { var val = e.target.value; upd(function (nd) { nd.lines[i].id = val; }); };
+        v.setQty = function (e) { var val = parseInt(e.target.value, 10); upd(function (nd) { nd.lines[i].qty = isNaN(val) || val < 0 ? 0 : val; }); };
+        v.remove = function () { upd(function (nd) { nd.lines.splice(i, 1); }); };
+        return v;
+      });
+      var clean = { date: d.date || cur.date, hire: d.hire, setupOff: +d.setupOff, del: parseFloat(d.del) || 0, lines: d.lines.filter(function (l) { return l.qty > 0; }) };
+      diff = this.diff(cur, clean);
+      draftView = { date: d.date, hire: d.hire, setupOff: String(d.setupOff), del: d.del, msg: d.msg,
+        setupText: this.dt(d.date || cur.date, -(+d.setupOff)), collectText: this.dt(d.date || cur.date, 1) };
+    }
+    var catOpts = Object.keys(C).map(function (k) { return { id: k, label: C[k].name + ' (' + money(C[k].price) + ')' }; });
+
+    // status
+    var S = {
+      pending: ['Pending review', 'pill p-pending'], approved: ['Approved, awaiting payment', 'pill p-approved'],
+      amended: ['Amended, awaiting customer', 'pill p-amended'], declined: ['Declined', 'pill p-declined'], confirmed: ['Confirmed', 'pill p-paid']
+    };
+    var banner = { show: false };
+    if (st.mode === 'amend') banner = { show: true, cls: 'banner b-info', title: 'Editing an amendment.', text: 'Change items, dates or delivery below. Nothing is sent until you press "Send amendment to customer".' };
+    else if (st.status === 'pending' && anyShort) banner = { show: true, cls: 'banner b-warn', title: 'Check stock.', text: 'Limewash Chiavari chair is short by 10 on these dates (30 of 200 free after other bookings). Amend the request or decline it.' };
+    else if (st.status === 'amended') banner = { show: true, cls: 'banner b-info', title: 'Amendment sent.', text: 'Waiting for Priya to accept the changes from her booking link. If she accepts by phone, approve it here.' };
+    else if (st.status === 'approved') banner = { show: true, cls: 'banner b-ok', title: 'Approved.', text: 'Payment link sent. Items are held until the link expires.' };
+    else if (st.status === 'confirmed') banner = { show: true, cls: 'banner b-ok', title: 'Confirmed.', text: 'Deposit received and items allocated to Sat 12 June 2027.' };
+    else if (st.status === 'declined') banner = { show: true, cls: 'banner b-bad', title: 'Declined ' + (st.declined ? st.declined.when : '') + '.', text: 'Reason: ' + (st.declined ? st.declined.reason : '') + '. Nothing was charged and the hold was released.' };
+
+    // payment link card
+    var L = st.link, link = {};
+    if (L) {
+      var paid = !!L.paid;
+      link = {
+        what: L.what, amountText: money(L.amount), open: !paid,
+        pillCls: paid ? 'pill p-paid' : L.opened ? 'pill p-part' : 'pill p-pending', pillText: paid ? 'Paid' : L.opened ? 'Opened' : 'Sent',
+        expiryText: paid ? 'Paid ' + L.paid + '.' : 'Link and stock hold expire ' + L.exp + '.',
+        steps: [
+          { label: 'Sent', sub: L.sent + ' to priya.s@example.com', done: true, cls: 'sdot done' },
+          { label: 'Opened', sub: L.opened || 'Not opened yet', done: !!L.opened, cls: L.opened ? 'sdot done' : 'sdot now' },
+          { label: 'Paid', sub: L.paid ? L.paid + (L.method ? ' · ' + L.method : ' · Stripe card') : 'Not paid yet', done: paid, cls: paid ? 'sdot done' : (L.opened ? 'sdot now' : 'sdot') }
+        ]
+      };
+    }
+
+    // approve modal
+    var apPct = parseFloat(st.ap.pct), apPctBad = st.ap.type === 'deposit' && (isNaN(apPct) || apPct <= 0 || apPct > 100);
+    var apBase = st.ap.type === 'full' ? hire : Math.round(hire * (apPctBad ? 0 : apPct) / 100);
+    var apDue = apBase + (st.ap.sec ? secAmt : 0);
+    var EXP = { '24h': 'Wed 16 Dec, 10:42', '48h': 'Thu 17 Dec, 10:42', '3d': 'Fri 18 Dec, 10:42', '7d': 'Tue 22 Dec, 10:42' };
+    function apSet(o) { set({ ap: Object.assign({}, self.state.ap, o) }); }
+    var apWhat = (st.ap.type === 'full' ? 'Full payment' : 'Booking deposit (' + (apPctBad ? '?' : apPct) + '%)') + (st.ap.sec ? ' + security deposit' : '');
+    var ap = {
+      isDep: st.ap.type === 'deposit' ? 'true' : 'false', isFull: st.ap.type === 'full' ? 'true' : 'false',
+      pickDep: function () { apSet({ type: 'deposit' }); }, pickFull: function () { apSet({ type: 'full' }); },
+      pct: st.ap.pct, pctBad: apPctBad, onPct: function (e) { apSet({ pct: e.target.value }); },
+      exp: st.ap.exp, onExp: function (e) { apSet({ exp: e.target.value }); }, expText: EXP[st.ap.exp],
+      sec: st.ap.sec, toggleSec: function () { apSet({ sec: !self.state.ap.sec }); }, secAmt: secAmt,
+      dueText: money(apDue),
+      breakdown: st.ap.type === 'full' ? 'Hire total ' + money(hire) + (st.ap.sec ? ' + security deposit ' + money(secAmt) : '') + '. Nothing left to pay after this.' : money(apBase) + ' deposit' + (st.ap.sec ? ' + ' + money(secAmt) + ' security deposit' : '') + '. Balance ' + money(hire - apBase) + ' due 14 days before setup.',
+      emailLine: st.ap.type === 'full' ? 'To confirm your booking, pay the hire total of ' + money(hire) + (st.ap.sec ? ' and the refundable security deposit of ' + money(secAmt) : '') + ' using the button below.' : 'To confirm your booking, pay the ' + money(apBase) + ' booking deposit' + (st.ap.sec ? ' and the refundable ' + money(secAmt) + ' security deposit' : '') + ' using the button below. The balance of ' + money(hire - apBase) + ' is due 14 days before setup.',
+      btnText: 'Pay ' + money(apDue) + ' securely',
+      send: function () {
+        if (apPctBad) return;
+        toast('Approved. Payment link for ' + money(apDue) + ' sent to Priya.', {
+          status: 'approved', modal: '', link: { what: apWhat, amount: apDue, sent: NOW, opened: '', paid: '', exp: EXP[self.state.ap.exp] },
+          events: addEvent(self.state.events, 'Approved, payment link sent', apWhat + ', ' + money(apDue) + '. Emails: Booking approved, Payment requested')
+        });
+      }
+    };
+
+    // decline modal
+    var REASONS = [{ id: 'stock', label: 'Not enough stock for the date' }, { id: 'booked', label: 'Date fully booked' }, { id: 'area', label: 'Outside our delivery area' }, { id: 'site', label: 'Site not suitable for a marquee' }, { id: 'other', label: 'Other' }];
+    function decSet(o) { set({ dec: Object.assign({}, self.state.dec, o) }); }
+    var dec = {
+      reason: st.dec.reason, onReason: function (e) { decSet({ reason: e.target.value }); },
+      msg: st.dec.msg, onMsg: function (e) { decSet({ msg: e.target.value }); },
+      notify: st.dec.notify, toggleNotify: function () { decSet({ notify: !self.state.dec.notify }); },
+      send: function () {
+        var r = REASONS.filter(function (x) { return x.id === self.state.dec.reason; })[0].label;
+        toast('Request declined.' + (self.state.dec.notify ? ' Email sent to Priya.' : ''), {
+          status: 'declined', modal: '', declined: { reason: r, when: NOW }, mode: 'view', draft: null,
+          events: addEvent(self.state.events, 'Declined', r + (self.state.dec.notify ? '. Email: Booking declined' : '. No email sent'))
+        });
+      }
+    };
+
+    // manual payment
+    var mpDue = L ? L.amount : dep;
+    var mpAmt = st.mp.amount === '' ? String(mpDue) : st.mp.amount;
+    function mpSet(o) { set({ mp: Object.assign({}, self.state.mp, o) }); }
+    var MET = [{ id: 'bank', l: 'Bank transfer' }, { id: 'cash', l: 'Cash' }, { id: 'other', l: 'Other' }];
+    var mp = {
+      methods: MET.map(function (m) { return { label: m.l, on: st.mp.method === m.id ? 'true' : 'false', pick: function () { mpSet({ method: m.id }); } }; }),
+      amount: mpAmt, onAmount: function (e) { mpSet({ amount: e.target.value, err: false }); },
+      date: st.mp.date, onDate: function (e) { mpSet({ date: e.target.value }); },
+      ref: st.mp.ref, onRef: function (e) { mpSet({ ref: e.target.value }); },
+      bad: st.mp.err,
+      hint: 'Requested: ' + money(mpDue) + '. If the full amount is recorded, the booking is confirmed, the payment link is closed and the "Payment received" email is sent.',
+      save: function () {
+        var a = parseFloat(mpAmt);
+        if (isNaN(a) || a <= 0) { mpSet({ err: true }); return; }
+        var m = MET.filter(function (x) { return x.id === self.state.mp.method; })[0].l;
+        var full = a >= mpDue;
+        var nl = Object.assign({}, self.state.link || { what: 'Booking deposit (40%)', amount: dep, sent: NOW, opened: '', exp: '' });
+        if (full) { nl.paid = NOW; nl.method = m; }
+        var pays = self.state.payments.concat([{ label: (full ? 'Payment' : 'Part payment') + ' · ' + m, sub: self.dt(self.state.mp.date) + (self.state.mp.ref ? ' · ref ' + self.state.mp.ref : '') + ' · recorded by [Staff name]', amount: money(a) }]);
+        toast(full ? 'Payment recorded. Booking confirmed.' : 'Part payment of ' + money(a) + ' recorded.', {
+          modal: '', link: nl, payments: pays, status: full ? 'confirmed' : self.state.status,
+          mp: { method: 'bank', amount: '', date: '2026-12-15', ref: '', err: false },
+          events: addEvent(self.state.events, full ? 'Manual payment recorded, booking confirmed' : 'Part payment recorded', money(a) + ' by ' + m.toLowerCase())
+        });
+      }
+    };
+
+    // activity
+    var BASE = [
+      { t: 'Opened by [Staff name]', s: 'Today 09:05', d: '' },
+      { t: 'Availability checked', s: 'Mon 14 Dec, 16:42', d: 'Limewash Chiavari chair short by 10 for these dates.' },
+      { t: 'Email sent: Request received', s: 'Mon 14 Dec, 16:42', d: 'To priya.s@example.com' },
+      { t: 'Request received from the website', s: 'Mon 14 Dec, 16:42', d: 'Hire T&Cs accepted. Estimated total £980.' }
+    ];
+    var activity = st.events.concat(BASE).map(function (a) { return { t: a.t, s: a.s, d: a.d, hasD: !!a.d }; });
+
+    var status = st.status;
+    return {
+      shell: shell,
+      statusText: S[status][0], pillCls: S[status][1],
+      showDecide: st.mode === 'view' && (status === 'pending' || status === 'amended'),
+      approveLabel: status === 'amended' ? 'Approve as amended' : 'Approve',
+      isDeclined: status === 'declined', isApproved: status === 'approved' && st.mode === 'view', isConfirmed: status === 'confirmed',
+      banner: banner,
+      viewMode: !amend, amendMode: !!amend,
+      cur: { dateText: this.dt(cur.date), hire: cur.hire, setupText: this.dt(cur.date, -cur.setupOff) + ', from 9am', collectText: this.dt(cur.date, 1) },
+      delText: st.manual ? 'Manual quote' : money(del) + (st.delOv && !ovBad ? ' (override)' : ''),
+      delOv: st.delOv ? 'true' : 'false', delOvVal: st.delOvVal, ovBad: !!ovBad,
+      toggleOv: function () { set({ delOv: !self.state.delOv }); },
+      onOv: function (e) { set({ delOvVal: e.target.value }); },
+      manual: st.manual ? 'true' : 'false', toggleManual: function () { set({ manual: !self.state.manual }); },
+      lines: lines, totals: totals, anyShort: anyShort,
+      startAmend: function () {
+        var c = self.state.cur;
+        set({ mode: 'amend', msgErr: false, draft: { date: c.date, hire: c.hire, setupOff: c.setupOff, del: String(del), msg: '', lines: c.lines.map(function (x) { return Object.assign({}, x); }) } });
+      },
+      cancelAmend: function () { set({ mode: 'view', draft: null }); },
+      draft: draftView, dlines: dlines, catOpts: catOpts, diff: diff, hasDiff: diff.length > 0, noDiff: diff.length === 0,
+      dOnDate: function (e) { var v = e.target.value; set({ draft: Object.assign({}, self.state.draft, { date: v }) }); },
+      dOnHire: function (e) { var v = e.target.value; set({ draft: Object.assign({}, self.state.draft, { hire: v }) }); },
+      dOnSetup: function (e) { var v = +e.target.value; set({ draft: Object.assign({}, self.state.draft, { setupOff: v }) }); },
+      dOnDel: function (e) { var v = e.target.value; set({ draft: Object.assign({}, self.state.draft, { del: v }) }); },
+      dOnMsg: function (e) { var v = e.target.value; set({ draft: Object.assign({}, self.state.draft, { msg: v }), msgErr: false }); },
+      msgBad: !!st.msgErr,
+      addId: st.addId, onAddId: function (e) { set({ addId: e.target.value }); },
+      addLine: function () { var nd = Object.assign({}, self.state.draft); nd.lines = nd.lines.concat([{ id: self.state.addId, qty: 1 }]); set({ draft: nd }); },
+      sendAmend: function () {
+        var d2 = self.state.draft;
+        if (!d2.msg || !d2.msg.trim()) { set({ msgErr: true }); return; }
+        var c2 = { date: d2.date || self.state.cur.date, hire: d2.hire, setupOff: +d2.setupOff, del: parseFloat(d2.del) || 0, lines: d2.lines.filter(function (l) { return l.qty > 0; }) };
+        var rows = self.diff(cur, c2);
+        toast('Amendment sent to Priya.', {
+          status: 'amended', mode: 'view', draft: null, cur: c2, delOv: false, delOvVal: String(c2.del),
+          amendment: { rows: rows, msg: d2.msg, when: 'today at 10:42' },
+          events: addEvent(self.state.events, 'Amendment sent to customer', rows.length + ' changes. Email: Booking amended')
+        });
+      },
+      showAmendment: status === 'amended' && !amend && !!st.amendment, amendment: st.amendment || { rows: [], msg: '', when: '' },
+      showLink: !!L, link: link,
+      hasPayments: st.payments.length > 0, payments: st.payments,
+      copyLink: function () { toast('Payment link copied.'); },
+      resend: function () { toast('Payment request email sent again to priya.s@example.com.', { events: addEvent(self.state.events, 'Payment request resent', 'Email: Payment requested') }); },
+      sendBalance: function () { toast('Balance link for ' + money(bal) + ' will be sent. Due Fri 28 May 2027.', { events: addEvent(self.state.events, 'Balance payment link sent', money(bal) + ' + ' + money(secAmt) + ' security deposit, due Fri 28 May 2027') }); },
+      notes: st.notes, noteDraft: st.noteDraft, noteEmpty: !st.noteDraft.trim(),
+      onNote: function (e) { set({ noteDraft: e.target.value }); },
+      addNote: function () { var t = self.state.noteDraft.trim(); if (!t) return; set({ noteDraft: '', notes: self.state.notes.concat([{ who: '[Staff name]', when: 'Just now', text: t }]) }); },
+      activity: activity,
+      mApprove: st.modal === 'approve', mDecline: st.modal === 'decline', mPay: st.modal === 'pay',
+      openApprove: function () { set({ modal: 'approve' }); }, openDecline: function () { set({ modal: 'decline' }); }, openPay: function () { set({ modal: 'pay' }); },
+      closeModal: function () { set({ modal: '' }); },
+      reopen: function () { toast('Request reopened.', { status: 'pending', declined: null, events: addEvent(self.state.events, 'Reopened', '') }); },
+      ap: ap, dec: dec, reasons: REASONS, mp: mp,
+      toast: st.toast, hideToast: function () { set({ toast: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

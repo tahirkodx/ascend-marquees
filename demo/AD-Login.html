@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Sign in</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.lg-brand{flex:1 1 460px;position:relative;overflow:hidden;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:48px 56px;min-height:320px}
+.lg-brand img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.lg-brand .shade2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,54,44,.55) 0%,rgba(35,54,44,.2) 45%,rgba(24,37,30,.92) 100%)}
+.lg-brand > *{position:relative}
+.lg-logo{height:120px;width:auto;display:block}
+.lg-brand h1{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:44px;line-height:1.05;color:#FFFFFF}
+.lg-brand p{margin:10px 0 0;font-size:17px;color:#E7E0D0;max-width:420px}
+.lg-meta{font-size:13px;color:#C9C1AE}
+.lg-main{flex:999 1 520px;min-width:0;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.lg-card{width:100%;max-width:440px;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:12px;padding:36px 36px 30px;display:flex;flex-direction:column;gap:20px;box-shadow:0 18px 50px rgba(34,32,28,.06)}
+.lg-card h2{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+.lg-card .sub{margin:6px 0 0;color:#6A6358;font-size:15px}
+.lg-form{display:flex;flex-direction:column;gap:16px}
+.pw{position:relative}
+.pw .inp{padding-right:84px}
+.pw button{position:absolute;right:4px;top:4px;height:34px;min-width:64px;padding:0 10px;border:0;border-radius:6px;background:#F1EBDF;font-size:13px;font-weight:700;color:#23362C}
+.pw button:hover{background:#E6DCCB}
+.lg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:#22201C;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;accent-color:#23362C}
+.lg-alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#F6E1DD;color:#6E1F17;font-size:14px;line-height:1.4;border:1px solid #E2B9B1}
+.lg-ok{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#E3EFE6;color:#173F27;font-size:14px;line-height:1.4;border:1px solid #BFDDC7}
+.lg-wide{width:100%;min-height:46px;font-size:15px}
+.lg-note{margin:0;padding-top:16px;border-top:1px solid #EFEAE0;font-size:12px;color:#6A6358;line-height:1.5}
+.lg-done{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.lg-tick{width:48px;height:48px;border-radius:50%;background:#23362C;color:#E3BC5E;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:760px){
+.lg-brand{padding:22px 20px;min-height:0;gap:14px;flex-direction:row;align-items:center;justify-content:flex-start}
+.lg-logo{height:60px}
+.lg-brand h1{font-size:26px}
+.lg-brand p{font-size:14px;margin-top:4px}
+.lg-meta{display:none}
+.lg-main{padding:24px 16px 40px;align-items:flex-start}
+.lg-card{padding:24px 20px;box-shadow:none}
+.lg-wide{min-height:48px}
+}
+</style>
+</helmet>
+<div class="ad">
+  <section class="lg-brand" aria-label="Ascend admin">
+    <img class="bg" src="{{ img.dusk }}" alt="">
+    <span class="shade2" aria-hidden="true"></span>
+    <img class="lg-logo" src="{{ img.logo }}" alt="Ascend Marquees">
+    <div>
+      <h1>Staff sign-in</h1>
+      <p>Booking requests, payments, the hire catalogue and website content for Ascend.</p>
+    </div>
+    <span class="lg-meta">Business: Ascend Events</span>
+  </section>
+
+  <main class="lg-main">
+    <div class="lg-card">
+
+      <template data-sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2>Sign in</h2>
+          <p class="sub">Use your Ascend staff email.</p>
+        </div>
+        <template data-sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+          <div class="lg-alert" role="alert"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span><strong>Email or password not recognised.</strong> Check them and try again, or reset your password.</span></div>
+        </template>
+        <form class="lg-form" onSubmit="{{ submit }}">
+          <label class="fld">Email
+            <input class="inp" type="text" inputmode="email" autocomplete="username" placeholder="name@example.com" value="{{ email }}" onInput="{{ onEmail }}" aria-invalid="{{ emailBad }}" aria-describedby="em-err">
+            <template data-sc-if value="{{ emailBad }}" hint-placeholder-val="{{ false }}"><span class="err" id="em-err">Enter your staff email address.</span></template>
+          </label>
+          <div class="fld">
+            <label for="pw-in">Password</label>
+            <div class="pw">
+              <input class="inp" id="pw-in" type="{{ pwType }}" autocomplete="current-password" value="{{ pw }}" onInput="{{ onPw }}" aria-invalid="{{ pwBad }}" aria-describedby="pw-err">
+              <button type="button" aria-pressed="{{ show }}" aria-label="{{ showLabel }}" onClick="{{ toggleShow }}">{{ showText }}</button>
+            </div>
+            <template data-sc-if value="{{ pwBad }}" hint-placeholder-val="{{ false }}"><span class="err" id="pw-err">Enter your password.</span></template>
+          </div>
+          <div class="lg-row">
+            <label class="chk"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}">Keep me signed in on this device</label>
+            <button type="button" class="lnk" style="font-size: 14px" onClick="{{ goForgot }}">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-p lg-wide">Sign in</button>
+        </form>
+        <p class="lg-note">Access depends on your role. An admin sets roles in Users &amp; roles, so if a page is missing from your menu, ask them. Design demo: any email with a password of 8 or more characters signs in.</p>
+      </template>
+
+      <template data-sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <h2>Reset your password</h2>
+          <p class="sub">We'll email a reset link to your staff address.</p>
+        </div>
+        <form class="lg-form" onSubmit="{{ sendReset }}">
+          <label class="fld">Email
+            <input class="inp" type="text" inputmode="email" autocomplete="username" placeholder="name@example.com" value="{{ email }}" onInput="{{ onEmail }}" aria-invalid="{{ emailBad }}">
+            <template data-sc-if value="{{ emailBad }}" hint-placeholder-val="{{ false }}"><span class="err">Enter your staff email address.</span></template>
+          </label>
+          <button type="submit" class="btn btn-p lg-wide">Send reset link</button>
+          <button type="button" class="btn btn-ghost lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
+        </form>
+      </template>
+
+      <template data-sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <h2>Check your email</h2>
+          <p class="sub">Reset link requested.</p>
+        </div>
+        <div class="lg-ok" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>If <strong>{{ emailShown }}</strong> has a staff account, a reset link is on its way. The link expires after [reset link expiry].</span></div>
+        <button type="button" class="btn btn-p lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
+        <p class="lg-note">Nothing arrived? Check your spam folder, or ask an admin to reset it for you in Users &amp; roles.</p>
+      </template>
+
+      <template data-sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+        <div class="lg-done" role="status">
+          <span class="lg-tick" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+          <div>
+            <h2>You're signed in</h2>
+            <p class="sub">Signed in as {{ emailShown }}</p>
+          </div>
+          <a class="btn btn-p lg-wide" href="AD-Dashboard.html">Go to the dashboard</a>
+          <button type="button" class="lnk" style="font-size: 14px" onClick="{{ goSignin }}">Not you? Sign out</button>
+        </div>
+      </template>
+
+    </div>
+  </main>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"startState":{"editor":"enum","options":["sign-in","error","forgot","link sent","signed in"],"default":"sign-in"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var start = props.startState || 'sign-in';
+    var map = { 'sign-in': 'signin', 'error': 'signin', 'forgot': 'forgot', 'link sent': 'sent', 'signed in': 'ok' };
+    this.state = { view: map[start] || 'signin', error: start === 'error', email: start === 'sign-in' ? '' : 'sam@example.com', pw: start === 'error' ? 'pass1' : '', show: false, remember: true, touched: false };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim());
+    var emailBad = st.touched && !emailOk;
+    var pwBad = st.touched && st.view === 'signin' && !st.pw;
+    return {
+      img: { logo: ph('logo'), dusk: ph('mq-dusk') },
+      isSignin: st.view === 'signin', isForgot: st.view === 'forgot', isSent: st.view === 'sent', isOk: st.view === 'ok',
+      showError: st.error && st.view === 'signin',
+      email: st.email, emailShown: st.email.trim() || 'your email', pw: st.pw,
+      emailBad: emailBad, pwBad: pwBad,
+      onEmail: function (e) { set({ email: e.target.value, error: false }); },
+      onPw: function (e) { set({ pw: e.target.value, error: false }); },
+      show: st.show, pwType: st.show ? 'text' : 'password', showText: st.show ? 'Hide' : 'Show', showLabel: st.show ? 'Hide password' : 'Show password',
+      toggleShow: function () { set({ show: !self.state.show }); },
+      remember: st.remember, toggleRemember: function () { set({ remember: !self.state.remember }); },
+      submit: function (e) {
+        if (e) e.preventDefault();
+        if (!emailOk || !self.state.pw) { set({ touched: true, error: false }); return; }
+        if (self.state.pw.length < 8) { set({ touched: true, error: true }); return; }
+        set({ view: 'ok', error: false, touched: false });
+      },
+      goForgot: function () { set({ view: 'forgot', error: false, touched: false }); },
+      sendReset: function (e) {
+        if (e) e.preventDefault();
+        if (!emailOk) { set({ touched: true }); return; }
+        set({ view: 'sent', touched: false });
+      },
+      goSignin: function () { set({ view: 'signin', error: false, touched: false, pw: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

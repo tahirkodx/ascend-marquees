@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAF7F1}
+body{margin:0;background:#FFFFFF}
 a{color:#22201C}a:hover{color:#8A6416}
 button{font-family:Karla,system-ui,sans-serif;cursor:pointer;color:#22201C}
 input,select,textarea{font-family:Karla,system-ui,sans-serif}
@@ -25,9 +25,9 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.08}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-size:15px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,box-shadow .3s,opacity .2s,transform .15s}
 .btn:active{transform:translateY(1px)}
-.btn-g{background:#23362C;color:#FAF7F1}.btn-g:hover{background:#2F4639;color:#FAF7F1}
+.btn-g{background:#23362C;color:#FFFFFF}.btn-g:hover{background:#2F4639;color:#FFFFFF}
 .btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C;box-shadow:0 10px 26px rgba(205,155,45,.3)}
-.btn-o{background:transparent;color:#22201C;border-color:#22201C}.btn-o:hover{background:#22201C;color:#FAF7F1}
+.btn-o{background:transparent;color:#22201C;border-color:#22201C}.btn-o:hover{background:#22201C;color:#FFFFFF}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .screen{animation:inUp .45s cubic-bezier(.2,.7,.2,1) both}
@@ -53,7 +53,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .mcard .im{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#ECE4D6}
 .mcard img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .mcard:hover img{transform:scale(1.06)}
-.offer{position:relative;border-radius:10px;overflow:hidden;color:#FAF7F1;display:block;background:#23362C;min-height:300px;text-decoration:none}
+.offer{position:relative;border-radius:10px;overflow:hidden;color:#FFFFFF;display:block;background:#23362C;min-height:300px;text-decoration:none}
 .offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .offer .in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(180deg,rgba(20,28,23,0) 30%,rgba(20,28,23,.85) 100%)}
 .icon{width:46px;height:46px;border-radius:50%;border:1px solid #E3DACB;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:border-color .2s}
@@ -63,7 +63,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .field:focus{outline:2px solid #CD9B2D;outline-offset:0}
 .chip{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #E3DACB;background:#FFFFFF;font-size:13px;font-weight:500;transition:border-color .2s,background-color .2s}
 .chip:hover{border-color:#22201C}
-.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FAF7F1}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
 .stepper{display:inline-flex;align-items:center;border:1px solid #E3DACB;border-radius:6px;background:#FFFFFF}
 .stepper button{width:40px;height:42px;border:0;background:transparent;font-size:18px}
 .stepper button:hover{background:#F1EBDF}
@@ -76,7 +76,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .mt:hover img{transform:scale(1.05)}
 .mt.big{grid-row:1 / span 2}
 .mt.big:hover img{transform:none}
-.more{position:absolute;inset:0;background:rgba(20,28,23,.55);color:#FAF7F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;transition:background-color .25s}
+.more{position:absolute;inset:0;background:rgba(20,28,23,.55);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;transition:background-color .25s}
 .mt:hover .more{background:rgba(20,28,23,.68)}
 .pill{position:absolute;z-index:2;background:rgba(250,247,241,.94);font-size:12px;font-weight:700;padding:6px 11px;border-radius:20px}
 .lb{position:fixed;inset:0;z-index:96;background:rgba(18,17,14,.94);display:flex;align-items:center;justify-content:center;animation:fadeIn .25s both}
@@ -92,11 +92,11 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .sw[aria-pressed="true"]{color:#22201C}
 .dotc{width:28px;height:28px;border-radius:50%;border:1px solid #B9AA8D;padding:0;position:relative;transition:box-shadow .2s}
 .dotc[aria-pressed="true"]{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px #23362C}
-.datebtn{display:flex;align-items:center;gap:10px;width:100%;height:48px;border:1px solid #E3DACB;border-radius:8px;background:#FAF7F1;padding:0 14px;font-size:15px;text-align:left;transition:border-color .2s}
+.datebtn{display:flex;align-items:center;gap:10px;width:100%;height:48px;border:1px solid #E3DACB;border-radius:8px;background:#FFFFFF;padding:0 14px;font-size:15px;text-align:left;transition:border-color .2s}
 .datebtn:hover,.datebtn[aria-expanded="true"]{border-color:#22201C}
 .seg{display:inline-grid;grid-template-columns:repeat(2,auto);border:1px solid #E3DACB;border-radius:8px;overflow:hidden;flex:0 0 auto}
 .seg button{height:48px;border:0;background:#FFFFFF;font-size:13px;font-weight:700;padding:0 12px}
-.seg button[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
 .pop{position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:340px;max-width:calc(100vw - 48px);background:#FFFFFF;border:1px solid #E3DACB;border-radius:14px;box-shadow:0 26px 60px rgba(34,32,28,.2);padding:16px;animation:inUp .25s both}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .cal .dh{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6A6358;text-align:center;padding:2px 0 4px}
@@ -111,7 +111,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .setcard.on{border-color:#23362C;box-shadow:0 0 0 1px #23362C}
 .setcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .tgl{min-height:40px;border-radius:6px;border:1px solid #23362C;background:#FFFFFF;font-size:14px;font-weight:700;color:#23362C;transition:background-color .2s,color .2s}
-.tgl[aria-pressed="true"]{background:#23362C;color:#FAF7F1}
+.tgl[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 2px;margin-right:26px;font-size:15px;font-weight:700;color:#6A6358;transition:color .2s,border-color .2s}
 .tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
 .styled{position:relative;border-radius:12px;overflow:hidden;background:#ECE4D6}
@@ -124,15 +124,15 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 .tilebtn img{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .cover{object-fit:cover}.contain{object-fit:contain;padding:10%;box-sizing:border-box;background:#F4EFE6}
 .card:hover .tilebtn img{transform:scale(1.05)}
-.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:6px;background:#23362C;color:#FAF7F1;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s;z-index:2}
+.qa{position:absolute;left:12px;right:12px;bottom:12px;min-height:44px;border:0;border-radius:6px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),background-color .2s;z-index:2}
 .card:hover .qa,.qa:focus{opacity:1;transform:none}.qa:hover{background:#CD9B2D;color:#22201C}
 @media (hover:none){.qa{opacity:1;transform:none}}
 .ttl{background:none;border:0;padding:0;text-align:left;font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.2}
 .ttl:hover{color:#8A6416}
 .overlay{position:fixed;inset:0;background:rgba(34,32,28,.4);border:0;z-index:90;animation:fadeIn .25s both}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:#FAF7F1;z-index:91;display:flex;flex-direction:column;animation:slide .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:-20px 0 60px rgba(34,32,28,.2)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:#FFFFFF;z-index:91;display:flex;flex-direction:column;animation:slide .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:-20px 0 60px rgba(34,32,28,.2)}
 @keyframes slide{from{transform:translateX(100%)}to{transform:none}}
-.toast{position:fixed;left:50%;bottom:96px;z-index:95;background:#23362C;color:#FAF7F1;padding:10px 18px 10px 10px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;animation:toast .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:96px;z-index:95;background:#23362C;color:#FFFFFF;padding:10px 18px 10px 10px;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;animation:toast .45s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 14px 34px rgba(0,0,0,.25)}
 @keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(250,247,241,.97);backdrop-filter:blur(10px);border-top:1px solid #E3DACB;box-shadow:0 -10px 30px rgba(34,32,28,.08);animation:upBar .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes upBar{from{transform:translateY(100%)}to{transform:none}}
@@ -146,69 +146,113 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 @media (max-width:760px){.wrap{padding:0 18px}.planTxt{display:none}.stickyName{display:none}.mosaic{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.mt.big{grid-column:1 / -1;grid-row:auto;aspect-ratio:1/1}.mt{aspect-ratio:1/1}.setgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.ann span:first-child{opacity:1}}
 
-/* scroll progress running along the scalloped valance */
-.scrollProg{position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;z-index:3;overflow:hidden}
-.scrollProgFill{position:absolute;left:0;top:0;height:14px;width:var(--progPx,0px);transition:width .35s cubic-bezier(.2,.7,.2,1);background:linear-gradient(90deg,#23362C 0,#23362C 35%,#4C8A62 50%,#23362C 65%,#23362C 100%) 0 0/440px 100% repeat-x;-webkit-mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;mask:radial-gradient(circle at 50% 0,#000 9.5px,transparent 10px) 0 0/22px 14px repeat-x;animation:progSheen 3s linear infinite}
-.scrollTip{position:absolute;top:0;left:calc(var(--progPx,0px) - 22px);width:22px;height:14px;background:radial-gradient(circle at 50% 0,#CD9B2D 9.5px,transparent 10px);opacity:var(--progOn,0);transition:left .35s cubic-bezier(.2,.7,.2,1),opacity .3s;animation:tipPulse 1.6s ease-in-out infinite}
-@keyframes progSheen{to{background-position:440px 0}}
-@keyframes tipPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(205,155,45,0))}50%{filter:drop-shadow(0 1px 4px rgba(205,155,45,.9))}}
-@media (prefers-reduced-motion:reduce){.scrollProgFill,.scrollTip{animation:none;transition:none}}
+/* marquee valance: fabric swags under the header that sway like a curtain on scroll */
+.drape{position:absolute;left:0;right:0;top:calc(100% - 1px);height:40px;overflow:hidden;pointer-events:none;z-index:3;display:flex;align-items:flex-start;filter:drop-shadow(0 3px 3px rgba(34,32,28,.11))}
+.drape i{flex:0 0 22px;height:15px;transform-origin:50% 0;background:linear-gradient(#FAF7F1,#FAF7F1) 0 0/100% 1px no-repeat,radial-gradient(circle at 50% 1px,#FAF7F1 9.5px,transparent 10px) 0 0/22px 15px no-repeat;will-change:transform}
+.hdr::after{display:none}
+/* phone refinement (G): only applies at 760px and under */
+.mbar{display:none}
+@media (max-width:760px){
+.ubar{padding-top:7px !important;padding-bottom:7px !important;flex-wrap:nowrap !important;justify-content:center !important}
+.ubar .ann{display:none}
+.ubar .ucontact{flex-wrap:nowrap !important;gap:18px !important;align-items:center}
+.ucontact a{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.logoImg{height:54px !important}
+.h2{font-size:28px;line-height:1.12}
+.sec{padding-top:48px !important;padding-bottom:48px !important}
+.secB{padding-bottom:48px !important}
+.hideM{display:none !important}
+.swipe{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px !important;margin:0 -18px;padding:2px 18px 8px;scroll-padding-left:18px;scrollbar-width:none;height:auto !important}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 78% !important;scroll-snap-align:start;min-width:0}
+.swipe .tile{aspect-ratio:4/3}
+details.fq{padding:14px 0}
+details.fq summary{font-size:18px;min-height:30px;align-items:center}
+.crumbs{padding-top:16px !important;padding-bottom:12px !important}
+.mt .pill.zoomHint{display:none}
+.buy{padding:18px !important;gap:14px !important;border-radius:12px !important}
+.buy h1{font-size:30px !important}
+.chip{min-height:44px;padding:0 14px;border-radius:22px}
+.stepper button{width:44px;height:44px}
+.field{font-size:16px}
+.aboveFold{padding-bottom:40px !important}
+.setSec{padding-top:40px !important;padding-bottom:40px !important}
+.setgrid.swipe>*{flex-basis:70% !important}
+.setAside{position:static !important}
+.tablist{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin-left:-18px !important;margin-right:-18px !important;padding:0 18px;margin-bottom:20px !important}
+.tablist::-webkit-scrollbar{display:none}
+.tablist .tab{flex:0 0 auto;min-height:48px;margin-right:20px;white-space:nowrap}
+.tabRow{grid-template-columns:104px minmax(0,1fr) !important;gap:12px !important}
+.styledGrid .styled{grid-column:auto !important;grid-row:auto !important;height:250px}
+.revCard{padding:18px !important}
+.sticky .wrap{gap:8px !important}
+.sticky .stickyThumb,.sticky .stickyName{display:none !important}
+.sticky .stepper{flex:0 0 auto}
+.sticky .stickyPrice{min-width:0 !important;font-size:20px !important}
+.sticky .btn{flex:1;padding:0 14px;min-height:48px}
+.flinks{gap:4px 16px !important}
+.flinks a{min-height:32px;display:inline-flex;align-items:center}
+}
 </style>
 </helmet>
 
-<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FAF7F1; min-height: 100vh">
+<div style="font-family: Karla, system-ui, sans-serif; color: #22201C; font-size: 16px; line-height: 1.6; background: #FFFFFF; min-height: 100vh">
 
   <!-- utility -->
   <div style="background: #23362C; color: #E7E0D0; font-size: 14px">
-    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap">
+    <div class="wrap ubar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap">
       <div class="ann">
         <span style="animation-delay: 0s"><strong style="color: #E3BC5E">£100 holds your date</strong> for 7 days, fully refundable</span>
         <span style="animation-delay: 5s"><strong style="color: #E3BC5E">Spread the cost</strong> with monthly payment plans</span>
         <span style="animation-delay: 10s"><strong style="color: #E3BC5E">Packages from £495</strong>, delivered and set up for you</span>
         <span style="animation-delay: 15s"><strong style="color: #E3BC5E">Free 15-minute consultation</strong>: send us a photo of your garden</span>
       </div>
-      <span style="display: flex; gap: 22px; flex-wrap: wrap">
+      <span class="ucontact" style="display: flex; gap: 22px; flex-wrap: wrap">
+        <a href="V5-About.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">About us</a>
+        <a href="V5-Gallery.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">Gallery</a>
+        <a href="V5-Delivery.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">Delivery</a>
+        <a href="V5-Contact.html" class="hideSm" style="color: #E7E0D0; text-decoration: none">Contact</a>
         <a href="tel:07502250577" style="color: #E7E0D0; text-decoration: none">07502 250577</a>
         <a href="https://wa.me/447502250577" style="color: #E3BC5E; text-decoration: none; font-weight: 700">WhatsApp us</a>
       </span>
     </div>
   </div>
 
-  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <template data-sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="megaShade" onClick="{{ closeMenu }}" aria-label="Close menu"></button>
-  </sc-if>
+  </template>
 
   <!-- header -->
   <header class="hdr" onMouseLeave="{{ closeMenu }}">
     <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap">
-      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; padding: 8px 0"><img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 62px; width: auto; display: block"></a>
+      <a href="V5-Home.html" aria-label="Ascend Marquees home" style="display: flex; align-items: center; padding: 8px 0"><img class="logoImg" src="{{ img.logo }}" alt="Ascend Marquees" style="height: 62px; width: auto; display: block"></a>
       <nav aria-label="Shop categories" class="deskNav" style="display: flex; flex-wrap: wrap">
-        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <template data-sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
           <div onMouseEnter="{{ g.enter }}">
             <button type="button" class="navb" onClick="{{ g.toggle }}" aria-expanded="{{ g.expanded }}" aria-current="{{ g.current }}">{{ g.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
-            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+            <template data-sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
               <div class="mega" role="region" aria-label="{{ g.label }}">
                 <div class="megain">
                   <button type="button" class="megaClose" onClick="{{ closeMenuNow }}" aria-label="Close menu">×</button>
                   <div style="display: flex; flex-direction: column; gap: 20px">
-                    <sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="2">
+                    <template data-sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="2">
                       <div style="display: flex; flex-direction: column">
                         <span class="kick" style="margin-bottom: 4px">{{ col.title }}</span>
-                        <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+                        <template data-sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
                           <button type="button" class="ml" onClick="{{ l.go }}"><span>{{ l.label }}</span><span style="color: #6A6358; font-size: 14px">{{ l.sub }}</span></button>
-                        </sc-for>
+                        </template>
                       </div>
-                    </sc-for>
+                    </template>
                     <a href="V5-Shop.html" style="align-self: flex-start; font-weight: 700">{{ g.allLabel }} →</a>
                   </div>
                   <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
-                    <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+                    <template data-sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
                       <button type="button" class="mcard" onClick="{{ c.go }}">
                         <span class="im"><img src="{{ c.img }}" alt=""></span>
                         <span class="mc" style="font-size: 19px; line-height: 1.2">{{ c.name }}</span>
                         <span style="font-size: 14px; color: #6A6358; margin-top: -6px">{{ c.price }}</span>
                       </button>
-                    </sc-for>
+                    </template>
                   </div>
                   <a class="offer" href="V5-Planner.html">
                     <img src="{{ g.offer.img }}" alt="">
@@ -220,9 +264,9 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
                   </a>
                 </div>
               </div>
-            </sc-if>
+            </template>
           </div>
-        </sc-for>
+        </template>
       </nav>
       <div style="display: flex; align-items: center; gap: 10px">
         <button type="button" class="mobBtn" onClick="{{ toggleMob }}" aria-expanded="{{ mobStr }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
@@ -233,7 +277,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
         <button type="button" class="icon" onClick="{{ openDrawer }}" aria-label="Basket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 7V6a3 3 0 0 1 6 0v1"></path></svg><span class="count">{{ count }}</span></button>
       </div>
     </div>
-    <sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+    <template data-sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="mobPanel" aria-label="Menu">
         <a href="V5-Shop.html">Marquees <span aria-hidden="true">→</span></a>
         <a href="V5-Shop.html">Packages <span aria-hidden="true">→</span></a>
@@ -242,16 +286,21 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
         <a href="V5-Shop.html">Party extras <span aria-hidden="true">→</span></a>
         <a href="V5-Shop.html">Hire shop <span aria-hidden="true">→</span></a>
         <a href="V5-Planner.html" style="color: #8A6416">Plan my marquee <span aria-hidden="true">→</span></a>
+        <a href="V5-About.html">About us <span aria-hidden="true">→</span></a>
+        <a href="V5-Gallery.html">Gallery <span aria-hidden="true">→</span></a>
+        <a href="V5-Delivery.html">Delivery &amp; collection <span aria-hidden="true">→</span></a>
+        <a href="V5-Contact.html">Contact us <span aria-hidden="true">→</span></a>
+        <a href="V5-Terms.html">Hire terms <span aria-hidden="true">→</span></a>
         <a href="V5-Home.html">Home <span aria-hidden="true">→</span></a>
         <div style="display: flex; gap: 18px; padding-top: 14px; font-size: 15px"><a href="tel:07502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0">07502 250577</a><a href="https://wa.me/447502250577" style="font-family: Karla, sans-serif; font-size: 15px; border: 0; padding: 0; color: #8A6416; font-weight: 700">WhatsApp us</a></div>
       </nav>
-    </sc-if>
-    <div class="scrollProg" aria-hidden="true" style="top: 100%"><div class="scrollProgFill"></div><div class="scrollTip"></div></div>
+    </template>
+    <div class="drape" aria-hidden="true"><template data-sc-for list="{{ swags }}" as="s" hint-placeholder-count="80"><i></i></template></div>
   </header>
 
   <main>
     <!-- breadcrumb -->
-    <div class="wrap" style="padding-top: 26px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+    <div class="wrap crumbs" style="padding-top: 26px; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
       <nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A6358; display: flex; gap: 8px; flex-wrap: wrap">
         <a href="V5-Home.html" style="color: #6A6358">Home</a><span aria-hidden="true">/</span>
         <a href="V5-Shop.html" style="color: #6A6358">Hire shop</a><span aria-hidden="true">/</span>
@@ -262,13 +311,13 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
     </div>
 
     <!-- above the fold: mosaic + buy box -->
-    <section class="wrap g12" style="padding-bottom: 64px; align-items: start; row-gap: 0">
+    <section class="wrap g12 aboveFold" style="padding-bottom: 64px; align-items: start; row-gap: 0">
       <div class="span7">
         <div class="mosaic">
           <button type="button" class="mt big" onClick="{{ m0.open }}" onMouseMove="{{ onZoom }}" onMouseLeave="{{ offZoom }}" aria-label="Open photo 1 full screen">
             <img src="{{ m0.img }}" alt="{{ p.name }}" style="{{ m0.style }}">
-            <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="pill" style="top: 14px; left: 14px">{{ p.badge }}</span></sc-if>
-            <span class="pill" style="right: 14px; bottom: 14px">Hover to zoom · click to expand</span>
+            <template data-sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="pill" style="top: 14px; left: 14px">{{ p.badge }}</span></template>
+            <span class="pill zoomHint" style="right: 14px; bottom: 14px">Hover to zoom · click to expand</span>
           </button>
           <button type="button" class="mt" onClick="{{ m1.open }}" aria-label="Open photo 2 full screen"><img src="{{ m1.img }}" alt="" style="{{ m1.style }}"><span class="pill" style="left: 12px; bottom: 12px">{{ m1.cap }}</span></button>
           <button type="button" class="mt" onClick="{{ m2.open }}" aria-label="Open all photos">
@@ -291,31 +340,31 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
             </div>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 6px">
-            <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3"><span class="fact"><span aria-hidden="true" style="color: #3F8A5A">✓</span>{{ f.t }}</span></sc-for>
+            <template data-sc-for list="{{ facts }}" as="f" hint-placeholder-count="3"><span class="fact"><span aria-hidden="true" style="color: #3F8A5A">✓</span>{{ f.t }}</span></template>
           </div>
 
-          <sc-if value="{{ hasVariants }}" hint-placeholder-val="{{ true }}">
+          <template data-sc-if value="{{ hasVariants }}" hint-placeholder-val="{{ true }}">
             <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end">
               <div style="display: flex; flex-direction: column; gap: 6px">
                 <span style="font-size: 13px; font-weight: 700">Style</span>
                 <div style="display: flex; gap: 8px">
-                  <sc-for list="{{ variants }}" as="v" hint-placeholder-count="2">
+                  <template data-sc-for list="{{ variants }}" as="v" hint-placeholder-count="2">
                     <button type="button" class="sw" onClick="{{ v.pick }}" aria-pressed="{{ v.pressed }}" aria-label="{{ v.name }}"><span class="im"><img src="{{ v.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box"></span>{{ v.short }}</button>
-                  </sc-for>
+                  </template>
                 </div>
               </div>
-              <sc-if value="{{ isChiavari }}" hint-placeholder-val="{{ true }}">
+              <template data-sc-if value="{{ isChiavari }}" hint-placeholder-val="{{ true }}">
                 <div style="display: flex; flex-direction: column; gap: 6px">
                   <span style="font-size: 13px; font-weight: 700">Seat pad: <span style="font-weight: 400; color: #6A6358">{{ padLabel }}</span></span>
                   <div style="display: flex; gap: 10px; padding: 4px">
-                    <sc-for list="{{ pads }}" as="s" hint-placeholder-count="3">
+                    <template data-sc-for list="{{ pads }}" as="s" hint-placeholder-count="3">
                       <button type="button" class="dotc" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" aria-label="{{ s.label }}" title="{{ s.label }}" style="{{ s.sw }}"></button>
-                    </sc-for>
+                    </template>
                   </div>
                 </div>
-              </sc-if>
+              </template>
             </div>
-          </sc-if>
+          </template>
 
           <!-- date -->
           <div style="display: flex; flex-direction: column; gap: 6px">
@@ -330,7 +379,7 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
                 <button type="button" onClick="{{ setShort }}" aria-pressed="{{ shortStr }}">3 days</button>
                 <button type="button" onClick="{{ setLong }}" aria-pressed="{{ longStr }}">Longer</button>
               </div>
-              <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
+              <template data-sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
                 <div class="pop" role="dialog" aria-label="Choose your event date">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
                     <button type="button" class="icon" onClick="{{ prevMonth }}" aria-label="Previous month" style="width: 34px; height: 34px">‹</button>
@@ -338,10 +387,10 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
                     <button type="button" class="icon" onClick="{{ nextMonth }}" aria-label="Next month" style="width: 34px; height: 34px">›</button>
                   </div>
                   <div class="cal" role="grid" aria-label="Availability calendar">
-                    <sc-for list="{{ cal.heads }}" as="h" hint-placeholder-count="7"><span class="dh">{{ h.t }}</span></sc-for>
-                    <sc-for list="{{ cal.cells }}" as="d" hint-placeholder-count="35">
+                    <template data-sc-for list="{{ cal.heads }}" as="h" hint-placeholder-count="7"><span class="dh">{{ h.t }}</span></template>
+                    <template data-sc-for list="{{ cal.cells }}" as="d" hint-placeholder-count="35">
                       <button type="button" class="day" onClick="{{ d.pick }}" disabled="{{ d.disabled }}" aria-label="{{ d.aria }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">{{ d.n }}</button>
-                    </sc-for>
+                    </template>
                   </div>
                   <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: #6A6358; margin-top: 10px; align-items: center">
                     <span style="display: flex; align-items: center; gap: 5px"><span class="dotm" style="background: #3F8A5A"></span>Available</span>
@@ -350,14 +399,14 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
                     <span style="margin-left: auto">Sample data</span>
                   </div>
                 </div>
-              </sc-if>
+              </template>
             </div>
-            <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+            <template data-sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
               <div class="screen" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #4D4740">
                 <span class="avail" style="{{ availStyle }}"><span class="dotm" style="{{ availDot }}"></span>{{ availText }}</span>
                 <span>{{ dateDetail }}</span>
               </div>
-            </sc-if>
+            </template>
           </div>
 
           <!-- quantity -->
@@ -365,11 +414,11 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
             <span style="font-size: 13px; font-weight: 700">Quantity</span>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
               <div class="stepper"><button type="button" onClick="{{ qtyDec }}" aria-label="Fewer">−</button><span aria-live="polite">{{ qty }}</span><button type="button" onClick="{{ qtyInc }}" aria-label="More">+</button></div>
-              <sc-for list="{{ presets }}" as="q" hint-placeholder-count="5">
+              <template data-sc-for list="{{ presets }}" as="q" hint-placeholder-count="5">
                 <button type="button" class="chip" onClick="{{ q.pick }}" aria-pressed="{{ q.pressed }}">{{ q.label }}</button>
-              </sc-for>
+              </template>
             </div>
-            <sc-if value="{{ stockNote.show }}" hint-placeholder-val="{{ false }}"><span style="{{ stockNote.style }}">{{ stockNote.text }}</span></sc-if>
+            <template data-sc-if value="{{ stockNote.show }}" hint-placeholder-val="{{ false }}"><span style="{{ stockNote.style }}">{{ stockNote.text }}</span></template>
           </div>
 
           <!-- total + actions -->
@@ -383,15 +432,15 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
               <button type="button" class="link" onClick="{{ togglePc }}" aria-expanded="{{ pcOpenStr }}" style="font-weight: 700; color: #8A6416">Check delivery to your postcode</button>
               <span style="color: #6A6358">Nothing to pay until we confirm</span>
             </div>
-            <sc-if value="{{ pcOpen }}" hint-placeholder-val="{{ false }}">
+            <template data-sc-if value="{{ pcOpen }}" hint-placeholder-val="{{ false }}">
               <div class="screen" style="display: flex; flex-direction: column; gap: 8px">
                 <div style="display: flex; gap: 8px">
                   <label style="flex: 1; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Event postcode</span><input class="field" type="text" placeholder="e.g. HA8 7AB" value="{{ pc }}" onChange="{{ onPc }}"></label>
                   <button type="button" class="btn btn-o" onClick="{{ checkPc }}" style="min-height: 44px; padding: 0 16px">Check</button>
                 </div>
-                <sc-if value="{{ pcShown }}" hint-placeholder-val="{{ false }}"><div class="screen" style="{{ pcBox.style }}"><strong>{{ pcBox.title }}</strong> {{ pcBox.text }}</div></sc-if>
+                <template data-sc-if value="{{ pcShown }}" hint-placeholder-val="{{ false }}"><div class="screen" style="{{ pcBox.style }}"><strong>{{ pcBox.title }}</strong> {{ pcBox.text }}</div></template>
               </div>
-            </sc-if>
+            </template>
           </div>
         </div>
       </div>
@@ -399,14 +448,14 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 
     <!-- complete the set -->
     <section style="background: #F1EBDF">
-      <div class="wrap g12" style="padding-top: 64px; padding-bottom: 64px; row-gap: 24px; align-items: start">
+      <div class="wrap g12 setSec" style="padding-top: 64px; padding-bottom: 64px; row-gap: 24px; align-items: start">
         <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
           <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Complete the set</span><h2 class="h2">Everything that goes with {{ qty }} {{ p.short }}</h2></div>
           <span style="color: #6A6358; font-size: 15px">Quantities are worked out from yours. Toggle what you need.</span>
         </div>
         <div class="span9">
-          <div class="setgrid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-            <sc-for list="{{ addons }}" as="a" hint-placeholder-count="4">
+          <div class="setgrid swipe" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+            <template data-sc-for list="{{ addons }}" as="a" hint-placeholder-count="4">
               <div class="{{ a.cls }}">
                 <img src="{{ a.img }}" alt="">
                 <div style="padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1">
@@ -418,15 +467,15 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
                   </div>
                 </div>
               </div>
-            </sc-for>
+            </template>
           </div>
         </div>
-        <aside class="span3" style="background: #23362C; color: #FAF7F1; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 112px">
+        <aside class="span3 setAside" style="background: #23362C; color: #FFFFFF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 112px">
           <span class="kick" style="color: #E3BC5E">Your set</span>
           <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{ qty }} × {{ p.name }}</span><span>£{{ lineTotal }}</span></div>
-          <sc-for list="{{ setLines }}" as="l" hint-placeholder-count="2">
+          <template data-sc-for list="{{ setLines }}" as="l" hint-placeholder-count="2">
             <div class="screen" style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #C9C1AE"><span>{{ l.qty }} × {{ l.name }}</span><span>£{{ l.total }}</span></div>
-          </sc-for>
+          </template>
           <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(250,247,241,.18); padding-top: 10px; margin-top: 4px"><span>Set total</span><span class="mc" style="font-size: 32px">£{{ setTotal }}</span></div>
           <button type="button" class="btn btn-gold" onClick="{{ addSet }}" disabled="{{ cantAdd }}" style="min-height: 50px">{{ addSetLabel }}</button>
           <span style="font-size: 12px; color: #C9C1AE">Sample prices. Delivery priced at checkout.</span>
@@ -435,100 +484,101 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
     </section>
 
     <!-- tabs -->
-    <section class="wrap" style="padding-top: 64px; padding-bottom: 64px">
-      <div role="tablist" aria-label="Product information" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3DACB; margin-bottom: 28px">
-        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+    <section class="wrap sec" style="padding-top: 64px; padding-bottom: 64px">
+      <div class="tablist" role="tablist" aria-label="Product information" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #E3DACB; margin-bottom: 28px">
+        <template data-sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
           <button type="button" role="tab" class="tab" onClick="{{ t.pick }}" aria-selected="{{ t.selected }}">{{ t.label }}</button>
-        </sc-for>
+        </template>
       </div>
       <div class="g12 screen" style="row-gap: 24px; align-items: center">
         <div class="span6" style="display: flex; flex-direction: column; gap: 6px">
           <h2 class="h2" style="margin-bottom: 8px">{{ tab.title }}</h2>
-          <sc-for list="{{ tab.lines }}" as="l" hint-placeholder-count="4">
-            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid #ECE4D6"><span style="color: #6A6358">{{ l.k }}</span><span>{{ l.v }}</span></div>
-          </sc-for>
+          <template data-sc-for list="{{ tab.lines }}" as="l" hint-placeholder-count="4">
+            <div class="tabRow" style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid #ECE4D6"><span style="color: #6A6358">{{ l.k }}</span><span>{{ l.v }}</span></div>
+          </template>
         </div>
-        <div class="span6"><img src="{{ tab.img }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block"></div>
+        <div class="span6 hideM"><img src="{{ tab.img }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block"></div>
       </div>
     </section>
 
     <!-- styled by ascend -->
-    <section style="background: #23362C; color: #FAF7F1">
-      <div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
+    <section style="background: #23362C; color: #FFFFFF">
+      <div class="wrap sec" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
-          <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Styled by Ascend</span><h2 class="h2" style="color: #FAF7F1">Seen at real Ascend events</h2></div>
-          <a href="V5-Home.html" style="color: #E3BC5E; font-weight: 700; text-decoration: none">See the gallery →</a>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="kick" style="color: #E3BC5E">Styled by Ascend</span><h2 class="h2" style="color: #FFFFFF">Seen at real Ascend events</h2></div>
+          <a href="V5-Gallery.html" style="color: #E3BC5E; font-weight: 700; text-decoration: none">See the gallery →</a>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 220px 220px; gap: 12px">
-          <sc-for list="{{ styled }}" as="s" hint-placeholder-count="5">
+        <div class="swipe styledGrid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 220px 220px; gap: 12px">
+          <template data-sc-for list="{{ styled }}" as="s" hint-placeholder-count="5">
             <div class="styled" style="{{ s.style }}"><img src="{{ s.img }}" alt="{{ s.cap }}"><span class="cap" style="color: #22201C">{{ s.cap }}</span></div>
-          </sc-for>
+          </template>
         </div>
       </div>
     </section>
 
     <!-- reviews -->
-    <section id="reviews" class="wrap g12" style="padding-top: 64px; padding-bottom: 64px; row-gap: 20px; align-items: stretch">
+    <section id="reviews" class="wrap g12 sec" style="padding-top: 64px; padding-bottom: 64px; row-gap: 20px; align-items: stretch">
       <div class="span4" style="display: flex; flex-direction: column; gap: 8px; justify-content: center">
         <span class="kick">Reviews</span>
         <h2 class="h2">What customers say</h2>
         <div style="display: flex; align-items: baseline; gap: 10px"><span class="mc" style="font-size: 48px; line-height: 1">[4.9]</span><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 2px">★★★★★</span></div>
         <span style="color: #6A6358; font-size: 14px">[Rating and count from Ascend's Google and Add To Event profiles]</span>
       </div>
-      <figure class="span4" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review mentioning this item.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Wedding, Harrow]</figcaption></figure>
-      <figure class="span4" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review about delivery and setup.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Mehndi, Edgware]</figcaption></figure>
+      <figure class="span4 revCard" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review mentioning this item.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Wedding, Harrow]</figcaption></figure>
+      <figure class="span4 revCard" style="margin: 0; background: #F1EBDF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="color: #CD9B2D; letter-spacing: 3px">★★★★★</span><blockquote class="mc" style="margin: 0; font-size: 20px; line-height: 1.35">“[Customer review about delivery and setup.]”</blockquote><figcaption style="font-size: 14px; color: #6A6358; margin-top: auto">[Name] · [Mehndi, Edgware]</figcaption></figure>
     </section>
 
     <!-- hired together -->
     <section style="background: #F1EBDF">
-      <div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
+      <div class="wrap sec" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px"><span class="kick">Hired together</span><h2 class="h2">Complete the look</h2></div><a href="V5-Shop.html" class="btn btn-o">Browse the hire shop</a></div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 20px">
-          <sc-for list="{{ related }}" as="t" hint-placeholder-count="4">
+        <div class="swipe" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 20px">
+          <template data-sc-for list="{{ related }}" as="t" hint-placeholder-count="4">
             <article class="card">
               <div class="tile"><button type="button" class="tilebtn" onClick="{{ t.open }}" aria-label="View {{ t.name }}"><img class="{{ t.cls }}" src="{{ t.img }}" alt=""></button><button type="button" class="qa" onClick="{{ t.add }}">{{ t.cta }}</button></div>
               <button type="button" class="ttl" onClick="{{ t.open }}">{{ t.name }}</button>
               <span style="font-size: 14px; color: #6A6358; margin-top: -6px"><strong style="color: #22201C">£{{ t.price }}</strong> {{ t.unit }}</span>
             </article>
-          </sc-for>
+          </template>
         </div>
-        <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}">
+        <template data-sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid #E3DACB">
             <span class="kick">Recently viewed</span>
             <div style="display: flex; gap: 12px; flex-wrap: wrap">
-              <sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
+              <template data-sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
                 <button type="button" onClick="{{ r.open }}" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E3DACB; border-radius: 10px; padding: 8px 14px 8px 8px; text-align: left"><img src="{{ r.img }}" alt="" style="width: 52px; height: 52px; object-fit: cover; border-radius: 6px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 14px">{{ r.name }}</strong><span style="font-size: 13px; color: #6A6358">£{{ r.price }}</span></span></button>
-              </sc-for>
+              </template>
             </div>
           </div>
-        </sc-if>
+        </template>
       </div>
     </section>
   </main>
 
   <footer style="background: #23362C; color: #C9C1AE; margin-bottom: 76px">
-    <div style="height: 14px; background: radial-gradient(circle at 50% 0, #FAF7F1 9.5px, transparent 10px) 0 0/22px 14px repeat-x"></div>
+    <div style="height: 14px; background: radial-gradient(circle at 50% 0, #FFFFFF 9.5px, transparent 10px) 0 0/22px 14px repeat-x"></div>
     <div class="wrap" style="padding-top: 40px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px">
       <img src="{{ img.logo }}" alt="Ascend Marquees" style="height: 80px; width: auto">
       <span style="max-width: 520px">Marquee &amp; event hire across London &amp; Hertfordshire · 07502 250577 · [Email address]<br>Equipment prices are sample values until Ascend supplies its price list. Hire only. Photos © Ascend Marquees.</span>
+      <nav class="flinks" aria-label="Help" style="display: flex; flex-wrap: wrap; gap: 6px 18px; flex-basis: 100%"><a href="V5-About.html" style="color: #C9C1AE">About us</a><a href="V5-Gallery.html" style="color: #C9C1AE">Gallery</a><a href="V5-Delivery.html" style="color: #C9C1AE">Delivery &amp; collection</a><a href="V5-Contact.html" style="color: #C9C1AE">Contact us</a><a href="V5-Terms.html" style="color: #C9C1AE">Hire terms &amp; conditions</a></nav>
     </div>
   </footer>
 
   <!-- sticky add bar -->
-  <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
+  <template data-sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
     <div class="sticky" role="region" aria-label="Quick add">
       <div class="wrap" style="display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px">
-        <img src="{{ gal.thumb }}" alt="" style="width: 52px; height: 52px; border-radius: 8px; object-fit: cover">
+        <img class="stickyThumb" src="{{ gal.thumb }}" alt="" style="width: 52px; height: 52px; border-radius: 8px; object-fit: cover">
         <span class="stickyName" style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span class="mc" style="font-size: 19px">{{ p.name }}</span><span style="font-size: 13px; color: #6A6358">{{ dateShort }} · {{ qty }} × £{{ p.price }}</span></span>
         <div class="stepper"><button type="button" onClick="{{ qtyDec }}" aria-label="Fewer">−</button><span>{{ qty }}</span><button type="button" onClick="{{ qtyInc }}" aria-label="More">+</button></div>
-        <span class="mc" style="font-size: 24px; min-width: 90px; text-align: right">£{{ grand }}</span>
+        <span class="mc stickyPrice" style="font-size: 24px; min-width: 90px; text-align: right">£{{ grand }}</span>
         <button type="button" class="btn btn-g" onClick="{{ addAll }}" disabled="{{ cantAdd }}">{{ addLabelShort }}</button>
       </div>
     </div>
-  </sc-if>
+  </template>
 
   <!-- lightbox -->
-  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <template data-sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
     <div class="lb" role="dialog" aria-label="Photo viewer">
       <img src="{{ gal.main }}" alt="{{ p.name }}">
       <button type="button" class="garrow" onClick="{{ prevPhoto }}" aria-label="Previous photo" style="left: 24px">‹</button>
@@ -536,16 +586,16 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
       <button type="button" class="icon" onClick="{{ closeLb }}" aria-label="Close photo viewer" style="position: absolute; top: 20px; right: 20px">×</button>
       <span style="position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #E7E0D0; font-size: 14px">{{ gal.counter }}</span>
     </div>
-  </sc-if>
+  </template>
 
   <!-- basket drawer -->
-  <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+  <template data-sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="overlay" onClick="{{ closeDrawer }}" aria-label="Close basket"></button>
     <aside class="drawer" role="dialog" aria-label="Your basket">
       <div style="display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 1px solid #E3DACB"><span class="mc" style="font-size: 26px">Your basket ({{ count }})</span><button type="button" class="icon" onClick="{{ closeDrawer }}" aria-label="Close basket">×</button></div>
       <div style="flex: 1; overflow-y: auto; padding: 8px 26px">
-        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px 0; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><img src="{{ img.mqGarden }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px"><span class="mc" style="font-size: 22px">Nothing here yet.</span><button type="button" class="btn btn-g" onClick="{{ closeDrawer }}">Keep browsing</button></div></sc-if>
-        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+        <template data-sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px 0; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center"><img src="{{ img.mqGarden }}" alt="" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px"><span class="mc" style="font-size: 22px">Nothing here yet.</span><button type="button" class="btn btn-g" onClick="{{ closeDrawer }}">Keep browsing</button></div></template>
+        <template data-sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
           <div class="screen" style="display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ECE4D6">
             <img src="{{ l.img }}" alt="" style="width: 76px; height: 76px; object-fit: cover; border-radius: 8px">
             <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
@@ -557,49 +607,73 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
               </div>
             </div>
           </div>
-        </sc-for>
+        </template>
       </div>
-      <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
+      <template data-sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
         <div style="border-top: 1px solid #E3DACB; padding: 20px 26px 26px; display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; justify-content: space-between; align-items: baseline"><span>Subtotal</span><span class="mc" style="font-size: 28px">£{{ subtotal }}</span></div>
           <span style="font-size: 13px; color: #6A6358">Delivery is priced from your postcode at checkout. Nothing to pay until we confirm.</span>
           <a href="V5-Checkout.html" class="btn btn-g" style="min-height: 54px">Checkout: request booking</a>
           <button type="button" class="btn btn-o" onClick="{{ closeDrawer }}">Keep shopping</button>
         </div>
-      </sc-if>
+      </template>
     </aside>
-  </sc-if>
+  </template>
 
-  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <template data-sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
     <div class="toast" role="status"><img src="{{ toastImg }}" alt="" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover">{{ toast }}<button type="button" onClick="{{ openDrawer }}" style="background: none; border: 0; color: #E3BC5E; font-weight: 700; font-size: 14px">View basket</button></div>
-  </sc-if>
+  </template>
 </div>
 </template>
 <div id="app"></div>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
 class Component extends DCLogic {
-  _progOn() {
+  _swagList() { if (!this.__sw) { this.__sw = []; for (var i = 0; i < 150; i++) this.__sw.push({ i: i }); } return this.__sw; }
+  _drapeOn() {
     var self = this, root = document.documentElement;
-    this._progUpd = function () {
-      if (self._progRaf) return;
-      self._progRaf = requestAnimationFrame(function () {
-        self._progRaf = 0;
-        var max = Math.max(1, root.scrollHeight - window.innerHeight);
-        var y = window.scrollY || root.scrollTop || 0;
-        var p = Math.min(1, Math.max(0, y / max));
-        var n = Math.round(p * Math.ceil((root.clientWidth || window.innerWidth || 1440) / 22));
-        root.style.setProperty('--progPx', (n * 22) + 'px');
-        root.style.setProperty('--progOn', n > 0 ? '1' : '0');
-      });
-    };
-    window.addEventListener('scroll', this._progUpd, { passive: true });
-    window.addEventListener('resize', this._progUpd);
-    this._progUpd();
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = [], N = 0, y = [], vy = [], r = [], vr = [], rel = [];
+    var lastY = window.scrollY || 0, vel = 0, t0 = performance.now(), idle = 0;
+    function grab() {
+      var box = document.querySelector('.drape'); if (!box) return false;
+      els = box.querySelectorAll('i'); N = Math.min(els.length, Math.ceil((box.clientWidth || 1440) / 22) + 1);
+      var c = (N - 1) / 2;
+      for (var i = 0; i < N; i++) { y[i] = still ? 0 : -1; vy[i] = 0; r[i] = 0; vr[i] = 0; rel[i] = Math.abs(i - c) * 9; }
+      return true;
+    }
+    if (!grab()) return;
+    function frame(now) {
+      self._drRaf = 0;
+      var t = now - t0, sy = window.scrollY || 0, dy = sy - lastY; lastY = sy;
+      vel += (dy - vel) * 0.25;
+      var drop = Math.min(0.6, Math.abs(vel) * 0.04), sway = Math.max(-9, Math.min(9, -vel * 0.35));
+      var moving = false;
+      for (var i = 0; i < N; i++) {
+        if (t < rel[i]) { moving = true; continue; }
+        var wave = 0.55 + 0.45 * Math.sin(i * 0.42 - t * 0.012);
+        var ty = drop * wave, tr = sway * (0.6 + 0.4 * Math.sin(i * 0.31 - t * 0.009));
+        var cy = (i > 0 ? y[i - 1] : y[i]) + (i < N - 1 ? y[i + 1] : y[i]) - 2 * y[i];
+        var cr = (i > 0 ? r[i - 1] : r[i]) + (i < N - 1 ? r[i + 1] : r[i]) - 2 * r[i];
+        vy[i] = (vy[i] + (ty - y[i]) * 0.09 + cy * 0.06) * 0.86;
+        vr[i] = (vr[i] + (tr - r[i]) * 0.08 + cr * 0.05) * 0.87;
+        y[i] += vy[i]; r[i] += vr[i];
+        if (Math.abs(vy[i]) + Math.abs(vr[i]) > 0.002 || Math.abs(y[i] - ty) > 0.002) moving = true;
+        els[i].style.transform = 'skewX(' + r[i].toFixed(2) + 'deg) scaleY(' + (1 + y[i]).toFixed(3) + ')';
+      }
+      if (moving || Math.abs(vel) > 0.05) { idle = 0; self._drRaf = requestAnimationFrame(frame); }
+    }
+    this._drKick = function () { if (!self._drRaf) { lastY = window.scrollY || 0; self._drRaf = requestAnimationFrame(frame); } };
+    this._drSize = function () { grab(); for (var i = 0; i < els.length; i++) els[i].style.transform = ''; };
+    if (still) return;
+    for (var k = 0; k < N; k++) els[k].style.transform = 'scaleY(0)';
+    window.addEventListener('scroll', this._drKick, { passive: true });
+    window.addEventListener('resize', this._drSize);
+    this._drRaf = requestAnimationFrame(frame);
   }
-  _progOff() {
-    window.removeEventListener('scroll', this._progUpd);
-    window.removeEventListener('resize', this._progUpd);
-    if (this._progRaf) cancelAnimationFrame(this._progRaf);
+  _drapeOff() {
+    if (this._drKick) window.removeEventListener('scroll', this._drKick);
+    if (this._drSize) window.removeEventListener('resize', this._drSize);
+    if (this._drRaf) cancelAnimationFrame(this._drRaf);
   }
 
   constructor(props) {
@@ -613,7 +687,7 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
-    this._progOn();
+    this._drapeOn();
     var self = this;
     this._onScroll = function () {
       if (self._raf) return;
@@ -626,7 +700,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
   }
-  componentWillUnmount() { this._progOff();
+  componentWillUnmount() { this._drapeOff();
     window.removeEventListener('scroll', this._onScroll);
     if (this._raf) cancelAnimationFrame(this._raf);
     clearTimeout(this._t);
@@ -725,7 +799,7 @@ class Component extends DCLogic {
         var id = iso(st.calY, st.calM, d);
         var sel = st.date === id;
         var bg = sel ? '#23362C' : s === 'booked' ? '#F6E3E0' : s === 'low' ? '#FBF1DD' : s === 'past' ? 'transparent' : '#EEF4EC';
-        var col = sel ? '#FAF7F1' : s === 'past' ? '#C1B8A8' : s === 'booked' ? '#B0473C' : '#22201C';
+        var col = sel ? '#FFFFFF' : s === 'past' ? '#C1B8A8' : s === 'booked' ? '#B0473C' : '#22201C';
         cells.push({ n: d, disabled: past || s === 'booked', pressed: sel ? 'true' : 'false',
           aria: d + ' ' + MONTHS[st.calM] + (s === 'booked' ? ', booked' : s === 'low' ? ', low stock' : past ? ', past' : ', available'),
           pick: function () { set({ date: id, calOpen: false }); },
@@ -831,7 +905,7 @@ class Component extends DCLogic {
     });
     var recent = st.recent.map(function (id) { var rp = prod(id); return { name: rp.name, price: fmt(rp.price), img: ph(rp.photos[0]), open: openP(id) }; });
 
-    return {
+    return { swags: this._swagList(),
       mobOpen: this.state.mob, mobStr: this.state.mob ? 'true' : 'false', toggleMob: () => this.setState({ mob: !this.state.mob, menu: '' }),
       img: { logo: ph('logo'), mqGarden: ph('mq-garden') },
       groups: groups, menuOpen: !!st.menu,

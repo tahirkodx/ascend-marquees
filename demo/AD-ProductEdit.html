@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Edit product</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.eh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.eh h2{margin:6px 0 0;font-size:24px;font-weight:700;line-height:1.2}
+.eh-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.egrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.ecol{display:flex;flex-direction:column;gap:24px;min-width:0}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.form2 .full{grid-column:1 / -1}
+.lblrow{display:flex;justify-content:space-between;gap:10px}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:10px;font-size:15px;font-weight:700;color:#4D4740;pointer-events:none}
+.money .inp{padding-left:28px}
+.seen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border-radius:8px;background:#F6F4EF;font-size:14px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.ph-card{border:1px solid #E6E0D4;border-radius:10px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column}
+.ph-card.main{border-color:#CD9B2D;box-shadow:0 0 0 1px #CD9B2D}
+.ph-im{position:relative;aspect-ratio:4 / 3;background:#F4EFE6}
+.ph-im img{position:absolute;inset:0;width:100%;height:100%}
+.ph-im img.cover{object-fit:cover}.ph-im img.contain{object-fit:contain;padding:8px}
+.ph-badge{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:#23362C;color:#FFFFFF;font-size:12px;font-weight:700}
+.ph-no{position:absolute;top:8px;right:8px;min-width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.92);color:#22201C;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ph-ctl{display:flex;align-items:center;gap:6px;padding:8px}
+.ph-ctl .grow{flex:1;min-width:0}
+.ph-ctl .btn{width:100%;padding:0 8px}
+.ph-main{font-size:13px;font-weight:700;color:#8A6416;display:flex;align-items:center;justify-content:center;min-height:34px}
+.drop{margin-top:16px;border:2px dashed #D9D1C1;border-radius:10px;background:#FBFAF6;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#4D4740}
+.drop svg{color:#8A6416}
+.drop strong{color:#22201C;font-size:15px}
+.drop small{font-size:12px;color:#6A6358}
+.rel{display:flex;flex-wrap:wrap;gap:10px}
+.rel-i{display:inline-flex;align-items:center;gap:10px;padding:5px 5px 5px 5px;border:1px solid #E6E0D4;border-radius:10px;background:#FFFFFF;font-size:14px;font-weight:700}
+.rel-i img{width:36px;height:36px;border-radius:6px;object-fit:cover;background:#F4EFE6}
+.rel-add{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:16px}
+.rel-add .fld{flex:1 1 260px}
+.side-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qty{display:flex;align-items:baseline;gap:8px}
+.qty strong{font-size:30px;line-height:1.1}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4D4740}
+.meta li{display:flex;justify-content:space-between;gap:10px}
+.meta span:first-child{color:#6A6358}
+.savebar{position:sticky;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 32px;background:#23362C;color:#FFFFFF;box-shadow:0 -10px 30px rgba(34,32,28,.15);animation:adFade .2s both}
+.savebar span{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.savebar .dot{width:8px;height:8px;border-radius:50%;background:#E3BC5E}
+.savebar-r{display:flex;gap:10px}
+.savebar .btn-s{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.45)}
+.savebar .btn-s:hover{background:rgba(255,255,255,.1);color:#FFFFFF;border-color:#FFFFFF}
+@media (max-width:1100px){.egrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.form2{grid-template-columns:minmax(0,1fr)}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ph-ctl{flex-wrap:wrap}.ph-ctl .grow{flex:1 1 100%;order:-1}.savebar{padding:12px 16px}.savebar-r{width:100%}.savebar-r .btn{flex:1}.eh-r{width:100%}.eh-r .btn{flex:1 1 auto}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move aria-current="page" to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Edit product</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="eh">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Catalogue</span><span aria-hidden="true">/</span><a href="AD-Products.html">Products</a><span aria-hidden="true">/</span><span>{{ f.name }}</span></nav>
+          <h2>{{ titleName }}</h2>
+        </div>
+        <div class="eh-r">
+          <a class="btn btn-s" href="V5-Product.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>View in shop</a>
+          <button type="button" class="btn btn-p" disabled="{{ cantSave }}" onClick="{{ save }}">Save changes</button>
+        </div>
+      </div>
+
+      <div class="egrid">
+        <div class="ecol">
+          <section class="card" aria-labelledby="d-h">
+            <div class="card-h"><h3 class="card-t" id="d-h">Details</h3></div>
+            <div class="card-b form2">
+              <label class="fld full">Product name
+                <input class="inp" type="text" value="{{ f.name }}" onInput="{{ on.name }}" aria-invalid="{{ nameBad }}">
+                <template data-sc-if value="{{ nameBad }}" hint-placeholder-val="{{ false }}"><span class="err">Give the product a name.</span></template>
+              </label>
+              <label class="fld">Category
+                <select class="inp" value="{{ f.cat }}" onChange="{{ on.cat }}">
+                  <template data-sc-for list="{{ cats }}" as="c" hint-placeholder-count="7"><option value="{{ c.id }}">{{ c.label }}</option></template>
+                </select>
+              </label>
+              <label class="fld">Order in multiples of
+                <input class="inp num" type="text" inputmode="numeric" value="{{ f.step }}" onInput="{{ on.step }}">
+                <span class="hint">Customers add {{ stepText }} at a time.</span>
+              </label>
+              <label class="fld full">
+                <span class="lblrow"><span>Short description</span><span class="hint">{{ shortCount }}/90</span></span>
+                <input class="inp" type="text" maxlength="90" value="{{ f.short }}" onInput="{{ on.short }}">
+                <span class="hint">Shows under the name on shop tiles.</span>
+              </label>
+              <label class="fld full">Full description
+                <textarea class="inp" rows="5" value="{{ f.full }}" onInput="{{ on.full }}"></textarea>
+                <span class="hint">Shows on the product page.</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="p-h">
+            <div class="card-h"><h3 class="card-t" id="p-h">Price</h3></div>
+            <div class="card-b form2">
+              <label class="fld">Price (£)
+                <span class="money"><span aria-hidden="true">£</span><input class="inp num" type="text" inputmode="decimal" value="{{ f.price }}" onInput="{{ on.price }}" aria-invalid="{{ priceBad }}"></span>
+                <template data-sc-if value="{{ priceBad }}" hint-placeholder-val="{{ false }}"><span class="err">Enter a price, for example 4.50.</span></template>
+              </label>
+              <label class="fld">Charged
+                <select class="inp" value="{{ f.unit }}" onChange="{{ on.unit }}">
+                  <option value="per item">Per item</option>
+                  <option value="per set">Per set</option>
+                  <option value="per hire">Per hire</option>
+                </select>
+              </label>
+              <div class="seen full"><span class="muted">Customers see:</span><strong>{{ seenText }}</strong><span class="muted">· standard 3-day hire, delivery priced at checkout</span></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="g-h">
+            <div class="card-h">
+              <h3 class="card-t" id="g-h">Photos <span class="muted" style="font-weight: 500">({{ photoCount }})</span></h3>
+              <span class="hint">The main photo shows on shop tiles. Use the arrows to set the order on the product page.</span>
+            </div>
+            <div class="card-b">
+              <div class="photos">
+                <template data-sc-for list="{{ photos }}" as="p" hint-placeholder-count="4">
+                  <div class="{{ p.cls }}">
+                    <div class="ph-im">
+                      <img class="{{ p.fit }}" src="{{ p.src }}" alt="{{ p.alt }}">
+                      <template data-sc-if value="{{ p.isMain }}" hint-placeholder-val="{{ false }}"><span class="ph-badge"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"></path></svg>Main photo</span></template>
+                      <span class="ph-no">{{ p.no }}</span>
+                    </div>
+                    <div class="ph-ctl">
+                      <button type="button" class="ibtn" aria-label="{{ p.leftLabel }}" disabled="{{ p.first }}" onClick="{{ p.left }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                      <button type="button" class="ibtn" aria-label="{{ p.rightLabel }}" disabled="{{ p.last }}" onClick="{{ p.right }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+                      <span class="grow">
+                        <template data-sc-if value="{{ p.notMain }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-s btn-sm" onClick="{{ p.makeMain }}">Set as main</button></template>
+                        <template data-sc-if value="{{ p.isMain }}" hint-placeholder-val="{{ false }}"><span class="ph-main">Shown first</span></template>
+                      </span>
+                      <button type="button" class="ibtn" aria-label="{{ p.removeLabel }}" disabled="{{ p.only }}" onClick="{{ p.remove }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div class="drop">
+                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path></svg>
+                <strong>Upload photos</strong>
+                <span>Drag photos here, or</span>
+                <button type="button" class="btn btn-s btn-sm" onClick="{{ upload }}">Choose files</button>
+                <small>JPG or PNG. Landscape works best on the product page.</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="r-h">
+            <div class="card-h">
+              <h3 class="card-t" id="r-h">Hired together</h3>
+              <span class="hint">Suggested on this product's page and in the basket.</span>
+            </div>
+            <div class="card-b">
+              <template data-sc-if value="{{ hasRel }}" hint-placeholder-val="{{ true }}">
+                <ul class="rel" style="list-style: none; margin: 0; padding: 0">
+                  <template data-sc-for list="{{ rel }}" as="r" hint-placeholder-count="3">
+                    <li class="rel-i"><img src="{{ r.src }}" alt=""><span>{{ r.name }}</span><button type="button" class="ibtn" aria-label="{{ r.removeLabel }}" onClick="{{ r.remove }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li>
+                  </template>
+                </ul>
+              </template>
+              <template data-sc-if value="{{ noRel }}" hint-placeholder-val="{{ false }}"><p class="muted" style="margin: 0">No products linked yet.</p></template>
+              <div class="rel-add">
+                <label class="fld">Add a product
+                  <select class="inp" value="{{ addSel }}" onChange="{{ onAddSel }}">
+                    <option value="">Choose a product</option>
+                    <template data-sc-for list="{{ relOptions }}" as="o" hint-placeholder-count="8"><option value="{{ o.id }}">{{ o.name }}</option></template>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-s" disabled="{{ cantAdd }}" onClick="{{ addRel }}">Add</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="ecol" aria-label="Product status">
+          <section class="card">
+            <div class="card-h"><h3 class="card-t">Visibility</h3><span class="pill {{ visCls }}">{{ visText }}</span></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 10px">
+              <div class="side-row">
+                <span id="act-l" style="font-weight: 700">Active in the shop</span>
+                <button type="button" class="tgl" role="switch" aria-checked="{{ f.active }}" aria-labelledby="act-l" onClick="{{ toggleActive }}"></button>
+              </div>
+              <p class="hint" style="margin: 0; font-size: 13px">When off, the product is hidden from the website. Existing bookings keep it.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-h"><h3 class="card-t">Quantity owned</h3><span class="hint">Read only</span></div>
+            <div class="card-b" style="display: flex; flex-direction: column; gap: 10px">
+              <div class="qty"><strong class="num">200</strong><span class="muted">chairs</span></div>
+              <p class="hint" style="margin: 0; font-size: 13px">Stock, damaged items and availability by date are managed in <a href="AD-Inventory.html">Inventory</a>.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-h"><h3 class="card-t">Record</h3></div>
+            <div class="card-b">
+              <ul class="meta">
+                <li><span>Category</span><span>{{ catLabel }}</span></li>
+                <li><span>Last saved</span><span>{{ lastSaved }}</span></li>
+                <li><span>By</span><span>[Staff name]</span></li>
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <template data-sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}">
+      <div class="savebar" role="region" aria-label="Unsaved changes">
+        <span><i class="dot" aria-hidden="true"></i>You have unsaved changes</span>
+        <div class="savebar-r">
+          <button type="button" class="btn btn-s" onClick="{{ discard }}">Discard</button>
+          <button type="button" class="btn btn-gold" disabled="{{ invalid }}" onClick="{{ save }}">Save changes</button>
+        </div>
+      </div>
+    </template>
+
+    <template data-sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="shade" aria-label="Close" onClick="{{ closeModal }}"></button>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+        <div class="modal-h">
+          <h3 class="modal-t" id="m-t">Remove this photo?</h3>
+          <button type="button" class="ibtn" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div class="modal-b">
+          <div style="display: flex; gap: 14px; align-items: center">
+            <img src="{{ modalSrc }}" alt="" style="width: 96px; height: 72px; object-fit: cover; border-radius: 8px; background: #F4EFE6; flex: none">
+            <p style="margin: 0">It comes off the product page when you save. You can discard changes until then.</p>
+          </div>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-s" onClick="{{ closeModal }}">Cancel</button>
+          <button type="button" class="btn btn-danger" onClick="{{ confirmRemove }}">Remove photo</button>
+        </div>
+      </div>
+    </template>
+
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var base = {
+      name: 'Limewash Chiavari chair', cat: 'chairs', step: '10',
+      short: 'Limewash finish, white seat pad',
+      full: 'The classic Chiavari silhouette in a soft limewash finish, with a white seat pad. Our most requested chair for weddings and Mehndis.',
+      price: '4.50', unit: 'per item', active: true,
+      photos: ['chiavari', 'chiavari-set', 'int-round', 'int-wedding'],
+      related: ['round', 'cover', 'chandelier']
+    };
+    this.state = { nav: false, saved: base, f: JSON.parse(JSON.stringify(base)), modal: -1, addSel: '', toast: '', lastSaved: '12 Dec 2026, 16:40' };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state, f = st.f;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function setF(o) { self.setState({ f: Object.assign({}, self.state.f, o) }); }
+    function toast(t) { self.setState({ toast: t }); clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 3200); }
+
+    var CATS = [
+      { id: 'marquees', label: 'Marquees & packages' }, { id: 'chairs', label: 'Chairs' }, { id: 'tables', label: 'Tables & linen' },
+      { id: 'lighting', label: 'Lighting' }, { id: 'heating', label: 'Heating' }, { id: 'flooring', label: 'Floors & staging' }, { id: 'extras', label: 'Inflatables & sound' }
+    ];
+    var PRODS = [
+      { id: 'fanback', name: 'White fanback folding chair', img: 'fanback' }, { id: 'round', name: '5ft round table', img: 'round-tables' },
+      { id: 'trestle', name: '6ft trestle table', img: 'trestle' }, { id: 'poseur', name: 'Poseur table', img: 'poseur' },
+      { id: 'cover', name: 'White table linen', img: 'table-setting' }, { id: 'chandelier', name: 'Crystal chandelier', img: 'chandelier' },
+      { id: 'uplighter', name: 'Colour LED uplighting', img: 'uplight' }, { id: 'festoon', name: 'Festoon lights, 10m', img: 'festoon' },
+      { id: 'fairy', name: 'Fairy light canopy', img: 'fairy' }, { id: 'heater', name: 'Marquee heater', img: 'heater' },
+      { id: 'dance', name: 'Black & white dance floor', img: 'dancefloor' }, { id: 'stage', name: 'Stage & DJ platform', img: 'stage' }
+    ];
+    function prod(id) { for (var i = 0; i < PRODS.length; i++) if (PRODS[i].id === id) return PRODS[i]; return PRODS[0]; }
+    var ALT = { 'chiavari': 'Limewash Chiavari chair on its own', 'chiavari-set': 'Chiavari chairs set around a dinner table', 'int-round': 'Round tables with Chiavari chairs in a marquee', 'int-wedding': 'Marquee laid out for a wedding dinner' };
+
+    var priceNum = parseFloat(String(f.price).replace(/[^0-9.]/g, ''));
+    var nameBad = !f.name.trim(), priceBad = !(priceNum > 0);
+    var invalid = nameBad || priceBad;
+    var dirty = JSON.stringify(f) !== JSON.stringify(st.saved);
+    function fmt(n) { return (Math.round(n * 100) % 100) ? n.toFixed(2) : String(Math.round(n)); }
+
+    function move(i, d) { var a = self.state.f.photos.slice(), t = a[i]; a[i] = a[i + d]; a[i + d] = t; setF({ photos: a }); }
+    var n = f.photos.length;
+    var photos = f.photos.map(function (k, i) {
+      return {
+        src: ph(k), alt: ALT[k] || '', fit: k === 'chiavari' ? 'contain' : 'cover', no: String(i + 1),
+        isMain: i === 0, notMain: i !== 0, first: i === 0, last: i === n - 1, only: n === 1,
+        cls: i === 0 ? 'ph-card main' : 'ph-card',
+        leftLabel: 'Move photo ' + (i + 1) + ' earlier', rightLabel: 'Move photo ' + (i + 1) + ' later', removeLabel: 'Remove photo ' + (i + 1),
+        left: function () { move(i, -1); }, right: function () { move(i, 1); },
+        makeMain: function () { var a = self.state.f.photos.slice(); a.splice(i, 1); a.unshift(k); setF({ photos: a }); },
+        remove: function () { self.setState({ modal: i }); }
+      };
+    });
+
+    var rel = f.related.map(function (id) {
+      var p = prod(id);
+      return { name: p.name, src: ph(p.img), removeLabel: 'Remove ' + p.name, remove: function () { setF({ related: self.state.f.related.filter(function (x) { return x !== id; }) }); } };
+    });
+    var relOptions = PRODS.filter(function (p) { return f.related.indexOf(p.id) < 0; });
+
+    function on(k) { return function (e) { var o = {}; o[k] = e.target.value; setF(o); }; }
+
+    return {
+      shell: shell,
+      f: f, titleName: f.name.trim() || 'Untitled product',
+      cats: CATS,
+      on: { name: on('name'), cat: on('cat'), short: on('short'), full: on('full'), price: on('price'), unit: on('unit'),
+            step: function (e) { setF({ step: e.target.value.replace(/[^0-9]/g, '') }); } },
+      shortCount: String(f.short.length),
+      nameBad: nameBad, priceBad: priceBad, invalid: invalid,
+      seenText: priceBad ? 'Price needed' : '£' + fmt(priceNum) + ' ' + f.unit,
+      photos: photos, photoCount: String(n),
+      upload: function () { toast('Upload is shown for layout only in this design'); },
+      rel: rel, hasRel: rel.length > 0, noRel: rel.length === 0,
+      relOptions: relOptions, addSel: st.addSel, cantAdd: !st.addSel,
+      onAddSel: function (e) { self.setState({ addSel: e.target.value }); },
+      addRel: function () { if (!self.state.addSel) return; setF({ related: self.state.f.related.concat([self.state.addSel]) }); self.setState({ addSel: '' }); },
+      toggleActive: function () { setF({ active: !self.state.f.active }); },
+      visText: f.active ? 'Showing' : 'Hidden', visCls: f.active ? 'p-approved' : 'p-off',
+      lastSaved: st.lastSaved,
+      catLabel: (CATS.filter(function (c) { return c.id === f.cat; })[0] || CATS[1]).label,
+      stepText: f.step && f.step !== '1' ? f.step : '1',
+      dirty: dirty, cantSave: !dirty || invalid,
+      save: function () {
+        if (invalid) return;
+        self.setState({ saved: JSON.parse(JSON.stringify(self.state.f)), lastSaved: 'Today, just now' });
+        toast('Changes saved. The shop is up to date.');
+      },
+      discard: function () { self.setState({ f: JSON.parse(JSON.stringify(self.state.saved)) }); toast('Changes discarded'); },
+      modalOpen: st.modal >= 0, modalSrc: st.modal >= 0 && f.photos[st.modal] ? ph(f.photos[st.modal]) : ph('chiavari'),
+      closeModal: function () { self.setState({ modal: -1 }); },
+      confirmRemove: function () {
+        var a = self.state.f.photos.slice(); a.splice(self.state.modal, 1);
+        self.setState({ modal: -1, f: Object.assign({}, self.state.f, { photos: a }) });
+        toast('Photo removed. Save to update the shop.');
+      },
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Integrations</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:700px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:14px 16px;text-decoration:none;color:#22201C}
+a.tile:hover{border-color:#CD9B2D;color:#22201C}
+.tile strong{font-size:14px}
+.ig-h{display:flex;align-items:center;gap:12px;min-width:0}
+.ig-ic{flex:none;width:40px;height:40px;border-radius:8px;background:#23362C;color:#E3BC5E;display:inline-flex;align-items:center;justify-content:center}
+.ig-ic.off{background:#EEEAE2;color:#55504A}
+.ig-sub{display:block;font-size:13px;color:#6A6358;font-weight:400}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.igrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.blk{padding:16px 20px;border-bottom:1px solid #EFEAE0;display:flex;flex-direction:column;gap:10px}
+.blk:last-child{border-bottom:0}
+.blk-t{margin:0;font-size:14px;font-weight:700}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:14px}
+.kv dt{color:#6A6358}.kv dd{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.cks{display:flex;flex-direction:column;gap:2px}
+.subj{margin:0;font-size:12px;color:#6A6358;font-style:italic}
+.ph-box{margin:0;padding:12px 14px;border:1px dashed #B8AFA0;border-radius:8px;background:#FAF8F3;font-size:13px;color:#4D4740}
+.empty-c{padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.empty-c p{margin:0;color:#4D4740;font-size:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.keyw{display:flex;gap:8px}
+.keyw .inp{flex:1;min-width:0}
+fieldset.rad{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+fieldset.rad legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:700;color:#4D4740}
+.ro{display:inline-flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;border:1px solid #E6E0D4;border-radius:8px;font-size:14px;cursor:pointer}
+.ro input{margin:0;width:18px;height:18px;accent-color:#23362C}
+.ro.on{border-color:#23362C;background:#FBFAF6;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.cf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cf li{border:1px solid #E6E0D4;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cf-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-weight:700;font-size:14px}
+.cf-v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px}
+.cf-v span{padding:8px 10px;border-radius:6px;background:#F6F4EF}
+.cf-v strong{display:block;font-size:16px}
+.meter{height:10px;border-radius:5px;background:#EEEAE2;overflow:hidden}
+.meter i{display:block;height:100%;background:#23362C}
+.ck{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px solid #EFEAE0}
+.ck:last-child{border-bottom:0}
+.mode{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FCF4DE;color:#6B4C0C;border:1px dashed #B0811F}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.split>div+div{border-left:1px solid #EFEAE0}
+@media (max-width:1180px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.igrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.split>div+div{border-left:0;border-top:1px solid #EFEAE0}}
+@media (max-width:900px){.igrid{grid-template-columns:minmax(0,1fr)}.igrid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.blk,.empty-c{padding-left:16px;padding-right:16px}.row2{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 auto}.ro{flex:1 1 100%}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Integrations</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Settings</span><span aria-hidden="true">/</span><span>Integrations</span></nav>
+          <p style="margin-top: 6px">Services the booking site connects to. Keys and passwords are pasted here by staff and stored encrypted; they are never shown in full again.</p>
+        </div>
+        <span class="sample">Sample status</span>
+      </div>
+
+      <section class="tiles" aria-label="Connection status">
+        <template data-sc-for list="{{ tiles }}" as="t" hint-placeholder-count="5">
+          <a class="card tile" href="{{ t.href }}"><strong>{{ t.name }}</strong><span class="pill {{ t.cls }}" style="align-self: flex-start">{{ t.st }}</span></a>
+        </template>
+      </section>
+
+      <div class="igrid">
+        <section class="card" id="gcal" aria-labelledby="gc-h">
+          <div class="card-h">
+            <div class="ig-h">
+              <span class="{{ gc.icCls }}" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"></path></svg></span>
+              <h2 class="card-t" id="gc-h">Google Calendar<span class="ig-sub">Put bookings in the team calendar</span></h2>
+            </div>
+            <span class="pill {{ gc.pillCls }}">{{ gc.pill }}</span>
+          </div>
+          <template data-sc-if value="{{ gc.on }}" hint-placeholder-val="{{ true }}">
+            <div class="blk">
+              <dl class="kv">
+                <dt>Account</dt><dd>[Google account email]</dd>
+                <dt>Calendar</dt><dd>
+                  <label class="sr" for="gc-cal">Calendar to sync to</label>
+                  <select id="gc-cal" class="inp" value="{{ gc.cal }}" onChange="{{ gc.onCal }}" style="max-width: 300px"><option value="bk">Ascend bookings</option><option value="ops">Ascend deliveries</option><option value="main">[Main business calendar]</option></select>
+                </dd>
+                <dt>Last synced</dt><dd>{{ gc.last }}</dd>
+              </dl>
+            </div>
+            <div class="blk">
+              <h3 class="blk-t">What syncs</h3>
+              <div class="cks">
+                <template data-sc-for list="{{ gc.what }}" as="w" hint-placeholder-count="4">
+                  <span class="tgl-row"><button type="button" class="tgl" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.aria }}" onClick="{{ w.toggle }}"></button><span>{{ w.label }} <span class="muted" style="font-weight: 400; font-size: 13px">{{ w.sub }}</span></span></span>
+                </template>
+              </div>
+              <p class="muted" style="margin: 0; font-size: 13px">One way: Ascend to Google. Events show the booking ref, postcode and items, not payment details.</p>
+            </div>
+            <div class="blk">
+              <div class="acts">
+                <button type="button" class="btn btn-s" onClick="{{ gc.sync }}">Sync now</button>
+                <button type="button" class="btn btn-danger" onClick="{{ gc.disconnect }}">Disconnect</button>
+              </div>
+              <p class="subj">Subject to Google Calendar API capabilities.</p>
+            </div>
+          </template>
+          <template data-sc-if value="{{ gc.off }}" hint-placeholder-val="{{ false }}">
+            <div class="empty-c">
+              <p>Connect a Google account to add confirmed bookings, deliveries and collections to a shared calendar. You sign in with Google in a new window and choose the calendar.</p>
+              <button type="button" class="btn btn-p" onClick="{{ gc.connect }}">Connect Google Calendar</button>
+              <p class="subj">Subject to Google Calendar API capabilities.</p>
+            </div>
+          </template>
+        </section>
+
+        <section class="card" id="stripe" aria-labelledby="sp-h">
+          <div class="card-h">
+            <div class="ig-h">
+              <span class="ig-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span>
+              <h2 class="card-t" id="sp-h">Stripe<span class="ig-sub">Payment links, deposits and refunds</span></h2>
+            </div>
+            <span class="pill p-approved">Connected</span>
+          </div>
+          <div class="blk">
+            <dl class="kv">
+              <dt>Account</dt><dd>[Stripe account name] · acct_[id]</dd>
+              <dt>Mode</dt><dd><span class="mode">Test mode</span></dd>
+              <dt>Payouts</dt><dd>To [bank account ending 0000]</dd>
+            </dl>
+            <p class="muted" style="margin: 0; font-size: 13px">Test mode takes no real money. Ascend switches to live mode in Stripe at launch.</p>
+          </div>
+          <div class="blk">
+            <h3 class="blk-t">Webhook</h3>
+            <div>
+              <div class="ck"><span>Status</span><span class="pill p-approved">Receiving events</span></div>
+              <div class="ck"><span>Last event</span><span class="num" style="font-size: 13px">Today 10:58 · payment received, ASC-2041</span></div>
+              <div class="ck"><span>Failed in the last 7 days</span><span class="num" style="font-weight: 700">0</span></div>
+            </div>
+            <div class="acts">
+              <button type="button" class="btn btn-s" onClick="{{ sp.test }}">Send test event</button>
+              <a class="btn btn-ghost" href="https://dashboard.stripe.com">Open Stripe dashboard</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" id="shared" aria-labelledby="si-h">
+        <div class="card-h">
+          <div class="ig-h">
+            <span class="ig-ic off" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg></span>
+            <h2 class="card-t" id="si-h">Shared inventory<span class="ig-sub">Connect to the existing rental system, [Rental system name]</span></h2>
+          </div>
+          <span class="pill {{ si.pillCls }}">{{ si.pill }}</span>
+        </div>
+        <div class="split">
+          <div>
+            <div class="blk">
+              <p class="ph-box">Waiting for the provider to issue API access. When it arrives, paste the details below and test the connection. Nothing syncs until then.</p>
+              <div class="row2">
+                <label class="fld">API URL
+                  <input class="inp" type="url" placeholder="https://[provider API address]" value="{{ si.url }}" onInput="{{ si.onUrl }}" aria-invalid="{{ si.urlBad }}">
+                </label>
+                <div class="fld">
+                  <label for="si-key">API key</label>
+                  <span class="keyw">
+                    <input id="si-key" class="inp" type="{{ si.keyType }}" placeholder="Paste the key from the provider" value="{{ si.key }}" onInput="{{ si.onKey }}" autocomplete="off" spellcheck="false">
+                    <button type="button" class="btn btn-s" onClick="{{ si.toggleKey }}" aria-label="{{ si.showLabel }}">{{ si.showText }}</button>
+                  </span>
+                  <span class="hint">Stored encrypted. Only the last 4 characters show after saving.</span>
+                </div>
+              </div>
+              <fieldset class="rad">
+                <legend>Sync direction</legend>
+                <template data-sc-for list="{{ si.dirs }}" as="d" hint-placeholder-count="3"><label class="{{ d.cls }}"><input type="radio" name="sidir" checked="{{ d.on }}" onChange="{{ d.pick }}">{{ d.label }}</label></template>
+              </fieldset>
+              <dl class="kv">
+                <dt>Stock that syncs</dt><dd>Quantities owned and units out, per item</dd>
+                <dt>Last sync</dt><dd>{{ si.last }}</dd>
+              </dl>
+              <template data-sc-if value="{{ si.err }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert" style="margin: 0">{{ si.err }}</p></template>
+              <div class="acts">
+                <button type="button" class="btn btn-p" onClick="{{ si.save }}">Save details</button>
+                <button type="button" class="btn btn-s" onClick="{{ si.test }}">Test connection</button>
+              </div>
+              <p class="subj">Subject to third-party access and capabilities.</p>
+            </div>
+          </div>
+          <div>
+            <div class="blk">
+              <h3 class="blk-t">Conflicts <span class="muted" style="font-weight: 500">({{ si.cfCount }})</span></h3>
+              <p class="muted" style="margin: 0; font-size: 13px">When the two systems disagree, nothing changes until someone picks which figure is right. Example rows show how this will look.</p>
+              <template data-sc-if value="{{ si.hasCf }}" hint-placeholder-val="{{ true }}">
+                <ul class="cf">
+                  <template data-sc-for list="{{ si.cf }}" as="c" hint-placeholder-count="3">
+                    <li>
+                      <span class="cf-t"><span>{{ c.item }}</span><span class="pill p-pending">{{ c.what }}</span></span>
+                      <span class="cf-v"><span>Ascend<strong class="num">{{ c.here }}</strong></span><span>Rental system<strong class="num">{{ c.there }}</strong></span></span>
+                      <span class="acts"><button type="button" class="btn btn-s btn-sm" onClick="{{ c.useHere }}">Keep Ascend figure</button><button type="button" class="btn btn-s btn-sm" onClick="{{ c.useThere }}">Use rental system figure</button></span>
+                    </li>
+                  </template>
+                </ul>
+              </template>
+              <template data-sc-if value="{{ si.noCf }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-weight: 700; color: #173F27">No conflicts to sort out.</p></template>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="igrid3">
+        <section class="card" id="maps" aria-labelledby="mp-h">
+          <div class="card-h">
+            <div class="ig-h">
+              <span class="ig-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span>
+              <h2 class="card-t" id="mp-h">Google Maps<span class="ig-sub">Driving distance for delivery prices</span></h2>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="ck"><span>API key</span><span class="pill p-approved">Active</span></div>
+            <div class="ck"><span>Key</span><span class="num" style="font-size: 13px">••••••••[last 4]</span></div>
+            <div class="ck"><span>Measured from</span><span style="font-size: 13px; font-weight: 700">[Base postcode]</span></div>
+          </div>
+          <div class="blk">
+            <h3 class="blk-t">Distance checks this month</h3>
+            <div class="meter" aria-hidden="true"><i style="width: 14%"></i></div>
+            <p style="margin: 0; font-size: 14px"><strong class="num">142</strong> checks in December · limit [Monthly limit]</p>
+            <a href="AD-DeliveryPricing.html" style="font-size: 14px; font-weight: 700">Delivery pricing bands</a>
+          </div>
+        </section>
+
+        <section class="card" id="email" aria-labelledby="em-h">
+          <div class="card-h">
+            <div class="ig-h">
+              <span class="ig-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+              <h2 class="card-t" id="em-h">Email sending<span class="ig-sub">Booking emails to customers and staff</span></h2>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="ck"><span>Sender</span><span style="font-size: 13px; font-weight: 700; overflow-wrap: anywhere">bookings@[domain]</span></div>
+            <div class="ck"><span>Domain verified (SPF)</span><span class="pill p-approved">Verified</span></div>
+            <div class="ck"><span>Signing (DKIM)</span><span class="pill p-approved">Verified</span></div>
+            <div class="ck"><span>DMARC policy</span><span class="pill p-pending">Not set</span></div>
+          </div>
+          <div class="blk">
+            <p class="muted" style="margin: 0; font-size: 13px">Add the DMARC record with whoever manages the domain's DNS. Emails still send without it, but are more likely to land in spam.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-s" onClick="{{ em.test }}">Send test email</button>
+              <a class="btn btn-ghost" href="AD-Notifications.html">Email templates</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="log-h">
+          <div class="card-h"><h2 class="card-t" id="log-h">Recent activity</h2></div>
+          <div class="blk">
+            <template data-sc-for list="{{ log }}" as="l" hint-placeholder-count="5">
+              <div class="ck" style="align-items: flex-start"><span style="font-size: 13px">{{ l.t }}</span><span class="muted" style="font-size: 12px; white-space: nowrap">{{ l.when }}</span></div>
+            </template>
+          </div>
+        </section>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 12px">Account names, keys and figures are placeholders or sample data until Ascend's accounts are connected.</p>
+    </main>
+    <template data-sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div class="toast" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toast }}</span></div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      nav: false, gc: true, gcCal: 'bk', gcLast: 'Today 11:40', what: { conf: true, del: true, col: true, pend: false },
+      url: '', key: '', showKey: false, dir: 'both', siErr: '', siSaved: false, cf: { c1: 0, c2: 0, c3: 0 }, toast: '',
+      log: [
+        { t: 'Google Calendar: 3 events updated', when: 'Today 11:40' },
+        { t: 'Stripe: payment received for ASC-2041', when: 'Today 10:58' },
+        { t: 'Email: booking confirmed sent to Priya S.', when: 'Today 10:59' },
+        { t: 'Shared inventory: access requested from provider', when: 'Mon 14 Dec' },
+        { t: 'Google Maps: key checked', when: 'Tue 1 Dec' }
+      ]
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    function toast(t) { clearTimeout(self._t); self._t = setTimeout(function () { self.setState({ toast: '' }); }, 4000); return t; }
+    function addLog(t) { return [{ t: t, when: 'Just now' }].concat(self.state.log).slice(0, 6); }
+
+    var W = [{ id: 'conf', l: 'Confirmed bookings', s: 'event days' }, { id: 'del', l: 'Deliveries', s: 'with postcode' }, { id: 'col', l: 'Collections', s: 'with postcode' }, { id: 'pend', l: 'Pending requests', s: 'marked provisional' }];
+    var gc = {
+      on: st.gc, off: !st.gc, pill: st.gc ? 'Connected' : 'Not connected', pillCls: st.gc ? 'p-approved' : 'p-off', icCls: st.gc ? 'ig-ic' : 'ig-ic off',
+      cal: st.gcCal, onCal: function (e) { set({ gcCal: e.target.value }); }, last: st.gcLast,
+      what: W.map(function (w) { return { label: w.l, sub: w.s, on: !!st.what[w.id], aria: 'Sync ' + w.l.toLowerCase(), toggle: function () { var o = Object.assign({}, self.state.what); o[w.id] = !o[w.id]; set({ what: o }); } }; }),
+      sync: function () { set({ gcLast: 'Just now', log: addLog('Google Calendar: synced by staff'), toast: toast('Google Calendar synced') }); },
+      disconnect: function () { set({ gc: false, log: addLog('Google Calendar: disconnected'), toast: toast('Google Calendar disconnected. Existing calendar events stay in Google') }); },
+      connect: function () { set({ gc: true, gcLast: 'Just now', log: addLog('Google Calendar: connected'), toast: toast('Google Calendar connected to Ascend bookings') }); }
+    };
+
+    var DIRS = [{ id: 'out', l: 'Ascend to rental system' }, { id: 'in', l: 'Rental system to Ascend' }, { id: 'both', l: 'Both ways' }];
+    var CF = [
+      { id: 'c1', item: 'Limewash Chiavari chair', what: 'Owned', here: 200, there: 180 },
+      { id: 'c2', item: 'Marquee heater', what: 'Out on Sat 19 Dec', here: 2, there: 3 },
+      { id: 'c3', item: '5ft round table', what: 'Owned', here: 30, there: 32 }
+    ];
+    var open = CF.filter(function (c) { return !st.cf[c.id]; });
+    var urlBad = st.url && !/^https:\/\/\S+\.\S+/.test(st.url);
+    var si = {
+      pill: 'Awaiting access from provider', pillCls: 'p-pending',
+      url: st.url, onUrl: function (e) { set({ url: e.target.value, siErr: '' }); }, urlBad: urlBad ? 'true' : 'false',
+      key: st.key, onKey: function (e) { set({ key: e.target.value, siErr: '' }); },
+      keyType: st.showKey ? 'text' : 'password', showText: st.showKey ? 'Hide' : 'Show', showLabel: st.showKey ? 'Hide API key' : 'Show API key',
+      toggleKey: function () { set({ showKey: !self.state.showKey }); },
+      dirs: DIRS.map(function (d) { return { label: d.l, on: st.dir === d.id, cls: st.dir === d.id ? 'ro on' : 'ro', pick: function () { set({ dir: d.id }); } }; }),
+      last: 'Never, waiting for access', err: st.siErr,
+      save: function () {
+        if (urlBad) { set({ siErr: 'The API URL should start with https://' }); return; }
+        if (!st.url || !st.key) { set({ siErr: 'Paste both the API URL and the key from the provider.' }); return; }
+        set({ key: '', showKey: false, siErr: '', log: addLog('Shared inventory: connection details saved'), toast: toast('Details saved. Key stored, ending ' + st.key.slice(-4)) });
+      },
+      test: function () { set({ toast: toast('Can\'t connect yet: still waiting for access from the provider') }); },
+      cf: open.map(function (c) {
+        function pick(v) { return function () { var o = Object.assign({}, self.state.cf); o[c.id] = 1; set({ cf: o, toast: toast(c.item + ': kept the ' + v + ' figure') }); }; }
+        return { item: c.item, what: c.what, here: c.here, there: c.there, useHere: pick('Ascend'), useThere: pick('rental system') };
+      }),
+      cfCount: open.length, hasCf: open.length > 0, noCf: open.length === 0
+    };
+
+    var tiles = [
+      { name: 'Google Calendar', st: st.gc ? 'Connected' : 'Not connected', cls: st.gc ? 'p-approved' : 'p-off', href: '#gcal' },
+      { name: 'Stripe', st: 'Connected, test mode', cls: 'p-approved', href: '#stripe' },
+      { name: 'Shared inventory', st: 'Awaiting access', cls: 'p-pending', href: '#shared' },
+      { name: 'Google Maps', st: 'Active', cls: 'p-approved', href: '#maps' },
+      { name: 'Email sending', st: '1 check to fix', cls: 'p-pending', href: '#email' }
+    ];
+    return {
+      shell: shell, tiles: tiles, gc: gc, si: si, log: st.log,
+      sp: { test: function () { set({ log: addLog('Stripe: test event received'), toast: toast('Test event sent. The webhook replied OK') }); } },
+      em: { test: function () { set({ log: addLog('Email: test sent to [Staff email]'), toast: toast('Test email sent to [Staff email]') }); } },
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

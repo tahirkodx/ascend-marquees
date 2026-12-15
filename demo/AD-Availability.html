@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin | Availability</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF}
+a{color:#23362C}a:hover{color:#8A6416}
+/* ============ ASCEND ADMIN SHELL: copy this whole block unchanged ============ */
+.ad{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh;background:#F6F4EF;color:#22201C;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.45}
+.ad *,.ad *::before,.ad *::after{box-sizing:border-box}
+:where(.ad) button,:where(.ad) input,:where(.ad) select,:where(.ad) textarea{font-family:inherit;color:inherit}
+.ad button{cursor:pointer}
+.mar{font-family:Marcellus,Georgia,serif;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.muted{color:#6A6358}
+.num{font-variant-numeric:tabular-nums}
+/* sidebar */
+.sb{flex:1 1 248px;background:#23362C;color:#F1EBDF;display:flex;flex-direction:column;padding:20px 14px 18px}
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 16px;border-bottom:1px solid rgba(241,235,223,.14)}
+.sb-logo{display:block;line-height:0}.sb-logo img{height:66px;width:auto;display:block}
+.sb-menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(241,235,223,.3);background:transparent;color:#F1EBDF;font-size:14px;font-weight:700}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:12px 0 18px;flex:1}
+.sb-g{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B8A9}
+.sb-a{position:relative;display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:8px;color:#E7E0D0;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s,color .2s}
+.sb-a svg{flex:none;opacity:.75}
+.sb-a:hover{background:rgba(241,235,223,.08);color:#FFFFFF}
+.sb-a[aria-current="page"]{background:rgba(241,235,223,.11);color:#FFFFFF;font-weight:700}
+.sb-a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:#CD9B2D}
+.sb-a[aria-current="page"] svg{color:#E3BC5E;opacity:1}
+.sb-cnt{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#CD9B2D;color:#22201C;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sb-user{border-top:1px solid rgba(241,235,223,.14);padding:16px 8px 0;display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C1AE}
+.sb-av{flex:none;width:36px;height:36px;border-radius:50%;background:#CD9B2D;color:#22201C;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sb-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}.sb-who strong{color:#FFFFFF;font-size:14px}
+.sb-out{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#E7E0D0;border:1px solid rgba(241,235,223,.22)}
+.sb-out:hover{color:#FFFFFF;background:rgba(241,235,223,.1)}
+/* content column and top bar */
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 32px;background:#FFFFFF;border-bottom:1px solid #E6E0D4}
+.top-t{margin:0 auto 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.top-s{position:relative;flex:0 1 340px;min-width:220px;display:block}
+.top-s svg{position:absolute;left:13px;top:12px;color:#6A6358;pointer-events:none}
+.top-s input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid #E6E0D4;border-radius:8px;background:#F6F4EF;font-size:14px}
+.top-s input:focus{outline:2px solid #CD9B2D;outline-offset:0;background:#FFFFFF}
+.biz{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:8px;border:1px solid #E6E0D4;font-size:13px;color:#6A6358;white-space:nowrap;text-decoration:none}
+.biz strong{color:#22201C}
+.pg{width:100%;max-width:1320px;padding:28px 32px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#6A6358}.crumb a{color:#6A6358}
+/* cards */
+.card{background:#FFFFFF;border:1px solid #E6E0D4;border-radius:10px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.card-t{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+.card-b{padding:18px 20px}
+.card-f{padding:12px 20px;border-top:1px solid #EFEAE0;font-size:13px}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:#22201C;transition:border-color .2s,box-shadow .2s}
+a.kpi:hover{border-color:#CD9B2D;box-shadow:0 6px 18px rgba(34,32,28,.07);color:#22201C}
+.kpi-l{font-size:13px;font-weight:700;color:#4D4740}
+.kpi-v{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.kpi-s{font-size:13px;color:#6A6358}
+.kpi-a{margin-top:4px;font-size:13px;font-weight:700;color:#23362C;display:inline-flex;align-items:center;gap:6px}
+/* tables */
+.tbox{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.tbl th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6A6358;padding:10px 14px;background:#FAF8F3;border-bottom:1px solid #E6E0D4;white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EFEAE0;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FBFAF6}
+.tbl .r{text-align:right}
+.ref{font-weight:700;color:#23362C;white-space:nowrap}
+/* status pills: text label always, tints differ in lightness */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-pending{background:#FCF4DE;color:#6B4C0C;border-color:#E9CF8C}
+.p-approved{background:#BFDDC7;color:#173F27}
+.p-amended{background:#DCE6F5;color:#1E4573;border-color:#B5C8E6}
+.p-declined{background:#EBC6BF;color:#6E1F17}
+.p-paid{background:#23362C;color:#FFFFFF}
+.p-part{background:#DDAE45;color:#22201C}
+.p-off{background:#EEEAE2;color:#55504A}
+.p-new{background:#FFFFFF;color:#1E4573;border-color:#9DB5DA}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn-p{background:#23362C;color:#FFFFFF}.btn-p:hover{background:#2F4639;color:#FFFFFF}
+.btn-gold{background:#CD9B2D;color:#22201C}.btn-gold:hover{background:#DDAE45;color:#22201C}
+.btn-s{background:#FFFFFF;color:#22201C;border-color:#D9D1C1}.btn-s:hover{border-color:#22201C;color:#22201C}
+.btn-ghost{background:transparent;color:#23362C}.btn-ghost:hover{background:#F1EBDF;color:#23362C}
+.btn-danger{background:#FFFFFF;color:#8A2A20;border-color:#E2B9B1}.btn-danger:hover{background:#8A2A20;border-color:#8A2A20;color:#FFFFFF}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ibtn{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E6E0D4;border-radius:8px;background:#FFFFFF;color:#22201C;padding:0}
+.ibtn:hover{border-color:#22201C}.ibtn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#23362C;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#8A6416}
+/* form fields */
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4D4740;min-width:0}
+.inp{width:100%;height:42px;padding:0 12px;border:1px solid #D9D1C1;border-radius:8px;background:#FFFFFF;font-size:15px;font-weight:400;color:#22201C}
+textarea.inp{height:auto;min-height:96px;padding:10px 12px;line-height:1.5;resize:vertical}
+.inp:focus{outline:2px solid #CD9B2D;outline-offset:0;border-color:#CD9B2D}
+.inp[aria-invalid="true"]{border-color:#A1322A;background:#FDF6F5}
+.inp[readonly]{background:#F6F4EF;color:#4D4740}
+.hint{font-size:12px;font-weight:400;color:#6A6358}
+.err{font-size:13px;font-weight:700;color:#A1322A}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #D9D1C1;border-radius:8px;overflow:hidden;background:#FFFFFF}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;font-size:13px;font-weight:700;color:#4D4740}
+.seg button+button{border-left:1px solid #E6E0D4}
+.seg button[aria-pressed="true"]{background:#23362C;color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #D9D1C1;background:#FFFFFF;font-size:13px;font-weight:700;color:#4D4740}
+.chip[aria-pressed="true"]{background:#23362C;border-color:#23362C;color:#FFFFFF}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E6E0D4;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:700;color:#6A6358;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:#22201C;border-bottom-color:#CD9B2D}
+/* toggle switch: <button role="switch" aria-checked> */
+.tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;background:#B8AFA0;padding:0;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tgl[aria-checked="true"]{background:#2F6B3F}
+.tgl[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl:focus-visible{outline:2px solid #CD9B2D;outline-offset:2px}
+.tgl-row{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+/* modal, toast */
+.shade{position:fixed;inset:0;z-index:90;background:rgba(34,32,28,.45);border:0;padding:0;cursor:default;animation:adFade .2s both}
+.modal{position:fixed;left:50%;top:50%;z-index:91;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-50%);background:#FFFFFF;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:adFade .2s both}
+.modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.modal-t{margin:0;font-size:18px;font-weight:700}
+.modal-b{padding:12px 22px 4px;color:#4D4740}
+.modal-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 22px 20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 14px 12px 16px;border-radius:10px;background:#23362C;color:#FFFFFF;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:adToast .35s cubic-bezier(.2,.7,.2,1) both}
+.toast svg{color:#E3BC5E;flex:none}
+.toast button{border:0;background:none;color:#E3BC5E;font-weight:700;font-size:14px;padding:4px 6px;text-decoration:underline}
+@keyframes adFade{from{opacity:0}to{opacity:1}}
+@keyframes adToast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.sample{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#EEEAE2;color:#55504A;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* phone: sidebar stacks on top and collapses behind a Menu button */
+@media (max-width:760px){
+.sb{padding:10px 14px}
+.sb-top{padding:0 0 10px;border-bottom:0}
+.sb-logo img{height:46px}
+.sb-menu{display:inline-flex}
+.sb-nav[data-open="false"],.sb-user[data-open="false"]{display:none}
+.sb-user{padding-bottom:6px}
+.sb-a[aria-current="page"]::before{left:-8px}
+.top{padding:14px 16px}
+.top-t{font-size:24px}
+.top-s{flex:1 1 100%}
+.pg{padding:18px 16px 40px;gap:18px}
+.card-h,.card-b{padding-left:16px;padding-right:16px}
+.btn{min-height:44px}
+.ibtn{width:44px;height:44px}
+.seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.ad *{animation:none !important;transition:none !important}}
+/* ============ end of admin shell ============ */
+/* ---- this screen only ---- */
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px}
+.ph p{margin:0;color:#6A6358;font-size:14px;max-width:700px}
+.ph-r{display:flex;flex-wrap:wrap;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 20px;border-bottom:1px solid #EFEAE0}
+.nav2{display:flex;align-items:center;gap:8px}
+.per{font-size:17px;font-weight:700;min-width:180px}
+.ctl-r{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 20px;border-bottom:1px solid #EFEAE0;font-size:12px;color:#4D4740}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:26px;height:14px;border-radius:3px}
+/* timeline grid */
+.tl{display:grid;align-items:stretch}
+.tl-w{grid-template-columns:190px repeat(7,minmax(96px,1fr));min-width:870px}
+.tl-m28{grid-template-columns:190px repeat(28,minmax(28px,1fr));min-width:1000px}
+.tl-m29{grid-template-columns:190px repeat(29,minmax(28px,1fr));min-width:1020px}
+.tl-m30{grid-template-columns:190px repeat(30,minmax(28px,1fr));min-width:1040px}
+.tl-m31{grid-template-columns:190px repeat(31,minmax(28px,1fr));min-width:1060px}
+.tl-h{border-bottom:1px solid #E6E0D4;background:#FAF8F3}
+.tl-hc{grid-row:1;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;color:#4D4740;line-height:1.25;border-left:1px solid #EFEAE0}
+.tl-hc small{display:block;font-weight:400;color:#6A6358}
+.tl-hc.we{background:#F3EFE6}
+.tl-hc.td{background:#FCF4DE;color:#22201C}
+.tl-l{grid-row:1;grid-column:1;padding:10px 12px 10px 20px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;border-right:1px solid #E6E0D4}
+.tl-l .ref{font-size:14px}
+.tl-l small{font-size:12px;color:#6A6358;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-l.wr small{white-space:normal;line-height:1.3}
+.tl-row{border-bottom:1px solid #EFEAE0}
+.tl-row:last-child{border-bottom:0}
+.tl-c{grid-row:1;border-left:1px solid #EFEAE0}
+.tl-c.we{background:#FAF8F3}
+.tl-c.td{background:#FFF8E6}
+.sg{grid-row:1;align-self:center;margin:12px 2px;min-height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;position:relative;z-index:1}
+.s-conf.k-ev{background:#23362C;color:#FFFFFF}
+.s-conf.k-dc{background:repeating-linear-gradient(135deg,#3E5C49 0 6px,#35503F 6px 12px);color:#FFFFFF}
+.s-held.k-ev{background:#DDAE45;color:#22201C}
+.s-held.k-dc{background:repeating-linear-gradient(135deg,#EBCB80 0 6px,#E4C06C 6px 12px);color:#22201C}
+.s-pend.k-ev{background:#FCF4DE;color:#5C420B;border:1.5px dashed #A57E22}
+.s-pend.k-dc{background:#FFFFFF;color:#5C420B;border:1.5px dashed #A57E22}
+.sg.off{opacity:.45}
+.sg.clash{box-shadow:0 0 0 3px #A1322A}
+.sg.clash::after{content:"!";position:absolute;top:2px;right:4px;font-size:11px;color:inherit}
+.tl-empty{padding:32px 20px;color:#6A6358;text-align:center}
+/* strip */
+.strip-c{grid-row:1;margin:6px 2px;min-height:44px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1.1}
+.strip-c small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lv-ok{background:#D8EADC;color:#173F27}
+.lv-low{background:#F6DFA4;color:#4A3508}
+.lv-none{background:#E2DDD3;color:#3F3A34}
+.lv-short{background:#A1322A;color:#FFFFFF}
+.strip-n{grid-row:1;margin:0 2px;padding:6px 0;text-align:center;font-size:13px;color:#4D4740}
+.prod-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:14px 20px;border-bottom:1px solid #EFEAE0}
+.prod-bar .fld{flex:0 1 320px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:start}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{padding:14px 20px;border-bottom:1px solid #EFEAE0;display:flex;flex-direction:column;gap:4px}
+.cl li:last-child{border-bottom:0}
+.cl-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700}
+.cl-s{font-size:13px;color:#4D4740}
+.cl-s a{font-weight:700}
+.ok-box{padding:24px 20px;color:#173F27;font-weight:700}
+.rc-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;padding:16px 20px;border-bottom:1px solid #EFEAE0}
+.rc-bar .fld{flex:1 1 150px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0}
+.rc-sum{padding:12px 20px;font-size:13px;color:#4D4740;border-bottom:1px solid #EFEAE0}
+.free-n{font-size:16px;font-weight:700}
+@media (max-width:1180px){.lower{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ctl,.legend,.prod-bar,.rc-bar,.rc-sum{padding-left:16px;padding-right:16px}.presets{padding:12px 16px 0}.ctl-r{margin-left:0}.per{min-width:0;flex:1}.prod-bar .fld{flex:1 1 100%}.cl li{padding:14px 16px}
+.tl-w{grid-template-columns:120px repeat(7,minmax(84px,1fr));min-width:710px}
+.tl-m28,.tl-m29,.tl-m30,.tl-m31{grid-template-columns:120px}
+.tl-m28{grid-template-columns:120px repeat(28,minmax(28px,1fr))}.tl-m29{grid-template-columns:120px repeat(29,minmax(28px,1fr))}.tl-m30{grid-template-columns:120px repeat(30,minmax(28px,1fr))}.tl-m31{grid-template-columns:120px repeat(31,minmax(28px,1fr))}
+.tl-l{padding:8px 8px 8px 12px}.chip{min-height:44px}}
+</style>
+</helmet>
+<div class="ad">
+  <!-- ===== admin sidebar (identical on every admin screen; move to the active item) ===== -->
+  <aside class="sb" aria-label="Admin menu">
+    <div class="sb-top">
+      <a class="sb-logo" href="AD-Dashboard.html" aria-label="Ascend admin, dashboard"><img src="{{ shell.logo }}" alt="Ascend Marquees"></a>
+      <button type="button" class="sb-menu" aria-controls="adnav" aria-expanded="{{ shell.navOpen }}" onClick="{{ shell.toggleNav }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button>
+    </div>
+    <nav id="adnav" class="sb-nav" data-open="{{ shell.navAttr }}">
+      <a class="sb-a" href="AD-Dashboard.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span>Dashboard</span></a>
+      <p class="sb-g">Bookings</p>
+      <a class="sb-a" href="AD-Bookings.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"></path><path d="M8 4.5H5V21h14V4.5h-3"></path><path d="M9 12h6M9 16h4"></path></svg><span>Booking requests</span><span class="sb-cnt" aria-label="5 to review">5</span></a>
+      <a class="sb-a" href="AD-Availability.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>Availability</span></a>
+      <a class="sb-a" href="AD-Payments.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Payments</span></a>
+      <p class="sb-g">Catalogue</p>
+      <a class="sb-a" href="AD-Products.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Products</span></a>
+      <a class="sb-a" href="AD-Categories.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg><span>Categories</span></a>
+      <a class="sb-a" href="AD-Inventory.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg><span>Inventory</span></a>
+      <p class="sb-g">People</p>
+      <a class="sb-a" href="AD-Customers.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"></path></svg><span>Customers</span></a>
+      <a class="sb-a" href="AD-Enquiries.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9.5h8M8 12.5h5"></path></svg><span>Enquiries</span><span class="sb-cnt" aria-label="3 new">3</span></a>
+      <p class="sb-g">Website</p>
+      <a class="sb-a" href="AD-Content.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg><span>Content</span></a>
+      <p class="sb-g">Insights</p>
+      <a class="sb-a" href="AD-Reports.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"></path></svg><span>Reports</span></a>
+      <p class="sb-g">Settings</p>
+      <a class="sb-a" href="AD-DeliveryPricing.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><span>Delivery pricing</span></a>
+      <a class="sb-a" href="AD-Notifications.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span>Notifications</span></a>
+      <a class="sb-a" href="AD-Reservations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Reservation rules</span></a>
+      <a class="sb-a" href="AD-Integrations.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span>Integrations</span></a>
+      <a class="sb-a" href="AD-Users.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Users &amp; roles</span></a>
+    </nav>
+    <div class="sb-user" data-open="{{ shell.navAttr }}">
+      <span class="sb-av" aria-hidden="true">SN</span>
+      <span class="sb-who"><span>Signed in as</span><strong>[Staff name] · Admin</strong></span>
+      <a class="sb-out" href="AD-Login.html" aria-label="Sign out" title="Sign out"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <div class="main">
+    <!-- ===== admin top bar ===== -->
+    <header class="top">
+      <h1 class="top-t">Availability</h1>
+      <label class="top-s"><span class="sr">Search admin</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="search" placeholder="Search bookings, customers, products"></label>
+      <span class="biz" title="Set in Settings">Business: <strong>Ascend Events</strong></span>
+    </header>
+    <main class="pg">
+      <div class="ph">
+        <div>
+          <nav class="crumb" aria-label="Breadcrumb"><span>Bookings</span><span aria-hidden="true">/</span><span>Availability</span></nav>
+          <p style="margin-top: 6px">Each bar is one booking's hire period: delivery day, event days and collection day. Stock is out from delivery until it's back from collection. Open a booking to approve, amend or decline it.</p>
+        </div>
+        <div class="ph-r">
+          <a class="btn btn-s" href="AD-Inventory.html">Inventory</a>
+          <a class="btn btn-p" href="AD-Bookings.html">Booking requests</a>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="tl-h">
+        <div class="ctl">
+          <h2 class="sr" id="tl-h">Bookings calendar</h2>
+          <div class="seg" role="group" aria-label="Calendar view">
+            <button type="button" aria-pressed="{{ isWeek }}" onClick="{{ showWeek }}">Week</button>
+            <button type="button" aria-pressed="{{ isMonth }}" onClick="{{ showMonth }}">Month</button>
+          </div>
+          <div class="nav2">
+            <button type="button" class="ibtn" aria-label="{{ prevLabel }}" onClick="{{ prev }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button type="button" class="ibtn" aria-label="{{ nextLabel }}" onClick="{{ next }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="btn btn-s btn-sm" onClick="{{ goToday }}">This week</button>
+          </div>
+          <span class="per" aria-live="polite">{{ periodLabel }}</span>
+          <div class="ctl-r">
+            <span class="tgl-row"><button type="button" class="tgl" role="switch" aria-checked="{{ withPend }}" aria-labelledby="pp-l" onClick="{{ togglePend }}"></button><span id="pp-l">Count pending requests</span></span>
+          </div>
+        </div>
+        <div class="legend" aria-label="Key">
+          <span class="lg"><i class="s-conf k-ev"></i>Confirmed</span>
+          <span class="lg"><i class="s-held k-ev"></i>Held during payment</span>
+          <span class="lg"><i class="s-pend k-ev" style="box-sizing: border-box"></i>Pending request</span>
+          <span class="lg"><i class="s-conf k-dc"></i>Striped: delivery or collection day</span>
+          <span class="lg"><i style="box-shadow: 0 0 0 3px #A1322A; background: #FFFFFF"></i>Clash: not enough stock</span>
+        </div>
+        <div class="tbox">
+          <div class="tl tl-h {{ gridCls }}">
+            <div class="tl-l" style="border-right: 1px solid #E6E0D4; font-size: 12px; font-weight: 700; color: #6A6358; text-transform: uppercase; letter-spacing: .06em">Booking</div>
+            <template data-sc-for list="{{ heads }}" as="h" hint-placeholder-count="7"><div class="{{ h.cls }}" style="{{ h.gc }}">{{ h.top }}<small>{{ h.sub }}</small></div></template>
+          </div>
+          <template data-sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+            <div class="tl tl-row {{ gridCls }}">
+              <div class="tl-l">
+                <a class="ref" href="AD-BookingDetail.html" aria-label="{{ r.openLabel }}">{{ r.ref }}</a>
+                <small>{{ r.who }} · {{ r.pc }}</small>
+                <span style="display: flex; flex-wrap: wrap; gap: 4px"><span class="pill {{ r.pillCls }}">{{ r.pill }}</span><template data-sc-if value="{{ r.clash }}" hint-placeholder-val="{{ false }}"><span class="pill p-declined">Clash</span></template></span>
+              </div>
+              <template data-sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><div class="{{ c.cls }}" style="{{ c.gc }}"></div></template>
+              <template data-sc-for list="{{ r.segs }}" as="s" hint-placeholder-count="3"><div class="{{ s.cls }}" style="{{ s.gc }}" title="{{ s.title }}"><span aria-hidden="true">{{ s.label }}</span><span class="sr">{{ s.title }}</span></div></template>
+            </div>
+          </template>
+          <template data-sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p class="tl-empty">No bookings in this period.</p></template>
+        </div>
+        <div class="card-f muted">{{ rowsNote }}</div>
+      </section>
+
+      <section class="card" aria-labelledby="st-h">
+        <div class="card-h">
+          <h2 class="card-t" id="st-h">Units free per day</h2>
+          <span class="muted" style="font-size: 13px">{{ periodLabel }}</span>
+        </div>
+        <div class="prod-bar">
+          <label class="fld">Product
+            <select class="inp" value="{{ pid }}" onChange="{{ onPid }}">
+              <template data-sc-for list="{{ prodOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o.id }}">{{ o.name }}</option></template>
+            </select>
+          </label>
+          <p class="muted" style="margin: 0 0 10px; font-size: 13px">{{ strip.note }}</p>
+        </div>
+        <div class="tbox">
+          <div class="tl tl-h {{ gridCls }}">
+            <div class="tl-l" style="font-size: 12px; font-weight: 700; color: #6A6358">{{ strip.name }}</div>
+            <template data-sc-for list="{{ heads }}" as="h" hint-placeholder-count="7"><div class="{{ h.cls }}" style="{{ h.gc }}">{{ h.top }}<small>{{ h.sub }}</small></div></template>
+          </div>
+          <div class="tl tl-row {{ gridCls }}">
+            <div class="tl-l wr"><strong style="font-size: 13px">Bookable</strong><small>Owned less damaged and maintenance</small></div>
+            <template data-sc-for list="{{ strip.cells }}" as="c" hint-placeholder-count="7"><div class="strip-n num" style="{{ c.gc }}">{{ c.bk }}</div></template>
+          </div>
+          <div class="tl tl-row {{ gridCls }}">
+            <div class="tl-l wr"><strong style="font-size: 13px">Reserved</strong><small>{{ strip.resNote }}</small></div>
+            <template data-sc-for list="{{ strip.cells }}" as="c" hint-placeholder-count="7"><div class="strip-n num" style="{{ c.gc }}">{{ c.res }}</div></template>
+          </div>
+          <div class="tl tl-row {{ gridCls }}">
+            <div class="tl-l wr"><strong style="font-size: 13px">Free</strong><small>Can still be booked</small></div>
+            <template data-sc-for list="{{ strip.cells }}" as="c" hint-placeholder-count="7"><div class="{{ c.cls }}" style="{{ c.gc }}" title="{{ c.title }}"><span class="num">{{ c.free }}</span><small>{{ c.tag }}</small></div></template>
+          </div>
+        </div>
+        <div class="legend" style="border-top: 1px solid #EFEAE0; border-bottom: 0">
+          <span class="lg"><i class="lv-ok"></i>Plenty free</span><span class="lg"><i class="lv-low"></i>Low: a quarter or less</span><span class="lg"><i class="lv-none"></i>None free</span><span class="lg"><i class="lv-short"></i>Short: overbooked</span>
+        </div>
+      </section>
+
+      <div class="lower">
+        <section class="card" aria-labelledby="cl-h">
+          <div class="card-h">
+            <h2 class="card-t" id="cl-h">Clashes in this period <span class="muted" style="font-weight: 500">({{ clashCount }})</span></h2>
+          </div>
+          <template data-sc-if value="{{ hasClash }}" hint-placeholder-val="{{ true }}">
+            <ul class="cl">
+              <template data-sc-for list="{{ clashes }}" as="c" hint-placeholder-count="2">
+                <li>
+                  <span class="cl-t">{{ c.name }}<span class="pill p-declined">Short by {{ c.short }}</span></span>
+                  <span class="cl-s">{{ c.days }} · {{ c.bk }} bookable, {{ c.need }} reserved</span>
+                  <span class="cl-s">Bookings: <template data-sc-for list="{{ c.refs }}" as="b" hint-placeholder-count="2"><a href="AD-BookingDetail.html">{{ b.ref }}</a> <span class="muted">({{ b.st }})</span> </template></span>
+                  <button type="button" class="lnk" style="align-self: flex-start; font-size: 13px" onClick="{{ c.show }}">Show in the strip</button>
+                </li>
+              </template>
+            </ul>
+          </template>
+          <template data-sc-if value="{{ noClash }}" hint-placeholder-val="{{ false }}"><p class="ok-box">No clashes in this period.</p></template>
+          <div class="card-f muted">Fix a clash by amending or declining a pending request, sub-hiring, or returning stock from maintenance.</div>
+        </section>
+
+        <section class="card" aria-labelledby="rc-h">
+          <div class="card-h">
+            <h2 class="card-t" id="rc-h">What's free on these dates?</h2>
+          </div>
+          <div class="presets" role="group" aria-label="Quick dates">
+            <template data-sc-for list="{{ presets }}" as="p" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.label }}</button></template>
+          </div>
+          <div class="rc-bar">
+            <label class="fld">From
+              <input class="inp" type="date" value="{{ rc.from }}" onInput="{{ rc.onFrom }}">
+            </label>
+            <label class="fld">To
+              <input class="inp" type="date" value="{{ rc.to }}" onInput="{{ rc.onTo }}" aria-invalid="{{ rc.bad }}">
+            </label>
+            <label class="fld">Category
+              <select class="inp" value="{{ rc.cat }}" onChange="{{ rc.onCat }}">
+                <template data-sc-for list="{{ rc.cats }}" as="c" hint-placeholder-count="8"><option value="{{ c.id }}">{{ c.label }}</option></template>
+              </select>
+            </label>
+          </div>
+          <template data-sc-if value="{{ rc.hasErr }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert" style="margin: 0; padding: 12px 20px">{{ rc.err }}</p></template>
+          <template data-sc-if value="{{ rc.ok }}" hint-placeholder-val="{{ true }}">
+            <p class="rc-sum">{{ rc.summary }}</p>
+            <div class="tbox">
+              <table class="tbl" style="min-width: 520px">
+                <thead><tr><th scope="col">Item</th><th scope="col" class="r">Bookable</th><th scope="col" class="r">Most reserved</th><th scope="col" class="r">Free all dates</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <template data-sc-for list="{{ rc.rows }}" as="x" hint-placeholder-count="8">
+                    <tr><td style="font-weight: 700">{{ x.name }}</td><td class="r num">{{ x.bk }}</td><td class="r num">{{ x.res }}</td><td class="r"><span class="free-n num">{{ x.free }}</span></td><td><span class="pill {{ x.cls }}">{{ x.st }}</span></td></tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+        </section>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 12px">All bookings, references and quantities are sample data. Today in the sample is Tue 15 Dec 2026.</p>
+    </main>
+
+  </div>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3020}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nav: false, view: 'week', wk: 0, mo: 0, withPend: true, pid: 'heater', from: '2027-06-12', to: '2027-06-14', rcat: 'all' };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var BLOB = {"bouncy-slide": "photos/bouncy-slide.jpg", "bouncy-white": "photos/bouncy-white.jpg", "bouncy": "photos/bouncy.jpg", "chandelier-lounge": "photos/chandelier-lounge.jpg", "chandelier": "photos/chandelier.jpg", "chiavari-set": "photos/chiavari-set.jpg", "chiavari": "photos/chiavari.jpg", "corporate": "photos/corporate.jpg", "dancefloor": "photos/dancefloor.jpg", "dinner": "photos/dinner.jpg", "fairy": "photos/fairy.jpg", "fanback": "photos/fanback.jpg", "festoon": "photos/festoon.jpg", "garden-wide": "photos/garden-wide.jpg", "green-lights": "photos/green-lights.jpg", "heater": "photos/heater.jpg", "hero": "photos/hero.jpg", "int-banquet": "photos/int-banquet.jpg", "int-festoon": "photos/int-festoon.jpg", "int-long": "photos/int-long.jpg", "int-round": "photos/int-round.jpg", "int-small": "photos/int-small.jpg", "int-wedding": "photos/int-wedding.jpg", "logo": "photos/logo.png", "mehndi": "photos/mehndi.jpg", "mq-dusk": "photos/mq-dusk.jpg", "mq-garden": "photos/mq-garden.jpg", "mq-house": "photos/mq-house.jpg", "mq-lawn": "photos/mq-lawn.jpg", "mq-side": "photos/mq-side.jpg", "mq-small": "photos/mq-small.jpg", "night-garden": "photos/night-garden.jpg", "pa": "photos/pa.jpg", "party-lights": "photos/party-lights.jpg", "poseur": "photos/poseur.jpg", "round-tables": "photos/round-tables.jpg", "softplay": "photos/softplay.jpg", "stage": "photos/stage.jpg", "table-setting": "photos/table-setting.jpg", "trestle": "photos/trestle.jpg", "uplight-purple": "photos/uplight-purple.jpg", "uplight": "photos/uplight.jpg"};
+    function ph(n) { return BLOB[n] || BLOB['mq-garden']; }
+    var shell = { logo: ph('logo'), navOpen: !!st.nav, navAttr: st.nav ? 'true' : 'false', toggleNav: function () { self.setState({ nav: !self.state.nav }); } };
+    function set(o) { self.setState(o); }
+    // ---- shared SAMPLE model (same in Inventory, Availability, Reservations, Reports). Today in the sample: Tue 15 Dec 2026.
+    var CATS = [
+      { id: 'marquees', label: 'Marquees' }, { id: 'chairs', label: 'Chairs' }, { id: 'tables', label: 'Tables & linen' },
+      { id: 'lighting', label: 'Lighting' }, { id: 'heating', label: 'Heating' }, { id: 'flooring', label: 'Floors & staging' }, { id: 'extras', label: 'Inflatables & sound' }
+    ];
+    function catLabel(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label; return ''; }
+    // Products and prices from the V5-Shop catalogue. Quantities owned match AD-Products (sample).
+    var PROD = [
+      { id: 'marquee', cat: 'marquees', name: 'Frame marquee', unit: 'frames', owned: 9, dmg: 0, maint: [{ qty: 1, until: '2026-12-22', note: 'Frame weld repair' }], img: 'mq-garden' },
+      { id: 'chiavari', cat: 'chairs', name: 'Limewash Chiavari chair', owned: 200, dmg: 2, maint: [{ qty: 8, until: '2027-01-08', note: 'Re-finish limewash' }], price: 4.5, img: 'chiavari', contain: true },
+      { id: 'fanback', cat: 'chairs', name: 'White fanback folding chair', owned: 300, dmg: 5, maint: [], price: 2.5, img: 'fanback', contain: true },
+      { id: 'round', cat: 'tables', name: '5ft round table', owned: 30, dmg: 0, maint: [], price: 9, img: 'round-tables' },
+      { id: 'trestle', cat: 'tables', name: '6ft trestle table', owned: 40, dmg: 1, maint: [], price: 7, img: 'trestle', contain: true },
+      { id: 'poseur', cat: 'tables', name: 'Poseur table', owned: 12, dmg: 0, maint: [], price: 12, img: 'poseur', contain: true },
+      { id: 'cover', cat: 'tables', name: 'White table linen', owned: 80, dmg: 3, maint: [], price: 5, img: 'table-setting' },
+      { id: 'chandelier', cat: 'lighting', name: 'Crystal chandelier', owned: 8, dmg: 0, maint: [{ qty: 1, until: '2027-01-05', note: 'Rewire and test' }], price: 45, img: 'chandelier' },
+      { id: 'uplighter', cat: 'lighting', name: 'Colour LED uplighting', owned: 24, dmg: 2, maint: [], price: 15, img: 'uplight' },
+      { id: 'festoon', cat: 'lighting', name: 'Festoon lights, 10m', owned: 20, dmg: 0, maint: [{ qty: 2, until: '2026-12-18', note: 'PAT test' }], price: 25, img: 'festoon' },
+      { id: 'fairy', cat: 'lighting', name: 'Fairy light canopy', owned: 4, dmg: 1, maint: [{ qty: 1, until: '2027-01-12', note: 'Replace bulbs' }], price: 60, img: 'fairy' },
+      { id: 'heater', cat: 'heating', name: 'Marquee heater', owned: 6, dmg: 1, maint: [{ qty: 3, until: '2027-01-20', note: 'Annual service' }], price: 120, img: 'heater' },
+      { id: 'dance', cat: 'flooring', name: 'Black & white dance floor', owned: 2, dmg: 0, maint: [], price: 150, img: 'dancefloor' },
+      { id: 'stage', cat: 'flooring', name: 'Stage & DJ platform', owned: 2, dmg: 0, maint: [], price: 180, img: 'stage' },
+      { id: 'pa', cat: 'extras', name: 'PA system', owned: 3, dmg: 0, maint: [], price: 95, img: 'pa' },
+      { id: 'bouncy', cat: 'extras', name: 'Classic bouncy castle', owned: 2, dmg: 0, maint: [{ qty: 1, until: '2027-01-04', note: 'Annual safety test' }], price: 85, img: 'bouncy' },
+      { id: 'whitecastle', cat: 'extras', name: 'White bouncy castle', owned: 1, dmg: 0, maint: [], price: 120, img: 'bouncy-white' },
+      { id: 'softplay', cat: 'extras', name: 'Soft play & toddler package', owned: 2, dmg: 0, maint: [], price: 110, img: 'softplay' }
+    ];
+    var PBY = {}; PROD.forEach(function (p) { PBY[p.id] = p; });
+    var MQP = { '3×6m': 350, '4×6m': 400, '4×8m': 450, '4×10m': 550, '6×6m': 650, '6×8m': 795, '6×12m': 995 };
+    // st: completed | confirmed | held (approved, payment link out) | pending | amended | declined | cancelled | expired | released
+    var BK = [
+      { ref: 'ASC-2030', who: 'James W.', pc: 'N12', town: 'Finchley', occ: 'Garden party', st: 'completed', del: '2026-10-09', ev1: '2026-10-10', ev2: '2026-10-10', col: '2026-10-11', mq: '6×6m', items: { marquee: 1, fanback: 40, round: 5, cover: 5 }, dlv: 55, paid: 'all' },
+      { ref: 'ASC-2031', who: 'Nadia H.', pc: 'EN5', town: 'Barnet', occ: 'Birthday', st: 'completed', del: '2026-10-23', ev1: '2026-10-24', ev2: '2026-10-24', col: '2026-10-25', mq: '4×6m', items: { marquee: 1, bouncy: 1, trestle: 3 }, dlv: 45, paid: 'all' },
+      { ref: 'ASC-2034', who: 'Sophie T.', pc: 'N12', town: 'Finchley', occ: 'Bonfire party', st: 'cancelled', del: '2026-11-05', ev1: '2026-11-06', ev2: '2026-11-06', col: '2026-11-07', mq: '3×6m', items: { marquee: 1, heater: 1 }, dlv: 50, paid: 'dep', refund: true },
+      { ref: 'ASC-2032', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Engagement', st: 'completed', del: '2026-11-06', ev1: '2026-11-07', ev2: '2026-11-07', col: '2026-11-08', mq: '4×8m', items: { marquee: 1, chiavari: 30, festoon: 2 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2033', who: 'Mark L.', pc: 'WD17', town: 'Watford', occ: 'Office lunch', st: 'completed', del: '2026-11-13', ev1: '2026-11-14', ev2: '2026-11-14', col: '2026-11-15', mq: '4×6m', items: { marquee: 1, poseur: 6, pa: 1 }, dlv: 50, paid: 'all' },
+      { ref: 'ASC-2035', who: 'Grace M.', pc: 'AL3', town: 'St Albans', occ: 'Christening', st: 'completed', del: '2026-11-27', ev1: '2026-11-28', ev2: '2026-11-28', col: '2026-11-29', mq: '4×8m', items: { marquee: 1, fanback: 30, round: 4, cover: 4 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2036', who: 'Leah K.', pc: 'EN5', town: 'Barnet', occ: 'Party', st: 'released', del: '2026-12-04', ev1: '2026-12-05', ev2: '2026-12-05', col: '2026-12-06', mq: '3×6m', items: { marquee: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2037', who: 'Chris N.', pc: 'SG1', town: 'Stevenage', occ: 'Birthday', st: 'expired', del: '2026-12-11', ev1: '2026-12-12', ev2: '2026-12-12', col: '2026-12-13', mq: '4×6m', items: { marquee: 1, fanback: 20 }, dlv: 70, paid: 'none' },
+      { ref: 'ASC-2039', who: 'Mark L.', pc: 'WD17', town: 'Watford', occ: 'Office party', st: 'confirmed', del: '2026-12-15', ev1: '2026-12-16', ev2: '2026-12-17', col: '2026-12-18', mq: '4×10m', items: { marquee: 1, poseur: 6, heater: 1 }, dlv: 50, paid: 'dep' },
+      { ref: 'ASC-2040', who: 'Sophie T.', pc: 'N12', town: 'Finchley', occ: '40th birthday', st: 'confirmed', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '3×6m', items: { marquee: 1, festoon: 2, pa: 1 }, dlv: 50, paid: 'all' },
+      { ref: 'ASC-2041', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Winter wedding', st: 'confirmed', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '6×8m', items: { marquee: 1, chiavari: 50, heater: 2 }, dlv: 65, paid: 'all' },
+      { ref: 'ASC-2044', who: 'Omar F.', pc: 'HP1', town: 'Hemel Hempstead', occ: 'Engagement', st: 'held', del: '2026-12-18', ev1: '2026-12-19', ev2: '2026-12-20', col: '2026-12-21', mq: '4×8m', items: { marquee: 1, fanback: 30, round: 4 }, dlv: 75, paid: 'none' },
+      { ref: 'ASC-2043', who: 'Daniel O.', pc: 'EN5', town: 'Barnet', occ: 'Family party', st: 'confirmed', del: '2026-12-19', ev1: '2026-12-20', ev2: '2026-12-21', col: '2026-12-22', mq: '4×6m', items: { marquee: 1, bouncy: 1 }, dlv: 45, paid: 'dep' },
+      { ref: 'ASC-2053', who: 'Leah K.', pc: 'EN5', town: 'Barnet', occ: 'Christmas party', st: 'pending', del: '2026-12-19', ev1: '2026-12-20', ev2: '2026-12-20', col: '2026-12-21', mq: '4×6m', items: { marquee: 1, bouncy: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2045', who: 'Harjit B.', pc: 'SG1', town: 'Stevenage', occ: 'Mehndi', st: 'held', del: '2026-12-20', ev1: '2026-12-21', ev2: '2026-12-22', col: '2026-12-23', mq: '6×12m', items: { marquee: 1, stage: 1, uplighter: 8, heater: 2 }, dlv: 70, paid: 'none' },
+      { ref: 'ASC-2038', who: 'Ruth D.', pc: 'SG1', town: 'Stevenage', occ: 'Family party', st: 'confirmed', del: '2026-12-26', ev1: '2026-12-27', ev2: '2026-12-27', col: '2026-12-28', mq: '4×8m', items: { marquee: 1, fanback: 40, trestle: 6, festoon: 1 }, dlv: 70, paid: 'dep' },
+      { ref: 'ASC-2049', who: 'Nadia H.', pc: 'EN5', town: 'Barnet', occ: 'New Year party', st: 'held', del: '2026-12-30', ev1: '2026-12-31', ev2: '2026-12-31', col: '2027-01-01', mq: '4×6m', items: { marquee: 1, heater: 1, festoon: 1 }, dlv: 45, paid: 'none' },
+      { ref: 'ASC-2046', who: 'Grace M.', pc: 'AL3', town: 'St Albans', occ: 'Birthday', st: 'pending', del: '2027-01-08', ev1: '2027-01-09', ev2: '2027-01-10', col: '2027-01-11', mq: '4×8m', items: { marquee: 1, fanback: 40, round: 5 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2047', who: 'Tom R.', pc: 'WD17', town: 'Watford', occ: 'Party', st: 'pending', del: '2027-01-15', ev1: '2027-01-16', ev2: '2027-01-17', col: '2027-01-18', mq: '6×6m', items: { marquee: 1, chiavari: 40 }, dlv: 50, paid: 'none' },
+      { ref: 'ASC-2042', who: 'Hannah P.', pc: 'AL1', town: 'St Albans', occ: 'Birthday', st: 'amended', del: '2027-01-22', ev1: '2027-01-23', ev2: '2027-01-24', col: '2027-01-25', mq: '4×6m', items: { marquee: 1, round: 3, cover: 3 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2050', who: 'Ellie R.', pc: 'AL5', town: 'Harpenden', occ: 'Wedding', st: 'confirmed', del: '2027-06-11', ev1: '2027-06-12', ev2: '2027-06-13', col: '2027-06-14', mq: '6×12m', items: { marquee: 1, chiavari: 100, round: 12, cover: 12, chandelier: 4, dance: 1, uplighter: 12, festoon: 4 }, dlv: 75, paid: 'dep' },
+      { ref: 'ASC-2051', who: 'Priya S.', pc: 'AL1', town: 'St Albans', occ: 'Wedding', st: 'pending', del: '2027-06-11', ev1: '2027-06-12', ev2: '2027-06-12', col: '2027-06-13', mq: '4×10m', items: { marquee: 1, chiavari: 40, round: 5, cover: 5, chandelier: 2, festoon: 1 }, dlv: 65, paid: 'none' },
+      { ref: 'ASC-2052', who: 'Ben A.', pc: 'N12', town: 'Finchley', occ: 'Wedding', st: 'pending', del: '2027-06-12', ev1: '2027-06-13', ev2: '2027-06-13', col: '2027-06-14', mq: '6×6m', items: { marquee: 1, chiavari: 18, fairy: 1, stage: 1 }, dlv: 50, paid: 'none' }
+    ];
+    function dnum(iso) { var p = iso.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
+    function diso(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MOL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function dlab(n, yr) { var d = new Date(n * 864e5); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MO[d.getUTCMonth()] + (yr ? ' ' + d.getUTCFullYear() : ''); }
+    var TODAY = dnum('2026-12-15');
+    function money(n) { return '£' + ((Math.round(n * 100) % 100) ? n.toFixed(2) : Math.round(n).toLocaleString('en-GB')); }
+    BK.forEach(function (b) {
+      b.a = dnum(b.del); b.z = dnum(b.col); b.e1 = dnum(b.ev1); b.e2 = dnum(b.ev2);
+      var t = b.dlv;
+      Object.keys(b.items).forEach(function (k) { t += k === 'marquee' ? MQP[b.mq] : PBY[k].price * b.items[k]; });
+      b.total = t; b.deposit = Math.round(t * 0.4);
+      b.paidAmt = b.paid === 'all' ? t : b.paid === 'dep' ? b.deposit : 0;
+      b.refundAmt = b.refund ? b.paidAmt : 0;
+      b.itemText = Object.keys(b.items).map(function (k) { return k === 'marquee' ? b.mq + ' marquee' : (b.items[k] > 1 || PBY[k].owned > 1 ? b.items[k] + ' × ' : '') + PBY[k].name; }).join(', ');
+    });
+    var LIVE = { confirmed: 'conf', completed: 'conf', held: 'held', pending: 'pend', amended: 'pend' };
+    // kind of reservation a booking makes on stock: conf | held | pend | '' (none)
+    function kind(b) { return LIVE[b.st] || ''; }
+    function maintOn(p, n) { var t = 0; p.maint.forEach(function (m) { if (dnum(m.until) > n) t += m.qty; }); return t; }
+    function bookable(p, n) { return p.owned - p.dmg - maintOn(p, n); }
+    function demand(pid, n, withPend) {
+      var r = { conf: 0, held: 0, pend: 0, refs: [] };
+      BK.forEach(function (b) {
+        var k = kind(b); if (!k || !b.items[pid] || n < b.a || n > b.z) return;
+        if (k === 'pend' && !withPend) return;
+        r[k] += b.items[pid]; r.refs.push(b.ref);
+      });
+      r.total = r.conf + r.held + r.pend; return r;
+    }
+    var W0 = dnum('2026-12-14');
+    var start, len, isWeek = st.view === 'week', periodLabel;
+    if (isWeek) {
+      start = W0 + st.wk * 7; len = 7;
+      var e = start + 6, ds = new Date(start * 864e5), de = new Date(e * 864e5);
+      periodLabel = ds.getUTCDate() + (ds.getUTCMonth() !== de.getUTCMonth() ? ' ' + MO[ds.getUTCMonth()] : '') + ' to ' + de.getUTCDate() + ' ' + MO[de.getUTCMonth()] + ' ' + de.getUTCFullYear();
+    } else {
+      var y = 2026, m = 11 + st.mo; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+      start = Math.round(Date.UTC(y, m, 1) / 864e5); len = Math.round(Date.UTC(y, m + 1, 1) / 864e5) - start;
+      periodLabel = MOL[m] + ' ' + y;
+    }
+    var end = start + len - 1;
+    var gridCls = isWeek ? 'tl-w' : 'tl-m' + len;
+    function gc(d, span) { return 'grid-column: ' + (d - start + 2) + ' / span ' + (span || 1); }
+    function dayCls(base, d) { var wd = new Date(d * 864e5).getUTCDay(); return base + (d === TODAY ? ' td' : (wd === 0 || wd === 6) ? ' we' : ''); }
+    var days = []; for (var d = start; d <= end; d++) days.push(d);
+    var heads = days.map(function (d) {
+      var dt = new Date(d * 864e5);
+      return { cls: dayCls('tl-hc', d), gc: gc(d), top: isWeek ? WD[dt.getUTCDay()] : String(dt.getUTCDate()), sub: isWeek ? dt.getUTCDate() + ' ' + MO[dt.getUTCMonth()] + (d === TODAY ? ', today' : '') : WD[dt.getUTCDay()].charAt(0) };
+    });
+
+    // clashes across all products for the days in view
+    var clashDay = {}, clashRecs = [];
+    PROD.forEach(function (p) {
+      var run = null;
+      days.forEach(function (d) {
+        var dm = demand(p.id, d, st.withPend), bk = bookable(p, d), sh = dm.total - bk;
+        if (sh > 0) {
+          dm.refs.forEach(function (r) { (clashDay[r] = clashDay[r] || {})[d] = true; });
+          if (run && run.last === d - 1) { run.last = d; run.short = Math.max(run.short, sh); run.need = Math.max(run.need, dm.total); dm.refs.forEach(function (r) { if (run.refs.indexOf(r) < 0) run.refs.push(r); }); }
+          else { run = { p: p, first: d, last: d, short: sh, bk: bk, need: dm.total, refs: dm.refs.slice() }; clashRecs.push(run); }
+        }
+      });
+    });
+    var BREF = {}; BK.forEach(function (b) { BREF[b.ref] = b; });
+    var STL = { conf: 'confirmed', held: 'held', pend: 'pending' };
+    var clashes = clashRecs.map(function (c) {
+      return {
+        name: c.p.name, short: c.short, bk: c.bk, need: c.need,
+        days: c.first === c.last ? dlab(c.first) : dlab(c.first) + ' to ' + dlab(c.last),
+        refs: c.refs.map(function (r) { return { ref: r, st: STL[kind(BREF[r])] }; }),
+        show: function () { set({ pid: c.p.id }); }
+      };
+    });
+
+    var PILL = { conf: ['Confirmed', 'p-paid'], held: ['Held, awaiting payment', 'p-part'], pend: ['Pending request', 'p-pending'] };
+    var live = BK.filter(function (b) { return kind(b) && b.z >= start && b.a <= end; }).sort(function (a, b) { return a.a - b.a; });
+    var rows = live.map(function (b) {
+      var k = kind(b), off = k === 'pend' && !st.withPend, segs = [], cur = null;
+      for (var d = Math.max(b.a, start); d <= Math.min(b.z, end); d++) {
+        var t = d === b.a ? 'del' : d === b.z ? 'col' : 'ev';
+        var cl = !!(clashDay[b.ref] && clashDay[b.ref][d]);
+        if (cur && cur.t === t && cur.cl === cl) cur.n++; else { cur = { t: t, d: d, n: 1, cl: cl }; segs.push(cur); }
+      }
+      var NM = { del: 'Delivery', ev: 'Event', col: 'Collection' };
+      return {
+        ref: b.ref, who: b.who, pc: b.pc, pill: PILL[k][0] + (off ? ', not counted' : ''), pillCls: PILL[k][1], clash: !!clashDay[b.ref],
+        openLabel: 'Open booking ' + b.ref + ', ' + b.who,
+        cells: days.map(function (d) { return { cls: dayCls('tl-c', d), gc: gc(d) }; }),
+        segs: segs.map(function (s) {
+          var lab = isWeek ? (s.t === 'ev' ? (s.n > 1 ? 'Event, ' + s.n + ' days' : 'Event') : NM[s.t]) : (s.n * 1 >= 2 && s.t === 'ev' ? 'Event' : NM[s.t].charAt(0));
+          return {
+            cls: 'sg s-' + k + ' ' + (s.t === 'ev' ? 'k-ev' : 'k-dc') + (off ? ' off' : '') + (s.cl ? ' clash' : ''), gc: gc(s.d, s.n), label: lab,
+            title: b.ref + ' ' + NM[s.t].toLowerCase() + ', ' + dlab(s.d) + (s.n > 1 ? ' to ' + dlab(s.d + s.n - 1) : '') + (s.cl ? ', clash' : '')
+          };
+        })
+      };
+    });
+
+    // strip for one product
+    var P = PBY[st.pid];
+    var strip = {
+      name: P.name,
+      note: P.owned + ' owned. ' + (P.dmg ? P.dmg + ' damaged. ' : '') + (P.maint.length ? P.maint.map(function (m) { return m.qty + ' in maintenance until ' + dlab(dnum(m.until), true); }).join(', ') + '.' : 'None in maintenance.'),
+      resNote: st.withPend ? 'Confirmed, held and pending' : 'Confirmed and held only',
+      cells: days.map(function (d) {
+        var dm = demand(P.id, d, st.withPend), bk = bookable(P, d), fr = bk - dm.total;
+        var lv = fr < 0 ? 'short' : fr === 0 ? 'none' : fr <= P.owned * 0.25 ? 'low' : 'ok';
+        return { gc: gc(d), bk: bk, res: dm.total, free: fr < 0 ? fr : fr, cls: 'strip-c lv-' + lv, tag: isWeek ? { ok: 'free', low: 'low', none: 'none', short: 'short' }[lv] : '', title: dlab(d) + ': ' + (fr < 0 ? 'short by ' + (-fr) : fr + ' free') };
+      })
+    };
+
+    // date-range checker
+    var rc = { from: st.from, to: st.to, cat: st.rcat, ok: false, hasErr: false, err: '', bad: 'false', rows: [] };
+    var f = st.from ? dnum(st.from) : NaN, t = st.to ? dnum(st.to) : NaN;
+    if (isNaN(f) || isNaN(t)) { rc.hasErr = true; rc.err = 'Pick both dates.'; }
+    else if (t < f) { rc.hasErr = true; rc.err = 'The end date is before the start date.'; rc.bad = 'true'; }
+    else if (t - f > 30) { rc.hasErr = true; rc.err = 'Check up to 31 days at a time.'; rc.bad = 'true'; }
+    else {
+      rc.ok = true;
+      var nFree = 0, nShort = 0;
+      rc.rows = PROD.filter(function (p) { return st.rcat === 'all' || p.cat === st.rcat; }).map(function (p) {
+        var minF = Infinity, maxR = 0, minB = Infinity;
+        for (var d = f; d <= t; d++) { var dm = demand(p.id, d, st.withPend), bk = bookable(p, d); minF = Math.min(minF, bk - dm.total); maxR = Math.max(maxR, dm.total); minB = Math.min(minB, bk); }
+        var lv = minF < 0 ? 'short' : minF === 0 ? 'none' : minF <= p.owned * 0.25 ? 'low' : 'ok';
+        if (minF > 0) nFree++; if (minF < 0) nShort++;
+        return { name: p.name, bk: minB, res: maxR, free: Math.max(minF, 0), st: { ok: 'Free', low: 'Low', none: 'None free', short: 'Short by ' + (-minF) }[lv], cls: { ok: 'p-approved', low: 'p-pending', none: 'p-off', short: 'p-declined' }[lv] };
+      });
+      rc.summary = dlab(f, true) + (t > f ? ' to ' + dlab(t, true) : '') + ': ' + nFree + ' of ' + rc.rows.length + ' items free for every day' + (nShort ? ', ' + nShort + ' overbooked' : '') + '. ' + (st.withPend ? 'Pending requests counted.' : 'Pending requests not counted.');
+    }
+    rc.onFrom = function (e) { set({ from: e.target.value }); };
+    rc.onTo = function (e) { set({ to: e.target.value }); };
+    rc.onCat = function (e) { set({ rcat: e.target.value }); };
+    rc.cats = [{ id: 'all', label: 'All categories' }].concat(CATS);
+    var PRESETS = [{ l: '12 to 14 June 2027', f: '2027-06-12', t: '2027-06-14' }, { l: 'Sat 19 to Sun 20 Dec', f: '2026-12-19', t: '2026-12-20' }, { l: 'New Year, 30 Dec to 1 Jan', f: '2026-12-30', t: '2027-01-01' }];
+    var presets = PRESETS.map(function (p) { return { label: p.l, on: st.from === p.f && st.to === p.t, pick: function () { set({ from: p.f, to: p.t }); } }; });
+
+    var nPend = live.filter(function (b) { return kind(b) === 'pend'; }).length;
+    return {
+      shell: shell, isWeek: isWeek, isMonth: !isWeek,
+      showWeek: function () { set({ view: 'week' }); }, showMonth: function () { set({ view: 'month' }); },
+      prev: function () { isWeek ? set({ wk: st.wk - 1 }) : set({ mo: st.mo - 1 }); },
+      next: function () { isWeek ? set({ wk: st.wk + 1 }) : set({ mo: st.mo + 1 }); },
+      prevLabel: isWeek ? 'Previous week' : 'Previous month', nextLabel: isWeek ? 'Next week' : 'Next month',
+      goToday: function () { set({ view: 'week', wk: 0, mo: 0 }); },
+      periodLabel: periodLabel, gridCls: gridCls, heads: heads, rows: rows, noRows: rows.length === 0,
+      rowsNote: rows.length + ' bookings in view, ' + nPend + ' pending. ' + (st.withPend ? 'Pending requests count against stock as provisional.' : 'Pending requests are shown faded and not counted.'),
+      withPend: st.withPend, togglePend: function () { set({ withPend: !st.withPend }); },
+      pid: st.pid, onPid: function (e) { set({ pid: e.target.value }); }, prodOpts: PROD.map(function (p) { return { id: p.id, name: p.name }; }),
+      strip: strip, clashes: clashes, clashCount: clashes.length, hasClash: clashes.length > 0, noClash: clashes.length === 0,
+      rc: rc, presets: presets
+    };
+  }
+}
+</script>
+</body>
+</html>
