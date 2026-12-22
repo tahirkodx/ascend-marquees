@@ -630,6 +630,7 @@ body{background:#0E1311}
 .ops-dot{background:#D2463C;border-color:#0E1311}
 .ops-pg{max-width:none}
 /* end Night Event finish */
+a.ops-user-t{text-decoration:none}a.ops-user-t:hover strong{text-decoration:underline;text-underline-offset:3px}
 /* end ops shell v2 */
 /* ---- this screen only ---- */
 .pe-back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;text-decoration:none;margin-bottom:6px}
@@ -933,7 +934,7 @@ body{background:#0E1311}
 </div>
 <div class="ops-user">
 <span class="ops-av" aria-hidden="true">SN</span>
-<span class="ops-user-t"><span>Signed in as</span><strong>[Staff name]</strong><span class="ops-role"><span class="sr">· </span>Admin</span></span>
+<a class="ops-user-t" href="AD-Account.html" title="My account"><span>Signed in as</span><strong>[Staff name]</strong><span class="ops-role"><span class="sr">· </span>Admin</span></a>
 <a class="ops-out ops-tip" data-tip="Sign out" href="AD-Login.html" aria-label="Sign out"><svg class="i" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg></a>
 </div>
 </div>
@@ -1253,7 +1254,7 @@ body{background:#0E1311}
 </div>
 </template>
 <div id="app"></div>
-<script type="text/x-dc" data-dc-script data-props='{"forceTheme":{"editor":"enum","options":["","dark","light"],"default":""},"$preview":{"width":1440,"height":2808}}'>
+<script type="text/x-dc" data-dc-script data-props='{"forceTheme":{"editor":"enum","options":["","dark","light"],"default":""},"$preview":{"width":1440,"height":2858}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -1367,6 +1368,7 @@ return [
 { g: 'Bookings', items: [
 { id: 'bookings', l: 'Booking requests', href: 'AD-Bookings.dc.html', b: '5', bl: '5 to review', d: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4' },
 { id: 'availability', l: 'Availability', href: 'AD-Availability.dc.html', d: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4' },
+{ id: 'deliveries', l: 'Deliveries', href: 'AD-Deliveries.dc.html', b: '1', bl: '1 to check in', d: 'M6 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h4M18 9v6a4 4 0 0 1-4 4h-4' },
 { id: 'payments', l: 'Payments', href: 'AD-Payments.dc.html', d: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM2 10h20M6 15h4' }] },
 { g: 'Catalogue', items: [
 { id: 'products', l: 'Products', href: 'AD-Products.dc.html', d: 'M3 12V4h8l10 10-8 8zM9 8.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0' },
@@ -1427,7 +1429,7 @@ var PP = [['Frame marquee', 'from £325'], ['Essential package', '£495'], ['Sta
 var IB = 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', IC = 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', IP = 'M3 12V4h8l10 10-8 8zM9 8.5a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0';
 var G = [];
 if (cfg.palActs && cfg.palActs.length) G.push({ g: 'On this screen', items: cfg.palActs.map(function (a) { return { l: a.l, meta: a.meta || 'Action', d: a.d || 'M5 12h14M13 6l6 6-6 6', act: a.act }; }), cap: 4 });
-G.push({ g: 'Go to screen', items: flat.map(function (f) { return { l: f.n.l, meta: f.g, d: f.n.d, href: f.n.href }; }), cap: 6 });
+G.push({ g: 'Go to screen', items: flat.map(function (f) { return { l: f.n.l, meta: f.g, d: f.n.d, href: f.n.href }; }).concat([{ l: 'New booking request', meta: 'Bookings', d: 'M12 5v14M5 12h14', href: 'AD-BookingNew.dc.html' }, { l: 'Documents', meta: 'Bookings', d: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', href: 'AD-Documents.dc.html' }, { l: 'My account', meta: 'You', d: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', href: 'AD-Account.dc.html' }]), cap: 6 });
 G.push({ g: 'Bookings', items: PB.map(function (b) { return { l: b[0] + ' · ' + b[1], meta: b[2] + ' · ' + b[3], d: IB, href: 'AD-BookingDetail.dc.html' }; }), cap: 3 });
 G.push({ g: 'Customers', items: PC.map(function (c) { return { l: c[0], meta: c[1], d: IC, href: 'AD-Customers.dc.html' }; }), cap: 0 });
 G.push({ g: 'Products', items: PP.map(function (p) { return { l: p[0], meta: p[1], d: IP, href: 'AD-Products.dc.html' }; }), cap: 0 });

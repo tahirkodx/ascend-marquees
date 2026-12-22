@@ -762,6 +762,14 @@ body{background:#0E1311}
 .ops[data-theme="light"] [style*="background: #5ED3A1"]{background:#2F6B3F !important}
 .ops[data-theme="light"] [stroke="#3FB884"]{stroke:#2F6B3F}
 .ops[data-theme="light"] [style*="--c: #3FB884"]{--c:#2F6B3F !important}
+.lg-rules{display:flex;flex-direction:column;gap:6px;margin:-4px 0 0;padding:0;list-style:none;font-size:13px}
+.lg-rules li{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.lg-rules li i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+.lg-rules li[data-ok="true"]{color:var(--ink)}
+.lg-rules li[data-ok="true"] i{background:#3FB884;border-color:#3FB884}
+.lg-rules li[data-ok="true"] i::after{content:"";width:6px;height:3px;border-left:1.5px solid #0E1311;border-bottom:1.5px solid #0E1311;transform:rotate(-45deg) translate(1px,-1px)}
+.ops[data-theme="light"] .lg-rules li[data-ok="true"] i{background:#2F6B3F;border-color:#2F6B3F}
+.ops[data-theme="light"] .lg-rules li[data-ok="true"] i::after{border-color:#FFFFFF}
 </style>
 </helmet>
 <div class="ops lg" data-theme="{{ themeAttr }}">
@@ -792,8 +800,9 @@ body{background:#0E1311}
 <h2>Sign in</h2>
 <p class="sub">Use your Ascend staff email.</p>
 </div>
+<template data-sc-if value="{{ showOut }}" hint-placeholder-val="{{ false }}"><div class="lg-ok" role="status"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0"></path></svg><span><strong>You were signed out.</strong> For security, staff are signed out after 8 hours without activity.</span></div></template>
 <template data-sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
-<div class="lg-alert" role="alert"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6M12 16.5v.5"></path></svg><span><strong>Email or password not recognised.</strong> Check them and try again, or reset your password.</span></div>
+<div class="lg-alert" role="alert"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6M12 16.5v.5"></path></svg><span><strong>Email or password not recognised.</strong> Check them and try again, or reset your password. {{ triesLeft }}</span></div>
 </template>
 <form class="lg-form" onSubmit="{{ submit }}" novalidate>
 <label class="ops-fld">Email
@@ -842,7 +851,8 @@ body{background:#0E1311}
 <p class="sub">Reset link requested.</p>
 </div>
 <div class="lg-ok" role="status"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>If <strong>{{ emailShown }}</strong> has a staff account, a reset link is on its way. The link expires after [reset link expiry].</span></div>
-<button type="button" class="ops-btn ops-btn-p lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
+<button type="button" class="ops-btn ops-btn-p lg-wide" onClick="{{ goNewPw }}">Open the reset link (sample)</button>
+<button type="button" class="ops-btn ops-btn-ghost lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
 <p class="lg-note">Nothing arrived? Check your spam folder, or ask an admin to reset it for you in Users &amp; roles.</p>
 </div>
 </template>
@@ -851,11 +861,80 @@ body{background:#0E1311}
 <div class="lg-step lg-done" role="status">
 <svg class="lg-tick" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35"></circle><path class="ops-draw ops-dash" d="M24 39l10 10 19-22" pathLength="1"></path></svg>
 <div>
-<h2>You're signed in</h2>
+<h2>{{ okTitle }}</h2>
 <p class="sub">Signed in as {{ emailShown }}</p>
 </div>
 <a class="ops-btn ops-btn-p lg-wide" href="AD-Dashboard.html">Go to the dashboard</a>
 <button type="button" class="ops-lnk" style="font-size: 14px" onClick="{{ goSignin }}">Not you? Sign out</button>
+</div>
+</template>
+
+<template data-sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<div>
+<h2>Set up your account</h2>
+<p class="sub">[Staff name] invited you to Ascend Ops with the <strong>Staff</strong> role.</p>
+</div>
+<form class="lg-form" onSubmit="{{ acceptInvite }}" novalidate>
+<label class="ops-fld">Your name<input class="ops-inp" type="text" autocomplete="name" value="{{ invName }}" onInput="{{ onInvName }}" aria-invalid="{{ invNameBadAttr }}"></label>\n<label class="ops-fld">Email<input class="ops-inp" type="email" value="sam@example.com" readOnly="{{ true }}"><span class="ops-hint">You sign in with this. Ask an admin if it is wrong.</span></label>\n<div class="ops-fld">
+<label for="np-acceptInvite">New password</label>
+<div class="lg-pw"><input class="ops-inp" id="np-acceptInvite" type="{{ pwType }}" autocomplete="new-password" value="{{ np }}" onInput="{{ onNp }}"><button type="button" aria-pressed="{{ showAttr }}" aria-label="{{ showLabel }}" onClick="{{ toggleShow }}">{{ showText }}</button></div>
+</div>
+<ul class="lg-rules" aria-label="Password rules"><template data-sc-for list="{{ rules }}" as="r" hint-placeholder-count="3"><li data-ok="{{ r.ok }}"><i aria-hidden="true"></i>{{ r.t }}</li></template></ul>
+<label class="ops-fld">Type it again
+<input class="ops-inp" type="{{ pwType }}" autocomplete="new-password" value="{{ np2 }}" onInput="{{ onNp2 }}" aria-invalid="{{ np2BadAttr }}">
+<template data-sc-if value="{{ np2Bad }}" hint-placeholder-val="{{ false }}"><span class="ops-err">The two passwords don't match.</span></template>
+</label>
+<button type="submit" class="ops-btn ops-btn-p lg-wide" disabled="{{ npOff }}">Create my account</button>
+</form>
+<p class="lg-note">This invite works once and expires 7 days after it was sent.</p>
+</div>
+</template>
+
+<template data-sc-if value="{{ isNewPw }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<div>
+<h2>Choose a new password</h2>
+<p class="sub">For {{ emailShown }}. Other devices are signed out when you save.</p>
+</div>
+<form class="lg-form" onSubmit="{{ saveNewPw }}" novalidate>
+<div class="ops-fld">
+<label for="np-saveNewPw">New password</label>
+<div class="lg-pw"><input class="ops-inp" id="np-saveNewPw" type="{{ pwType }}" autocomplete="new-password" value="{{ np }}" onInput="{{ onNp }}"><button type="button" aria-pressed="{{ showAttr }}" aria-label="{{ showLabel }}" onClick="{{ toggleShow }}">{{ showText }}</button></div>
+</div>
+<ul class="lg-rules" aria-label="Password rules"><template data-sc-for list="{{ rules }}" as="r" hint-placeholder-count="3"><li data-ok="{{ r.ok }}"><i aria-hidden="true"></i>{{ r.t }}</li></template></ul>
+<label class="ops-fld">Type it again
+<input class="ops-inp" type="{{ pwType }}" autocomplete="new-password" value="{{ np2 }}" onInput="{{ onNp2 }}" aria-invalid="{{ np2BadAttr }}">
+<template data-sc-if value="{{ np2Bad }}" hint-placeholder-val="{{ false }}"><span class="ops-err">The two passwords don't match.</span></template>
+</label>
+<button type="submit" class="ops-btn ops-btn-p lg-wide" disabled="{{ npOff }}">Save new password</button>
+</form>
+</div>
+</template>
+
+<template data-sc-if value="{{ isPwDone }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<div><h2>Password changed</h2><p class="sub">Sign in with your new password.</p></div>
+<div class="lg-ok" role="status"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>Your password for <strong>{{ emailShown }}</strong> has been updated. We emailed you to say so.</span></div>
+<button type="button" class="ops-btn ops-btn-p lg-wide" onClick="{{ goSignin }}">Sign in</button>
+</div>
+</template>
+
+<template data-sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<div><h2>This link has expired</h2><p class="sub">Reset links work once and expire after [reset link expiry].</p></div>
+<div class="lg-alert" role="alert"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0"></path></svg><span><strong>The link was already used or is too old.</strong> Ask for a new one below.</span></div>
+<button type="button" class="ops-btn ops-btn-p lg-wide" onClick="{{ goForgot }}">Send a new link</button>
+<button type="button" class="ops-btn ops-btn-ghost lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
+</div>
+</template>
+
+<template data-sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<div><h2>Too many attempts</h2><p class="sub">Sign-in is paused for {{ emailShown }}.</p></div>
+<div class="lg-alert" role="alert"><svg class="i b" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex: none; margin-top: 1px"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5zM12 14v3"></path></svg><span><strong>Try again in {{ lockLeft }}.</strong> After 5 wrong passwords we pause sign-in to keep the account safe. An admin has been told.</span></div>
+<button type="button" class="ops-btn ops-btn-p lg-wide" onClick="{{ goForgot }}">Reset your password</button>
+<button type="button" class="ops-btn ops-btn-ghost lg-wide" onClick="{{ goSignin }}">Back to sign in</button>
 </div>
 </template>
 <p class="lg-help">Trouble signing in? Call the office on 07502 250577.</p>
@@ -864,13 +943,13 @@ body{background:#0E1311}
 </div>
 </template>
 <div id="app"></div>
-<script type="text/x-dc" data-dc-script data-props='{"forceTheme":{"editor":"enum","options":["","dark","light"],"default":""},"startState":{"editor":"enum","options":["sign-in","error","forgot","link sent","signed in"],"default":"sign-in"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"forceTheme":{"editor":"enum","options":["","dark","light"],"default":""},"startState":{"editor":"enum","options":["sign-in","error","forgot","link sent","signed in","signed out","new password","link expired","locked","invite"],"default":"sign-in"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 var start = props.startState || 'sign-in';
-var map = { 'sign-in': 'signin', 'error': 'signin', 'forgot': 'forgot', 'link sent': 'sent', 'signed in': 'ok' };
-this.state = { view: map[start] || 'signin', error: start === 'error', email: start === 'sign-in' ? '' : 'sam@example.com', pw: start === 'error' ? 'pass1' : '', show: false, remember: true, touched: false, busy: false };
+var map = { 'sign-in': 'signin', 'error': 'signin', 'forgot': 'forgot', 'link sent': 'sent', 'signed in': 'ok', 'signed out': 'signin', 'new password': 'newpw', 'link expired': 'expired', 'locked': 'locked', 'invite': 'invite' };
+this.state = { view: map[start] || 'signin', error: start === 'error', email: start === 'sign-in' ? '' : 'sam@example.com', pw: start === 'error' ? 'pass1' : '', show: false, remember: true, touched: false, busy: false, out: start === 'signed out', fails: 0, np: '', np2: '', invName: 'Sam Taylor', fromInvite: false };
 }
 componentWillUnmount() { clearTimeout(this._t); }
 renderVals() {
@@ -883,10 +962,19 @@ function set(o) { self.setState(o); }
 var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim());
 var emailBad = st.touched && !emailOk;
 var pwBad = st.touched && st.view === 'signin' && !st.pw;
+var np = st.np, rules = [{ t: 'At least 10 characters', ok: np.length >= 10 }, { t: 'A number', ok: /\d/.test(np) }, { t: 'An upper and lower case letter', ok: /[a-z]/.test(np) && /[A-Z]/.test(np) }];
+var np2Bad = !!st.np2 && st.np2 !== np, npOk = rules.every(function (r) { return r.ok; }) && st.np2 === np && (st.view !== 'invite' || !!st.invName.trim());
 return {
 themeAttr: thv, themeLabel: thv === 'light' ? 'Switch to dark mode' : 'Switch to light mode', themeIcon: thv === 'light' ? 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' : 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0', toggleTheme: function () { var t = thv === 'light' ? 'dark' : 'light'; try { window.localStorage.setItem('ascendOpsTheme', t); } catch (e) {} thSelf.setState({ theme: t }); },
 img: { logo: ph('logo'), dusk: ph('mq-dusk') },
-isSignin: st.view === 'signin', isForgot: st.view === 'forgot', isSent: st.view === 'sent', isOk: st.view === 'ok',
+isSignin: st.view === 'signin', isInvite: st.view === 'invite', isNewPw: st.view === 'newpw', isPwDone: st.view === 'pwdone', isExpired: st.view === 'expired', isLocked: st.view === 'locked',
+showOut: st.out && st.view === 'signin' && !st.error, triesLeft: st.fails >= 2 ? (5 - st.fails) + (5 - st.fails === 1 ? ' try' : ' tries') + ' left before sign-in pauses.' : '', okTitle: st.fromInvite ? 'Welcome to Ascend Ops' : 'You\'re signed in', lockLeft: '14 minutes',
+rules: rules.map(function (r) { return { t: r.t, ok: r.ok ? 'true' : 'false' }; }), np: st.np, np2: st.np2, np2Bad: np2Bad, np2BadAttr: np2Bad ? 'true' : 'false', npOff: !npOk,
+onNp: function (e) { set({ np: e.target.value }); }, onNp2: function (e) { set({ np2: e.target.value }); },
+invName: st.invName, invNameBadAttr: st.invName.trim() ? 'false' : 'true', onInvName: function (e) { set({ invName: e.target.value }); },
+acceptInvite: function (e) { if (e) e.preventDefault(); if (!npOk) return; set({ view: 'ok', email: 'sam@example.com', fromInvite: true, np: '', np2: '' }); },
+saveNewPw: function (e) { if (e) e.preventDefault(); if (!npOk) return; set({ view: 'pwdone', np: '', np2: '' }); },
+goNewPw: function () { set({ view: 'newpw', np: '', np2: '' }); }, isForgot: st.view === 'forgot', isSent: st.view === 'sent', isOk: st.view === 'ok',
 showError: st.error && st.view === 'signin',
 email: st.email, emailShown: st.email.trim() || 'your email', pw: st.pw,
 emailBad: emailBad, pwBad: pwBad, emailBadAttr: emailBad ? 'true' : 'false', pwBadAttr: pwBad ? 'true' : 'false',
@@ -903,7 +991,7 @@ if (!emailOk || !self.state.pw) { set({ touched: true, error: false }); return; 
 set({ busy: true, error: false });
 var good = self.state.pw.length >= 8;
 clearTimeout(self._t);
-self._t = setTimeout(function () { set(good ? { busy: false, view: 'ok', touched: false } : { busy: false, touched: true, error: true }); }, 700);
+self._t = setTimeout(function () { var f = self.state.fails + 1; set(good ? { busy: false, view: 'ok', touched: false, fails: 0, out: false, fromInvite: false } : f >= 5 ? { busy: false, view: 'locked', fails: f, error: false } : { busy: false, touched: true, error: true, fails: f }); }, 700);
 },
 goForgot: function () { set({ view: 'forgot', error: false, touched: false }); },
 sendReset: function (e) {
@@ -911,7 +999,7 @@ if (e) e.preventDefault();
 if (!emailOk) { set({ touched: true }); return; }
 set({ view: 'sent', touched: false });
 },
-goSignin: function () { set({ view: 'signin', error: false, touched: false, pw: '', busy: false }); }
+goSignin: function () { set({ view: 'signin', error: false, touched: false, pw: '', busy: false, out: false }); }
 };
 }
 }
