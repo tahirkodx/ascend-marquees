@@ -854,6 +854,15 @@ body{background:#0E1311}
 .ops,.ops-card,.ops-rail,.ops-rail-in,.ops-cmd{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
 .ops.lg{position:relative}
 .lg-theme{position:absolute;top:16px;right:16px;z-index:5}
+.ops[data-theme="light"] .iv-z{color:#7A7368}
+/* light: deepen the mint used for data so it reads on white */
+.ops[data-theme="light"] [stroke="#5ED3A1"]{stroke:#2F6B3F}
+.ops[data-theme="light"] [fill="#5ED3A1"]{fill:#2F6B3F}
+.ops[data-theme="light"] stop[stop-color="#5ED3A1"]{stop-color:#3E7A52}
+.ops[data-theme="light"] [style*="--c: #5ED3A1"]{--c:#2F6B3F !important}
+.ops[data-theme="light"] [style*="background: #5ED3A1"]{background:#2F6B3F !important}
+.ops[data-theme="light"] [stroke="#3FB884"]{stroke:#2F6B3F}
+.ops[data-theme="light"] [style*="--c: #3FB884"]{--c:#2F6B3F !important}
 </style>
 </helmet>
 <div class="ops" data-rail="{{ shell.railAttr }}" data-nav="{{ shell.navAttr }}" data-theme="{{ shell.themeAttr }}">
