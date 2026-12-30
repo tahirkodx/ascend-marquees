@@ -11,7 +11,6 @@ Clickable design pages for the new Ascend Marquees hire shop and booking website
 - `demo/V5-Booking.html`, `V5-Pay.html`, `V5-Emails.html`: customer booking pages, reached from a secure link in the customer's email
 - `demo/B2-*.html`: the admin panel (sign in, overview, bookings, calendar, deliveries, holds, products, stock, customers, enquiries, payments, documents, SEO, articles, reports, team)
 - `demo/V4-*.html`, `Shop.html`, `Info.html`, `Home.html`, `Main.html` and others: earlier website rounds
-- `demo/AD-*.html`: the earlier admin design, replaced by `B2-*`
 
 The pages are static HTML, CSS and JavaScript, rendered with [Preact](https://preactjs.com/) (MIT licence, see `demo/assets/PREACT-LICENSE`). No build step is needed. To run locally:
 
