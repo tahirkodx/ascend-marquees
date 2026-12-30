@@ -147,33 +147,116 @@
     renderVals() { return {}; }
     render() {
       var vals = this.renderVals() || {};
-      return h(preact.Fragment, null, window.__dcRender(vals));
+      var fn = this.__dcTpl || window.__dcRender;
+      return h(preact.Fragment, null, fn(vals));
     }
   };
 
-  function boot() {
-    var tpl = document.getElementById('tpl');
-    // Move <helmet> content (fonts, styles) into <head>.
+  // Timers started by a page are stopped when another page replaces it.
+  var timers = [];
+  var nativeSetInterval = window.setInterval.bind(window);
+  window.setInterval = function () { var id = nativeSetInterval.apply(null, arguments); timers.push(id); return id; };
+
+  function headNodes(tpl) {
     var helmet = tpl.content.querySelector('helmet');
-    if (helmet) {
-      while (helmet.firstChild) document.head.appendChild(helmet.firstChild);
-      helmet.parentNode.removeChild(helmet);
+    var out = [];
+    if (!helmet) return out;
+    for (var n = helmet.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 1) continue;
+      if (n.localName === 'link' && document.head.querySelector('link[href="' + n.getAttribute('href') + '"]')) continue;
+      var c = document.importNode(n, true);
+      if (c.localName !== 'link') c.setAttribute('data-dc-head', '');
+      out.push(c);
     }
-    window.__dcRender = compileChildren(tpl);
-    var script = document.querySelector('script[data-dc-script]');
+    helmet.parentNode.removeChild(helmet);
+    return out;
+  }
+
+  // Render one page (template + logic script) into #app.
+  function mount(tplSrc, script, isFirst) {
+    var tpl = document.createElement('template');
+    tpl.content.appendChild(document.importNode(tplSrc.content, true));
+    var heads = headNodes(tpl);
+    var old = isFirst ? [] : Array.prototype.slice.call(document.head.querySelectorAll('[data-dc-head]'));
+    heads.forEach(function (n) { document.head.appendChild(n); });
+    var render = compileChildren(tpl);
+    window.__dcRender = render;
     var defaults = {};
     try {
       var dp = JSON.parse(script.getAttribute('data-props') || '{}');
       Object.keys(dp).forEach(function (k) { if (dp[k] && 'default' in dp[k]) defaults[k] = dp[k].default; });
     } catch (e) {}
     var Component = new Function('DCLogic', script.textContent + '\n;return Component;')(window.DCLogic);
+    Component.prototype.__dcTpl = render;
     var root = document.getElementById('app');
+    var side = document.querySelector('.sb-body'), sideTop = side ? side.scrollTop : 0;
+    if (!isFirst) { timers.forEach(function (id) { clearInterval(id); }); timers = []; }
     preact.render(h(Component, defaults), root);
+    old.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    var side2 = document.querySelector('.sb-body');
+    if (side2 && sideTop) side2.scrollTop = sideTop;
+  }
+
+  // Admin pages switch in place, so the sidebar never reloads.
+  var cache = {};
+  function isAdmin(path) { return /(^|\/)B2-[A-Za-z]+\.html$/.test(path); }
+  function load(url) {
+    var key = url.split('#')[0].split('?')[0];
+    if (!cache[key]) {
+      cache[key] = fetch(key).then(function (r) { if (!r.ok) throw new Error('page'); return r.text(); }).then(function (txt) {
+        var d = new DOMParser().parseFromString(txt, 'text/html');
+        var tpl = d.getElementById('tpl'), script = d.querySelector('script[data-dc-script]');
+        if (!tpl || !script) throw new Error('page');
+        return { title: d.title, tpl: tpl, script: script };
+      });
+      cache[key].catch(function () { delete cache[key]; });
+    }
+    return cache[key];
+  }
+  var busy = 0, current = location.pathname;
+  function go(href, opts) {
+    opts = opts || {};
+    var url = new URL(href, location.href);
+    if (url.origin !== location.origin || !isAdmin(url.pathname) || !isAdmin(location.pathname)) { location.href = url.href; return; }
+    if (url.pathname === current && !opts.pop) { document.documentElement.classList.remove('b2-leaving'); return; }
+    var ticket = ++busy;
+    load(url.pathname).then(function (pg) {
+      if (ticket !== busy) return;
+      try { sessionStorage.setItem('b2nav', String(Date.now())); } catch (e) {}
+      if (!opts.pop) history.pushState({ dc: 1 }, '', url.pathname + url.search + url.hash);
+      document.documentElement.classList.remove('b2-leaving');
+      document.title = pg.title;
+      current = url.pathname;
+      mount(pg.tpl, pg.script, false);
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new CustomEvent('dc:navigate', { detail: { path: url.pathname } }));
+    }).catch(function () { location.href = url.href; });
+  }
+  window.__dcGo = go;
+  window.__dcPrefetch = function (href) { try { var u = new URL(href, location.href); if (isAdmin(u.pathname) && u.origin === location.origin) load(u.pathname); } catch (e) {} };
+
+  function boot() {
+    var tpl = document.getElementById('tpl');
+    var script = document.querySelector('script[data-dc-script]');
+    mount(tpl, script, true);
     if (location.hash) {
       setTimeout(function () {
         var el = document.getElementById(location.hash.slice(1));
         if (el) el.scrollIntoView();
       }, 60);
+    }
+    if (isAdmin(location.pathname)) {
+      cache[location.pathname] = Promise.resolve({ title: document.title, tpl: tpl, script: script });
+      history.replaceState({ dc: 1 }, '');
+      window.addEventListener('popstate', function () { if (location.pathname === current) return; if (isAdmin(location.pathname)) go(location.href, { pop: true }); else location.reload(); });
+      function warm(e) {
+        var path = e.composedPath ? e.composedPath() : [e.target];
+        for (var i = 0; i < path.length; i++) { var a = path[i]; if (a && a.tagName === 'A' && a.getAttribute('href')) { window.__dcPrefetch(a.getAttribute('href')); return; } }
+      }
+      document.addEventListener('pointerover', warm, { passive: true });
+      document.addEventListener('focusin', warm);
+      document.addEventListener('touchstart', warm, { passive: true });
+      if (/B2-Login\.html$/.test(location.pathname)) setTimeout(function () { window.__dcPrefetch('B2-Dashboard.html'); }, 400);
     }
   }
 

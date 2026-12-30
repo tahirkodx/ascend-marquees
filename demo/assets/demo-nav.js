@@ -1,6 +1,9 @@
 /* All pages menu for the Ascend Marquees demo */
 (function () {
   if (window.__ascendPages) return; window.__ascendPages = true;
+  var hostEl = null;
+  function init() {
+  if (hostEl && hostEl.parentNode) hostEl.parentNode.removeChild(hostEl);
   var G = [
     ['Website', [['V5-Home', 'Homepage'], ['V5-Planner', 'Plan my marquee'], ['V5-Shop', 'Hire shop'], ['V5-Product', 'Product page'], ['V5-About', 'About us'], ['V5-Gallery', 'Gallery'], ['V5-Delivery', 'Delivery and collection'], ['V5-Terms', 'Hire terms'], ['V5-Contact', 'Contact']]],
     ['Customer booking', [['V5-Checkout', 'Send a booking request'], ['V5-Booking', 'Your booking'], ['V5-Pay', 'Payment link'], ['V5-Emails', 'Customer emails']]],
@@ -14,7 +17,7 @@
   var idx = -1; all.forEach(function (p, i) { if (p.f === here) idx = i; });
   var prev = idx > 0 ? all[idx - 1] : null, next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : (idx < 0 ? all[0] : null);
 
-  var host = document.createElement('div');
+  var host = document.createElement('div'); hostEl = host;
   host.setAttribute('data-demo-pages', '');
   var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
   var css = ':host{all:initial}*{box-sizing:border-box}' +
@@ -60,8 +63,11 @@
   sh.addEventListener('click', close);
   root.querySelector('.x').addEventListener('click', close);
   q.addEventListener('input', draw);
-  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = ls.querySelector('a'); if (a) location.href = a.getAttribute('href'); } });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = ls.querySelector('a'); if (a) a.click(); } });
   p.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   function mount() { document.body.appendChild(host); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  }
+  init();
+  window.addEventListener('dc:navigate', init);
 })();

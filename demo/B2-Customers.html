@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ascend admin · Customers</title>
 <link rel="icon" href="photos/logo.png">
-<script src="assets/preact.umd.js"></script>
-<script src="assets/runtime.js" defer></script>
-<script src="assets/demo-nav.js" defer></script>
+<script src="assets/preact.umd.js?v=5"></script>
+<script src="assets/runtime.js?v=5" defer></script>
+<script src="assets/demo-nav.js?v=5" defer></script>
 </head>
 <body>
 <template id="tpl">
@@ -255,7 +255,6 @@ a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:tra
 .lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
 .lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
 }
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
 
 /* screen */
@@ -671,30 +670,40 @@ b2MotionEarly() {
 try {
 var root = document.documentElement, came = false;
 try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
-root.classList.add(came ? 'b2-came' : 'b2-intro');
+if (came) { root.classList.remove('b2-intro'); root.classList.add('b2-came'); } else root.classList.add('b2-intro');
 setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
 } catch (e) {}
 }
 b2Motion() {
-if (window.__b2m) return; window.__b2m = true;
 var self = this, root = document.documentElement;
 var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
-document.addEventListener('click', function (e) {
+if (!window.__b2m) {
+window.__b2m = true;
+document.addEventListener('click', function (ev) {
+var path = ev.composedPath ? ev.composedPath() : [ev.target], link = null;
+for (var i = 0; i < path.length; i++) { if (path[i] && path[i].tagName === 'A' && path[i].hasAttribute('href')) { link = path[i]; break; } }
+if (!link || !/B2-[A-Za-z]+\.(dc\.)?html/.test(link.getAttribute('href') || '')) return;
+link.addEventListener('click', function (e) {
+var a = link;
 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
 var h = a.getAttribute('href') || '';
-if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+if (a.target === '_blank') return;
+var here = window.location.pathname, spa = !!window.__dcGo && /B2-[A-Za-z]+\.html$/.test(here) && /^B2-[A-Za-z]+\.html$/.test(h.split('#')[0].split('?')[0]);
 try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
-if (reduce) return;
+var url = a.href;
+if (spa && here.split('/').pop() === h.split('#')[0].split('?')[0]) { e.preventDefault(); return; }
+if (reduce) { if (spa) { e.preventDefault(); window.__dcGo(url); } return; }
 e.preventDefault(); root.classList.add('b2-leaving');
-var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
-setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
-});
+setTimeout(function () { if (spa) window.__dcGo(url); else window.location.href = url; }, spa ? 150 : 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 2500);
+}, { once: true });
+}, true);
 window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+}
 if (reduce || !Element.prototype.animate) return;
 var n = 0;
-(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } if (m.__b2done) return; m.__b2done = true; setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
 }
 b2Animate(main, EZ, EZB) {
 var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
