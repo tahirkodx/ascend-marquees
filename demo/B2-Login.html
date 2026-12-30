@@ -7,6 +7,7 @@
 <link rel="icon" href="photos/logo.png">
 <script src="assets/preact.umd.js"></script>
 <script src="assets/runtime.js" defer></script>
+<script src="assets/demo-nav.js" defer></script>
 </head>
 <body>
 <template id="tpl">
@@ -278,7 +279,7 @@ a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:tra
 <label class="b2-check"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}"><span>Keep me signed in on this device for 30 days</span></label>
 <button type="submit" class="b2-btn lg-full" aria-disabled="{{ busyA }}"><template data-sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><i class="lg-spin" aria-hidden="true"></i>Signing in</template><template data-sc-if value="{{ notBusy }}" hint-placeholder-val="{{ true }}">Sign in</template></button>
 </form>
-<p class="b2-help" style="margin: 0; padding-top: 14px; border-top: 1px solid var(--line)">What you can see depends on your role. If a page is missing from your menu, ask the owner to change it in Team. <span style="color: var(--ink2)">Design demo: any staff email with a password of 8 or more characters signs in.</span></p>
+<p class="b2-help" style="margin: 0; padding-top: 14px; border-top: 1px solid var(--line)">What you can see depends on your role. If a page is missing from your menu, ask the owner to change it in Team. <span style="color: var(--ink2)">Demo: type anything, or nothing, and press Sign in.</span></p>
 </template>
 
 <template data-sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
@@ -575,9 +576,10 @@ if (e && e.preventDefault) e.preventDefault();
 var s = self.state;
 if (s.busy) return;
 if (s.lockS > 0) { set({ view: 'locked', pv: 'locked' }); return; }
-var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim());
-if (!ok || !s.pw) { set({ touched: true, err: false }); return; }
 set({ busy: true, err: false, out: '', unlocked: false });
+clearTimeout(self.lgBusyT);
+self.lgBusyT = setTimeout(function () { try { window.location.href = 'B2-Dashboard.html'; } catch (x) {} set({ busy: false, view: 'ok', pv: 'ok', touched: false, fails: 0, fromInvite: false, pw: '' }); }, 500);
+return;
 var good = s.pw.length >= 8;
 clearTimeout(self.lgBusyT);
 self.lgBusyT = setTimeout(function () {
