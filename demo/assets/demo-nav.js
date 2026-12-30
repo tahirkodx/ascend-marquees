@@ -69,5 +69,6 @@
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   }
   init();
+  init.__dcKeep = true;
   window.addEventListener('dc:navigate', init);
 })();

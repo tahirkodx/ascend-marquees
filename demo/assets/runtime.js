@@ -157,6 +157,22 @@
   var nativeSetInterval = window.setInterval.bind(window);
   window.setInterval = function () { var id = nativeSetInterval.apply(null, arguments); timers.push(id); return id; };
 
+  // Listeners a page adds to window or document are removed when another page replaces it.
+  var listeners = [];
+  [window, document].forEach(function (target) {
+    var add = target.addEventListener.bind(target);
+    target.__dcAdd = add;
+    target.addEventListener = function (type, fn, opts) {
+      if (fn && !fn.__dcKeep) listeners.push([target, type, fn, opts]);
+      return add(type, fn, opts);
+    };
+  });
+  function dropPageListeners() {
+    listeners.forEach(function (l) { try { l[0].removeEventListener(l[1], l[2], l[3]); } catch (e) {} });
+    listeners = [];
+    window.__b2m = false; window.__b2k = false;
+  }
+
   function headNodes(tpl) {
     var helmet = tpl.content.querySelector('helmet');
     var out = [];
@@ -190,7 +206,7 @@
     Component.prototype.__dcTpl = render;
     var root = document.getElementById('app');
     var side = document.querySelector('.sb-body'), sideTop = side ? side.scrollTop : 0;
-    if (!isFirst) { timers.forEach(function (id) { clearInterval(id); }); timers = []; }
+    if (!isFirst) { timers.forEach(function (id) { clearInterval(id); }); timers = []; dropPageListeners(); }
     preact.render(h(Component, defaults), root);
     old.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
     var side2 = document.querySelector('.sb-body');
@@ -199,7 +215,7 @@
 
   // Admin pages switch in place, so the sidebar never reloads.
   var cache = {};
-  function isAdmin(path) { return /(^|\/)B2-[A-Za-z]+\.html$/.test(path); }
+  function isAdmin(path) { return /(^|\/)(B2|V5)-[A-Za-z]+\.html$/.test(path); }
   function load(url) {
     var key = url.split('#')[0].split('?')[0];
     if (!cache[key]) {
@@ -229,6 +245,7 @@
       current = url.pathname;
       mount(pg.tpl, pg.script, false);
       window.scrollTo(0, 0);
+      if (url.hash) setTimeout(function () { var el = document.getElementById(url.hash.slice(1)); if (el) el.scrollIntoView(); }, 80);
       window.dispatchEvent(new CustomEvent('dc:navigate', { detail: { path: url.pathname } }));
     }).catch(function () { location.href = url.href; });
   }
@@ -248,14 +265,32 @@
     if (isAdmin(location.pathname)) {
       cache[location.pathname] = Promise.resolve({ title: document.title, tpl: tpl, script: script });
       history.replaceState({ dc: 1 }, '');
-      window.addEventListener('popstate', function () { if (location.pathname === current) return; if (isAdmin(location.pathname)) go(location.href, { pop: true }); else location.reload(); });
+      var catchLink = function (ev) {
+        var path = ev.composedPath ? ev.composedPath() : [ev.target], link = null;
+        for (var i = 0; i < path.length; i++) { if (path[i] && path[i].tagName === 'A' && path[i].hasAttribute('href')) { link = path[i]; break; } }
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        if (!/^(B2|V5)-[A-Za-z]+\.html([?#].*)?$/.test(href)) return;
+        if (/^B2-/.test(href) && /B2-[A-Za-z]+\.html$/.test(location.pathname)) return;
+        var onLink = function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
+          e.preventDefault();
+          var u = new URL(link.href);
+          if (u.pathname === current) { if (u.hash) { var el = document.getElementById(u.hash.slice(1)); if (el) el.scrollIntoView({ behavior: 'smooth' }); } return; }
+          go(link.href);
+        };
+        link.addEventListener('click', onLink, { once: true });
+      };
+      catchLink.__dcKeep = true;
+      document.__dcAdd('click', catchLink, true);
+      window.__dcAdd('popstate', function () { if (location.pathname === current) return; if (isAdmin(location.pathname)) go(location.href, { pop: true }); else location.reload(); });
       function warm(e) {
         var path = e.composedPath ? e.composedPath() : [e.target];
         for (var i = 0; i < path.length; i++) { var a = path[i]; if (a && a.tagName === 'A' && a.getAttribute('href')) { window.__dcPrefetch(a.getAttribute('href')); return; } }
       }
-      document.addEventListener('pointerover', warm, { passive: true });
-      document.addEventListener('focusin', warm);
-      document.addEventListener('touchstart', warm, { passive: true });
+      document.__dcAdd('pointerover', warm, { passive: true });
+      document.__dcAdd('focusin', warm);
+      document.__dcAdd('touchstart', warm, { passive: true });
       if (/B2-Login\.html$/.test(location.pathname)) setTimeout(function () { window.__dcPrefetch('B2-Dashboard.html'); }, 400);
     }
   }
