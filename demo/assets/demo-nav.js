@@ -18,7 +18,7 @@
   var prev = idx > 0 ? all[idx - 1] : null, next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : (idx < 0 ? all[0] : null);
 
   var host = document.createElement('div'); hostEl = host;
-  host.setAttribute('data-demo-pages', '');
+  host.setAttribute('data-demo-pages', ''); host.setAttribute('data-dk', ''); host.setAttribute('data-dk-fixed', '');
   var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
   var css = ':host{all:initial}*{box-sizing:border-box}' +
     '.tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 7px;border:0;border-radius:12px 0 0 12px;background:#23362C;color:#FAF7F1;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:-4px 6px 18px rgba(34,32,28,.25)}' +
@@ -31,6 +31,7 @@
     '.st{display:flex;gap:8px}.st a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:9px;background:rgba(250,247,241,.12);color:#FAF7F1;text-decoration:none;font-size:13px;font-weight:600}.st a:hover{background:rgba(250,247,241,.22)}.st a[aria-disabled="true"]{opacity:.35;pointer-events:none}' +
     '.ls{flex:1;overflow:auto;padding:8px 10px 18px}.g{margin:12px 6px 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6416}' +
     '.ls a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#22201C;text-decoration:none}.ls a:hover{background:#EFE8DA}.ls a[aria-current="page"]{background:#E3BC5E;font-weight:600}.ls a small{margin-left:auto;color:#6A6358;font-size:12px}.ls a[aria-current="page"] small{color:#22201C}' +
+    '.th{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 10px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #E3DACB;background:#fff;color:#22201C;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}.th:hover{border-color:#C9C1AE}.th b{width:34px;height:20px;border-radius:10px;background:#C9C1AE;position:relative;flex:none}.th b i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .25s}.th[aria-pressed="true"] b{background:#23362C}.th[aria-pressed="true"] b i{left:17px;background:#E3BC5E}' +
     '.no{padding:16px 10px;color:#6A6358}.ft{padding:12px 18px;border-top:1px solid #E3DACB;font-size:12.5px;color:#6A6358}.ft a{color:#8A6416;font-weight:600}' +
     '@media (max-width:760px){.tab{top:auto;bottom:120px;transform:none;padding:12px 6px}}' +
     '@media (prefers-reduced-motion:reduce){.p,.sh{transition:none}}';
@@ -45,7 +46,10 @@
     '<input type="search" placeholder="Find a page" aria-label="Find a page">' +
     '<div class="st"><a class="pv" href="' + (prev ? prev.f + '.html' : '#') + '" aria-disabled="' + !prev + '">‹ ' + (prev ? esc(prev.l) : 'Previous') + '</a><a class="nx" href="' + (next ? next.f + '.html' : '#') + '" aria-disabled="' + !next + '">' + (next ? esc(next.l) : 'Next') + ' ›</a></div></div>' +
     '<div class="ls"></div>' +
-    '<div class="ft"><a href="index.html">Start page</a> · Admin sign in accepts anything.</div></div>';
+    '<div class="ft"><button class="th" type="button" data-theme-toggle></button><a href="index.html">Start page</a> · Admin sign in accepts anything.</div></div>';
+  var th = root.querySelector('.th');
+  function paintTheme() { var d = document.documentElement.getAttribute('data-theme') === 'dark'; th.setAttribute('aria-pressed', d ? 'true' : 'false'); th.innerHTML = '<span>Dark mode</span><b aria-hidden="true"><i></i></b>'; }
+  paintTheme(); window.__dnPaint = paintTheme;
   var tab = root.querySelector('.tab'), sh = root.querySelector('.sh'), p = root.querySelector('.p'), q = root.querySelector('input'), ls = root.querySelector('.ls');
   function draw() {
     var t = q.value.toLowerCase().trim(), h = '';
@@ -71,4 +75,7 @@
   init();
   init.__dcKeep = true;
   window.addEventListener('dc:navigate', init);
+  var repaint = function () { if (window.__dnPaint) window.__dnPaint(); };
+  repaint.__dcKeep = true;
+  window.addEventListener('ascend:theme', repaint);
 })();
