@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ascend admin · Products</title>
 <link rel="icon" href="photos/logo.png">
-<script src="assets/theme.js?v=7"></script>
-<script src="assets/preact.umd.js?v=7"></script>
-<script src="assets/runtime.js?v=7" defer></script>
-<script src="assets/demo-nav.js?v=7" defer></script>
+<script src="assets/theme.js?v=8"></script>
+<script src="assets/preact.umd.js?v=8"></script>
+<script src="assets/runtime.js?v=8" defer></script>
+<script src="assets/demo-nav.js?v=8" defer></script>
 </head>
 <body>
 <template id="tpl">
@@ -89,7 +89,7 @@ a.sb-it{color:rgba(250,247,241,.74)}
 @media (max-width:760px){.sb-in{height:auto}}
 /* ===== B2 kit: Ascend website colours ===== */
 :root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
-.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-main{flex:1 1 0;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
 .b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
 .b2-head>div:first-child{flex:1;min-width:240px}
 .b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -180,6 +180,9 @@ select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;backg
 .b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
 .b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
 @media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+@media (min-width:761px){.b2-root{flex-wrap:nowrap !important}}
+.b2-seg{max-width:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}.b2-seg::-webkit-scrollbar{display:none}.b2-seg button{flex:none}
 
 /* ===== B2 motion layer ===== */
 :root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
@@ -375,7 +378,7 @@ a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:tra
 @media (max-width:760px){.pd-bulk{left:12px;right:12px;transform:none;bottom:12px}.pd-expin{grid-template-columns:minmax(0,1fr)}.pd-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<div class="b2-root" style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 <nav aria-label="Main" class="sb {{ sb.cls }}" style="background: #23362C; color: #FAF7F1">
 <div class="sb-edge" aria-hidden="true"><template data-sc-for list="{{ sb.swags }}" as="w" hint-placeholder-count="60"><i style="animation-delay: {{ w.d }}ms"></i></template></div>
 <div class="sb-in">

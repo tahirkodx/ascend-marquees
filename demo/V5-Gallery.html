@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ascend Events | Gallery</title>
 <link rel="icon" href="photos/logo.png">
-<script src="assets/theme.js?v=7"></script>
-<script src="assets/preact.umd.js?v=7"></script>
-<script src="assets/runtime.js?v=7" defer></script>
-<script src="assets/demo-nav.js?v=7" defer></script>
+<script src="assets/theme.js?v=8"></script>
+<script src="assets/preact.umd.js?v=8"></script>
+<script src="assets/runtime.js?v=8" defer></script>
+<script src="assets/demo-nav.js?v=8" defer></script>
 </head>
 <body>
 <template id="tpl">
@@ -87,6 +87,8 @@ input,select,textarea{font-family:Karla,system-ui,sans-serif}
 details.fq{border-bottom:1px solid #E3DACB;padding:16px 0}
 details.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:Marcellus,Georgia,serif;font-size:20px}
 details.fq summary::after{content:"+";font-family:Karla,sans-serif;font-size:22px;line-height:1;transition:transform .25s}
+.fq summary{overflow-wrap:anywhere}.fq summary::after{flex:none}.fq{overflow:hidden}.fq summary{min-width:0}
+@media (max-width:420px){.fq summary{font-size:18px}}
 details.fq[open] summary::after{transform:rotate(45deg)}
 details.fq p{margin:10px 0 0;color:#6A6358}
 .overlay{position:fixed;inset:0;background:rgba(34,32,28,.4);border:0;z-index:90;animation:fadeIn .25s both}
