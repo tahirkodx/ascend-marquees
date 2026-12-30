@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin · Screen states</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#8A6416}a:hover{color:#23362C}
+.sb{flex:0 0 252px;transition:flex-basis .22s ease;position:relative;z-index:3}
+.sb.sb-c{flex-basis:76px}
+.sb-in{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;padding:16px 12px 14px;min-height:100vh;box-sizing:border-box}
+.sb-top{display:flex;align-items:center;gap:10px;padding:2px 4px 0;min-height:40px}
+.sb-logo{flex:none;width:38px;height:38px;border-radius:10px;background:#E3BC5E;color:#22201C;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.sb-brand{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;white-space:nowrap}
+.sb-brand b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.sb-brand small{font-size:11.5px;color:rgba(250,247,241,.6);letter-spacing:.04em}
+.sb-btn{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:rgba(250,247,241,.08);color:rgba(250,247,241,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.sb-btn:hover{background:rgba(250,247,241,.16);color:#FFFFFF}
+.sb-burger{display:none;margin-left:auto}
+.sb-body{display:flex;flex-direction:column;gap:12px;flex:1}
+.sb-it{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:10px;color:rgba(250,247,241,.74);text-decoration:none;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;border:0;background:none;cursor:pointer;width:100%;box-sizing:border-box}
+a.sb-it{color:rgba(250,247,241,.74)}
+.sb-it:hover,a.sb-it:hover{background:rgba(250,247,241,.08);color:#FFFFFF}
+.sb-it[aria-current="page"],a.sb-it[aria-current="page"]{background:#E3BC5E;color:#22201C}
+.sb-it[aria-current="page"] .sb-bd{background:#22201C !important;color:#F1D894 !important}
+.sb-it:focus-visible,.sb-btn:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.sb-ic{position:relative;flex:none;width:22px;display:inline-flex;justify-content:center}
+.sb-dot{display:none;position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px #23362C}
+.sb-bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sb-search{background:rgba(250,247,241,.07);border:1px solid rgba(250,247,241,.1);color:rgba(250,247,241,.62)}
+.sb-search kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(250,247,241,.1);color:rgba(250,247,241,.7)}
+.sb-grp{display:flex;flex-direction:column;gap:2px}
+.sb-sec-t{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,247,241,.45);padding:0 10px 4px;white-space:nowrap}
+.sb-rule{display:none;height:1px;margin:2px 12px 6px;background:rgba(250,247,241,.12)}
+.sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid rgba(250,247,241,.12)}
+.sb-user{height:auto;padding:8px 10px;margin-top:4px;background:rgba(250,247,241,.06)}
+.sb-uname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sb-av{flex:none;width:30px;height:30px;border-radius:50%;background:#F1D894;color:#23362C;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:-4px}
+@media (min-width:761px){
+.sb-c .sb-lbl,.sb-c .sb-sec-t{display:none}
+.sb-c .sb-rule{display:block}
+.sb-c .sb-dot{display:block}
+.sb-c .sb-top{flex-direction:column;gap:10px;padding:2px 0 0}
+.sb-c .sb-it{justify-content:center;padding:0}
+.sb-c .sb-user{padding:6px 0}
+.sb-c .sb-av{margin:0}
+.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#22201C;color:#FAF7F1;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(34,32,28,.22);z-index:10}
+.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{content:"";position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#22201C;border-left:0;z-index:10}
+}
+@media (max-width:760px){
+.sb,.sb.sb-c{flex:1 1 100%}
+.sb-in{min-height:0;position:relative;padding:12px 16px}
+.sb-col{display:none}
+.sb-burger{display:inline-flex}
+.sb-body{display:none}
+.sb-mopen .sb-body{display:flex}
+}
+
+.sb-edge{position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:16px;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;filter:drop-shadow(3px 0 3px rgba(34,32,28,.13));z-index:2}
+.sb-edge i{flex:0 0 22px;width:15px;transform-origin:0 50%;background:linear-gradient(#23362C,#23362C) 0 0/1px 100% no-repeat,radial-gradient(circle at 1px 50%,#23362C 9.5px,transparent 10px) 0 0/15px 22px no-repeat}
+.sb:hover .sb-edge i{animation:sbSway 1.1s ease-in-out}
+@keyframes sbSway{0%,100%{transform:scaleX(1)}35%{transform:scaleX(1.35)}70%{transform:scaleX(.85)}}
+@media (prefers-reduced-motion:reduce){.sb:hover .sb-edge i{animation:none}}
+@media (min-width:761px){.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{left:calc(100% + 26px) !important}.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{left:calc(100% + 20px) !important}}
+@media (max-width:760px){.sb-edge{display:none}.sb::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;background:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 3px rgba(34,32,28,.13));pointer-events:none}main{padding-top:34px !important}}
+
+
+.sb-in{height:100vh;min-height:0 !important}
+.sb-body{overflow-y:auto;scrollbar-width:none}
+.sb-body::-webkit-scrollbar{display:none}
+.sb-it{height:35px}
+@media (max-width:760px){.sb-in{height:auto}}
+/* ===== B2 kit: Ascend website colours ===== */
+:root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
+.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.b2-head>div:first-child{flex:1;min-width:240px}
+.b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.b2-crumb{margin:0;font-size:12.5px;color:var(--mut)}.b2-crumb a{color:var(--mut);text-decoration:none}.b2-crumb a:hover{color:var(--ink);text-decoration:underline}
+.b2-h1{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.b2-sub{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.b2-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.b2-h3{margin:0;font-size:13.5px;font-weight:600}
+.b2-muted{color:var(--mut)}.b2-small{font-size:12.5px}
+.b2-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.b2-grid>*{grid-column:span 12 !important}}
+.b2-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(34,32,28,.04);min-width:0;box-sizing:border-box}
+.b2-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b2-band{background:var(--forest);color:var(--cream);border-radius:18px;padding:18px 22px}
+.b2-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.b2-btn:hover{background:var(--forest2);color:#FFFFFF}
+.b2-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.b2-btn.gold:hover{background:#D9AE48}
+.b2-btn.ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}.b2-btn.ghost:hover{border-color:var(--ink2);background:var(--paper)}
+.b2-btn.quiet{background:transparent;border-color:transparent;color:var(--ink2)}.b2-btn.quiet:hover{background:var(--sand)}
+.b2-btn.danger{background:var(--paper);border-color:#E2B5A7;color:var(--rustt)}.b2-btn.danger:hover{background:var(--rustl)}
+.b2-btn.danger.solid{background:var(--rust);border-color:var(--rust);color:#FFFFFF}
+.b2-btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.b2-btn[disabled],.b2-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.b2-ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0;flex:none}.b2-ib:hover{border-color:var(--line2);color:var(--ink)}
+.b2-btn:focus-visible,.b2-ib:focus-visible,.b2-input:focus-visible,.b2-tab:focus-visible,.b2-seg button:focus-visible,.b2-row:focus-visible,.b2-sw:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.b2-label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.b2-help{font-size:12px;color:var(--mut)}.b2-err{font-size:12px;color:var(--rustt);font-weight:600}
+.b2-input{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;width:100%;min-width:0}
+textarea.b2-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
+select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A453D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.b2-input:hover{border-color:var(--ink2)}.b2-input.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.b2-search{position:relative;display:flex;align-items:center}.b2-search svg{position:absolute;left:11px;color:var(--mut);pointer-events:none}.b2-search .b2-input{padding-left:34px}
+.b2-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper);border:1px solid var(--line);gap:2px}
+.b2-seg button{border:0;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-seg button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.b2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.b2-tab{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b2-tab:hover{color:var(--ink)}.b2-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.b2-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--sand2);color:var(--ink2)}
+.b2-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b2-pill.ok{background:var(--okl);color:var(--ok)}.b2-pill.warn{background:var(--goldbg);color:#6B4F0F}.b2-pill.bad{background:var(--rustl);color:#8A3520}.b2-pill.info{background:var(--sagel);color:var(--forest)}.b2-pill.dark{background:var(--forest);color:var(--goldl)}
+.b2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.b2-count{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--sand2);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.b2-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.b2-table th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1;white-space:nowrap}
+.b2-table td{padding:11px 12px;border-bottom:1px solid #F1EBDF;vertical-align:middle}
+.b2-table tr:last-child td{border-bottom:0}
+.b2-table tbody tr{transition:background .12s}.b2-table tbody tr:hover{background:#FBF8F2}
+.b2-table tr.sel{background:#FBF3DF}
+.b2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.b2-sortbtn{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.b2-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.b2-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}.b2-row:hover{background:var(--sand)}
+.b2-av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--sagel);color:var(--forest)}
+.b2-kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 14px;margin:0;font-size:13.5px}.b2-kv dt{color:var(--mut)}.b2-kv dd{margin:0;font-weight:500;min-width:0}
+.b2-bar{height:6px;border-radius:3px;background:var(--sand2);overflow:hidden}.b2-bar>i{display:block;height:100%;border-radius:3px;background:var(--forest)}
+.b2-sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--line2);cursor:pointer;padding:0;flex:none;transition:background .15s}
+.b2-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.b2-sw[aria-checked="true"]{background:var(--forest)}.b2-sw[aria-checked="true"]::after{left:19px}
+.b2-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.b2-check input{width:16px;height:16px;accent-color:var(--forest);margin:0}
+.b2-divider{height:1px;background:var(--line);border:0;margin:14px 0}
+.b2-empty{border:1.5px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13.5px}
+.b2-note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2)}
+.b2-note.warn{background:var(--goldbg);color:#5C4410}.b2-note.bad{background:var(--rustl);color:#7A2F1C}.b2-note.ok{background:var(--okl);color:#1F5537}
+.b2-overlay{position:fixed;inset:0;background:rgba(34,32,28,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.b2-modal{background:var(--paper);border-radius:18px;box-shadow:0 30px 70px rgba(34,32,28,.3);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;box-sizing:border-box}
+.b2-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.b2-modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.b2-drawer-wrap{position:fixed;inset:0;background:rgba(34,32,28,.32);z-index:50;display:flex;justify-content:flex-end}
+.b2-drawer{background:var(--paper);width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-sizing:border-box;box-shadow:-20px 0 50px rgba(34,32,28,.18);display:flex;flex-direction:column;gap:14px}
+.b2-menu{position:absolute;z-index:30;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(34,32,28,.16);padding:6px}
+.b2-menu button,.b2-menu a{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:left;box-sizing:border-box}
+.b2-menu button:hover,.b2-menu a:hover{background:var(--sand)}
+.b2-skel{border-radius:8px;background:linear-gradient(90deg,var(--sand2),#F7F2E8,var(--sand2));background-size:200% 100%;animation:b2sk 1.2s linear infinite}
+@keyframes b2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.b2-stat{display:flex;flex-direction:column;gap:2px}.b2-stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.b2-stat span{font-size:12.5px;color:var(--mut)}
+.b2-steps{display:flex;gap:6px;flex-wrap:wrap}
+.b2-kbd{font:inherit;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);border:1px solid var(--line);color:var(--ink2)}
+.b2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.b2-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.b2-toast button{border:0;border-radius:8px;background:var(--gold);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer}
+.b2-pal{background:var(--paper);border-radius:16px;box-shadow:0 30px 70px rgba(34,32,28,.32);width:min(560px,100%);overflow:hidden;align-self:flex-start;margin-top:8vh}
+.b2-pal input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+.b2-pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.b2-pal a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
+.b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
+@media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+/* ===== B2 motion layer ===== */
+:root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+
+/* micro interactions */
+.b2-btn,.b2-ib,.b2-chip,.b2-seg button,.b2-tab,.b2-row,.b2-input,.b2-menu button,.b2-menu a,.b2-pal a,.b2-card,.sb-it{transition:background-color .18s var(--ez),border-color .18s var(--ez),color .18s var(--ez),box-shadow .22s var(--ez),transform .2s var(--ez),opacity .18s}
+.b2-btn:active:not([disabled]),.b2-ib:active,.b2-chip:active,.b2-seg button:active,.b2-sw:active{transform:scale(.95)}
+.b2-btn:hover:not([disabled]){box-shadow:0 5px 14px rgba(34,32,28,.14)}
+.b2-btn.gold:hover:not([disabled]){box-shadow:0 6px 18px rgba(205,155,45,.36)}
+.b2-btn.quiet:hover,.b2-btn.ghost:hover{box-shadow:0 3px 10px rgba(34,32,28,.07)}
+.b2-btn svg,.b2-ib svg{transition:transform .25s var(--ez)}
+.b2-btn:hover svg{transform:translateX(1px) scale(1.06)}
+.b2-ib:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(34,32,28,.08)}
+.b2-input{transition:border-color .18s var(--ez),box-shadow .22s var(--ez)}
+.b2-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,188,94,.22)}
+.b2-tab{position:relative;border-bottom-color:transparent !important}
+.b2-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transition:transform .32s var(--ez)}
+.b2-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.b2-seg button[aria-pressed="true"],.b2-chip[aria-pressed="true"]{animation:b2Press .34s var(--ezb)}
+@keyframes b2Press{0%{transform:scale(.9)}100%{transform:none}}
+.b2-sw{transition:background-color .22s var(--ez),transform .18s}
+.b2-sw::after{transition:left .34s var(--ezb),width .2s}
+.b2-sw:active::after{width:20px}
+.b2-card:hover{box-shadow:0 1px 2px rgba(34,32,28,.04),0 10px 26px rgba(34,32,28,.06)}
+a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.b2-table td{transition:background-color .16s,box-shadow .2s var(--ez)}
+.b2-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.b2-row:hover{transform:translateX(3px)}
+.b2-menu a:hover,.b2-menu button:hover,.b2-pal a:hover{transform:translateX(2px)}
+.b2-bar>i{transition:width .6s var(--ez)}
+.b2-pill i{animation:none}
+.b2-pill.bad i,.b2-pill.warn i{animation:b2Beat 2.2s ease-in-out infinite}
+@keyframes b2Beat{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+.sb-ic svg{transition:transform .25s var(--ezb)}
+.sb-it:hover .sb-ic svg{transform:scale(1.12)}
+.sb-it[aria-current="page"] .sb-ic svg{animation:b2Press .5s var(--ezb)}
+.b2-toast{transition:opacity .25s var(--ez),transform .5s var(--ezb)}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes b2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b2Fade{from{opacity:0}to{opacity:1}}
+@keyframes b2Row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes b2Modal{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes b2Drop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes b2Drawer{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes b2Menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes b2Side{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes b2Swag{from{transform:scaleX(0)}60%{transform:scaleX(1.25)}to{transform:scaleX(1)}}
+@keyframes b2Out{to{opacity:0;transform:translateY(-10px)}}
+
+/* page load: the page content rises in, block by block */
+.b2-main>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>*:nth-child(1){animation-delay:.04s}.b2-main>*:nth-child(2){animation-delay:.1s}.b2-main>*:nth-child(3){animation-delay:.16s}.b2-main>*:nth-child(4){animation-delay:.22s}.b2-main>*:nth-child(5){animation-delay:.28s}.b2-main>*:nth-child(6){animation-delay:.34s}.b2-main>*:nth-child(7){animation-delay:.4s}.b2-main>*:nth-child(8){animation-delay:.46s}.b2-main>*:nth-child(n+9){animation-delay:.52s}
+.b2-main>.b2-grid{animation:none}
+.b2-main>.b2-grid>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>.b2-grid>*:nth-child(1){animation-delay:.14s}.b2-main>.b2-grid>*:nth-child(2){animation-delay:.21s}.b2-main>.b2-grid>*:nth-child(3){animation-delay:.28s}.b2-main>.b2-grid>*:nth-child(4){animation-delay:.35s}.b2-main>.b2-grid>*:nth-child(5){animation-delay:.42s}.b2-main>.b2-grid>*:nth-child(n+6){animation-delay:.49s}
+.b2-table tbody tr{animation:b2Row .46s var(--ez) backwards}
+.b2-table tbody tr:nth-child(1){animation-delay:.26s}.b2-table tbody tr:nth-child(2){animation-delay:.29s}.b2-table tbody tr:nth-child(3){animation-delay:.32s}.b2-table tbody tr:nth-child(4){animation-delay:.35s}.b2-table tbody tr:nth-child(5){animation-delay:.38s}.b2-table tbody tr:nth-child(6){animation-delay:.41s}.b2-table tbody tr:nth-child(7){animation-delay:.44s}.b2-table tbody tr:nth-child(8){animation-delay:.47s}.b2-table tbody tr:nth-child(9){animation-delay:.5s}.b2-table tbody tr:nth-child(10){animation-delay:.53s}.b2-table tbody tr:nth-child(n+11){animation-delay:.56s}
+
+/* overlays open with motion */
+.b2-overlay,.b2-drawer-wrap{animation:b2Fade .24s ease-out}
+.b2-modal{animation:b2Modal .4s var(--ezb)}
+.b2-pal{animation:b2Drop .32s var(--ez)}
+.b2-drawer{animation:b2Drawer .42s var(--ez)}
+.b2-menu{animation:b2Menu .22s var(--ez);transform-origin:top center}
+
+/* first visit: the sidebar settles in and the curtain edge drops swag by swag */
+.b2-intro .sb-top,.b2-intro .sb-search,.b2-intro .sb-grp,.b2-intro .sb-foot{animation:b2Side .55s var(--ez) backwards}
+.b2-intro .sb-top{animation-delay:.02s}.b2-intro .sb-search{animation-delay:.08s}
+.b2-intro .sb-grp:nth-of-type(1){animation-delay:.14s}.b2-intro .sb-grp:nth-of-type(2){animation-delay:.2s}.b2-intro .sb-grp:nth-of-type(3){animation-delay:.26s}.b2-intro .sb-grp:nth-of-type(4){animation-delay:.32s}.b2-intro .sb-foot{animation-delay:.38s}
+.b2-intro .sb-edge i{animation:b2Swag .6s var(--ez) backwards}
+
+/* page change: the content lifts away before the next screen opens */
+.b2-leaving .b2-main,.b2-leaving .lg-main,.b2-leaving .lg-side>*{animation:b2Out .22s var(--ez) forwards !important}
+
+/* sign in screen */
+.lg-side>*{animation:b2Side .6s var(--ez) backwards}
+.lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
+.lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+/* screen */
+.st-pick{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.st-gt{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:0 10px 4px}
+.st-it{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;border:0;background:none;text-align:left;font:inherit;font-size:13.5px;color:var(--ink2);cursor:pointer;box-sizing:border-box}
+.st-it:hover{background:var(--sand);color:var(--ink)}
+.st-it[aria-current="true"]{background:var(--forest);color:var(--cream)}
+.st-it[aria-current="true"] .st-k{color:rgba(250,247,241,.6)}
+.st-it:focus-visible,.st-x:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.st-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.st-k{margin-left:auto;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.st-msel{display:none}
+.st-frame{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--cream);min-height:460px}
+.st-mside{position:relative;z-index:1;flex:0 0 58px;background:var(--forest);display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0}
+.st-mside::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:8px;background:radial-gradient(circle at 1px 50%,#23362C 6.5px,transparent 7px) 0 0/8px 15px repeat-y;pointer-events:none}
+.st-mside b{width:28px;height:28px;border-radius:8px;background:var(--gold);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.st-mside i{width:26px;height:6px;border-radius:3px;background:rgba(250,247,241,.18)}
+.st-mside i.on{background:var(--gold)}
+.st-mbody{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.st-in{flex:1;padding:22px 24px 24px 30px;display:flex;flex-direction:column;gap:14px}
+.st-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px 10px;max-width:460px;margin:0 auto}
+.st-ph{width:132px;height:92px;border-radius:16px;object-fit:cover;background:#EFE8DA;display:block;box-shadow:0 0 0 5px var(--goldbg)}
+.st-th{width:28px;height:28px;border-radius:7px;object-fit:cover;background:#EFE8DA;display:block;flex:none}
+.st-pt{width:46px;height:46px;border-radius:11px;object-fit:cover;background:#EFE8DA;display:block;flex:none}
+.st-ic{width:54px;height:54px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center}
+.st-big{font-family:'Space Grotesk',sans-serif;font-size:72px;font-weight:600;line-height:1;color:var(--sand2);letter-spacing:-.02em}
+.st-t{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600}
+.st-p{margin:0;font-size:13.5px;color:var(--mut)}
+.st-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px 10px 30px;font-size:13px}
+.st-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1px solid var(--line)}
+.st-x{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 6px 0 11px;border-radius:14px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:12.5px;font-weight:500;cursor:pointer}
+.st-x span{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;background:rgba(250,247,241,.16)}
+.st-add{border-style:dashed;background:#FFFFFF;color:var(--ink2);border-color:var(--line2);padding:0 11px}
+.st-toast{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.2);max-width:440px;width:100%;box-sizing:border-box}
+.st-toast em{font-style:normal;margin-left:auto;border-radius:8px;background:var(--gold);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 11px}
+.st-chg{border-left:3px solid var(--gold2);padding-left:10px}
+.st-dim{opacity:.55}
+.st-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.st-rules li{display:flex;gap:9px;font-size:13px;color:var(--ink2)}
+@media (max-width:1100px){.st-pick{position:static}.st-plist{display:none !important}.st-msel{display:flex}}
+@media (max-width:760px){.st-mside{display:none}.st-in{padding:18px 16px}.st-banner{padding-left:16px}.st-big{font-size:56px}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<nav aria-label="Main" class="sb {{ sb.cls }}" style="background: #23362C; color: #FAF7F1">
+<div class="sb-edge" aria-hidden="true"><template data-sc-for list="{{ sb.swags }}" as="w" hint-placeholder-count="60"><i style="animation-delay: {{ w.d }}ms"></i></template></div>
+<div class="sb-in">
+<div class="sb-top">
+<span aria-hidden="true" class="sb-logo">A</span>
+<span class="sb-lbl sb-brand"><b>Ascend Events</b><small>Operations</small></span>
+<button type="button" class="sb-col sb-btn" onClick="{{ sb.toggle }}" aria-expanded="{{ sb.exp }}" aria-label="{{ sb.colL }}" data-tip="{{ sb.colL }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sb.colD }}"></path></svg></button>
+<button type="button" class="sb-burger sb-btn" onClick="{{ sb.mToggle }}" aria-expanded="{{ sb.mExp }}" aria-label="{{ sb.mL }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ sb.mD }}"></path></svg></button>
+</div>
+<div class="sb-body">
+<button type="button" class="sb-search sb-it" onClick="{{ sh.palOpen }}" data-tip="Search or jump to  ⌘K" aria-label="Search or jump to, shortcut Command K"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span class="sb-lbl" style="flex: 1; text-align: left">Search or jump to</span><kbd class="sb-lbl">⌘K</kbd></button>
+<template data-sc-for list="{{ sb.groups }}" as="g" hint-placeholder-count="4">
+<div class="sb-grp" role="group" aria-label="{{ g.t }}">
+<span class="sb-sec-t">{{ g.t }}</span><i class="sb-rule" aria-hidden="true"></i>
+<template data-sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+<a href="{{ n.href }}" class="sb-it" aria-current="{{ n.cur }}" data-tip="{{ n.tip }}" aria-label="{{ n.aria }}"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><i class="sb-dot" style="background: {{ n.bc }}"></i></template></span><span class="sb-lbl" style="flex: 1">{{ n.l }}</span><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><span class="sb-lbl sb-bd" style="background: {{ n.bc }}; color: {{ n.bt }}">{{ n.b }}</span></template></a>
+</template>
+</div>
+</template>
+<div class="sb-foot">
+<a href="V5-Home.html" class="sb-it" data-tip="View the live website" aria-label="View the live website, opens in a new tab"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"></path></svg></span><span class="sb-lbl">View live website</span></a>
+<a href="#" class="sb-it" data-tip="Help and guides" aria-label="Help and guides"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"></path></svg></span><span class="sb-lbl">Help and guides</span></a>
+<a href="B2-Account.html" class="sb-user sb-it" aria-current="{{ sb.acct }}" data-tip="Sam Mitchell · Owner" aria-label="My account, Sam Mitchell, Owner"><span class="sb-av" aria-hidden="true">SM</span><span class="sb-lbl sb-uname"><b style="font-weight: 600; font-size: 13px">Sam Mitchell</b><small style="font-size: 11.5px; color: rgba(250,247,241,.6)">Owner · signed in</small></span><svg class="sb-lbl" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"></path></svg></a>
+</div>
+</div>
+</div>
+</nav>
+
+<main class="b2-main">
+<div class="b2-head">
+<div><p class="b2-eyebrow">Reference</p><h1 class="b2-h1">Screen states</h1><p class="b2-sub">What the team sees when a list is empty, something is loading, a connection drops or a page is out of reach. Every admin screen uses these same patterns and words.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="b2-help" aria-live="polite">{{ pos }}</span>
+<button type="button" class="b2-btn ghost" onClick="{{ prev }}" aria-label="Previous state"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>Previous</button>
+<button type="button" class="b2-btn" onClick="{{ next }}" aria-label="Next state">Next<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+<div class="b2-grid" style="align-items: start">
+<nav class="b2-card st-pick" aria-label="Choose a state" style="grid-column: span 3; padding: 12px">
+<label class="b2-field st-msel"><span class="b2-label">State</span><select class="b2-input" value="{{ cur.id }}" onChange="{{ pickSel }}"><template data-sc-for list="{{ flat }}" as="o" hint-placeholder-count="12"><option value="{{ o.id }}">{{ o.l }}</option></template></select></label>
+<div class="st-plist" onKeyDown="{{ listKey }}" style="display: flex; flex-direction: column; gap: 12px">
+<template data-sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><div role="group" aria-label="{{ g.t }}"><div class="st-gt">{{ g.t }}</div>
+<template data-sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3"><button type="button" class="st-it" data-st="{{ it.id }}" aria-current="{{ it.on }}" onClick="{{ it.pick }}"><i class="st-dot" aria-hidden="true" style="background: {{ it.dot }}"></i><span>{{ it.l }}</span><span class="st-k">{{ it.n }}</span></button></template>
+</div></template>
+</div>
+<p class="b2-help st-plist" style="margin: 0; padding: 10px 10px 2px; border-top: 1px solid var(--line)">Use <kbd class="b2-kbd">↑</kbd> <kbd class="b2-kbd">↓</kbd> to move through the list.</p>
+</nav>
+
+<div style="grid-column: span 9; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<section class="b2-card" aria-labelledby="st-h" style="padding: 16px">
+<div class="b2-card-h"><div><p class="b2-eyebrow" style="font-size: 11px">{{ cur.g }}</p><h2 class="b2-h2" id="st-h" aria-live="polite">{{ cur.l }}</h2></div><div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="b2-pill {{ cur.tone }}"><i></i>{{ cur.toneL }}</span>
+<template data-sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn ghost sm" onClick="{{ ld.replay }}">Replay</button></template>
+<template data-sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn ghost sm" onClick="{{ er.again }}">Show the error again</button></template>
+<template data-sc-if value="{{ isOffline }}" hint-placeholder-val="{{ false }}"><div class="b2-seg" role="group" aria-label="Connection"><template data-sc-for list="{{ of.segs }}" as="g" hint-placeholder-count="3"><button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}">{{ g.l }}</button></template></div></template>
+<template data-sc-if value="{{ isPaused }}" hint-placeholder-val="{{ false }}"><div class="b2-seg" role="group" aria-label="Which service"><template data-sc-for list="{{ ps.segs }}" as="g" hint-placeholder-count="3"><button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}">{{ g.l }}</button></template></div></template>
+</div></div>
+
+<div class="st-frame">
+<div class="st-mside" aria-hidden="true"><b>A</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="st-mbody">
+
+<template data-sc-if value="{{ is404 }}" hint-placeholder-val="{{ true }}"><div class="st-in"><div class="st-center">
+<span class="st-big" aria-hidden="true">404</span>
+<h3 class="st-t">We can't find that page</h3>
+<p class="st-p">The link may be old, or the booking or product may have been deleted. Search for it, or go back to where you were.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><button type="button" class="b2-btn" onClick="{{ nf.search }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>Search</button><a class="b2-btn ghost" href="B2-Dashboard.html">Overview</a><a class="b2-btn ghost" href="B2-Bookings.html">Bookings</a></div>
+<div style="width: 100%; margin-top: 12px; text-align: left"><p class="b2-label" style="margin: 0 0 6px">You opened recently</p><template data-sc-for list="{{ nf.recent }}" as="r" hint-placeholder-count="3"><a class="st-row" href="{{ r.href }}" style="text-decoration: none; color: inherit; margin-top: 6px"><template data-sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ true }}"><img class="st-th" src="{{ r.img }}" alt=""></template><template data-sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ false }}"><span class="b2-av" aria-hidden="true" style="width: 28px; height: 28px; font-size: 10.5px">{{ r.ini }}</span></template><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ r.t }}</b><small class="b2-help" style="display: block">{{ r.s }}</small></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6A6358" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></a></template></div>
+</div></div></template>
+
+<template data-sc-if value="{{ isNoAccess }}" hint-placeholder-val="{{ false }}"><div class="st-in"><div class="st-center">
+<span class="st-ic" aria-hidden="true" style="background: var(--sand2); color: var(--ink2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"></path></svg></span>
+<h3 class="st-t">Payments is for managers and owners</h3>
+<p class="st-p">Your role is <b style="color: var(--ink)">Staff</b>. You can still see whether each booking is paid on its booking page. Ask an owner if you need more.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><button type="button" class="b2-btn" onClick="{{ na.ask }}" aria-disabled="{{ na.askedA }}">{{ na.askT }}</button><a class="b2-btn ghost" href="B2-Dashboard.html">Back to the overview</a></div>
+<template data-sc-if value="{{ na.asked }}" hint-placeholder-val="{{ false }}"><div class="b2-note ok" role="status" style="text-align: left">Sam Mitchell (Owner) has been asked. You'll get an email when your role changes.</div></template>
+</div></div></template>
+
+<template data-sc-if value="{{ isSignedOut }}" hint-placeholder-val="{{ false }}"><div class="st-in"><div class="st-center">
+<span class="st-ic" aria-hidden="true" style="background: var(--sagel); color: var(--forest)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg></span>
+<h3 class="st-t">You've been signed out</h3>
+<p class="st-p">For security, staff are signed out after 8 hours without activity. Sign in again to carry on where you left off.</p>
+<div class="b2-note" style="text-align: left; width: 100%; box-sizing: border-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><span>Your unsent note on <b>ASC-2048 · Priya S.</b> was kept. It will be there when you sign in.</span></div>
+<a class="b2-btn" href="B2-Login.html#signed-out" style="margin-top: 4px">Sign in again</a>
+</div></div></template>
+
+<template data-sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div><p class="b2-eyebrow" style="font-size: 11px">Today</p><h3 class="st-t">Booking requests</h3></div><a class="b2-btn sm" href="B2-BookingNew.html">New booking</a></div>
+<div class="b2-tabs" aria-hidden="true"><span class="b2-tab" aria-selected="true">To review <span class="b2-count">0</span></span><span class="b2-tab">Approved <span class="b2-count">0</span></span><span class="b2-tab">Paid <span class="b2-count">0</span></span></div>
+<div class="b2-empty" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF">
+<img class="st-ph" src="photos/mq-lawn.jpg" alt="" style="margin-bottom: 6px">
+<h4 class="st-t" style="font-size: 18px; color: var(--ink)">No booking requests yet</h4>
+<p class="st-p" style="max-width: 360px">Requests from the website land here. You can also take one by phone.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><a class="b2-btn" href="B2-BookingNew.html">New booking request</a><button type="button" class="b2-btn ghost" onClick="{{ em.copy }}">Copy the booking page link</button></div>
+</div>
+</div></template>
+
+<template data-sc-if value="{{ isNoResults }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div><p class="b2-eyebrow" style="font-size: 11px">People and money</p><h3 class="st-t">Customers</h3></div><span class="b2-help" aria-live="polite">{{ nr.count }}</span></div>
+<div class="b2-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="b2-input" type="search" value="{{ nr.q }}" onInput="{{ nr.onQ }}" placeholder="Search name, email, phone or postcode" aria-label="Search customers"></div>
+<template data-sc-if value="{{ nr.has }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ nr.list }}" as="c" hint-placeholder-count="4"><div class="st-row"><span class="b2-av" aria-hidden="true" style="width: 28px; height: 28px; font-size: 10.5px">{{ c.ini }}</span><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ c.n }}</b><small class="b2-help" style="display: block">{{ c.s }}</small></span><span class="b2-help b2-hide-m">{{ c.pc }}</span></div></template></div></template>
+<template data-sc-if value="{{ nr.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF">
+<span class="st-ic" aria-hidden="true" style="background: var(--sand2); color: var(--ink2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4M8.5 11h5"></path></svg></span>
+<h4 class="st-t" style="font-size: 18px; color: var(--ink)">No customers match "{{ nr.q }}"</h4>
+<p class="st-p">Check the spelling, or search by email, phone or postcode instead.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><button type="button" class="b2-btn" onClick="{{ nr.clear }}">Clear search</button><a class="b2-btn ghost" href="B2-Bookings.html">Search bookings instead</a></div>
+</div></template>
+</div></template>
+
+<template data-sc-if value="{{ isFiltered }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div><p class="b2-eyebrow" style="font-size: 11px">Today</p><h3 class="st-t">Bookings</h3></div><span class="b2-help" aria-live="polite">{{ fl.count }}</span></div>
+<div role="group" aria-label="Filters" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><template data-sc-for list="{{ fl.on }}" as="x" hint-placeholder-count="3"><button type="button" class="st-x" onClick="{{ x.drop }}" aria-label="{{ x.a }}">{{ x.l }}<span aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button></template><template data-sc-for list="{{ fl.off }}" as="x" hint-placeholder-count="1"><button type="button" class="st-x st-add" onClick="{{ x.add }}" aria-label="{{ x.a }}">+ {{ x.l }}</button></template></div>
+<template data-sc-if value="{{ fl.has }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ fl.list }}" as="b" hint-placeholder-count="3"><a class="st-row" href="B2-BookingDetail.html" style="text-decoration: none; color: inherit"><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ b.ref }} · {{ b.who }}</b><small class="b2-help" style="display: block">{{ b.s }}</small></span><span class="b2-pill {{ b.tone }}">{{ b.st }}</span></a></template></div></template>
+<template data-sc-if value="{{ fl.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF">
+<span class="st-ic" aria-hidden="true" style="background: var(--sand2); color: var(--ink2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg></span>
+<h4 class="st-t" style="font-size: 18px; color: var(--ink)">Nothing matches these filters</h4>
+<p class="st-p">{{ fl.hint }}</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><template data-sc-if value="{{ fl.canBest }}" hint-placeholder-val="{{ true }}"><button type="button" class="b2-btn" onClick="{{ fl.best }}">{{ fl.bestL }}</button></template><button type="button" class="b2-btn ghost" onClick="{{ fl.reset }}">Reset filters</button></div>
+</div></template>
+</div></template>
+
+<template data-sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><div class="st-in" aria-busy="{{ ld.busy }}">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div><p class="b2-eyebrow" style="font-size: 11px">Today</p><h3 class="st-t">Bookings</h3></div><span class="b2-help" aria-live="polite">{{ ld.msg }}</span></div>
+<template data-sc-if value="{{ ld.on }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ ld.sk }}" as="k" hint-placeholder-count="5"><div class="st-row"><span class="b2-skel" style="width: 28px; height: 28px; border-radius: 50%; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="b2-skel" style="height: 11px; width: {{ k.w }}%"></span><span class="b2-skel" style="height: 9px; width: {{ k.w2 }}%"></span></span><span class="b2-skel" style="width: 64px; height: 20px; border-radius: 10px"></span></div></template></div></template>
+<template data-sc-if value="{{ ld.off }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ ld.rows }}" as="r" hint-placeholder-count="5"><a class="st-row" href="B2-BookingDetail.html" style="text-decoration: none; color: inherit"><span class="b2-av" aria-hidden="true" style="width: 28px; height: 28px; font-size: 10.5px">{{ r.ini }}</span><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ r.n }}</b><small class="b2-help" style="display: block">{{ r.s }}</small></span><span class="b2-pill {{ r.tone }}">{{ r.t }}</span></a></template></div></template>
+</div></template>
+
+<template data-sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div><p class="b2-eyebrow" style="font-size: 11px">People and money</p><h3 class="st-t">Payments</h3></div>
+<template data-sc-if value="{{ er.on }}" hint-placeholder-val="{{ true }}"><div class="b2-empty" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF; border-color: #E2B5A7">
+<span class="st-ic" aria-hidden="true" style="background: var(--rustl); color: var(--rustt)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+<h4 class="st-t" style="font-size: 18px; color: var(--ink)">We couldn't load payments</h4>
+<p class="st-p" style="max-width: 380px">This is usually a dropped connection. Nothing you entered has been lost.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px"><button type="button" class="b2-btn" onClick="{{ er.retry }}" aria-disabled="{{ er.busyA }}">{{ er.retryT }}</button><button type="button" class="b2-btn ghost" onClick="{{ er.copy }}">Copy details for support</button></div>
+<small class="b2-help">Code PAY-503 · Mon 14 Dec, 10:42 · tried {{ er.tries }}</small>
+</div></template>
+<template data-sc-if value="{{ er.fixed }}" hint-placeholder-val="{{ false }}"><div class="b2-note ok" role="status"><b>Back online.</b> Payments loaded. 34 this month.</div><div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ er.rows }}" as="r" hint-placeholder-count="4"><div class="st-row"><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ r.t }}</b><small class="b2-help" style="display: block">{{ r.s }}</small></span><b style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">{{ r.a }}</b><span class="b2-pill {{ r.tone }}">{{ r.st }}</span></div></template></div></template>
+</div></template>
+
+<template data-sc-if value="{{ isOffline }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; flex: 1">
+<div class="st-banner" role="status" aria-live="polite" style="background: {{ of.bg }}; color: {{ of.fg }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ of.d }}"></path></svg><span style="flex: 1"><b>{{ of.t }}</b> {{ of.s }}</span><template data-sc-if value="{{ of.canRetry }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn sm" onClick="{{ of.retry }}">Try again</button></template></div>
+<div class="st-in {{ of.dim }}">
+<div><p class="b2-eyebrow" style="font-size: 11px">Today</p><h3 class="st-t">Deliveries · Sat 19 Dec</h3></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ of.rows }}" as="r" hint-placeholder-count="3"><div class="st-row"><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ r.t }}</b><small class="b2-help" style="display: block">{{ r.s }}</small></span><span class="b2-pill {{ r.tone }}">{{ r.st }}</span></div></template></div>
+</div>
+</div></template>
+
+<template data-sc-if value="{{ isPaused }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div><p class="b2-eyebrow" style="font-size: 11px">Any screen</p><h3 class="st-t">Top of the page when a service stops</h3></div>
+<template data-sc-if value="{{ ps.stripe }}" hint-placeholder-val="{{ true }}"><div class="b2-note warn" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M3 6h18v12H3zM3 10h18"></path></svg><span style="flex: 1"><b>Card payments are paused.</b> Stripe isn't responding. Customers can still send requests, and payment links will work again once it's back. Bank transfer and cash can still be recorded.</span><a class="b2-btn ghost sm" href="B2-Account.html">Check connection</a></div></template>
+<template data-sc-if value="{{ ps.maps }}" hint-placeholder-val="{{ true }}"><div class="b2-note warn" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z"></path></svg><span style="flex: 1"><b>Distance checks are slow.</b> Google Maps isn't answering. New requests are marked for a manual delivery quote, using miles from the yard in Stevenage.</span><a class="b2-btn ghost sm" href="B2-Account.html">Check connection</a></div></template>
+<div style="display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ ps.rows }}" as="r" hint-placeholder-count="3"><div class="st-row"><span style="flex: 1; min-width: 0"><b style="font-weight: 600; font-size: 13px">{{ r.t }}</b><small class="b2-help" style="display: block">{{ r.s }}</small></span><span class="b2-pill {{ r.tone }}">{{ r.st }}</span></div></template></div>
+<p class="b2-help" style="margin: 0">{{ ps.foot }}</p>
+</div></template>
+
+<template data-sc-if value="{{ isLeave }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap"><div style="display: flex; align-items: center; gap: 12px"><img class="st-pt" src="photos/mq-lawn.jpg" alt=""><div><p class="b2-crumb"><a href="B2-Products.html" onClick="{{ lv.tryLeave }}">Products</a> / Edit</p><h3 class="st-t">Clear span 6×12</h3></div></div><span class="b2-pill warn"><i></i>{{ lv.badge }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<template data-sc-for list="{{ lv.fields }}" as="x" hint-placeholder-count="3"><label class="b2-field {{ x.cls }}"><span class="b2-label">{{ x.l }}</span><input class="b2-input" type="text" value="{{ x.v }}" onInput="{{ x.on }}"><span class="b2-help">{{ x.h }}</span></label></template>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line)"><button type="button" class="b2-btn ghost" onClick="{{ lv.tryLeave }}">← Back to products</button><button type="button" class="b2-btn quiet" onClick="{{ lv.tryLeave }}">Go to Overview</button><button type="button" class="b2-btn" onClick="{{ lv.save }}" style="margin-left: auto">Save</button></div>
+</div></template>
+
+<template data-sc-if value="{{ isToasts }}" hint-placeholder-val="{{ false }}"><div class="st-in">
+<div><p class="b2-eyebrow" style="font-size: 11px">Bottom of the screen</p><h3 class="st-t">Messages after an action</h3></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 14px 0">
+<template data-sc-for list="{{ ts.list }}" as="t" hint-placeholder-count="3"><div class="st-toast"><span>{{ t.m }}</span><template data-sc-if value="{{ t.undo }}" hint-placeholder-val="{{ false }}"><em>Undo</em></template></div></template>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center"><template data-sc-for list="{{ ts.list }}" as="t" hint-placeholder-count="3"><button type="button" class="b2-btn ghost sm" onClick="{{ t.fire }}">{{ t.b }}</button></template></div>
+<p class="b2-help" aria-live="polite" style="margin: 0; text-align: center">{{ ts.log }}</p>
+</div></template>
+
+</div>
+</div>
+</section>
+
+<div class="b2-grid">
+<section class="b2-card" aria-labelledby="st-w-h" style="grid-column: span 5">
+<h2 class="b2-h3" id="st-w-h" style="text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; color: var(--mut)">When it shows</h2>
+<p style="margin: 8px 0 14px; font-size: 14px">{{ cur.when }}</p>
+<h3 class="b2-h3" style="text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; color: var(--mut); margin-bottom: 8px">Used on</h3>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><template data-sc-for list="{{ cur.used }}" as="u" hint-placeholder-count="3"><a class="b2-chip" href="{{ u.href }}" style="text-decoration: none">{{ u.l }}</a></template></div>
+</section>
+<section class="b2-card" aria-labelledby="st-r-h" style="grid-column: span 7">
+<h2 class="b2-h3" id="st-r-h" style="text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; color: var(--mut); margin-bottom: 10px">Rules for this state</h2>
+<ul class="st-rules"><template data-sc-for list="{{ cur.rules }}" as="r" hint-placeholder-count="3"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7A4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span>{{ r }}</span></li></template></ul>
+</section>
+</div>
+</div>
+</div>
+</main>
+<template data-sc-if value="{{ lv.open }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ lv.stay }}" onKeyDown="{{ lv.key }}"><div class="b2-modal" role="alertdialog" aria-modal="true" aria-labelledby="st-lv-h" aria-describedby="st-lv-p" onClick="{{ lv.stop }}" style="width: min(460px, 100%)">
+<div class="b2-modal-h"><div><h2 class="b2-h2" id="st-lv-h">Leave without saving?</h2><p class="b2-sub" id="st-lv-p">{{ lv.msg }}</p></div><button type="button" class="b2-ib" aria-label="Keep editing" onClick="{{ lv.stay }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<ul style="margin: 0; padding: 0 0 0 18px; font-size: 13.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px"><template data-sc-for list="{{ lv.list }}" as="c" hint-placeholder-count="3"><li>{{ c }}</li></template></ul>
+<div class="b2-modal-f"><button type="button" class="b2-btn quiet" onClick="{{ lv.stay }}">Keep editing</button><button type="button" class="b2-btn danger" onClick="{{ lv.leave }}">Leave</button><button type="button" class="b2-btn" onClick="{{ lv.saveLeave }}">Save and leave</button></div>
+</div></div></template>
+<div class="b2-toast {{ sh.tCls }}" role="status" aria-live="polite"><span>{{ sh.tMsg }}</span><template data-sc-if value="{{ sh.tUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sh.undo }}">Undo</button></template></div>
+<template data-sc-if value="{{ sh.pal }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ sh.palClose }}"><div class="b2-pal" role="dialog" aria-modal="true" aria-label="Search or jump to" onClick="{{ sh.palStop }}"><input type="text" placeholder="Search screens, or type a booking" value="{{ sh.palQ }}" onInput="{{ sh.palInput }}" onKeyDown="{{ sh.palKey }}" aria-label="Search screens"><ul><template data-sc-for list="{{ sh.palList }}" as="p" hint-placeholder-count="6"><li><a href="{{ p.href }}" aria-selected="{{ p.sel }}">{{ p.l }}<small>{{ p.g }}</small></a></li></template></ul><template data-sc-if value="{{ sh.palEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; color: #6A6358; font-size: 13.5px">Nothing matches. Try a screen name such as Payments.</p></template></div></div></template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":998}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._navCur = "States";
+this.state = Object.assign({ sbc: false, mOpen: false, palOpen: false, palQ: '', palI: 0, toast: null }, { s: '404', q: 'Hendersen', loading: false, err: true, retrying: false, tries: 1, net: 'off', asked: false, flt: ['paid', 'wed', 'jun'], svc: 'stripe', lvOpen: false, lvF: ['£360', '6', 'Clear span marquee, 6m by 12m. Seats 60 at round tables, or 100 standing.'], tsLog: '' });
+try { this.state.sbc = window.localStorage.getItem('ascendNavCollapsed') === '1'; } catch (e) {}
+var self = this;
+this.b2MotionEarly(); setTimeout(function () { self.b2Motion(); }, 0);
+if (!window.__b2k) { window.__b2k = true; window.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); var b = document.querySelector('.sb-search'); if (b) b.click(); } }); }
+}
+
+toast(msg, undo) { var self = this; clearTimeout(this._tt); this._tt = setTimeout(function () { self.setState({ toast: null }); }, 4200); this.setState({ toast: { msg: msg, undo: undo || null } }); }
+b2Nav() {
+return [['Today', [['Overview', 'B2-Dashboard'], ['Bookings', 'B2-Bookings', 3, 'to review', 'gold'], ['Calendar', 'B2-Availability'], ['Deliveries', 'B2-Deliveries', 1, 'van out now', 'cream'], ['Holds', 'B2-Reservations', 4, 'live holds', 'gold']]],
+['Catalogue', [['Products', 'B2-Products'], ['Categories', 'B2-Categories'], ['Stock', 'B2-Inventory', 4, 'items fully out soon', 'rust'], ['Delivery pricing', 'B2-DeliveryPricing']]],
+['People and money', [['Customers', 'B2-Customers'], ['Enquiries', 'B2-Enquiries', 2, 'new, not answered', 'gold'], ['Payments', 'B2-Payments', 1, 'card declined', 'rust'], ['Documents', 'B2-Documents']]],
+['Website', [['SEO', 'B2-Seo', 3, 'pages need attention', 'gold'], ['Articles', 'B2-Articles']]],
+['Setup', [['Reports', 'B2-Reports'], ['Team', 'B2-Users']]]];
+}
+b2Side() {
+var self = this, st = this.state, c = st.sbc, cur = this._navCur || '';
+var I = { Overview: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z', Bookings: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', Calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', Deliveries: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z', Holds: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2', Products: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', Categories: 'M3 6h7l2 2h9v11H3z', Stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'Delivery pricing': 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z', Customers: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', Enquiries: 'M4 5h16v11H9l-5 4z', Payments: 'M3 6h18v12H3zM3 10h18', Documents: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', Reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3', SEO: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M7.5 10.5h6M10.5 7.5v6', Articles: 'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4', Team: 'M9 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M1.5 19c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3M17 8a3 3 0 1 1-6 0M13.5 14.9c.7-.1 1.5-.2 2.5-.2 2.1 0 3.9 1.5 4.5 4.3', Integrations: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3', Notifications: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' };
+var BC = { gold: ['#E3BC5E', '#22201C'], cream: ['#FAF7F1', '#23362C'], rust: ['#D9735A', '#FFFFFF'] };
+function save(v) { try { window.localStorage.setItem('ascendNavCollapsed', v ? '1' : '0'); } catch (e) {} }
+return {
+swags: (function () { var a = []; for (var i = 0; i < 72; i++) a.push({ d: i * 28 }); return a; })(),
+cls: (c ? 'sb-c' : '') + (st.mOpen ? ' sb-mopen' : ''), acct: cur === 'Account' ? 'page' : 'false',
+exp: c ? 'false' : 'true', colL: c ? 'Expand menu' : 'Collapse menu', colD: c ? 'M9 6l6 6-6 6M4 4v16' : 'M15 6l-6 6 6 6M20 4v16',
+toggle: function () { save(!self.state.sbc); self.setState({ sbc: !self.state.sbc }); },
+mExp: st.mOpen ? 'true' : 'false', mL: st.mOpen ? 'Close menu' : 'Open menu', mD: st.mOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+mToggle: function () { self.setState({ mOpen: !self.state.mOpen }); },
+groups: this.b2Nav().map(function (g) { return { t: g[0], items: g[1].map(function (x) { var n = x[2] || 0, on = cur === x[0]; var det = n ? n + ' ' + x[3] : ''; return { l: x[0], href: x[1] + '.html', d: I[x[0]], cur: on ? 'page' : 'false', hasB: !!n, b: n, bc: n ? BC[x[4]][0] : '', bt: n ? BC[x[4]][1] : '', tip: x[0] + (det ? ' · ' + det : ''), aria: x[0] + (det ? ', ' + det : '') }; }) }; })
+};
+}
+b2Shell() {
+var self = this, st = this.state, q = (st.palQ || '').toLowerCase().trim();
+var all = []; this.b2Nav().forEach(function (g) { g[1].forEach(function (x) { all.push([x[0], x[1], g[0]]); }); });
+all = all.concat([['New booking request', 'B2-BookingNew', 'Create'], ['Booking ASC-2048 · Priya S.', 'B2-BookingDetail', 'Recent'], ['Edit product · Clear span 9×15', 'B2-ProductEdit', 'Recent'], ['Write a new article', 'B2-ArticleEdit', 'Create'], ['My account', 'B2-Account', 'You'], ['Screen states', 'B2-States', 'Reference'], ['Sign in screen', 'B2-Login', 'Reference']]);
+var list = all.filter(function (x) { return !q || (x[0] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0; });
+var sel = Math.min(st.palI || 0, Math.max(0, list.length - 1));
+var t = st.toast;
+return {
+pal: !!st.palOpen, palQ: st.palQ || '', palEmpty: list.length === 0,
+palList: list.map(function (x, i) { return { l: x[0], g: x[2], href: x[1] + '.html', sel: i === sel ? 'true' : 'false' }; }),
+palOpen: function () { self.setState({ palOpen: true, palQ: '', palI: 0 }); setTimeout(function () { var el = document.querySelector('.b2-pal input'); if (el) el.focus(); }, 30); },
+palClose: function () { self.setState({ palOpen: false }); },
+palStop: function (e) { e.stopPropagation(); },
+palInput: function (e) { self.setState({ palQ: e.target.value, palI: 0 }); },
+palKey: function (e) { if (e.key === 'Escape') self.setState({ palOpen: false }); else if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ palI: Math.min(sel + 1, list.length - 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ palI: Math.max(sel - 1, 0) }); } else if (e.key === 'Enter') { var a = document.querySelector('.b2-pal a[aria-selected="true"]'); if (a) a.click(); } },
+tCls: t ? 'on' : '', tMsg: t ? t.msg : '', tUndo: !!(t && t.undo), undo: function () { var u = self.state.toast && self.state.toast.undo; self.setState({ toast: null }); if (u) u(); }
+};
+}
+b2MotionEarly() {
+try {
+var root = document.documentElement, came = false;
+try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
+root.classList.add(came ? 'b2-came' : 'b2-intro');
+setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
+} catch (e) {}
+}
+b2Motion() {
+if (window.__b2m) return; window.__b2m = true;
+var self = this, root = document.documentElement;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
+document.addEventListener('click', function (e) {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+var h = a.getAttribute('href') || '';
+if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
+if (reduce) return;
+e.preventDefault(); root.classList.add('b2-leaving');
+var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
+});
+window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+if (reduce || !Element.prototype.animate) return;
+var n = 0;
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+}
+b2Animate(main, EZ, EZB) {
+var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+function later(box, anim) { anim.pause(); if (!io) { anim.play(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { anim.play(); }); }
+function boxOf(el) { return el.closest('.b2-card, .b2-band, section, article') || el; }
+function skip(el) { return !!el.closest('.pl-sec, .b2-overlay, .b2-drawer-wrap, button, .b2-ib'); }
+// charts draw themselves in
+Array.prototype.forEach.call(main.querySelectorAll('svg'), function (svg) {
+if (skip(svg)) return;
+var r = svg.getBoundingClientRect(); if (r.width < 90 || r.height < 36) return;
+var box = boxOf(svg), vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : r.width, k = 0;
+Array.prototype.slice.call(svg.querySelectorAll('path, polyline, line, rect, circle, ellipse, polygon, text'), 0, 260).forEach(function (el) {
+var cs = getComputedStyle(el), tag = el.tagName.toLowerCase(), d = Math.min(k++ * 18, 700) + 150, a = null;
+try {
+if (el.getAttribute('transform') || cs.transform !== 'none') { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d, easing: EZ, fill: 'backwards' }); }
+else if ((tag === 'path' || tag === 'polyline' || tag === 'line') && cs.stroke !== 'none' && (cs.fill === 'none' || tag === 'line') && cs.strokeDasharray === 'none' && el.getTotalLength) {
+var L = el.getTotalLength(); if (L < 24) a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: d, fill: 'backwards' });
+else a = el.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: Math.min(1400, 600 + L * 0.8), delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+} else if (tag === 'rect') {
+var b = el.getBBox(); if (b.width >= vw * 0.9 || b.width < 1 || b.height < 1) return;
+var vert = b.height >= b.width, o = vert ? (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px' : b.x + 'px ' + (b.y + b.height / 2) + 'px';
+a = el.animate([{ transformOrigin: o, transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transformOrigin: o, transform: 'none' }], { duration: 700, delay: d, easing: EZ, fill: 'backwards' });
+} else if (tag === 'circle' && +el.getAttribute('r') <= 9) {
+var c = el.getAttribute('cx') + 'px ' + el.getAttribute('cy') + 'px';
+a = el.animate([{ transformOrigin: c, transform: 'scale(0)' }, { transformOrigin: c, transform: 'none' }], { duration: 520, delay: d, easing: EZB, fill: 'backwards' });
+} else { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: d, easing: EZ, fill: 'backwards' }); }
+} catch (x) { a = null; }
+if (a) later(box, a);
+});
+});
+// html bars grow from their base
+Array.prototype.forEach.call(main.querySelectorAll('[style*="width"], [style*="height"], .b2-bar > i'), function (el) {
+if (skip(el)) return;
+var st = el.getAttribute('style') || '', cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, o = null, from = null;
+if (cs.transform !== 'none' || cs.position === 'absolute' && !/height:\s*[\d.]+%/.test(st) || !w || !h) return;
+if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
+if ((/(^|[;\s])width:\s*[\d.]+%/.test(st) || el.matches('.b2-bar > i')) && h <= 18) { o = 'left center'; from = 'scaleX(0)'; }
+else if (/(^|[;\s])height:\s*[\d.]+%/.test(st) && w <= 70) { o = 'center bottom'; from = 'scaleY(0)'; }
+if (!o) return;
+var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+later(boxOf(el), el.animate([{ transformOrigin: o, transform: from }, { transformOrigin: o, transform: 'none' }], { duration: 800, delay: 220 + Math.min(idx, 24) * 30, easing: EZ, fill: 'backwards' }));
+});
+// big figures count up
+var RX = /^([£$]?)(\d[\d,]*)(\.\d+)?([%kKm]?)$/;
+Array.prototype.forEach.call(main.querySelectorAll('b, strong, span, div, p, dd, td, h1, h2, h3, em'), function (el) {
+if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || skip(el)) return;
+var txt = el.firstChild.nodeValue.trim(), m = txt.match(RX); if (!m || /^(19|20)\d\d$/.test(txt)) return;
+if (parseFloat(getComputedStyle(el).fontSize) < 19) return;
+var dec = m[3] ? m[3].length - 1 : 0, val = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0 || val >= 10000;
+if (!(val >= 3)) return;
+var node = el.firstChild, orig = node.nodeValue;
+function fmt(v) { var s = v.toFixed(dec), p = s.split('.'); if (comma) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return orig.replace(txt, m[1] + p.join('.') + m[4]); }
+var box = boxOf(el), last = null, done = false, br = box.getBoundingClientRect();
+if (br.top < window.innerHeight && br.bottom > 0) requestAnimationFrame(function () { if (!done && last === null && node.nodeValue === orig) { last = fmt(0); node.nodeValue = last; } });
+function finish() { if (done) return; done = true; if (last === null || node.nodeValue === last) node.nodeValue = orig; }
+function run() { var t0 = 0; setTimeout(finish, 1500); requestAnimationFrame(function step(ts) { if (done) return; if (last === null) { last = fmt(0); node.nodeValue = last; } else if (node.nodeValue !== last) { done = true; return; } t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3); if (p >= 1) { finish(); return; } last = fmt(val * e); node.nodeValue = last; requestAnimationFrame(step); }); }
+if (!io) { run(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { setTimeout(run, 180); });
+});
+// content that appears later (tabs, filters, new rows) eases in
+var ready = false; setTimeout(function () { ready = true; }, 1300);
+if (window.MutationObserver) new MutationObserver(function (ms) {
+if (!ready || document.querySelector('.pl-ghost')) return;
+var c = 0;
+ms.forEach(function (mu) { Array.prototype.forEach.call(mu.addedNodes, function (nd) {
+if (nd.nodeType !== 1 || c > 30 || !nd.isConnected || nd.closest('.pl-sec, .b2-toast, .b2-overlay, .b2-drawer-wrap, .b2-menu') || nd.offsetHeight < 14) return;
+nd.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(c++, 14) * 24, easing: EZ, fill: 'backwards' });
+}); });
+}).observe(main, { childList: true, subtree: true });
+}
+
+stData() {
+return [
+{ id: '404', g: 'Pages', l: 'Page not found', tone: 'info', toneL: 'Whole page', when: 'Someone opens an old link, or a booking, customer or product that has been deleted.', rules: ['Say what happened in one line, without blame.', 'Always offer Search plus the two most likely places to go.', 'Show the last 3 things the person opened, so they can get back quickly.'], used: [['Bookings', 'B2-Bookings.html'], ['Booking detail', 'B2-BookingDetail.html'], ['Products', 'B2-Products.html']] },
+{ id: 'noaccess', g: 'Pages', l: 'No access', tone: 'info', toneL: 'Whole page', when: 'A Staff member opens a screen kept for managers and owners, such as Payments or Team.', rules: ['Name the screen and who it is for, then the person\'s own role.', 'Tell them what they can still see, so they are not stuck.', 'One button to ask an owner. It changes to Request sent and can\'t be pressed twice.'], used: [['Payments', 'B2-Payments.html'], ['Team', 'B2-Users.html']] },
+{ id: 'signedout', g: 'Pages', l: 'Signed out', tone: 'info', toneL: 'Whole page', when: 'After 8 hours without activity, or when the owner signs someone out from Team.', rules: ['Say why, in plain words. Never say the session is invalid.', 'Keep unsent notes and form drafts, and say so.', 'Sign in again returns them to the same page.'], used: [['Sign in', 'B2-Login.html#signed-out'], ['My account', 'B2-Account.html']] },
+{ id: 'empty', g: 'Lists', l: 'Nothing here yet', tone: 'info', toneL: 'In the list', when: 'A list has never had anything in it, such as on the first day, or a new category with no products.', rules: ['Explain where items will come from.', 'Offer the one action that fills the list.', 'Keep the page header and tabs, so the screen still makes sense.'], used: [['Bookings', 'B2-Bookings.html'], ['Enquiries', 'B2-Enquiries.html'], ['Categories', 'B2-Categories.html']] },
+{ id: 'noresults', g: 'Lists', l: 'No search results', tone: 'warn', toneL: 'In the list', when: 'A search finds nothing. Try it: type in the search box, or clear it.', rules: ['Repeat what they typed, in quotes, so typos are easy to spot.', 'Suggest other things to search by.', 'Clear search is always the first button.'], used: [['Customers', 'B2-Customers.html'], ['Products', 'B2-Products.html'], ['Payments', 'B2-Payments.html']] },
+{ id: 'filtered', g: 'Lists', l: 'Filtered to nothing', tone: 'warn', toneL: 'In the list', when: 'The filters are too narrow. Try it: remove a filter chip, or add one back.', rules: ['Show the active filters as chips that remove with one click.', 'Work out which single filter to drop to get results, and offer it as the main button.', 'Reset filters is always there.'], used: [['Bookings', 'B2-Bookings.html'], ['Stock', 'B2-Inventory.html'], ['Reports', 'B2-Reports.html']] },
+{ id: 'loading', g: 'Lists', l: 'Loading', tone: 'info', toneL: 'In the list', when: 'Data takes longer than 300ms to arrive. Quicker than that, nothing is shown.', rules: ['Grey shapes in the same layout as the real rows. Never a spinner on a list.', 'The page header and filters stay usable while rows load.', 'Screen readers hear Loading, then the number of rows.'], used: [['Every list', 'B2-Bookings.html'], ['Calendar', 'B2-Availability.html'], ['Reports', 'B2-Reports.html']] },
+{ id: 'error', g: 'Problems', l: 'Could not load', tone: 'bad', toneL: 'In the list', when: 'The server or the connection fails while loading. Try it: press Try again.', rules: ['Say it is usually a dropped connection and that nothing was lost.', 'Try again shows progress and can\'t be pressed twice.', 'Copy details gives support a code and time, never a stack trace.'], used: [['Payments', 'B2-Payments.html'], ['Deliveries', 'B2-Deliveries.html'], ['Overview', 'B2-Dashboard.html']] },
+{ id: 'offline', g: 'Problems', l: 'Offline banner', tone: 'bad', toneL: 'Top of every screen', when: 'The device loses its connection, often in the yard or in a van. Switch between the three versions above.', rules: ['Reading still works. Changes wait and are saved when the connection returns.', 'Say how many changes were saved when back online, then hide after 4 seconds.', 'If a save fails, keep the changes on screen and offer Try again.'], used: [['Deliveries', 'B2-Deliveries.html'], ['Booking detail', 'B2-BookingDetail.html'], ['Stock', 'B2-Inventory.html']] },
+{ id: 'paused', g: 'Problems', l: 'Service paused', tone: 'warn', toneL: 'Top of every screen', when: 'Stripe or Google Maps stops answering. Switch between them above.', rules: ['Say what still works before what does not.', 'Customers can always send requests. Never block the website.', 'Give the owner a way to check the connection.'], used: [['Payments', 'B2-Payments.html'], ['Delivery pricing', 'B2-DeliveryPricing.html']] },
+{ id: 'leave', g: 'Actions', l: 'Leaving with changes', tone: 'warn', toneL: 'Dialog', when: 'Someone tries to leave a form with unsaved edits. Try it: change a field, then press Back to products.', rules: ['List what changed, by field name.', 'Three choices: Keep editing, Leave, Save and leave.', 'No changes, no dialog.'], used: [['Edit product', 'B2-ProductEdit.html'], ['New booking', 'B2-BookingNew.html'], ['Write an article', 'B2-ArticleEdit.html']] },
+{ id: 'toasts', g: 'Actions', l: 'Messages', tone: 'ok', toneL: 'Bottom of screen', when: 'After any action that changes something. Try it: press a button to show a real one.', rules: ['Start with what happened, then the knock-on effect.', 'Offer Undo for anything that can be reversed.', 'One at a time, bottom centre, gone after about 4 seconds.'], used: [['Bookings', 'B2-Bookings.html'], ['Payments', 'B2-Payments.html'], ['Holds', 'B2-Reservations.html']] }
+];
+}
+_screen() {
+var self = this, st = this.state;
+function set(o) { self.setState(o); }
+var D = this.stData();
+if (!this.stBooted) { this.stBooted = true; var h = ''; try { h = (window.location.hash || '').replace('#', ''); } catch (e) {} if (h && D.some(function (x) { return x.id === h; })) { st.s = h; } }
+var idx = 0; D.forEach(function (x, i) { if (x.id === st.s) idx = i; });
+var cur = D[idx];
+var TONE = { info: '#7E9A88', warn: '#E3BC5E', bad: '#B5543A', ok: '#2F7A4F' };
+function pick(id) { self.stPick(id); }
+var groups = []; D.forEach(function (x, i) { var g = groups.filter(function (y) { return y.t === x.g; })[0]; if (!g) { g = { t: x.g, items: [] }; groups.push(g); } g.items.push({ id: x.id, l: x.l, n: (i + 1 < 10 ? '0' : '') + (i + 1), dot: TONE[x.tone], on: x.id === st.s ? 'true' : 'false', pick: function () { pick(x.id); } }); });
+// no results
+var CU = [['Priya S.', 'priya.s@example.com · 4 bookings', 'SG4'], ['Aisha N.', 'aisha.n@example.com · 1 booking', 'SG8'], ['Leah K.', 'leah.k@example.com · 1 booking', 'LU2'], ['Tom R.', 'tom.r@example.com · 1 booking', 'AL1'], ['Grace M.', 'grace.m@example.com · 2 bookings', 'SG1'], ['Harjit B.', 'harjit.b@example.com · 1 booking', 'SG6'], ['Marcus B.', 'marcus.b@example.com · 3 bookings', 'MK9'], ['Tom H.', 'tom.h@example.com · 1 booking', 'HP2']];
+var q = st.q.trim().toLowerCase();
+var cl = CU.filter(function (c) { return !q || (c[0] + ' ' + c[1] + ' ' + c[2]).toLowerCase().indexOf(q) >= 0; });
+// filtered
+var BK = [['ASC-2041', 'Priya S.', 'Garden party', 'paid', 'dec', 'Sat 19 Dec · SG4 · £795'], ['ASC-2044', 'Marcus B.', 'Corporate', 'paid', 'dec', 'Fri 18 Dec · MK9 · £1,445'], ['ASC-2031', 'Tom H.', 'Wedding', 'paid', 'dec', 'Back Tue 15 Dec · HP2 · £2,010'], ['ASC-2049', 'Leah K.', 'Wedding', 'review', 'mar', 'Sat 13 Mar 2027 · LU2 · £1,910'], ['ASC-2048', 'Priya S.', 'Wedding', 'review', 'jun', 'Sat 19 Jun 2027 · SG4 · £2,368'], ['ASC-2046', 'Grace M.', 'Garden party', 'approved', 'jan', 'Sat 9 Jan 2027 · SG1 · £1,240']];
+var FL = { paid: ['Paid', function (b) { return b[3] === 'paid'; }], wed: ['Weddings', function (b) { return b[2] === 'Wedding'; }], jun: ['June 2027', function (b) { return b[4] === 'jun'; }] };
+var STL = { paid: ['Paid', 'ok'], review: ['To review', 'warn'], approved: ['Approved', 'info'] };
+function match(fs) { return BK.filter(function (b) { return fs.every(function (k) { return FL[k][1](b); }); }); }
+var fres = match(st.flt);
+var best = null, bestN = 0; st.flt.forEach(function (k) { var n = match(st.flt.filter(function (x) { return x !== k; })).length; if (n > bestN) { bestN = n; best = k; } });
+// loading
+var LR = [['PS', 'Priya S.', 'ASC-2048 · Sat 19 Jun 2027', 'warn', 'To review'], ['MB', 'Marcus B.', 'ASC-2044 · Fri 18 Dec', 'ok', 'Paid'], ['AN', 'Aisha N.', 'ASC-2050 · Sat 27 Feb 2027', 'warn', 'To review'], ['TH', 'Tom H.', 'ASC-2031 · back Tue 15 Dec', 'dark', 'On hire'], ['GM', 'Grace M.', 'ASC-2046 · Sat 9 Jan 2027', 'info', 'Approved']];
+// offline
+var OF = { off: ['#22201C', '#FAF7F1', 'M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18', 'You\'re offline.', 'You can keep reading. Changes wait until you\'re back.'], on: ['#DCEBE1', '#1F5537', 'M5 12l5 5 9-10', 'Back online.', '2 changes saved: ASC-2041 marked loaded, ASC-2044 note added.'], fail: ['#F2D3C8', '#7A2F1C', 'M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', 'Couldn\'t save.', 'Your changes are still on screen.'] };
+var ofc = OF[st.net];
+// leave
+var LF0 = ['£340', '4', 'Clear span marquee, 6m by 12m. Seats 60 at round tables.'], LFL = ['Day rate', 'Number in stock', 'Description'], LFH = ['Was £340', 'Was 4', 'Shown on the website'];
+var lch = []; st.lvF.forEach(function (v, i) { if (v !== LF0[i]) lch.push(LFL[i] + ': ' + (i === 2 ? 'edited' : LF0[i] + ' to ' + v)); });
+// toasts
+var TS = [['Approved ASC-2048. Payment link sent to Priya S.', true, 'Show with Undo', function () { self.toast('Approved ASC-2048. Payment link sent to Priya S.', function () { self.setState({ tsLog: 'Undone: ASC-2048 is back in To review.' }); }); self.setState({ tsLog: '' }); }], ['Card declined for ASC-2045. Harjit B. has been told.', false, 'Show a problem', function () { self.toast('Card declined for ASC-2045. Harjit B. has been told.'); }], ['Reminder sent to 4 customers.', false, 'Show a plain one', function () { self.toast('Reminder sent to 4 customers.'); }]];
+// paused rows
+var PSR = st.svc === 'maps' ? [['ASC-2051 · Nadia H.', 'EN5 · distance not checked', 'warn', 'Quote by hand'], ['ASC-2050 · Aisha N.', 'SG8 · 6 mi · checked earlier', 'ok', 'Priced']] : [['ASC-2047 · Tom R.', 'Deposit link £352 · waits for Stripe', 'warn', 'Link paused'], ['ASC-2038 · Ruth D.', 'Bank transfer £385 · recorded', 'ok', 'Paid']];
+return {
+pos: (idx + 1) + ' of ' + D.length,
+prev: function () { pick(D[(idx - 1 + D.length) % D.length].id); }, next: function () { pick(D[(idx + 1) % D.length].id); },
+groups: groups, flat: D.map(function (x) { return { id: x.id, l: x.g + ' · ' + x.l }; }),
+pickSel: function (e) { pick(e.target.value); },
+listKey: function (e) { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); var n = D[(idx + (e.key === 'ArrowDown' ? 1 : -1) + D.length) % D.length].id; pick(n); setTimeout(function () { var b = document.querySelector('[data-st="' + n + '"]'); if (b) b.focus(); }, 20); },
+cur: { id: cur.id, g: cur.g, l: cur.l, tone: cur.tone, toneL: cur.toneL, when: cur.when, rules: cur.rules, used: cur.used.map(function (u) { return { l: u[0], href: u[1] }; }) },
+is404: st.s === '404', isNoAccess: st.s === 'noaccess', isSignedOut: st.s === 'signedout', isEmpty: st.s === 'empty', isNoResults: st.s === 'noresults', isFiltered: st.s === 'filtered', isLoading: st.s === 'loading', isError: st.s === 'error', isOffline: st.s === 'offline', isPaused: st.s === 'paused', isLeave: st.s === 'leave', isToasts: st.s === 'toasts',
+nf: { search: function () { self.b2Shell().palOpen(); }, recent: [{ ini: 'PS', img: 'photos/mq-dusk.jpg', hasImg: true, noImg: false, t: 'ASC-2048 · Priya S.', s: 'Wedding · Sat 19 Jun 2027', href: 'B2-BookingDetail.html' }, { ini: 'CS', img: 'photos/mq-garden.jpg', hasImg: true, noImg: false, t: 'Clear span 9×15', s: 'Product · £660 a day', href: 'B2-ProductEdit.html' }, { ini: 'TR', img: '', hasImg: false, noImg: true, t: 'Tom R.', s: 'Customer · AL1', href: 'B2-Customers.html' }] },
+na: { asked: st.asked, askedA: st.asked ? 'true' : 'false', askT: st.asked ? 'Request sent' : 'Ask for access', ask: function () { if (self.state.asked) return; set({ asked: true }); self.toast('Request sent to Sam Mitchell', function () { self.setState({ asked: false }); }); } },
+em: { copy: function () { try { if (navigator.clipboard) navigator.clipboard.writeText('https://ascendmarquees.co.uk/request'); } catch (e) {} self.toast('Booking page link copied'); } },
+nr: { q: st.q, onQ: function (e) { set({ q: e.target.value }); }, clear: function () { set({ q: '' }); },
+has: cl.length > 0, none: cl.length === 0, count: q ? cl.length + ' of ' + CU.length + ' customers' : CU.length + ' customers',
+list: cl.map(function (c) { return { n: c[0], s: c[1], pc: c[2], ini: c[0].replace(/[^A-Z]/g, '').slice(0, 2) }; }) },
+fl: { count: fres.length + ' of ' + BK.length + ' bookings',
+on: st.flt.map(function (k) { return { l: FL[k][0], a: 'Remove filter ' + FL[k][0], drop: function () { var f0 = self.state.flt; set({ flt: f0.filter(function (x) { return x !== k; }) }); } }; }),
+off: ['paid', 'wed', 'jun'].filter(function (k) { return st.flt.indexOf(k) < 0; }).map(function (k) { return { l: FL[k][0], a: 'Add filter ' + FL[k][0], add: function () { set({ flt: self.state.flt.concat([k]) }); } }; }),
+has: fres.length > 0, none: fres.length === 0,
+list: fres.map(function (b) { return { ref: b[0], who: b[1], s: b[2] + ' · ' + b[5], st: STL[b[3]][0], tone: STL[b[3]][1] }; }),
+hint: best ? st.flt.map(function (k) { return FL[k][0]; }).join(', ') + '. Removing ' + FL[best][0] + ' shows ' + bestN + (bestN === 1 ? ' booking.' : ' bookings.') : 'Try removing a filter.',
+canBest: !!best, bestL: best ? 'Remove ' + FL[best][0] : '', best: function () { if (best) set({ flt: self.state.flt.filter(function (x) { return x !== best; }) }); },
+reset: function () { set({ flt: [] }); self.toast('Filters reset. Showing all ' + BK.length + ' bookings.', function () { self.setState({ flt: ['paid', 'wed', 'jun'] }); }); } },
+ld: { on: st.loading, off: !st.loading, busy: st.loading ? 'true' : 'false', msg: st.loading ? 'Loading' : '5 bookings', sk: [72, 54, 80, 46, 64].map(function (w) { return { w: w, w2: Math.round(w * 0.6) }; }),
+rows: LR.map(function (r) { return { ini: r[0], n: r[1], s: r[2], tone: r[3], t: r[4] }; }), replay: function () { self.stLoad(); } },
+er: { on: st.err, fixed: !st.err, busyA: st.retrying ? 'true' : 'false', retryT: st.retrying ? 'Trying again' : 'Try again', tries: st.tries + (st.tries === 1 ? ' time' : ' times'),
+retry: function () { if (self.state.retrying) return; set({ retrying: true, tries: self.state.tries + 1 }); clearTimeout(self.stRt); self.stRt = setTimeout(function () { self.setState({ retrying: false, err: false }); }, 1200); },
+again: function () { set({ err: true, retrying: false, tries: 1 }); },
+copy: function () { try { if (navigator.clipboard) navigator.clipboard.writeText('PAY-503 · Mon 14 Dec 2026 10:42 · Payments list'); } catch (e) {} self.toast('Details copied. Paste them in an email to support.'); },
+rows: [['ASC-2045 · Harjit B.', 'Full payment · card declined Sun 13 Dec', '£566', 'bad', 'Failed'], ['ASC-2040 · Sophie T.', 'Balance · Visa ending 1881', '£369', 'ok', 'Paid'], ['ASC-2044 · Marcus B.', 'Full payment · Visa ending 3307', '£1,445', 'ok', 'Paid'], ['ASC-2046 · Grace M.', 'Deposit link · runs out Sat 19 Dec', '£496', 'warn', 'Waiting']].map(function (r) { return { t: r[0], s: r[1], a: r[2], tone: r[3], st: r[4] }; }) },
+of: { segs: [['off', 'Offline'], ['on', 'Back online'], ['fail', 'Couldn\'t save']].map(function (x) { return { l: x[1], on: st.net === x[0] ? 'true' : 'false', pick: function () { set({ net: x[0] }); } }; }),
+bg: ofc[0], fg: ofc[1], d: ofc[2], t: ofc[3], s: ofc[4], canRetry: st.net === 'fail', dim: st.net === 'off' ? 'st-dim' : '',
+retry: function () { set({ net: 'on' }); self.toast('Saved. 2 changes are up to date.'); },
+rows: [['ASC-2041 · Priya S.', 'Chiavari chairs, festoon lights · SG4', st.net === 'off' ? 'warn' : 'ok', st.net === 'off' ? 'Waiting to save' : 'Loaded'], ['ASC-2044 · Marcus B.', 'Clear span 9×15, staging · MK9', 'info', 'Van 1'], ['ASC-2040 · Sophie T.', 'Round tables, patio heaters · N12', 'info', 'Van 2']].map(function (r) { return { t: r[0], s: r[1], tone: r[2], st: r[3] }; }) },
+ps: { segs: [['stripe', 'Stripe'], ['maps', 'Google Maps'], ['both', 'Both']].map(function (x) { return { l: x[1], on: st.svc === x[0] ? 'true' : 'false', pick: function () { set({ svc: x[0] }); } }; }),
+stripe: st.svc !== 'maps', maps: st.svc !== 'stripe', rows: PSR.map(function (r) { return { t: r[0], s: r[1], tone: r[2], st: r[3] }; }),
+foot: 'We check every minute. The note goes away by itself once the service answers again.' },
+lv: { open: st.lvOpen, badge: lch.length ? lch.length + ' unsaved' : 'Saved',
+fields: st.lvF.map(function (v, i) { return { l: LFL[i], v: v, h: v !== LF0[i] ? LFH[i] : (i === 2 ? LFH[i] : 'No change'), cls: v !== LF0[i] ? 'st-chg' : '', on: function (e) { var a = self.state.lvF.slice(); a[i] = e.target.value; set({ lvF: a }); } }; }),
+msg: 'You changed ' + lch.length + (lch.length === 1 ? ' thing' : ' things') + ' on Clear span 6×12.', list: lch,
+tryLeave: function (e) { if (e && e.preventDefault) e.preventDefault(); if (!lch.length) { self.toast('No changes, so no dialog. You would go straight there.'); return; } set({ lvOpen: true }); setTimeout(function () { var b = document.querySelector('.b2-modal .b2-btn.quiet'); if (b) b.focus(); }, 40); },
+stay: function () { set({ lvOpen: false }); }, stop: function (e) { e.stopPropagation(); }, key: function (e) { if (e.key === 'Escape') set({ lvOpen: false }); },
+leave: function () { var before = self.state.lvF; set({ lvOpen: false, lvF: LF0.slice() }); self.toast('Left without saving. Changes thrown away.', function () { self.setState({ lvF: before }); }); },
+saveLeave: function () { set({ lvOpen: false, lvF: LF0.slice() }); self.toast('Saved Clear span 6×12. ' + lch.length + (lch.length === 1 ? ' change' : ' changes') + ' kept.'); },
+save: function () { if (!lch.length) { self.toast('Nothing to save'); return; } set({ lvF: LF0.slice() }); self.toast('Saved Clear span 6×12'); } },
+ts: { list: TS.map(function (t) { return { m: t[0], undo: t[1], b: t[2], fire: t[3] }; }), log: st.tsLog }
+};
+}
+stPick(id) {
+this.setState({ s: id, lvOpen: false });
+if (id === 'loading') this.stLoad();
+}
+stLoad() {
+var self = this;
+clearTimeout(this.stLt);
+this.setState({ loading: true });
+this.stLt = setTimeout(function () { self.setState({ loading: false }); }, 1600);
+}
+renderVals() { var V = this._screen ? this._screen() : {}; V.sb = this.b2Side(); V.sh = this.b2Shell(); return V; }
+}
+</script>
+</body>
+</html>

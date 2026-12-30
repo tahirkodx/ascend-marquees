@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin · SEO</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#8A6416}a:hover{color:#23362C}
+.sb{flex:0 0 252px;transition:flex-basis .22s ease;position:relative;z-index:3}
+.sb.sb-c{flex-basis:76px}
+.sb-in{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;padding:16px 12px 14px;min-height:100vh;box-sizing:border-box}
+.sb-top{display:flex;align-items:center;gap:10px;padding:2px 4px 0;min-height:40px}
+.sb-logo{flex:none;width:38px;height:38px;border-radius:10px;background:#E3BC5E;color:#22201C;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.sb-brand{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;white-space:nowrap}
+.sb-brand b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.sb-brand small{font-size:11.5px;color:rgba(250,247,241,.6);letter-spacing:.04em}
+.sb-btn{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:rgba(250,247,241,.08);color:rgba(250,247,241,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.sb-btn:hover{background:rgba(250,247,241,.16);color:#FFFFFF}
+.sb-burger{display:none;margin-left:auto}
+.sb-body{display:flex;flex-direction:column;gap:12px;flex:1}
+.sb-it{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:10px;color:rgba(250,247,241,.74);text-decoration:none;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;border:0;background:none;cursor:pointer;width:100%;box-sizing:border-box}
+a.sb-it{color:rgba(250,247,241,.74)}
+.sb-it:hover,a.sb-it:hover{background:rgba(250,247,241,.08);color:#FFFFFF}
+.sb-it[aria-current="page"],a.sb-it[aria-current="page"]{background:#E3BC5E;color:#22201C}
+.sb-it[aria-current="page"] .sb-bd{background:#22201C !important;color:#F1D894 !important}
+.sb-it:focus-visible,.sb-btn:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.sb-ic{position:relative;flex:none;width:22px;display:inline-flex;justify-content:center}
+.sb-dot{display:none;position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px #23362C}
+.sb-bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sb-search{background:rgba(250,247,241,.07);border:1px solid rgba(250,247,241,.1);color:rgba(250,247,241,.62)}
+.sb-search kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(250,247,241,.1);color:rgba(250,247,241,.7)}
+.sb-grp{display:flex;flex-direction:column;gap:2px}
+.sb-sec-t{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,247,241,.45);padding:0 10px 4px;white-space:nowrap}
+.sb-rule{display:none;height:1px;margin:2px 12px 6px;background:rgba(250,247,241,.12)}
+.sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid rgba(250,247,241,.12)}
+.sb-user{height:auto;padding:8px 10px;margin-top:4px;background:rgba(250,247,241,.06)}
+.sb-uname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sb-av{flex:none;width:30px;height:30px;border-radius:50%;background:#F1D894;color:#23362C;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:-4px}
+@media (min-width:761px){
+.sb-c .sb-lbl,.sb-c .sb-sec-t{display:none}
+.sb-c .sb-rule{display:block}
+.sb-c .sb-dot{display:block}
+.sb-c .sb-top{flex-direction:column;gap:10px;padding:2px 0 0}
+.sb-c .sb-it{justify-content:center;padding:0}
+.sb-c .sb-user{padding:6px 0}
+.sb-c .sb-av{margin:0}
+.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#22201C;color:#FAF7F1;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(34,32,28,.22);z-index:10}
+.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{content:"";position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#22201C;border-left:0;z-index:10}
+}
+@media (max-width:760px){
+.sb,.sb.sb-c{flex:1 1 100%}
+.sb-in{min-height:0;position:relative;padding:12px 16px}
+.sb-col{display:none}
+.sb-burger{display:inline-flex}
+.sb-body{display:none}
+.sb-mopen .sb-body{display:flex}
+}
+
+.sb-edge{position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:16px;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;filter:drop-shadow(3px 0 3px rgba(34,32,28,.13));z-index:2}
+.sb-edge i{flex:0 0 22px;width:15px;transform-origin:0 50%;background:linear-gradient(#23362C,#23362C) 0 0/1px 100% no-repeat,radial-gradient(circle at 1px 50%,#23362C 9.5px,transparent 10px) 0 0/15px 22px no-repeat}
+.sb:hover .sb-edge i{animation:sbSway 1.1s ease-in-out}
+@keyframes sbSway{0%,100%{transform:scaleX(1)}35%{transform:scaleX(1.35)}70%{transform:scaleX(.85)}}
+@media (prefers-reduced-motion:reduce){.sb:hover .sb-edge i{animation:none}}
+@media (min-width:761px){.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{left:calc(100% + 26px) !important}.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{left:calc(100% + 20px) !important}}
+@media (max-width:760px){.sb-edge{display:none}.sb::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;background:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 3px rgba(34,32,28,.13));pointer-events:none}main{padding-top:34px !important}}
+
+
+.sb-in{height:100vh;min-height:0 !important}
+.sb-body{overflow-y:auto;scrollbar-width:none}
+.sb-body::-webkit-scrollbar{display:none}
+.sb-it{height:35px}
+@media (max-width:760px){.sb-in{height:auto}}
+/* ===== B2 kit: Ascend website colours ===== */
+:root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
+.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.b2-head>div:first-child{flex:1;min-width:240px}
+.b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.b2-crumb{margin:0;font-size:12.5px;color:var(--mut)}.b2-crumb a{color:var(--mut);text-decoration:none}.b2-crumb a:hover{color:var(--ink);text-decoration:underline}
+.b2-h1{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.b2-sub{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.b2-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.b2-h3{margin:0;font-size:13.5px;font-weight:600}
+.b2-muted{color:var(--mut)}.b2-small{font-size:12.5px}
+.b2-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.b2-grid>*{grid-column:span 12 !important}}
+.b2-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(34,32,28,.04);min-width:0;box-sizing:border-box}
+.b2-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b2-band{background:var(--forest);color:var(--cream);border-radius:18px;padding:18px 22px}
+.b2-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.b2-btn:hover{background:var(--forest2);color:#FFFFFF}
+.b2-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.b2-btn.gold:hover{background:#D9AE48}
+.b2-btn.ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}.b2-btn.ghost:hover{border-color:var(--ink2);background:var(--paper)}
+.b2-btn.quiet{background:transparent;border-color:transparent;color:var(--ink2)}.b2-btn.quiet:hover{background:var(--sand)}
+.b2-btn.danger{background:var(--paper);border-color:#E2B5A7;color:var(--rustt)}.b2-btn.danger:hover{background:var(--rustl)}
+.b2-btn.danger.solid{background:var(--rust);border-color:var(--rust);color:#FFFFFF}
+.b2-btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.b2-btn[disabled],.b2-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.b2-ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0;flex:none}.b2-ib:hover{border-color:var(--line2);color:var(--ink)}
+.b2-btn:focus-visible,.b2-ib:focus-visible,.b2-input:focus-visible,.b2-tab:focus-visible,.b2-seg button:focus-visible,.b2-row:focus-visible,.b2-sw:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.b2-label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.b2-help{font-size:12px;color:var(--mut)}.b2-err{font-size:12px;color:var(--rustt);font-weight:600}
+.b2-input{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;width:100%;min-width:0}
+textarea.b2-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
+select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A453D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.b2-input:hover{border-color:var(--ink2)}.b2-input.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.b2-search{position:relative;display:flex;align-items:center}.b2-search svg{position:absolute;left:11px;color:var(--mut);pointer-events:none}.b2-search .b2-input{padding-left:34px}
+.b2-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper);border:1px solid var(--line);gap:2px}
+.b2-seg button{border:0;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-seg button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.b2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.b2-tab{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b2-tab:hover{color:var(--ink)}.b2-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.b2-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--sand2);color:var(--ink2)}
+.b2-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b2-pill.ok{background:var(--okl);color:var(--ok)}.b2-pill.warn{background:var(--goldbg);color:#6B4F0F}.b2-pill.bad{background:var(--rustl);color:#8A3520}.b2-pill.info{background:var(--sagel);color:var(--forest)}.b2-pill.dark{background:var(--forest);color:var(--goldl)}
+.b2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.b2-count{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--sand2);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.b2-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.b2-table th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1;white-space:nowrap}
+.b2-table td{padding:11px 12px;border-bottom:1px solid #F1EBDF;vertical-align:middle}
+.b2-table tr:last-child td{border-bottom:0}
+.b2-table tbody tr{transition:background .12s}.b2-table tbody tr:hover{background:#FBF8F2}
+.b2-table tr.sel{background:#FBF3DF}
+.b2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.b2-sortbtn{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.b2-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.b2-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}.b2-row:hover{background:var(--sand)}
+.b2-av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--sagel);color:var(--forest)}
+.b2-kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 14px;margin:0;font-size:13.5px}.b2-kv dt{color:var(--mut)}.b2-kv dd{margin:0;font-weight:500;min-width:0}
+.b2-bar{height:6px;border-radius:3px;background:var(--sand2);overflow:hidden}.b2-bar>i{display:block;height:100%;border-radius:3px;background:var(--forest)}
+.b2-sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--line2);cursor:pointer;padding:0;flex:none;transition:background .15s}
+.b2-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.b2-sw[aria-checked="true"]{background:var(--forest)}.b2-sw[aria-checked="true"]::after{left:19px}
+.b2-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.b2-check input{width:16px;height:16px;accent-color:var(--forest);margin:0}
+.b2-divider{height:1px;background:var(--line);border:0;margin:14px 0}
+.b2-empty{border:1.5px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13.5px}
+.b2-note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2)}
+.b2-note.warn{background:var(--goldbg);color:#5C4410}.b2-note.bad{background:var(--rustl);color:#7A2F1C}.b2-note.ok{background:var(--okl);color:#1F5537}
+.b2-overlay{position:fixed;inset:0;background:rgba(34,32,28,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.b2-modal{background:var(--paper);border-radius:18px;box-shadow:0 30px 70px rgba(34,32,28,.3);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;box-sizing:border-box}
+.b2-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.b2-modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.b2-drawer-wrap{position:fixed;inset:0;background:rgba(34,32,28,.32);z-index:50;display:flex;justify-content:flex-end}
+.b2-drawer{background:var(--paper);width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-sizing:border-box;box-shadow:-20px 0 50px rgba(34,32,28,.18);display:flex;flex-direction:column;gap:14px}
+.b2-menu{position:absolute;z-index:30;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(34,32,28,.16);padding:6px}
+.b2-menu button,.b2-menu a{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:left;box-sizing:border-box}
+.b2-menu button:hover,.b2-menu a:hover{background:var(--sand)}
+.b2-skel{border-radius:8px;background:linear-gradient(90deg,var(--sand2),#F7F2E8,var(--sand2));background-size:200% 100%;animation:b2sk 1.2s linear infinite}
+@keyframes b2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.b2-stat{display:flex;flex-direction:column;gap:2px}.b2-stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.b2-stat span{font-size:12.5px;color:var(--mut)}
+.b2-steps{display:flex;gap:6px;flex-wrap:wrap}
+.b2-kbd{font:inherit;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);border:1px solid var(--line);color:var(--ink2)}
+.b2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.b2-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.b2-toast button{border:0;border-radius:8px;background:var(--gold);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer}
+.b2-pal{background:var(--paper);border-radius:16px;box-shadow:0 30px 70px rgba(34,32,28,.32);width:min(560px,100%);overflow:hidden;align-self:flex-start;margin-top:8vh}
+.b2-pal input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+.b2-pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.b2-pal a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
+.b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
+@media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+/* ===== B2 motion layer ===== */
+:root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+
+/* micro interactions */
+.b2-btn,.b2-ib,.b2-chip,.b2-seg button,.b2-tab,.b2-row,.b2-input,.b2-menu button,.b2-menu a,.b2-pal a,.b2-card,.sb-it{transition:background-color .18s var(--ez),border-color .18s var(--ez),color .18s var(--ez),box-shadow .22s var(--ez),transform .2s var(--ez),opacity .18s}
+.b2-btn:active:not([disabled]),.b2-ib:active,.b2-chip:active,.b2-seg button:active,.b2-sw:active{transform:scale(.95)}
+.b2-btn:hover:not([disabled]){box-shadow:0 5px 14px rgba(34,32,28,.14)}
+.b2-btn.gold:hover:not([disabled]){box-shadow:0 6px 18px rgba(205,155,45,.36)}
+.b2-btn.quiet:hover,.b2-btn.ghost:hover{box-shadow:0 3px 10px rgba(34,32,28,.07)}
+.b2-btn svg,.b2-ib svg{transition:transform .25s var(--ez)}
+.b2-btn:hover svg{transform:translateX(1px) scale(1.06)}
+.b2-ib:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(34,32,28,.08)}
+.b2-input{transition:border-color .18s var(--ez),box-shadow .22s var(--ez)}
+.b2-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,188,94,.22)}
+.b2-tab{position:relative;border-bottom-color:transparent !important}
+.b2-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transition:transform .32s var(--ez)}
+.b2-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.b2-seg button[aria-pressed="true"],.b2-chip[aria-pressed="true"]{animation:b2Press .34s var(--ezb)}
+@keyframes b2Press{0%{transform:scale(.9)}100%{transform:none}}
+.b2-sw{transition:background-color .22s var(--ez),transform .18s}
+.b2-sw::after{transition:left .34s var(--ezb),width .2s}
+.b2-sw:active::after{width:20px}
+.b2-card:hover{box-shadow:0 1px 2px rgba(34,32,28,.04),0 10px 26px rgba(34,32,28,.06)}
+a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.b2-table td{transition:background-color .16s,box-shadow .2s var(--ez)}
+.b2-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.b2-row:hover{transform:translateX(3px)}
+.b2-menu a:hover,.b2-menu button:hover,.b2-pal a:hover{transform:translateX(2px)}
+.b2-bar>i{transition:width .6s var(--ez)}
+.b2-pill i{animation:none}
+.b2-pill.bad i,.b2-pill.warn i{animation:b2Beat 2.2s ease-in-out infinite}
+@keyframes b2Beat{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+.sb-ic svg{transition:transform .25s var(--ezb)}
+.sb-it:hover .sb-ic svg{transform:scale(1.12)}
+.sb-it[aria-current="page"] .sb-ic svg{animation:b2Press .5s var(--ezb)}
+.b2-toast{transition:opacity .25s var(--ez),transform .5s var(--ezb)}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes b2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b2Fade{from{opacity:0}to{opacity:1}}
+@keyframes b2Row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes b2Modal{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes b2Drop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes b2Drawer{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes b2Menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes b2Side{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes b2Swag{from{transform:scaleX(0)}60%{transform:scaleX(1.25)}to{transform:scaleX(1)}}
+@keyframes b2Out{to{opacity:0;transform:translateY(-10px)}}
+
+/* page load: the page content rises in, block by block */
+.b2-main>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>*:nth-child(1){animation-delay:.04s}.b2-main>*:nth-child(2){animation-delay:.1s}.b2-main>*:nth-child(3){animation-delay:.16s}.b2-main>*:nth-child(4){animation-delay:.22s}.b2-main>*:nth-child(5){animation-delay:.28s}.b2-main>*:nth-child(6){animation-delay:.34s}.b2-main>*:nth-child(7){animation-delay:.4s}.b2-main>*:nth-child(8){animation-delay:.46s}.b2-main>*:nth-child(n+9){animation-delay:.52s}
+.b2-main>.b2-grid{animation:none}
+.b2-main>.b2-grid>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>.b2-grid>*:nth-child(1){animation-delay:.14s}.b2-main>.b2-grid>*:nth-child(2){animation-delay:.21s}.b2-main>.b2-grid>*:nth-child(3){animation-delay:.28s}.b2-main>.b2-grid>*:nth-child(4){animation-delay:.35s}.b2-main>.b2-grid>*:nth-child(5){animation-delay:.42s}.b2-main>.b2-grid>*:nth-child(n+6){animation-delay:.49s}
+.b2-table tbody tr{animation:b2Row .46s var(--ez) backwards}
+.b2-table tbody tr:nth-child(1){animation-delay:.26s}.b2-table tbody tr:nth-child(2){animation-delay:.29s}.b2-table tbody tr:nth-child(3){animation-delay:.32s}.b2-table tbody tr:nth-child(4){animation-delay:.35s}.b2-table tbody tr:nth-child(5){animation-delay:.38s}.b2-table tbody tr:nth-child(6){animation-delay:.41s}.b2-table tbody tr:nth-child(7){animation-delay:.44s}.b2-table tbody tr:nth-child(8){animation-delay:.47s}.b2-table tbody tr:nth-child(9){animation-delay:.5s}.b2-table tbody tr:nth-child(10){animation-delay:.53s}.b2-table tbody tr:nth-child(n+11){animation-delay:.56s}
+
+/* overlays open with motion */
+.b2-overlay,.b2-drawer-wrap{animation:b2Fade .24s ease-out}
+.b2-modal{animation:b2Modal .4s var(--ezb)}
+.b2-pal{animation:b2Drop .32s var(--ez)}
+.b2-drawer{animation:b2Drawer .42s var(--ez)}
+.b2-menu{animation:b2Menu .22s var(--ez);transform-origin:top center}
+
+/* first visit: the sidebar settles in and the curtain edge drops swag by swag */
+.b2-intro .sb-top,.b2-intro .sb-search,.b2-intro .sb-grp,.b2-intro .sb-foot{animation:b2Side .55s var(--ez) backwards}
+.b2-intro .sb-top{animation-delay:.02s}.b2-intro .sb-search{animation-delay:.08s}
+.b2-intro .sb-grp:nth-of-type(1){animation-delay:.14s}.b2-intro .sb-grp:nth-of-type(2){animation-delay:.2s}.b2-intro .sb-grp:nth-of-type(3){animation-delay:.26s}.b2-intro .sb-grp:nth-of-type(4){animation-delay:.32s}.b2-intro .sb-foot{animation-delay:.38s}
+.b2-intro .sb-edge i{animation:b2Swag .6s var(--ez) backwards}
+
+/* page change: the content lifts away before the next screen opens */
+.b2-leaving .b2-main,.b2-leaving .lg-main,.b2-leaving .lg-side>*{animation:b2Out .22s var(--ez) forwards !important}
+
+/* sign in screen */
+.lg-side>*{animation:b2Side .6s var(--ez) backwards}
+.lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
+.lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+/* screen */
+.so-gsc{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:var(--okl);color:var(--ok);font-size:12.5px;font-weight:600;white-space:nowrap}
+.so-gsc i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.so-band{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(240px,290px)}
+.so-bcol{padding:18px 22px;min-width:0;border-left:1px solid rgba(250,247,241,.14);display:flex;flex-direction:column;gap:10px}
+.so-bcol:first-child{border-left:0}
+.so-bl{font-size:12.5px;color:rgba(250,247,241,.68);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.so-bl b{color:#FAF7F1;font-weight:600}
+.so-score{display:flex;align-items:center;gap:16px}
+.so-ringw{position:relative;width:104px;height:104px;flex:none}
+.so-ringw svg{display:block}
+.so-ringv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.so-ringv b{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.so-ringv small{font-size:11px;color:rgba(250,247,241,.6);margin-top:2px}
+.so-grade{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;background:rgba(227,188,94,.16);color:#F1D894}
+.so-grade.ok{background:rgba(126,154,136,.25);color:#DCE5DE}
+.so-snote{margin:0;font-size:12.5px;line-height:1.45;color:rgba(250,247,241,.82)}
+.so-map{display:flex;flex-wrap:wrap;gap:12px 18px}
+.so-mg{display:flex;flex-direction:column;gap:6px;min-width:0}
+.so-mg small{font-size:11.5px;color:rgba(250,247,241,.62);white-space:nowrap}
+.so-tiles{display:flex;flex-wrap:wrap;gap:4px;max-width:330px}
+.so-tile{width:16px;height:16px;border-radius:4px;border:0;padding:0;cursor:pointer;background:#7E9A88;transition:transform .12s}
+.so-tile:hover{transform:scale(1.25)}
+.so-tile:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.so-tile.w{background:#E3BC5E}.so-tile.b{background:#D9785C}.so-tile.n{background:rgba(250,247,241,.16)}
+.so-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:rgba(250,247,241,.7);margin-top:auto}
+.so-leg span{display:inline-flex;align-items:center;gap:6px}
+.so-leg i{width:10px;height:10px;border-radius:3px;background:#7E9A88}
+.so-leg i.w{background:#E3BC5E}.so-leg i.b{background:#D9785C}.so-leg i.n{background:rgba(250,247,241,.16)}
+.so-sev{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:10px;background:rgba(250,247,241,.06);color:#FAF7F1;font:inherit;font-size:13px;padding:8px 12px;cursor:pointer;text-align:left;transition:background .15s}
+.so-sev:hover{background:rgba(250,247,241,.12)}
+.so-sev:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.so-sev i{width:9px;height:9px;border-radius:50%;background:#7E9A88;flex:none}
+.so-sev.crit i{background:#D9785C}.so-sev.warn i{background:#E3BC5E}
+.so-sev span{flex:1;min-width:0}
+.so-sev small{display:block;font-size:11.5px;color:rgba(250,247,241,.6)}
+.so-sev b{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.so-bfoot{grid-column:1/-1;order:4;margin:0;padding:10px 22px;border-top:1px solid rgba(250,247,241,.14);background:rgba(0,0,0,.12);font-size:12.5px;color:rgba(250,247,241,.78);display:flex;flex-wrap:wrap;gap:6px 22px}
+.so-bfoot b{color:#FAF7F1;font-weight:600}
+@media (max-width:1100px){.so-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.so-bcol.mid{grid-column:1/-1;order:3;border-left:0;border-top:1px solid rgba(250,247,241,.14)}}
+@media (max-width:640px){.so-band{grid-template-columns:minmax(0,1fr)}.so-bcol{border-left:0;border-top:1px solid rgba(250,247,241,.14)}.so-bcol:first-child{border-top:0}.so-tiles{max-width:none}}
+.so-card{display:flex;flex-direction:column;gap:14px}
+.so-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.so-tools .b2-search{flex:1 1 220px;min-width:180px}
+.so-tools select.b2-input{width:auto;flex:none}
+.so-chips{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.so-chips .b2-chip small{font-size:11px;font-weight:600;opacity:.7}
+.so-res{margin:0;font-size:13px;color:var(--mut)}
+.so-ptbl td{font-size:13px}
+.so-ptbl tbody tr{cursor:pointer}
+.so-pg b{display:block;font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-pg small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.so-tt{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.so-tt.none{color:var(--rustt);font-style:italic}
+.so-len{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink2)}
+.so-lm{display:inline-block;width:44px;height:6px;border-radius:3px;background:var(--sand2);overflow:hidden;flex:none}
+.so-lm i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.so-lm.warn i{background:var(--gold2)}.so-lm.bad i{background:var(--rust)}
+.so-lm.wide{width:100%;flex:1}
+.so-src{font-size:12px;color:var(--mut);white-space:nowrap}
+.so-src.c{color:var(--goldt);font-weight:600}
+.so-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.so-pager nav{display:flex;gap:4px;flex-wrap:wrap}
+.so-pager .b2-btn[aria-current="page"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.so-s4{grid-column:span 4}.so-s5{grid-column:span 5}.so-s7{grid-column:span 7}.so-s8{grid-column:span 8}.so-s12{grid-column:span 12}
+.so-drawer{width:min(680px,100%);padding:0;gap:0}
+.so-dh{display:flex;gap:12px;align-items:flex-start;padding:20px 22px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.so-dh>div{flex:1;min-width:0}
+.so-dh .b2-sub{word-break:break-all}
+.so-db{padding:16px 22px 20px;display:flex;flex-direction:column;gap:16px}
+.so-df{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--paper);margin-top:auto}
+.so-mode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:var(--sand)}
+.so-mode .b2-help{flex:1;min-width:200px}
+.so-ctr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.so-ctr span:last-child{white-space:nowrap}
+.so-ro{padding:10px 12px;border-radius:10px;border:1px dashed var(--line2);background:#FCFAF6;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.so-ro.none{color:var(--rustt);font-style:italic}
+.so-slug{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--paper)}
+.so-slug span{display:flex;align-items:center;padding:0 10px;background:var(--sand);color:var(--mut);font-size:12.5px;white-space:nowrap;border-right:1px solid var(--line);max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.so-slug .b2-input{border:0;border-radius:0}
+.so-slug.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.so-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:640px){.so-2{grid-template-columns:minmax(0,1fr)}}
+.so-swl{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.so-swl span small{display:block;font-size:12px;color:var(--mut)}
+.so-pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.so-pics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.so-pic{position:relative;border:2px solid transparent;border-radius:9px;padding:0;overflow:hidden;cursor:pointer;background:var(--sand2);aspect-ratio:1.91/1}
+.so-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.so-pic[aria-pressed="true"]{border-color:var(--forest);box-shadow:0 0 0 2px var(--gold)}
+.so-pic:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.so-prev{border:1px solid var(--line);border-radius:14px;padding:14px;background:#FCFAF6;display:flex;flex-direction:column;gap:12px}
+.so-prevh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.so-serp{background:#FFFFFF;border-radius:12px;padding:14px 16px;border:1px solid var(--line);font-family:Arial,sans-serif;max-width:600px}
+.so-serp.ph{max-width:360px}
+.so-sr1{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.so-fav{width:26px;height:26px;border-radius:50%;background:var(--forest);color:#E3BC5E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;font-family:'Space Grotesk',sans-serif}
+.so-sr1 span{display:flex;flex-direction:column;min-width:0;font-size:12px;color:#202124;line-height:1.3}
+.so-sr1 small{font-size:12px;color:#4D5156;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-st{margin:0;font-size:19px;line-height:1.3;color:#1A0DAB;font-weight:400}
+.so-serp.ph .so-st{font-size:17px}
+.so-sd{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:#4D5156}
+.so-sd.none{font-style:italic}
+.so-soc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFFFF;max-width:380px}
+.so-soc img{width:100%;aspect-ratio:1.91/1;object-fit:cover;display:block;background:var(--sand2)}
+.so-soc div{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.so-soc small{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.so-soc b{font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-soc span{font-size:12.5px;color:var(--ink2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.so-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:1.91/1;background:var(--sand2);color:var(--mut);font-size:12.5px}
+.so-toks{display:flex;flex-wrap:wrap;gap:6px}
+.so-tok{border:1px dashed var(--line2);background:var(--sand);color:var(--ink2);font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;cursor:pointer;font-family:ui-monospace,Menlo,monospace}
+.so-tok:hover{border-color:var(--forest);color:var(--forest)}
+.so-tok:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.so-mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.so-out{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--sand)}
+.so-out b{font-weight:600;font-size:13.5px}
+.so-out p{margin:0;font-size:13px;color:var(--ink2);line-height:1.45}
+.so-fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.so-fit div{padding:10px 12px;border-radius:12px;background:var(--sand);display:flex;flex-direction:column;gap:2px}
+.so-fit b{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.so-fit span{font-size:12px;color:var(--mut)}
+.so-fit .warn b{color:var(--goldt)}.so-fit .bad b{color:var(--rustt)}
+.so-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.so-list li{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #F1EBDF;font-size:13px;min-width:0}
+.so-list li:last-child{border-bottom:0}
+.so-list li>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.so-link{border:0;background:none;padding:0;font:inherit;color:var(--goldt);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.so-link:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.so-rdfig{display:flex;flex-wrap:wrap;gap:10px}
+.so-rdfig div{flex:1 1 150px;padding:12px 14px;border-radius:12px;background:var(--sand);display:flex;flex-direction:column;gap:2px}
+.so-rdfig b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.so-rdfig span{font-size:12.5px;color:var(--mut)}
+.so-rdfig .bad b{color:var(--rustt)}
+.so-old{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;max-width:280px;overflow-wrap:anywhere}
+.so-old small{display:block;font-family:Inter,sans-serif;font-size:11.5px;color:var(--mut)}
+.so-to{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;display:inline-block;max-width:300px;overflow-wrap:anywhere;color:var(--forest)}
+.so-to.none{color:var(--rustt);font-family:Inter,sans-serif;font-weight:600}
+.so-hits{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.so-hits .so-lm{width:44px}
+.so-test{font-size:12px;color:var(--ok);font-weight:600;white-space:nowrap}
+.so-test.run{color:var(--mut)}
+.so-pre{margin:0;padding:14px;border-radius:12px;background:#1E2B23;color:#E8EFE9;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;white-space:pre;overflow:auto;max-height:340px;max-width:100%;min-width:0;box-sizing:border-box}
+.so-pre.short{max-height:220px}
+.so-smt td{font-size:13px}
+.so-ping{display:flex;flex-direction:column;gap:6px}
+.so-ping span{display:flex;align-items:center;gap:8px;font-size:13px}
+.so-ping i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.so-ping i.run{background:var(--gold2)}
+.so-sdrow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--paper);text-align:left;font:inherit;color:inherit;width:100%;box-sizing:border-box}
+.so-sdrow:hover{border-color:var(--line2)}
+.so-sdrow[aria-pressed="true"]{border-color:var(--forest);box-shadow:inset 3px 0 0 var(--gold2);background:#FCFAF6}
+.so-sdrow:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.so-sdrow>span{flex:1;min-width:0}
+.so-sdrow b{display:block;font-weight:600;font-size:13.5px}
+.so-sdrow small{display:block;font-size:12px;color:var(--mut)}
+.so-sdl{display:flex;flex-direction:column;gap:8px}
+.so-iss{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.so-iss>i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:var(--sage)}
+.so-iss.crit>i{background:var(--rust)}.so-iss.warn>i{background:var(--gold2)}
+.so-iss>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.so-iss h3{margin:0;font-size:14px;font-weight:600}
+.so-iss p{margin:0;font-size:13px;color:var(--ink2)}
+.so-iss .act{display:flex;gap:6px;flex-wrap:nowrap;flex:none;align-items:center}
+@media (max-width:640px){.so-iss{flex-wrap:wrap}.so-iss .act{width:100%;padding-left:24px}}
+.so-aff{display:flex;flex-wrap:wrap;gap:6px}
+.so-aff button,.so-aff span{border:1px solid var(--line);background:var(--sand);border-radius:8px;font:inherit;font-size:12px;padding:3px 8px;color:var(--ink2);cursor:pointer}
+.so-aff span{cursor:default}
+.so-aff button:hover{border-color:var(--line2);color:var(--ink)}
+.so-imp{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:180px;overflow:auto}
+.so-imp li{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--sand)}
+.so-imp li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.so-imp li.bad{background:var(--rustl)}
+.so-tabs{overflow-y:hidden}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<nav aria-label="Main" class="sb {{ sb.cls }}" style="background: #23362C; color: #FAF7F1">
+<div class="sb-edge" aria-hidden="true"><template data-sc-for list="{{ sb.swags }}" as="w" hint-placeholder-count="60"><i style="animation-delay: {{ w.d }}ms"></i></template></div>
+<div class="sb-in">
+<div class="sb-top">
+<span aria-hidden="true" class="sb-logo">A</span>
+<span class="sb-lbl sb-brand"><b>Ascend Events</b><small>Operations</small></span>
+<button type="button" class="sb-col sb-btn" onClick="{{ sb.toggle }}" aria-expanded="{{ sb.exp }}" aria-label="{{ sb.colL }}" data-tip="{{ sb.colL }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sb.colD }}"></path></svg></button>
+<button type="button" class="sb-burger sb-btn" onClick="{{ sb.mToggle }}" aria-expanded="{{ sb.mExp }}" aria-label="{{ sb.mL }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ sb.mD }}"></path></svg></button>
+</div>
+<div class="sb-body">
+<button type="button" class="sb-search sb-it" onClick="{{ sh.palOpen }}" data-tip="Search or jump to  ⌘K" aria-label="Search or jump to, shortcut Command K"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span class="sb-lbl" style="flex: 1; text-align: left">Search or jump to</span><kbd class="sb-lbl">⌘K</kbd></button>
+<template data-sc-for list="{{ sb.groups }}" as="g" hint-placeholder-count="4">
+<div class="sb-grp" role="group" aria-label="{{ g.t }}">
+<span class="sb-sec-t">{{ g.t }}</span><i class="sb-rule" aria-hidden="true"></i>
+<template data-sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+<a href="{{ n.href }}" class="sb-it" aria-current="{{ n.cur }}" data-tip="{{ n.tip }}" aria-label="{{ n.aria }}"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><i class="sb-dot" style="background: {{ n.bc }}"></i></template></span><span class="sb-lbl" style="flex: 1">{{ n.l }}</span><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><span class="sb-lbl sb-bd" style="background: {{ n.bc }}; color: {{ n.bt }}">{{ n.b }}</span></template></a>
+</template>
+</div>
+</template>
+<div class="sb-foot">
+<a href="V5-Home.html" class="sb-it" data-tip="View the live website" aria-label="View the live website, opens in a new tab"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"></path></svg></span><span class="sb-lbl">View live website</span></a>
+<a href="#" class="sb-it" data-tip="Help and guides" aria-label="Help and guides"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"></path></svg></span><span class="sb-lbl">Help and guides</span></a>
+<a href="B2-Account.html" class="sb-user sb-it" aria-current="{{ sb.acct }}" data-tip="Sam Mitchell · Owner" aria-label="My account, Sam Mitchell, Owner"><span class="sb-av" aria-hidden="true">SM</span><span class="sb-lbl sb-uname"><b style="font-weight: 600; font-size: 13px">Sam Mitchell</b><small style="font-size: 11.5px; color: rgba(250,247,241,.6)">Owner · signed in</small></span><svg class="sb-lbl" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"></path></svg></a>
+</div>
+</div>
+</div>
+</nav>
+
+<main class="b2-main">
+<div class="b2-head">
+<div><p class="b2-eyebrow">Website · SEO</p><h1 class="b2-h1">SEO</h1><p class="b2-sub">Search titles, descriptions, redirects and structured data for every page of the new site. Product, category and article pages fill themselves in from templates, and any page can be set by hand.</p></div>
+<span class="so-gsc" title="{{ gscTip }}"><i aria-hidden="true"></i>Google Search Console: connected</span>
+<button type="button" class="b2-btn ghost" onClick="{{ goRd }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h12l-3-3M20 17H8l3 3"></path></svg>Old site redirects</button>
+<button type="button" class="b2-btn" onClick="{{ sm.rebuild }}" disabled="{{ sm.busy }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>{{ sm.rebuildL }}</button>
+</div>
+
+<section class="b2-band so-band" aria-label="SEO health">
+<div class="so-bcol">
+<div class="so-bl"><span>SEO health</span><span>{{ ring.when }}</span></div>
+<div class="so-score">
+<div class="so-ringw"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(250,247,241,.14)" stroke-width="9"></circle><circle cx="52" cy="52" r="44" fill="none" stroke="{{ ring.col }}" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{ ring.dash }}" transform="rotate(-90 52 52)"></circle></svg>
+<div class="so-ringv" aria-live="polite"><b>{{ ring.v }}</b><small>out of 100</small></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span class="so-grade {{ ring.gc }}">{{ ring.grade }}</span><p class="so-snote">{{ ring.note }}</p></div>
+</div>
+</div>
+<div class="so-bcol mid">
+<div class="so-bl"><span>Every page on the new site, by type. Tap a square to edit it.</span><span><b>{{ idx.on }}</b> of {{ idx.all }} set to index · Google shows <b>{{ idx.g }}</b></span></div>
+<div class="so-map"><template data-sc-for list="{{ map }}" as="g" hint-placeholder-count="4"><div class="so-mg"><small>{{ g.l }} · {{ g.n }}</small><div class="so-tiles"><template data-sc-for list="{{ g.tiles }}" as="t" hint-placeholder-count="10"><button type="button" class="so-tile {{ t.c }}" title="{{ t.tt }}" aria-label="{{ t.tt }}" onClick="{{ t.open }}"></button></template></div></div></template></div>
+<div class="so-leg" aria-hidden="true"><span><i></i>Good</span><span><i class="w"></i>Too long or short</span><span><i class="b"></i>Missing or duplicate</span><span><i class="n"></i>Noindex</span></div>
+</div>
+<div class="so-bcol">
+<div class="so-bl"><span>Issues to fix</span><span>{{ sevTot }}</span></div>
+<template data-sc-for list="{{ sev }}" as="s" hint-placeholder-count="3"><button type="button" class="so-sev {{ s.c }}" onClick="{{ s.go }}" aria-label="{{ s.aria }}"><i aria-hidden="true"></i><span>{{ s.l }}<small>{{ s.sub }}</small></span><b>{{ s.n }}</b></button></template>
+</div>
+<p class="so-bfoot"><span>Sitemap built <b>{{ bf.built }}</b> · {{ bf.urls }} URLs</span><span>Old site links redirected <b>{{ bf.rd }}</b> · {{ bf.share }} of old visits covered</span><span>Search Console synced <b>today, 06:40</b></span></p>
+</section>
+
+<div class="b2-tabs so-tabs" role="tablist" aria-label="SEO sections"><template data-sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" class="b2-tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}<template data-sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span class="b2-count">{{ t.n }}</span></template></button></template></div>
+
+<template data-sc-if value="{{ T.pages }}" hint-placeholder-val="{{ true }}"><section class="b2-card so-card" aria-label="All pages">
+<div class="so-chips" role="group" aria-label="Page type"><template data-sc-for list="{{ P.types }}" as="c" hint-placeholder-count="5"><button type="button" class="b2-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }} <small>{{ c.n }}</small></button></template></div>
+<div class="so-tools">
+<label class="b2-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="b2-input" type="search" placeholder="Search page, address or title" aria-label="Search pages" value="{{ P.q }}" onInput="{{ P.onQ }}" onKeyDown="{{ P.qKey }}"></label>
+<select class="b2-input" aria-label="Status" onChange="{{ P.onStat }}"><template data-sc-for list="{{ P.stats }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select>
+<select class="b2-input" aria-label="Source" onChange="{{ P.onSrc }}"><template data-sc-for list="{{ P.srcs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select>
+<template data-sc-if value="{{ P.filtered }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn quiet sm" onClick="{{ P.clear }}">Clear filters</button></template>
+</div>
+<p class="so-res" aria-live="polite">{{ P.result }}</p>
+<template data-sc-if value="{{ P.has }}" hint-placeholder-val="{{ true }}"><div class="b2-tablewrap"><table class="b2-table so-ptbl">
+<thead><tr><template data-sc-for list="{{ P.heads }}" as="h" hint-placeholder-count="8"><th scope="col" class="{{ h.cls }}" aria-sort="{{ h.aria }}"><template data-sc-if value="{{ h.sortable }}" hint-placeholder-val="{{ true }}"><button type="button" class="b2-sortbtn" onClick="{{ h.sort }}">{{ h.l }}<span aria-hidden="true">{{ h.arrow }}</span></button></template><template data-sc-if value="{{ h.plain }}" hint-placeholder-val="{{ false }}">{{ h.l }}</template></th></template><th scope="col"><span style="position: absolute; left: -9999px">Edit</span></th></tr></thead>
+<tbody><template data-sc-for list="{{ P.rows }}" as="r" hint-placeholder-count="12"><tr onClick="{{ r.open }}">
+<td><div class="so-pg"><b>{{ r.name }}</b><small>{{ r.path }}</small></div></td>
+<td class="b2-hide-m"><span class="b2-pill {{ r.typeTone }}">{{ r.typeL }}</span></td>
+<td class="b2-hide-m"><span class="so-tt {{ r.tNone }}" title="{{ r.title }}">{{ r.titleShow }}</span></td>
+<td><span class="so-len"><span class="so-lm {{ r.tTone }}"><i style="width: {{ r.tPct }}%"></i></span>{{ r.tLen }}</span></td>
+<td class="b2-hide-m"><span class="so-len"><span class="so-lm {{ r.dTone }}"><i style="width: {{ r.dPct }}%"></i></span>{{ r.dLen }}</span></td>
+<td class="b2-hide-m"><span class="so-src {{ r.srcC }}">{{ r.srcL }}</span></td>
+<td><span class="b2-pill {{ r.stTone }}"><i></i>{{ r.stL }}</span></td>
+<td onClick="{{ stop }}"><button type="button" class="b2-btn ghost sm" onClick="{{ r.open }}" aria-label="{{ r.editL }}">Edit</button></td>
+</tr></template></tbody></table></div>
+<div class="so-pager"><span>{{ P.pg.label }}</span><nav aria-label="Pages of results"><button type="button" class="b2-btn ghost sm" disabled="{{ P.pg.prevOff }}" onClick="{{ P.pg.prev }}">Previous</button><template data-sc-for list="{{ P.pg.pages }}" as="p" hint-placeholder-count="4"><button type="button" class="b2-btn ghost sm" aria-current="{{ p.cur }}" aria-label="{{ p.l }}" onClick="{{ p.go }}">{{ p.n }}</button></template><button type="button" class="b2-btn ghost sm" disabled="{{ P.pg.nextOff }}" onClick="{{ P.pg.next }}">Next</button></nav></div>
+</template>
+<template data-sc-if value="{{ P.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty"><p style="margin: 0 0 4px; font-weight: 600; color: #22201C">{{ P.noneT }}</p><p style="margin: 0 0 12px">Try another word or clear the filters.</p><button type="button" class="b2-btn ghost sm" onClick="{{ P.clear }}">Clear filters</button></div></template>
+<p class="b2-help" style="margin: 0">New products, categories and articles appear here as soon as they are saved, already filled in from their template. Lengths are checked against what Google shows: about 60 characters (600 px) for titles and 160 characters (920 px) for descriptions.</p>
+</section></template>
+
+<template data-sc-if value="{{ T.tpl }}" hint-placeholder-val="{{ false }}"><div class="b2-grid">
+<section class="b2-card so-s7 so-card" aria-labelledby="so-tp-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-tp-h">Page templates</h2><p class="b2-sub">One rule fills in every page of a type. Edit it once and all of them update.</p></div>
+<div class="b2-seg" role="group" aria-label="Template type"><template data-sc-for list="{{ TP.types }}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></template></div></div>
+<div class="b2-field"><label class="b2-label" for="so-tpt">SEO title pattern</label><input id="so-tpt" class="b2-input so-mono" value="{{ TP.t }}" onInput="{{ TP.onT }}" onFocus="{{ TP.focT }}"></div>
+<div class="b2-field"><label class="b2-label" for="so-tpd">Meta description pattern</label><textarea id="so-tpd" class="b2-input so-mono" rows="3" onInput="{{ TP.onD }}" onFocus="{{ TP.focD }}" value="{{ TP.d }}"></textarea></div>
+<div class="b2-field"><span class="b2-label">Insert a token into the {{ TP.fieldL }}</span><div class="so-toks"><template data-sc-for list="{{ TP.toks }}" as="k" hint-placeholder-count="6"><button type="button" class="so-tok" onClick="{{ k.add }}" title="{{ k.eg }}">{{ k.l }}</button></template></div><span class="b2-help">{{ TP.tokHelp }}</span></div>
+<div class="so-prev">
+<div class="so-prevh"><span class="b2-h3">Sample output</span><select class="b2-input" style="width: auto; height: 32px" aria-label="Sample page" onChange="{{ TP.onS }}"><template data-sc-for list="{{ TP.samples }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select></div>
+<div class="so-serp"><div class="so-sr1"><span class="so-fav" aria-hidden="true">A</span><span>Ascend Marquees<small>{{ TP.crumb }}</small></span></div><p class="so-st">{{ TP.sT }}</p><p class="so-sd">{{ TP.sD }}</p></div>
+<div class="so-2"><div class="so-ctr"><span class="so-lm wide {{ TP.tTone }}"><i style="width: {{ TP.tPct }}%"></i></span><span>Title {{ TP.tCount }}</span></div><div class="so-ctr"><span class="so-lm wide {{ TP.dTone }}"><i style="width: {{ TP.dPct }}%"></i></span><span>Description {{ TP.dCount }}</span></div></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><button type="button" class="b2-btn" disabled="{{ TP.clean }}" onClick="{{ TP.save }}">{{ TP.saveL }}</button><button type="button" class="b2-btn ghost" disabled="{{ TP.clean }}" onClick="{{ TP.reset }}">Discard changes</button><button type="button" class="b2-btn quiet" onClick="{{ TP.dflt }}">Restore the starting pattern</button><span class="b2-help" aria-live="polite">{{ TP.dirtyL }}</span></div>
+</section>
+<section class="b2-card so-s5 so-card" aria-labelledby="so-tf-h">
+<div><h2 class="b2-h2" id="so-tf-h">How it fits across {{ TP.allL }}</h2><p class="b2-sub">Checked live against the pattern above, before you save.</p></div>
+<div class="so-fit"><div><b>{{ TP.fit.ok }}</b><span>fit well</span></div><div class="warn"><b>{{ TP.fit.long }}</b><span>too long</span></div><div class="warn"><b>{{ TP.fit.short }}</b><span>too short</span></div></div>
+<div><h3 class="b2-h3" style="margin-bottom: 4px">Longest titles</h3><ul class="so-list"><template data-sc-for list="{{ TP.longest }}" as="l" hint-placeholder-count="5"><li><span title="{{ l.t }}">{{ l.t }}</span><span class="so-len"><span class="so-lm {{ l.tone }}"><i style="width: {{ l.pct }}%"></i></span>{{ l.n }}</span></li></template></ul></div>
+<div><h3 class="b2-h3" style="margin-bottom: 4px">Set by hand, so not changed by this template</h3>
+<template data-sc-if value="{{ TP.hasCust }}" hint-placeholder-val="{{ true }}"><ul class="so-list"><template data-sc-for list="{{ TP.cust }}" as="c" hint-placeholder-count="3"><li><span>{{ c.name }}</span><button type="button" class="so-link" onClick="{{ c.open }}">Edit</button><button type="button" class="so-link" onClick="{{ c.back }}">Use template</button></li></template></ul></template>
+<template data-sc-if value="{{ TP.noCust }}" hint-placeholder-val="{{ false }}"><p class="b2-help" style="margin: 0">Every page of this type uses the template.</p></template></div>
+</section>
+</div></template>
+
+<template data-sc-if value="{{ T.rd }}" hint-placeholder-val="{{ false }}"><section class="b2-card so-card" aria-labelledby="so-rd-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-rd-h">Redirects from the old site</h2><p class="b2-sub">Every address on ascendmarquees.co.uk that Google knows about or that still gets visits, sent to its new page with a permanent 301 so rankings carry over.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="b2-btn ghost" onClick="{{ R.testAll }}">Test all</button><button type="button" class="b2-btn ghost" onClick="{{ R.openImp }}">Import CSV</button><button type="button" class="b2-btn" onClick="{{ R.add }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add redirect</button></div></div>
+<div class="so-rdfig"><div><b>{{ R.fig.all }}</b><span>old addresses found</span></div><div><b>{{ R.fig.ok }}</b><span>redirected with 301</span></div><div class="{{ R.fig.badC }}"><b>{{ R.fig.bad }}</b><span>broken, would show a 404</span></div><div><b>{{ R.fig.hits }}</b><span>visits to old links, last 30 days</span></div></div>
+<template data-sc-if value="{{ R.hasBad }}" hint-placeholder-val="{{ true }}"><div class="b2-note warn"><span style="flex: 1">{{ R.badNote }}</span><button type="button" class="b2-btn sm" onClick="{{ R.fixAll }}">Use suggested pages</button></div></template>
+<div class="so-tools">
+<div class="so-chips" role="group" aria-label="Show"><template data-sc-for list="{{ R.chips }}" as="c" hint-placeholder-count="4"><button type="button" class="b2-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }} <small>{{ c.n }}</small></button></template></div>
+<label class="b2-search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="b2-input" type="search" placeholder="Search old or new address" aria-label="Search redirects" value="{{ R.q }}" onInput="{{ R.onQ }}"></label>
+</div>
+<template data-sc-if value="{{ R.has }}" hint-placeholder-val="{{ true }}"><div class="b2-tablewrap"><table class="b2-table">
+<thead><tr><th scope="col">Old address</th><th scope="col">New page</th><th scope="col" class="b2-hide-m">Type</th><th scope="col" class="num">Visits, 30 days</th><th scope="col" class="b2-hide-m">Status</th><th scope="col"><span style="position: absolute; left: -9999px">Actions</span></th></tr></thead>
+<tbody><template data-sc-for list="{{ R.rows }}" as="r" hint-placeholder-count="10"><tr>
+<td><div class="so-old">{{ r.old }}<small>{{ r.srcL }}</small></div></td>
+<td><template data-sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><span class="so-to">{{ r.to }}</span></template><template data-sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><span class="so-to none">No redirect yet</span><br><button type="button" class="so-link" style="font-size: 12px" onClick="{{ r.useSug }}">{{ r.sugL }}</button></template></td>
+<td class="b2-hide-m"><span class="b2-pill {{ r.codeTone }}">{{ r.code }}</span></td>
+<td class="num"><span class="so-hits"><span class="so-lm"><i style="width: {{ r.pct }}%"></i></span>{{ r.hits }}</span></td>
+<td class="b2-hide-m"><template data-sc-if value="{{ r.hasTest }}" hint-placeholder-val="{{ false }}"><span class="so-test {{ r.testC }}" aria-live="polite">{{ r.testL }}</span></template><template data-sc-if value="{{ r.noTest }}" hint-placeholder-val="{{ true }}"><span class="b2-pill {{ r.stTone }}"><i></i>{{ r.stL }}</span></template></td>
+<td><span style="display: inline-flex; gap: 4px"><button type="button" class="b2-btn ghost sm" onClick="{{ r.test }}" aria-label="{{ r.testA }}">Test</button><button type="button" class="b2-ib" style="width: 30px; height: 30px" aria-label="{{ r.editA }}" onClick="{{ r.edit }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"></path></svg></button><button type="button" class="b2-ib" style="width: 30px; height: 30px" aria-label="{{ r.delA }}" onClick="{{ r.del }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"></path></svg></button></span></td>
+</tr></template></tbody></table></div></template>
+<template data-sc-if value="{{ R.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty">No redirects match. <button type="button" class="so-link" onClick="{{ R.clear }}">Show all</button></div></template>
+<p class="b2-help" style="margin: 0">Changing a page address on the new site adds its redirect here automatically. Visits come from the old site's server logs and Search Console.</p>
+</section></template>
+
+<template data-sc-if value="{{ T.sm }}" hint-placeholder-val="{{ false }}"><div class="b2-grid">
+<section class="b2-card so-s7 so-card" aria-labelledby="so-sm-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-sm-h">sitemap.xml</h2><p class="b2-sub">Built from every page set to index. Noindex pages are left out.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="b2-btn ghost" onClick="{{ sm.toggleXml }}" aria-expanded="{{ sm.xmlA }}">{{ sm.xmlL }}</button><button type="button" class="b2-btn" onClick="{{ sm.rebuild }}" disabled="{{ sm.busy }}">{{ sm.rebuildL }}</button></div></div>
+<div class="b2-tablewrap"><table class="b2-table so-smt"><thead><tr><th scope="col">Page type</th><th scope="col" class="num">In sitemap</th><th scope="col" class="num b2-hide-m">Left out</th><th scope="col">Last changed</th></tr></thead>
+<tbody><template data-sc-for list="{{ sm.rows }}" as="r" hint-placeholder-count="4"><tr><td><b style="font-weight: 600">{{ r.l }}</b> <span class="so-mono b2-muted b2-hide-m">{{ r.file }}</span></td><td class="num">{{ r.n }}</td><td class="num b2-hide-m">{{ r.x }}</td><td style="white-space: nowrap">{{ r.upd }}</td></tr></template>
+<tr><td><b style="font-weight: 600">Total</b></td><td class="num"><b>{{ sm.total }}</b></td><td class="num b2-hide-m">{{ sm.totalX }}</td><td style="white-space: nowrap">Built {{ sm.built }}</td></tr></tbody></table></div>
+<template data-sc-if value="{{ sm.xmlOn }}" hint-placeholder-val="{{ false }}"><pre class="so-pre" aria-label="sitemap.xml preview">{{ sm.xml }}</pre></template>
+<div class="so-swl"><button type="button" class="b2-sw" role="switch" aria-checked="{{ sm.autoA }}" aria-label="Rebuild automatically" onClick="{{ sm.toggleAuto }}"></button><span>Rebuild automatically<small>When a product, category or article is added, changed or hidden.</small></span></div>
+<div class="b2-divider" style="margin: 0"></div>
+<div style="display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap"><div style="flex: 1; min-width: 220px"><h3 class="b2-h3">Tell search engines</h3><p class="b2-help" style="margin: 4px 0 0">Sends the new sitemap to Google and Bing so they crawl changes sooner. Best done right after switch-over.</p></div><button type="button" class="b2-btn ghost" onClick="{{ sm.ping }}" disabled="{{ sm.pingBusy }}">{{ sm.pingL }}</button></div>
+<template data-sc-if value="{{ sm.pingShow }}" hint-placeholder-val="{{ false }}"><div class="so-ping" aria-live="polite"><template data-sc-for list="{{ sm.pings }}" as="p" hint-placeholder-count="2"><span><i class="{{ p.c }}"></i>{{ p.l }}</span></template></div></template>
+</section>
+<section class="b2-card so-s5 so-card" aria-labelledby="so-rb-h">
+<div><h2 class="b2-h2" id="so-rb-h">robots.txt</h2><p class="b2-sub">Written for you from the settings below. Read only.</p></div>
+<template data-sc-for list="{{ rb.opts }}" as="o" hint-placeholder-count="4"><div class="so-swl"><button type="button" class="b2-sw" role="switch" aria-checked="{{ o.on }}" aria-label="{{ o.l }}" onClick="{{ o.tog }}" disabled="{{ o.lock }}"></button><span>{{ o.l }}<small>{{ o.s }}</small></span></div></template>
+<pre class="so-pre short" aria-label="robots.txt">{{ rb.txt }}</pre>
+<div class="b2-divider" style="margin: 0"></div>
+<div class="so-swl"><button type="button" class="b2-sw" role="switch" aria-checked="{{ rb.hideA }}" aria-label="Hide the whole site from search engines" onClick="{{ rb.hideTog }}"></button><span>Hide the whole site from search engines<small>Only for testing before launch. Leave off once the site is live.</small></span></div>
+<template data-sc-if value="{{ rb.hide }}" hint-placeholder-val="{{ false }}"><div class="b2-note bad">The whole site is hidden. Google will drop every page, including the rankings carried over from the old site.</div></template>
+</section>
+</div></template>
+
+<template data-sc-if value="{{ T.sd }}" hint-placeholder-val="{{ false }}"><div class="b2-grid">
+<section class="b2-card so-s7 so-card" aria-labelledby="so-sd-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-sd-h">Structured data</h2><p class="b2-sub">Hidden details that help Google show prices, opening hours, breadcrumbs and FAQs in results. Added to pages for you.</p></div><button type="button" class="b2-btn ghost" onClick="{{ SD.check }}" disabled="{{ SD.busy }}">{{ SD.checkL }}</button></div>
+<div class="so-sdl"><template data-sc-for list="{{ SD.rows }}" as="r" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: center"><button type="button" class="so-sdrow" aria-pressed="{{ r.sel }}" onClick="{{ r.pick }}"><span><b>{{ r.l }}</b><small>{{ r.where }}</small></span><span class="b2-pill {{ r.tone }}" style="flex: none"><i></i>{{ r.stL }}</span></button><button type="button" class="b2-sw" role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.swL }}" onClick="{{ r.tog }}"></button></div></template></div>
+<template data-sc-if value="{{ SD.isLocal }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 12px"><h3 class="b2-h3">Business details</h3>
+<div class="so-2"><label class="b2-field"><span class="b2-label">Business name</span><input class="b2-input {{ SD.lb.nameBad }}" value="{{ SD.lb.name }}" onInput="{{ SD.lb.onName }}"><template data-sc-if value="{{ SD.lb.nameErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Add the business name.</span></template></label>
+<label class="b2-field"><span class="b2-label">Phone</span><input class="b2-input {{ SD.lb.phoneBad }}" inputmode="tel" value="{{ SD.lb.phone }}" onInput="{{ SD.lb.onPhone }}"><template data-sc-if value="{{ SD.lb.phoneErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Use a UK number, for example 07502 250577.</span></template></label></div>
+<label class="b2-field"><span class="b2-label">Area served</span><input class="b2-input" value="{{ SD.lb.area }}" onInput="{{ SD.lb.onArea }}"><span class="b2-help">Plain text for search engines only. This does not create any area pages.</span></label>
+<label class="b2-field"><span class="b2-label">Opening hours</span><input class="b2-input {{ SD.lb.hoursBad }}" value="{{ SD.lb.hours }}" onInput="{{ SD.lb.onHours }}"><template data-sc-if value="{{ SD.lb.hoursErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Add your opening hours.</span></template></label>
+</div></template>
+<template data-sc-if value="{{ SD.isProd }}" hint-placeholder-val="{{ false }}"><div class="b2-note">Price from and availability come straight from each product. Availability shows "in stock" when at least one is free in the next 30 days, so it stays right without any typing.</div></template>
+</section>
+<section class="b2-card so-s5 so-card" aria-labelledby="so-js-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-js-h">{{ SD.selL }}</h2><p class="b2-sub">{{ SD.selSub }}</p></div>
+<template data-sc-if value="{{ SD.hasSample }}" hint-placeholder-val="{{ false }}"><select class="b2-input" style="width: auto; height: 32px" aria-label="Sample page" onChange="{{ SD.onSample }}"><template data-sc-for list="{{ SD.samples }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select></template></div>
+<template data-sc-if value="{{ SD.selOn }}" hint-placeholder-val="{{ true }}"><pre class="so-pre" aria-label="Sample JSON">{{ SD.json }}</pre></template>
+<template data-sc-if value="{{ SD.selOff }}" hint-placeholder-val="{{ false }}"><div class="b2-empty">Turned off. Pages will not include this data until you switch it back on.</div></template>
+<template data-sc-for list="{{ SD.notes }}" as="n" hint-placeholder-count="1"><div class="b2-note {{ n.c }}">{{ n.t }}</div></template>
+</section>
+</div></template>
+
+<template data-sc-if value="{{ T.iss }}" hint-placeholder-val="{{ false }}"><section class="b2-card so-card" aria-labelledby="so-is-h">
+<div class="b2-card-h" style="margin-bottom: 0"><div><h2 class="b2-h2" id="so-is-h">Issues</h2><p class="b2-sub">Checked every time a page, template or redirect changes. Most can be fixed in one click, and every fix can be undone.</p></div>
+<div class="b2-seg" role="group" aria-label="Severity"><template data-sc-for list="{{ I.segs }}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></template></div></div>
+<template data-sc-for list="{{ I.list }}" as="i" hint-placeholder-count="5"><article class="so-iss {{ i.sev }}"><i aria-hidden="true"></i><div><h3>{{ i.t }} <span class="b2-pill {{ i.tone }}" style="margin-left: 6px">{{ i.sevL }}</span></h3><p>{{ i.d }}</p>
+<div class="so-aff"><template data-sc-for list="{{ i.items }}" as="a" hint-placeholder-count="3"><template data-sc-if value="{{ a.btn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ a.open }}">{{ a.l }}</button></template><template data-sc-if value="{{ a.txt }}" hint-placeholder-val="{{ false }}"><span>{{ a.l }}</span></template></template></div></div>
+<div class="act"><button type="button" class="b2-btn sm" onClick="{{ i.fix }}">{{ i.fixL }}</button><button type="button" class="b2-btn quiet sm" onClick="{{ i.ign }}">Ignore</button></div></article></template>
+<template data-sc-if value="{{ I.empty }}" hint-placeholder-val="{{ false }}"><div class="b2-empty"><p style="margin: 0 0 4px; font-weight: 600; color: #22201C">{{ I.emptyT }}</p><p style="margin: 0">New issues show up here as soon as a page changes.</p></div></template>
+<template data-sc-if value="{{ I.hasIgn }}" hint-placeholder-val="{{ false }}"><p class="b2-help" style="margin: 0">{{ I.ignL }} <button type="button" class="so-link" onClick="{{ I.unIgn }}">Show them again</button></p></template>
+</section></template>
+</main>
+<template data-sc-if value="{{ E.on }}" hint-placeholder-val="{{ false }}"><div class="b2-drawer-wrap" onClick="{{ E.close }}" onKeyDown="{{ E.key }}">
+<aside class="b2-drawer so-drawer" role="dialog" aria-modal="true" aria-labelledby="so-ed-h" onClick="{{ stop }}">
+<div class="so-dh"><div><p class="b2-eyebrow">{{ E.eyebrow }}</p><h2 class="b2-h2" id="so-ed-h">{{ E.name }}</h2><p class="b2-sub">{{ E.url }}</p></div><button type="button" class="b2-ib" aria-label="Close editor" onClick="{{ E.close }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="so-db">
+<template data-sc-if value="{{ E.dyn }}" hint-placeholder-val="{{ true }}"><div class="so-mode"><div class="b2-seg" role="group" aria-label="Where this page's SEO comes from"><button type="button" aria-pressed="{{ E.tplOn }}" onClick="{{ E.useTpl }}">Use template</button><button type="button" aria-pressed="{{ E.custOn }}" onClick="{{ E.useCust }}">Custom</button></div><span class="b2-help">{{ E.modeHelp }}</span></div></template>
+<div class="b2-field"><span class="b2-label" id="so-tl">SEO title</span>
+<template data-sc-if value="{{ E.ro }}" hint-placeholder-val="{{ true }}"><div class="so-ro {{ E.tNone }}" aria-labelledby="so-tl">{{ E.titleShow }}</div></template>
+<template data-sc-if value="{{ E.rw }}" hint-placeholder-val="{{ false }}"><input class="b2-input {{ E.tBad }}" aria-labelledby="so-tl" value="{{ E.title }}" onInput="{{ E.onT }}"></template>
+<div class="so-ctr"><span class="so-lm wide {{ E.tTone }}"><i style="width: {{ E.tPct }}%"></i></span><span aria-live="polite">{{ E.tCount }}</span></div>
+<template data-sc-if value="{{ E.tErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ E.tErr }}</span></template></div>
+<div class="b2-field"><span class="b2-label" id="so-dl">Meta description</span>
+<template data-sc-if value="{{ E.ro }}" hint-placeholder-val="{{ true }}"><div class="so-ro {{ E.dNone }}" aria-labelledby="so-dl">{{ E.descShow }}</div></template>
+<template data-sc-if value="{{ E.rw }}" hint-placeholder-val="{{ false }}"><textarea class="b2-input" rows="3" aria-labelledby="so-dl" value="{{ E.desc }}" onInput="{{ E.onD }}"></textarea></template>
+<div class="so-ctr"><span class="so-lm wide {{ E.dTone }}"><i style="width: {{ E.dPct }}%"></i></span><span aria-live="polite">{{ E.dCount }}</span></div>
+<span class="b2-help">{{ E.dHelp }}</span></div>
+<div class="so-prev">
+<div class="so-prevh"><span class="b2-h3">Google result</span><div class="b2-seg" role="group" aria-label="Preview size"><button type="button" aria-pressed="{{ E.deskOn }}" onClick="{{ E.desk }}">Desktop</button><button type="button" aria-pressed="{{ E.phOn }}" onClick="{{ E.phone }}">Phone</button></div></div>
+<div class="so-serp {{ E.serpC }}"><div class="so-sr1"><span class="so-fav" aria-hidden="true">A</span><span>Ascend Marquees<small>{{ E.crumb }}</small></span></div><p class="so-st">{{ E.sT }}</p><p class="so-sd {{ E.dNone }}">{{ E.sD }}</p></div>
+<span class="b2-help">{{ E.cutL }}</span>
+</div>
+<div class="so-2">
+<div class="b2-field"><span class="b2-label" id="so-ul">Page address</span><div class="so-slug {{ E.slugBad }}"><span title="{{ E.prefix }}">{{ E.prefix }}</span><input class="b2-input so-mono" aria-labelledby="so-ul" value="{{ E.slug }}" onInput="{{ E.onSlug }}" disabled="{{ E.slugLock }}"></div>
+<template data-sc-if value="{{ E.slugErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ E.slugErr }}</span></template><template data-sc-if value="{{ E.slugMoved }}" hint-placeholder-val="{{ false }}"><span class="b2-help" style="color: #8A6416">{{ E.slugNote }}</span></template><template data-sc-if value="{{ E.slugLock }}" hint-placeholder-val="{{ false }}"><span class="b2-help">The home page address cannot change.</span></template></div>
+<div class="b2-field"><label class="b2-label" for="so-can">Canonical address</label><select id="so-can" class="b2-input" onChange="{{ E.onCan }}"><option value="self" selected="{{ E.canSelf }}">This page (recommended)</option><option value="other" selected="{{ E.canOther }}">Another page</option></select>
+<template data-sc-if value="{{ E.canOther }}" hint-placeholder-val="{{ false }}"><select class="b2-input" aria-label="Canonical page" onChange="{{ E.onCanTo }}"><template data-sc-for list="{{ E.canOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select></template>
+<span class="b2-help">{{ E.canHelp }}</span></div>
+</div>
+<div class="so-2">
+<div class="so-swl"><button type="button" class="b2-sw" role="switch" aria-checked="{{ E.idxA }}" aria-label="Show in search results" onClick="{{ E.togIdx }}"></button><span>Show in search results<small>{{ E.idxS }}</small></span></div>
+<div class="so-swl"><button type="button" class="b2-sw" role="switch" aria-checked="{{ E.folA }}" aria-label="Follow links on this page" onClick="{{ E.togFol }}"></button><span>Follow links on this page<small>{{ E.folS }}</small></span></div>
+</div>
+<div class="b2-field"><span class="b2-label">Share image</span><span class="b2-help" style="margin-top: -2px">Shown when the page is shared on WhatsApp, Facebook or by text.</span>
+<div class="so-pics" role="group" aria-label="Pick a share image"><template data-sc-for list="{{ E.pics }}" as="p" hint-placeholder-count="12"><button type="button" class="so-pic" aria-pressed="{{ p.on }}" aria-label="{{ p.l }}" onClick="{{ p.pick }}"><img src="{{ p.src }}" alt="" loading="lazy"></button></template></div>
+<label class="b2-field" style="margin-top: 6px"><span class="b2-label">Image alt text</span><input class="b2-input" value="{{ E.alt }}" onInput="{{ E.onAlt }}" placeholder="Describe the photo, for example a lit clear span marquee at dusk"></label></div>
+<div class="so-prev">
+<span class="b2-h3">Social share card</span>
+<div class="so-soc"><template data-sc-if value="{{ E.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ E.img }}" alt="{{ E.alt }}"></template><template data-sc-if value="{{ E.noImg }}" hint-placeholder-val="{{ false }}"><p class="so-noimg" style="margin: 0">No share image picked</p></template><div><small>ascendmarquees.co.uk</small><b>{{ E.socT }}</b><span>{{ E.socD }}</span></div></div>
+</div>
+</div>
+<div class="so-df"><button type="button" class="b2-btn" onClick="{{ E.save }}">Save changes</button><button type="button" class="b2-btn ghost" onClick="{{ E.close }}">Cancel</button><span class="b2-help" style="margin-left: auto" aria-live="polite">{{ E.dirtyL }}</span></div>
+</aside></div></template>
+
+<template data-sc-if value="{{ RM.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ RM.close }}" onKeyDown="{{ RM.key }}">
+<div class="b2-modal" role="dialog" aria-modal="true" aria-labelledby="so-rm-h" onClick="{{ stop }}">
+<div class="b2-modal-h"><h2 class="b2-h2" id="so-rm-h">{{ RM.title }}</h2><button type="button" class="b2-ib" aria-label="Close" onClick="{{ RM.close }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label class="b2-field"><span class="b2-label">Old address</span><input id="so-rm-old" class="b2-input so-mono {{ RM.oldBad }}" value="{{ RM.old }}" onInput="{{ RM.onOld }}" placeholder="/old-page/"><template data-sc-if value="{{ RM.oldErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ RM.oldErr }}</span></template><span class="b2-help">Paste the full old link or just the part after ascendmarquees.co.uk.</span></label>
+<label class="b2-field"><span class="b2-label">Send visitors to</span><select class="b2-input {{ RM.toBad }}" onChange="{{ RM.onTo }}"><option value="" selected="{{ RM.toNone }}">Pick a page on the new site</option><template data-sc-for list="{{ RM.opts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.l }}</option></template></select><template data-sc-if value="{{ RM.toErrOn }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ RM.toErr }}</span></template></label>
+<div class="b2-field"><span class="b2-label">Type</span><div class="b2-seg" role="group" aria-label="Redirect type"><button type="button" aria-pressed="{{ RM.p301 }}" onClick="{{ RM.set301 }}">301 permanent</button><button type="button" aria-pressed="{{ RM.p302 }}" onClick="{{ RM.set302 }}">302 temporary</button></div><span class="b2-help">{{ RM.codeHelp }}</span></div>
+</div>
+<div class="b2-modal-f"><button type="button" class="b2-btn quiet" onClick="{{ RM.close }}">Cancel</button><button type="button" class="b2-btn" onClick="{{ RM.save }}">{{ RM.saveL }}</button></div>
+</div></div></template>
+
+<template data-sc-if value="{{ IM.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ IM.close }}" onKeyDown="{{ IM.key }}">
+<div class="b2-modal" style="width: min(600px, 100%)" role="dialog" aria-modal="true" aria-labelledby="so-im-h" onClick="{{ stop }}">
+<div class="b2-modal-h"><div><h2 class="b2-h2" id="so-im-h">Import redirects from CSV</h2><p class="b2-sub">One per line: old address, new address. A header row is fine.</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ IM.close }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px"><button type="button" class="b2-btn ghost sm" onClick="{{ IM.sample }}">Use old-site-urls.csv (from the old server)</button><button type="button" class="b2-btn quiet sm" onClick="{{ IM.empty }}">Clear</button></div>
+<textarea class="b2-input so-mono" rows="7" aria-label="CSV lines" value="{{ IM.txt }}" onInput="{{ IM.onTxt }}" placeholder="/old-page/,/hire/marquees"></textarea>
+<template data-sc-if value="{{ IM.hasRows }}" hint-placeholder-val="{{ false }}"><p class="b2-help" style="margin: 10px 0 0" aria-live="polite">{{ IM.sum }}</p><ul class="so-imp"><template data-sc-for list="{{ IM.rows }}" as="r" hint-placeholder-count="4"><li class="{{ r.c }}"><span>{{ r.l }}</span><b style="font-size: 12px; font-weight: 600">{{ r.s }}</b></li></template></ul></template>
+<div class="b2-modal-f"><button type="button" class="b2-btn quiet" onClick="{{ IM.close }}">Cancel</button><button type="button" class="b2-btn" disabled="{{ IM.off }}" onClick="{{ IM.go }}">{{ IM.goL }}</button></div>
+</div></div></template>
+
+<template data-sc-if value="{{ HC.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ HC.close }}" onKeyDown="{{ HC.key }}">
+<div class="b2-modal" role="alertdialog" aria-modal="true" aria-labelledby="so-hc-h" aria-describedby="so-hc-b" onClick="{{ stop }}">
+<div class="b2-modal-h"><h2 class="b2-h2" id="so-hc-h">Hide the whole site from search engines?</h2></div>
+<p id="so-hc-b" style="margin: 0; font-size: 13.5px; color: #4A453D">robots.txt will block every page. Google drops pages within days, and the rankings carried over from ascendmarquees.co.uk would be lost. Only use this on a test copy of the site.</p>
+<div class="b2-modal-f"><button type="button" class="b2-btn quiet" onClick="{{ HC.close }}">Keep the site visible</button><button type="button" class="b2-btn danger solid" onClick="{{ HC.go }}">Hide the site</button></div>
+</div></div></template>
+<div class="b2-toast {{ sh.tCls }}" role="status" aria-live="polite"><span>{{ sh.tMsg }}</span><template data-sc-if value="{{ sh.tUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sh.undo }}">Undo</button></template></div>
+<template data-sc-if value="{{ sh.pal }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ sh.palClose }}"><div class="b2-pal" role="dialog" aria-modal="true" aria-label="Search or jump to" onClick="{{ sh.palStop }}"><input type="text" placeholder="Search screens, or type a booking" value="{{ sh.palQ }}" onInput="{{ sh.palInput }}" onKeyDown="{{ sh.palKey }}" aria-label="Search screens"><ul><template data-sc-for list="{{ sh.palList }}" as="p" hint-placeholder-count="6"><li><a href="{{ p.href }}" aria-selected="{{ p.sel }}">{{ p.l }}<small>{{ p.g }}</small></a></li></template></ul><template data-sc-if value="{{ sh.palEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; color: #6A6358; font-size: 13.5px">Nothing matches. Try a screen name such as Payments.</p></template></div></div></template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1573}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._navCur = "SEO";
+this.state = Object.assign({ sbc: false, mOpen: false, palOpen: false, palQ: '', palI: 0, toast: null }, { tab: 'pages', q: '', ptype: 'all', pstat: 'all', psrc: 'all', sort: { k: 'type', dir: 1 }, page: 1, ov: {}, ed: null, tpl: null, tplE: null, tplT: 'prod', tplF: 't', tplS: { prod: 'chiavari', cat: 'lighting', art: 'a100' }, rd: null, rq: '', rf: 'all', rtest: {}, rm: null, im: null, altFixed: false, ign: {}, built: 'Mon 14 Dec, 07:12', smBusy: false, xml: false, auto: true, ping: '', pinged: false, rb: { basket: true, search: true, sitemap: true, admin: true }, hide: false, hc: false, sd: { local: true, prod: true, art: true, crumb: true, faq: true }, sdSel: 'local', sdS: 'cs915', sdBusy: false, sdChecked: 'today, 06:40', lb: { name: 'Ascend Marquees', phone: '07502 250577', area: 'Hertfordshire, Bedfordshire, Cambridgeshire and north London', hours: 'Mon to Fri 8:30 to 17:30, Sat 9:00 to 13:00' }, isev: 'all' });
+try { this.state.sbc = window.localStorage.getItem('ascendNavCollapsed') === '1'; } catch (e) {}
+var self = this;
+this.b2MotionEarly(); setTimeout(function () { self.b2Motion(); }, 0);
+if (!window.__b2k) { window.__b2k = true; window.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); var b = document.querySelector('.sb-search'); if (b) b.click(); } }); }
+}
+
+toast(msg, undo) { var self = this; clearTimeout(this._tt); this._tt = setTimeout(function () { self.setState({ toast: null }); }, 4200); this.setState({ toast: { msg: msg, undo: undo || null } }); }
+b2Nav() {
+return [['Today', [['Overview', 'B2-Dashboard'], ['Bookings', 'B2-Bookings', 3, 'to review', 'gold'], ['Calendar', 'B2-Availability'], ['Deliveries', 'B2-Deliveries', 1, 'van out now', 'cream'], ['Holds', 'B2-Reservations', 4, 'live holds', 'gold']]],
+['Catalogue', [['Products', 'B2-Products'], ['Categories', 'B2-Categories'], ['Stock', 'B2-Inventory', 4, 'items fully out soon', 'rust'], ['Delivery pricing', 'B2-DeliveryPricing']]],
+['People and money', [['Customers', 'B2-Customers'], ['Enquiries', 'B2-Enquiries', 2, 'new, not answered', 'gold'], ['Payments', 'B2-Payments', 1, 'card declined', 'rust'], ['Documents', 'B2-Documents']]],
+['Website', [['SEO', 'B2-Seo', 3, 'pages need attention', 'gold'], ['Articles', 'B2-Articles']]],
+['Setup', [['Reports', 'B2-Reports'], ['Team', 'B2-Users']]]];
+}
+b2Side() {
+var self = this, st = this.state, c = st.sbc, cur = this._navCur || '';
+var I = { Overview: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z', Bookings: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', Calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', Deliveries: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z', Holds: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2', Products: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', Categories: 'M3 6h7l2 2h9v11H3z', Stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'Delivery pricing': 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z', Customers: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', Enquiries: 'M4 5h16v11H9l-5 4z', Payments: 'M3 6h18v12H3zM3 10h18', Documents: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', Reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3', SEO: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M7.5 10.5h6M10.5 7.5v6', Articles: 'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4', Team: 'M9 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M1.5 19c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3M17 8a3 3 0 1 1-6 0M13.5 14.9c.7-.1 1.5-.2 2.5-.2 2.1 0 3.9 1.5 4.5 4.3', Integrations: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3', Notifications: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' };
+var BC = { gold: ['#E3BC5E', '#22201C'], cream: ['#FAF7F1', '#23362C'], rust: ['#D9735A', '#FFFFFF'] };
+function save(v) { try { window.localStorage.setItem('ascendNavCollapsed', v ? '1' : '0'); } catch (e) {} }
+return {
+swags: (function () { var a = []; for (var i = 0; i < 72; i++) a.push({ d: i * 28 }); return a; })(),
+cls: (c ? 'sb-c' : '') + (st.mOpen ? ' sb-mopen' : ''), acct: cur === 'Account' ? 'page' : 'false',
+exp: c ? 'false' : 'true', colL: c ? 'Expand menu' : 'Collapse menu', colD: c ? 'M9 6l6 6-6 6M4 4v16' : 'M15 6l-6 6 6 6M20 4v16',
+toggle: function () { save(!self.state.sbc); self.setState({ sbc: !self.state.sbc }); },
+mExp: st.mOpen ? 'true' : 'false', mL: st.mOpen ? 'Close menu' : 'Open menu', mD: st.mOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+mToggle: function () { self.setState({ mOpen: !self.state.mOpen }); },
+groups: this.b2Nav().map(function (g) { return { t: g[0], items: g[1].map(function (x) { var n = x[2] || 0, on = cur === x[0]; var det = n ? n + ' ' + x[3] : ''; return { l: x[0], href: x[1] + '.html', d: I[x[0]], cur: on ? 'page' : 'false', hasB: !!n, b: n, bc: n ? BC[x[4]][0] : '', bt: n ? BC[x[4]][1] : '', tip: x[0] + (det ? ' · ' + det : ''), aria: x[0] + (det ? ', ' + det : '') }; }) }; })
+};
+}
+b2Shell() {
+var self = this, st = this.state, q = (st.palQ || '').toLowerCase().trim();
+var all = []; this.b2Nav().forEach(function (g) { g[1].forEach(function (x) { all.push([x[0], x[1], g[0]]); }); });
+all = all.concat([['New booking request', 'B2-BookingNew', 'Create'], ['Booking ASC-2048 · Priya S.', 'B2-BookingDetail', 'Recent'], ['Edit product · Clear span 9×15', 'B2-ProductEdit', 'Recent'], ['Write a new article', 'B2-ArticleEdit', 'Create'], ['My account', 'B2-Account', 'You'], ['Screen states', 'B2-States', 'Reference'], ['Sign in screen', 'B2-Login', 'Reference']]);
+var list = all.filter(function (x) { return !q || (x[0] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0; });
+var sel = Math.min(st.palI || 0, Math.max(0, list.length - 1));
+var t = st.toast;
+return {
+pal: !!st.palOpen, palQ: st.palQ || '', palEmpty: list.length === 0,
+palList: list.map(function (x, i) { return { l: x[0], g: x[2], href: x[1] + '.html', sel: i === sel ? 'true' : 'false' }; }),
+palOpen: function () { self.setState({ palOpen: true, palQ: '', palI: 0 }); setTimeout(function () { var el = document.querySelector('.b2-pal input'); if (el) el.focus(); }, 30); },
+palClose: function () { self.setState({ palOpen: false }); },
+palStop: function (e) { e.stopPropagation(); },
+palInput: function (e) { self.setState({ palQ: e.target.value, palI: 0 }); },
+palKey: function (e) { if (e.key === 'Escape') self.setState({ palOpen: false }); else if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ palI: Math.min(sel + 1, list.length - 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ palI: Math.max(sel - 1, 0) }); } else if (e.key === 'Enter') { var a = document.querySelector('.b2-pal a[aria-selected="true"]'); if (a) a.click(); } },
+tCls: t ? 'on' : '', tMsg: t ? t.msg : '', tUndo: !!(t && t.undo), undo: function () { var u = self.state.toast && self.state.toast.undo; self.setState({ toast: null }); if (u) u(); }
+};
+}
+b2MotionEarly() {
+try {
+var root = document.documentElement, came = false;
+try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
+root.classList.add(came ? 'b2-came' : 'b2-intro');
+setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
+} catch (e) {}
+}
+b2Motion() {
+if (window.__b2m) return; window.__b2m = true;
+var self = this, root = document.documentElement;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
+document.addEventListener('click', function (e) {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+var h = a.getAttribute('href') || '';
+if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
+if (reduce) return;
+e.preventDefault(); root.classList.add('b2-leaving');
+var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
+});
+window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+if (reduce || !Element.prototype.animate) return;
+var n = 0;
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+}
+b2Animate(main, EZ, EZB) {
+var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+function later(box, anim) { anim.pause(); if (!io) { anim.play(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { anim.play(); }); }
+function boxOf(el) { return el.closest('.b2-card, .b2-band, section, article') || el; }
+function skip(el) { return !!el.closest('.pl-sec, .b2-overlay, .b2-drawer-wrap, button, .b2-ib'); }
+// charts draw themselves in
+Array.prototype.forEach.call(main.querySelectorAll('svg'), function (svg) {
+if (skip(svg)) return;
+var r = svg.getBoundingClientRect(); if (r.width < 90 || r.height < 36) return;
+var box = boxOf(svg), vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : r.width, k = 0;
+Array.prototype.slice.call(svg.querySelectorAll('path, polyline, line, rect, circle, ellipse, polygon, text'), 0, 260).forEach(function (el) {
+var cs = getComputedStyle(el), tag = el.tagName.toLowerCase(), d = Math.min(k++ * 18, 700) + 150, a = null;
+try {
+if (el.getAttribute('transform') || cs.transform !== 'none') { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d, easing: EZ, fill: 'backwards' }); }
+else if ((tag === 'path' || tag === 'polyline' || tag === 'line') && cs.stroke !== 'none' && (cs.fill === 'none' || tag === 'line') && cs.strokeDasharray === 'none' && el.getTotalLength) {
+var L = el.getTotalLength(); if (L < 24) a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: d, fill: 'backwards' });
+else a = el.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: Math.min(1400, 600 + L * 0.8), delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+} else if (tag === 'rect') {
+var b = el.getBBox(); if (b.width >= vw * 0.9 || b.width < 1 || b.height < 1) return;
+var vert = b.height >= b.width, o = vert ? (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px' : b.x + 'px ' + (b.y + b.height / 2) + 'px';
+a = el.animate([{ transformOrigin: o, transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transformOrigin: o, transform: 'none' }], { duration: 700, delay: d, easing: EZ, fill: 'backwards' });
+} else if (tag === 'circle' && +el.getAttribute('r') <= 9) {
+var c = el.getAttribute('cx') + 'px ' + el.getAttribute('cy') + 'px';
+a = el.animate([{ transformOrigin: c, transform: 'scale(0)' }, { transformOrigin: c, transform: 'none' }], { duration: 520, delay: d, easing: EZB, fill: 'backwards' });
+} else { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: d, easing: EZ, fill: 'backwards' }); }
+} catch (x) { a = null; }
+if (a) later(box, a);
+});
+});
+// html bars grow from their base
+Array.prototype.forEach.call(main.querySelectorAll('[style*="width"], [style*="height"], .b2-bar > i'), function (el) {
+if (skip(el)) return;
+var st = el.getAttribute('style') || '', cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, o = null, from = null;
+if (cs.transform !== 'none' || cs.position === 'absolute' && !/height:\s*[\d.]+%/.test(st) || !w || !h) return;
+if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
+if ((/(^|[;\s])width:\s*[\d.]+%/.test(st) || el.matches('.b2-bar > i')) && h <= 18) { o = 'left center'; from = 'scaleX(0)'; }
+else if (/(^|[;\s])height:\s*[\d.]+%/.test(st) && w <= 70) { o = 'center bottom'; from = 'scaleY(0)'; }
+if (!o) return;
+var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+later(boxOf(el), el.animate([{ transformOrigin: o, transform: from }, { transformOrigin: o, transform: 'none' }], { duration: 800, delay: 220 + Math.min(idx, 24) * 30, easing: EZ, fill: 'backwards' }));
+});
+// big figures count up
+var RX = /^([£$]?)(\d[\d,]*)(\.\d+)?([%kKm]?)$/;
+Array.prototype.forEach.call(main.querySelectorAll('b, strong, span, div, p, dd, td, h1, h2, h3, em'), function (el) {
+if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || skip(el)) return;
+var txt = el.firstChild.nodeValue.trim(), m = txt.match(RX); if (!m || /^(19|20)\d\d$/.test(txt)) return;
+if (parseFloat(getComputedStyle(el).fontSize) < 19) return;
+var dec = m[3] ? m[3].length - 1 : 0, val = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0 || val >= 10000;
+if (!(val >= 3)) return;
+var node = el.firstChild, orig = node.nodeValue;
+function fmt(v) { var s = v.toFixed(dec), p = s.split('.'); if (comma) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return orig.replace(txt, m[1] + p.join('.') + m[4]); }
+var box = boxOf(el), last = null, done = false, br = box.getBoundingClientRect();
+if (br.top < window.innerHeight && br.bottom > 0) requestAnimationFrame(function () { if (!done && last === null && node.nodeValue === orig) { last = fmt(0); node.nodeValue = last; } });
+function finish() { if (done) return; done = true; if (last === null || node.nodeValue === last) node.nodeValue = orig; }
+function run() { var t0 = 0; setTimeout(finish, 1500); requestAnimationFrame(function step(ts) { if (done) return; if (last === null) { last = fmt(0); node.nodeValue = last; } else if (node.nodeValue !== last) { done = true; return; } t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3); if (p >= 1) { finish(); return; } last = fmt(val * e); node.nodeValue = last; requestAnimationFrame(step); }); }
+if (!io) { run(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { setTimeout(run, 180); });
+});
+// content that appears later (tabs, filters, new rows) eases in
+var ready = false; setTimeout(function () { ready = true; }, 1300);
+if (window.MutationObserver) new MutationObserver(function (ms) {
+if (!ready || document.querySelector('.pl-ghost')) return;
+var c = 0;
+ms.forEach(function (mu) { Array.prototype.forEach.call(mu.addedNodes, function (nd) {
+if (nd.nodeType !== 1 || c > 30 || !nd.isConnected || nd.closest('.pl-sec, .b2-toast, .b2-overlay, .b2-drawer-wrap, .b2-menu') || nd.offsetHeight < 14) return;
+nd.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(c++, 14) * 24, easing: EZ, fill: 'backwards' });
+}); });
+}).observe(main, { childList: true, subtree: true });
+}
+
+_screen() {
+var self = this, st = this.state;
+function set(o) { self.setState(o); }
+var D = this.soData(), BR = 'Ascend Marquees', PH = D.ph;
+function money(n) { return '£' + ((Math.round(n * 100) % 100) ? Number(n).toFixed(2) : Math.round(n).toLocaleString('en-GB')); }
+function fill(p, v) { return String(p || '').replace(/\{([a-z ]+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : m; }).replace(/\s+/g, ' ').replace(/\s+([.,])(?=\s|$)/g, '$1').trim(); }
+var TPL = st.tpl || D.tplDefault, TPE = st.tplE || TPL;
+var TL = { page: 'Page', cat: 'Category', prod: 'Product', art: 'Article' };
+var CN = {}; D.cats.forEach(function (c) { CN[c[0]] = c; });
+var minP = {}; D.prods.forEach(function (p) { if (minP[p[1]] == null || p[4] < minP[p[1]]) minP[p[1]] = p[4]; });
+minP.winter = 25;
+var base = [];
+D.stat.forEach(function (s) { base.push({ id: s[0], type: 'page', name: s[1], prefix: '/', slug: s[2], title: s[3], desc: s[4], index: s[5], imgK: s[6], upd: s[7], alt: s[8], mode: 'custom', vals: {}, follow: true }); });
+D.cats.forEach(function (c) { base.push({ id: 'c-' + c[0], type: 'cat', name: c[1], prefix: '/hire/', slug: c[2], index: true, imgK: c[3], upd: c[5], alt: c[1] + ' laid out for an event', mode: 'template', follow: true,
+vals: { category: c[1], 'product count': c[4], 'price from': money(minP[c[0]]), brand: BR } }); });
+D.prods.forEach(function (p) { var c = CN[p[1]]; base.push({ id: p[0], type: 'prod', name: p[2], prefix: '/hire/' + c[2] + '/', slug: self.soSlug(p[2]), index: true, imgK: p[7], upd: p[8], alt: D.noAlt[p[0]] ? '' : p[2], mode: 'template', follow: true,
+vals: { 'product name': p[2], category: c[1], 'price from': money(p[4]), brand: BR, summary: p[3], unit: p[6] } }); });
+D.arts.forEach(function (a) { base.push({ id: a[0], type: 'art', name: a[1], prefix: '/articles/', slug: a[2], index: a[4], imgK: a[6], upd: a[5], alt: a[6] ? a[1] : '', mode: 'template', follow: true,
+vals: { 'article title': a[1], excerpt: a[3], brand: BR, author: a[7] } }); });
+function build(tplSet) {
+return base.map(function (b) {
+var o = Object.assign({}, b, D.cust[b.id] || {}, st.ov[b.id] || {});
+if (st.altFixed && !o.alt && o.type === 'prod') o.alt = o.name;
+var dyn = b.type !== 'page', tt = dyn ? fill(tplSet[b.type].t, b.vals) : '', td = dyn ? fill(tplSet[b.type].d, b.vals) : '';
+var useT = dyn && o.mode === 'template';
+o.dyn = dyn; o.tt = tt; o.td = td; o.useT = useT;
+o.title = useT ? tt : (o.title || ''); o.desc = useT ? td : (o.desc || '');
+o.path = o.prefix + o.slug; o.typeL = TL[o.type];
+return o;
+});
+}
+function grade(list) {
+var cnt = {};
+list.forEach(function (p) { if (p.index && p.title) { var k = p.title.toLowerCase(); cnt[k] = (cnt[k] || 0) + 1; } });
+list.forEach(function (p) {
+p.tLen = p.title.length; p.dLen = p.desc.length; p.tPx = self.soPx(p.title, 1); p.dPx = self.soPx(p.desc, 0);
+var f = [];
+if (!p.title) f.push('tmiss'); else if (p.tLen > 60 || p.tPx > 600) f.push('tlong'); else if (p.tLen < 30) f.push('tshort');
+if (!p.desc) f.push('dmiss'); else if (p.dLen > 160 || p.dPx > 920) f.push('dlong'); else if (p.dLen < 70) f.push('dshort');
+if (p.title && cnt[p.title.toLowerCase()] > 1) f.push('dup');
+if (!p.imgK) f.push('noimg');
+p.flags = p.index ? f : [];
+function h(x) { return p.flags.indexOf(x) >= 0; }
+p.st = !p.index ? 'noindex' : (h('tmiss') || h('dmiss')) ? 'missing' : h('dup') ? 'dup' : (h('tlong') || h('dlong')) ? 'long' : (h('tshort') || h('dshort')) ? 'short' : 'good';
+});
+return list;
+}
+var PAGES = grade(build(TPL)), BYID = {}; PAGES.forEach(function (p) { BYID[p.id] = p; });
+var SM = { good: ['Good', 'ok', 'g'], long: ['Too long', 'warn', 'w'], short: ['Too short', 'warn', 'w'], missing: ['Missing', 'bad', 'b'], dup: ['Duplicate', 'bad', 'b'], noindex: ['Noindex', '', 'n'] };
+function tTone(p) { return !p.title ? 'bad' : (p.flags.indexOf('tlong') >= 0 || p.flags.indexOf('tshort') >= 0) ? 'warn' : 'ok'; }
+function dTone(p) { return !p.desc ? 'bad' : (p.flags.indexOf('dlong') >= 0 || p.flags.indexOf('dshort') >= 0) ? 'warn' : 'ok'; }
+function pct(v, lim) { return Math.max(v ? 4 : 0, Math.min(100, Math.round(v / lim * 100))); }
+
+// ---------- page editor ----------
+function openEd(p) {
+set({ ed: { id: p.id, mode: p.dyn ? (p.useT ? 'template' : 'custom') : 'custom', title: p.title, desc: p.desc, slug: p.slug, canon: p.canon || '', index: p.index, follow: p.follow !== false, img: p.imgK || '', alt: p.alt || '', view: 'desk', tErr: false, slugErr: '' } });
+setTimeout(function () { var el = document.querySelector('.so-drawer .b2-ib'); if (el) el.focus(); }, 40);
+}
+function custOf(p, patch) { return Object.assign({ mode: 'custom', title: p.title, desc: p.desc }, patch); }
+function applyOv(ch, msg, extra) {
+var prev = self.state.ov, o = Object.assign({}, prev), prevE = {};
+Object.keys(ch).forEach(function (id) { o[id] = Object.assign({}, prev[id] || {}, ch[id]); });
+var s = { ov: o }; if (extra) Object.keys(extra).forEach(function (k) { prevE[k] = self.state[k]; s[k] = extra[k]; });
+set(s);
+self.toast(msg, function () { var u = Object.assign({ ov: prev }, prevE); self.setState(u); });
+}
+
+// ---------- redirects ----------
+var RDL = st.rd || D.rd;
+var maxHit = 1; RDL.forEach(function (r) { if (r.hits > maxHit) maxHit = r.hits; });
+var rdOk = RDL.filter(function (r) { return r.to; }), rdBad = RDL.filter(function (r) { return !r.to; });
+var hitAll = 0, hitOk = 0; RDL.forEach(function (r) { hitAll += r.hits; if (r.to) hitOk += r.hits; });
+function setRd(list, msg) { var prev = self.state.rd || D.rd; set({ rd: list }); self.toast(msg, function () { self.setState({ rd: prev }); }); }
+function fixBroken() { var n = 0; setRd(RDL.map(function (r) { if (!r.to && r.sug) { n++; return Object.assign({}, r, { to: r.sug, src: 'fix' }); } return r; }), rdBad.length + (rdBad.length === 1 ? ' old link now redirects' : ' old links now redirect') + ' to the suggested pages'); }
+
+// ---------- issues ----------
+function withF(fl) { return PAGES.filter(function (p) { return fl.some(function (f) { return p.flags.indexOf(f) >= 0; }); }); }
+function pageItems(list) { return list.map(function (p) { return { l: p.name, btn: true, txt: false, open: function () { openEd(p); } }; }); }
+function shortT(p) { var a = p.name + ' | ' + BR; return a.length <= 60 ? a : p.name; }
+function trimD(s) { if (s.length <= 155) return s; var cut = s.slice(0, 156), i = cut.lastIndexOf('. '); if (i > 80) return cut.slice(0, i + 1); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '.'; }
+var altList = Object.keys(D.noAlt).map(function (id) { return BYID[id]; }).filter(Boolean);
+var altN = st.altFixed ? 0 : altList.reduce(function (a, p) { return a + D.noAlt[p.id]; }, 0);
+var ISS = [
+{ k: 'dup', sev: 'crit', t: 'Duplicate titles', d: 'These pages share a title, so Google may pick one and ignore the other.', list: withF(['dup']), fixL: 'Use the template for these',
+fix: function (L) { var ch = {}; L.forEach(function (p) { ch[p.id] = p.dyn ? { mode: 'template' } : custOf(p, { title: p.name + ' | ' + BR }); }); applyOv(ch, L.length + ' pages now have their own titles'); } },
+{ k: 'miss', sev: 'crit', t: 'Missing title or description', d: 'Google writes its own snippet when there is none, often from the cookie notice or footer.', list: withF(['tmiss', 'dmiss']), fixL: 'Fill from page content',
+fix: function (L) { var ch = {}; L.forEach(function (p) { ch[p.id] = p.dyn ? { mode: 'template' } : custOf(p, { title: p.title || shortT(p), desc: p.desc || D.fb[p.id] || '' }); }); applyOv(ch, 'Filled in ' + L.length + (L.length === 1 ? ' page' : ' pages')); } },
+{ k: 'broken', sev: 'crit', t: 'Old site links with no redirect', d: 'These ascendmarquees.co.uk addresses still get visits and would show a 404 after switch-over.', links: rdBad, fixL: 'Redirect to suggested pages', fix: fixBroken },
+{ k: 'tlong', sev: 'warn', t: 'Titles too long', d: 'Google cuts titles at about 600 px, roughly 60 characters, and adds "...".', list: withF(['tlong']), fixL: 'Shorten titles',
+fix: function (L) { var ch = {}; L.forEach(function (p) { ch[p.id] = custOf(p, { title: shortT(p) }); }); applyOv(ch, 'Shortened ' + L.length + (L.length === 1 ? ' title' : ' titles')); } },
+{ k: 'dlong', sev: 'warn', t: 'Descriptions too long', d: 'Anything past about 160 characters is cut off in results.', list: withF(['dlong']), fixL: 'Trim to the last full sentence',
+fix: function (L) { var ch = {}; L.forEach(function (p) { ch[p.id] = custOf(p, { desc: trimD(p.desc) }); }); applyOv(ch, 'Trimmed ' + L.length + (L.length === 1 ? ' description' : ' descriptions')); } },
+{ k: 'short', sev: 'warn', t: 'Titles or descriptions too short', d: 'Very short wording wastes the space Google gives you and rarely gets clicked.', list: withF(['tshort', 'dshort']), fixL: 'Use fuller wording',
+fix: function (L) { var ch = {}; L.forEach(function (p) { if (p.dyn) { ch[p.id] = { mode: 'template' }; return; } var t = p.title, d = p.desc; if (p.flags.indexOf('tshort') >= 0) t = p.name + ' | ' + BR + ', Stevenage'; if (p.flags.indexOf('dshort') >= 0) d = D.fb[p.id] || d; ch[p.id] = custOf(p, { title: t, desc: d }); }); applyOv(ch, 'Rewrote ' + L.length + (L.length === 1 ? ' page' : ' pages')); } },
+{ k: 'alt', sev: 'warn', t: altN + ' product photos have no alt text', d: 'Alt text helps Google Images and screen readers. We can fill it from each product name, and you can refine it later.', alt: true, fixL: 'Fill from product names',
+fix: function () { set({ altFixed: true }); self.toast('Alt text added to ' + altN + ' photos', function () { self.setState({ altFixed: false }); }); } },
+{ k: 'noimg', sev: 'note', t: 'No share image', d: 'Links shared on WhatsApp or Facebook show a blank box without one.', list: withF(['noimg']), fixL: 'Use a matching photo',
+fix: function (L) { var ch = {}; L.forEach(function (p) { ch[p.id] = { imgK: D.imgFb[p.id] || 'mq-garden', alt: p.name }; }); applyOv(ch, 'Share image added to ' + L.length + (L.length === 1 ? ' page' : ' pages')); } },
+{ k: 'new', sev: 'note', t: '3 new pages not yet seen by Google', d: 'Essential package, Soft play and toddler package and one article were added after Google last read the sitemap.', fixL: 'Ping search engines', newp: true,
+fix: function () { doPing(); } }
+];
+var SEVL = { crit: ['Critical', 'bad'], warn: ['Warning', 'warn'], note: ['Notice', 'info'] }, SEVW = { crit: 3, warn: 1.5, note: 0.5 };
+var issues = ISS.map(function (i) {
+var n = i.list ? i.list.length : i.links ? i.links.length : i.alt ? (altN ? altList.length : 0) : (st.pinged ? 0 : 3);
+return Object.assign({}, i, { n: n });
+}).filter(function (i) { return i.n > 0; });
+var live = issues.filter(function (i) { return !st.ign[i.k]; });
+function scoreOf(list) { var s = 100; list.forEach(function (i) { s -= SEVW[i.sev] * Math.min(i.n, 4); }); return Math.max(0, Math.round(s)); }
+var score = scoreOf(live), ifCrit = scoreOf(live.filter(function (i) { return i.sev !== 'crit'; }));
+var cnt = { crit: 0, warn: 0, note: 0 }, grp = { crit: 0, warn: 0, note: 0 };
+live.forEach(function (i) { cnt[i.sev] += i.n; grp[i.sev]++; });
+var C = 2 * Math.PI * 44;
+
+// ---------- sitemap and ping ----------
+function doPing() {
+if (self.state.ping === 'run') return;
+set({ ping: 'run' }); clearTimeout(self.soPT);
+self.soPT = setTimeout(function () { self.setState({ ping: 'done', pinged: true }); self.toast('Sitemap sent to Google and Bing'); }, 1100);
+}
+function rebuild() {
+if (self.state.smBusy) return;
+set({ smBusy: true }); clearTimeout(self.soBT);
+self.soBT = setTimeout(function () { var d = new Date(), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); self.setState({ smBusy: false, built: 'Mon 14 Dec, ' + t }); self.toast('Sitemap rebuilt with ' + idxOn + ' pages'); }, 900);
+}
+var idxOn = PAGES.filter(function (p) { return p.index && !st.hide; }).length;
+
+// ---------- band ----------
+var GL = [['page', 'Pages'], ['cat', 'Categories'], ['prod', 'Products'], ['art', 'Articles']];
+var map = GL.map(function (g) {
+var L = PAGES.filter(function (p) { return p.type === g[0]; });
+return { l: g[1], n: String(L.length), tiles: L.map(function (p) { return { c: SM[p.st][2], tt: p.name + ': ' + SM[p.st][0], open: function () { openEd(p); } }; }) };
+});
+function goIss(sev) { set({ tab: 'iss', isev: sev }); }
+var sev = [['crit', 'Critical'], ['warn', 'Warnings'], ['note', 'Notices']].map(function (s) {
+var n = cnt[s[0]], g = grp[s[0]];
+return { c: s[0], l: s[1], n: String(n), sub: g ? g + (g === 1 ? ' check' : ' checks') + ' to look at' : 'All clear', aria: s[1] + ': ' + n + ' items. Open the issues list', go: function () { goIss(s[0]); } };
+});
+
+// ---------- tabs ----------
+var tabs = [['pages', 'Pages', PAGES.length], ['tpl', 'Templates', 0], ['rd', 'Redirects', rdBad.length], ['sm', 'Sitemap and robots', 0], ['sd', 'Structured data', 0], ['iss', 'Issues', live.length]].map(function (t) {
+return { l: t[1], on: st.tab === t[0] ? 'true' : 'false', hasN: t[2] > 0, n: String(t[2]), pick: function () { set({ tab: t[0] }); } };
+});
+
+// ---------- pages tab ----------
+var q = st.q.trim().toLowerCase();
+var TYPES = [['all', 'All'], ['page', 'Pages'], ['cat', 'Categories'], ['prod', 'Products'], ['art', 'Articles']];
+function passNoType(p) {
+if (q && (p.name + ' ' + p.path + ' ' + p.title).toLowerCase().indexOf(q) < 0) return false;
+if (st.pstat === 'work' && (p.st === 'good' || p.st === 'noindex')) return false;
+if (st.pstat !== 'all' && st.pstat !== 'work' && p.st !== st.pstat) return false;
+if (st.psrc === 'tpl' && !p.useT) return false;
+if (st.psrc === 'cust' && p.useT) return false;
+return true;
+}
+var pBase = PAGES.filter(passNoType), pList = pBase.filter(function (p) { return st.ptype === 'all' || p.type === st.ptype; });
+var SO = { missing: 0, dup: 1, long: 2, short: 3, good: 4, noindex: 5 };
+var SK = { name: function (p) { return p.name.toLowerCase(); }, tlen: function (p) { return p.tLen; }, dlen: function (p) { return p.dLen; }, st: function (p) { return SO[p.st]; } };
+var order = {}; PAGES.forEach(function (p, i) { order[p.id] = i; });
+SK.type = function (p) { return order[p.id]; };
+var S = st.sort;
+pList.sort(function (a, b) { var x = SK[S.k](a), y = SK[S.k](b); return (x < y ? -1 : x > y ? 1 : 0) * S.dir; });
+var size = 12, pages = Math.max(1, Math.ceil(pList.length / size)), pg = Math.min(st.page, pages), start = (pg - 1) * size;
+var rows = pList.slice(start, start + size).map(function (p) {
+var sm = SM[p.st];
+return { name: p.name, path: p.path, typeL: p.typeL, typeTone: p.type === 'page' ? '' : p.type === 'art' ? 'warn' : 'info', title: p.title, titleShow: p.title || 'No title', tNone: p.title ? '' : 'none',
+tTone: tTone(p), tPct: String(pct(p.tPx, 600)), tLen: String(p.tLen), dTone: dTone(p), dPct: String(pct(p.dPx, 920)), dLen: p.dLen ? String(p.dLen) : 'None',
+srcL: p.dyn ? (p.useT ? 'Template' : 'Custom') : 'Own wording', srcC: p.dyn && !p.useT ? 'c' : '',
+stL: sm[0], stTone: sm[1], idxL: p.index ? 'Indexed' : 'Noindex', editL: 'Edit SEO for ' + p.name, open: function () { openEd(p); } };
+});
+var HEADS = [['name', 'Page', ''], ['type', 'Type', 'b2-hide-m'], ['', 'SEO title', 'b2-hide-m'], ['tlen', 'Title', ''], ['dlen', 'Description', 'b2-hide-m'], ['', 'Source', 'b2-hide-m'], ['st', 'Status', '']];
+var heads = HEADS.map(function (h) { var on = S.k === h[0]; return { l: h[1], cls: h[2], sortable: !!h[0], plain: !h[0], aria: on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none', arrow: on ? (S.dir > 0 ? '↑' : '↓') : '', sort: function () { set({ sort: { k: h[0], dir: on ? -S.dir : 1 }, page: 1 }); } }; });
+var filtered = !!q || st.pstat !== 'all' || st.psrc !== 'all' || st.ptype !== 'all';
+var P = {
+types: TYPES.map(function (t) { return { l: t[1], n: String(pBase.filter(function (p) { return t[0] === 'all' || p.type === t[0]; }).length), on: st.ptype === t[0] ? 'true' : 'false', pick: function () { set({ ptype: t[0], page: 1 }); } }; }),
+q: st.q, onQ: function (e) { set({ q: e.target.value, page: 1 }); }, qKey: function (e) { if (e.key === 'Escape') set({ q: '', page: 1 }); },
+stats: [['all', 'Any status'], ['work', 'Needs work'], ['missing', 'Missing'], ['dup', 'Duplicate'], ['long', 'Too long'], ['short', 'Too short'], ['good', 'Good'], ['noindex', 'Noindex']].map(function (o) { return { v: o[0], l: o[1], on: st.pstat === o[0] }; }),
+onStat: function (e) { set({ pstat: e.target.value, page: 1 }); },
+srcs: [['all', 'Template or custom'], ['tpl', 'From template'], ['cust', 'Custom']].map(function (o) { return { v: o[0], l: o[1], on: st.psrc === o[0] }; }),
+onSrc: function (e) { set({ psrc: e.target.value, page: 1 }); },
+filtered: filtered, clear: function () { set({ q: '', pstat: 'all', psrc: 'all', ptype: 'all', page: 1 }); },
+result: pList.length === PAGES.length ? 'All ' + PAGES.length + ' pages. ' + PAGES.filter(function (p) { return p.st !== 'good' && p.st !== 'noindex'; }).length + ' need work.' : pList.length + ' of ' + PAGES.length + ' pages match',
+has: pList.length > 0, none: pList.length === 0, noneT: q ? 'No pages match "' + st.q.trim() + '"' : 'No pages match these filters',
+heads: heads, rows: rows,
+pg: { label: pList.length ? (start + 1) + ' to ' + (start + rows.length) + ' of ' + pList.length : '', prevOff: pg <= 1, nextOff: pg >= pages, prev: function () { set({ page: Math.max(1, pg - 1) }); }, next: function () { set({ page: Math.min(pages, pg + 1) }); },
+pages: Array.from({ length: pages }, function (_, i) { return { n: String(i + 1), l: 'Page ' + (i + 1), cur: i + 1 === pg ? 'page' : 'false', go: function () { set({ page: i + 1 }); } }; }) }
+};
+
+// ---------- editor values ----------
+var E = { on: false };
+if (st.ed && BYID[st.ed.id]) {
+var ed = st.ed, p = BYID[ed.id], ro = p.dyn && ed.mode === 'template';
+var t = ro ? p.tt : ed.title, d = ro ? p.td : ed.desc, tPx = self.soPx(t, 1), dPx = self.soPx(d, 0);
+var tLong = t.length > 60 || tPx > 600, tShort = t && t.length < 30, dLong = d.length > 160 || dPx > 920, dShort = d && d.length < 70;
+var ph = ed.view === 'ph', tLim = ph ? 660 : 600, dLim = ph ? 700 : 920;
+var sT = self.soCut(t || p.name, tLim, 1), sD = d ? self.soCut(d, dLim, 0) : 'No description. Google will pick some text from the page.';
+var slugOk = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(ed.slug), slugTaken = PAGES.some(function (x) { return x.id !== p.id && x.prefix + ed.slug === x.path && ed.slug; });
+var slugErr = p.slug === '' ? '' : !ed.slug ? 'Add an address.' : !slugOk ? 'Use lower-case letters, numbers and single hyphens only.' : slugTaken ? 'Another page already uses this address.' : '';
+var moved = p.slug !== '' && ed.slug !== p.slug && !slugErr;
+var picks = [ed.img].concat(D.picks).filter(function (k, i, a) { return k && a.indexOf(k) === i; }).slice(0, 12);
+var dirty = ed.mode !== (p.dyn ? (p.useT ? 'template' : 'custom') : 'custom') || (!ro && (ed.title !== p.title || ed.desc !== p.desc)) || ed.slug !== p.slug || ed.index !== p.index || ed.follow !== (p.follow !== false) || ed.img !== (p.imgK || '') || ed.alt !== (p.alt || '') || ed.canon !== (p.canon || '');
+function ued(o) { set({ ed: Object.assign({}, self.state.ed, o) }); }
+function close() { set({ ed: null }); }
+E = {
+on: true, name: p.name, typeL: p.typeL, eyebrow: p.type === 'page' ? 'Site page' : p.typeL + ' page', url: 'ascendmarquees.co.uk' + (moved ? p.prefix + ed.slug : p.path), dyn: p.dyn,
+tplOn: ed.mode === 'template' ? 'true' : 'false', custOn: ed.mode === 'custom' ? 'true' : 'false',
+modeHelp: ro ? 'Filled in from the ' + p.typeL + ' template, so it updates when the product, price or template changes.' : 'Written for this page only. Template changes will not touch it.',
+useTpl: function () { ued({ mode: 'template', tErr: false }); },
+useCust: function () { var cur = self.state.ed; ued({ mode: 'custom', title: cur.mode === 'template' ? p.tt : cur.title, desc: cur.mode === 'template' ? p.td : cur.desc }); },
+ro: ro, rw: !ro, title: ed.title, desc: ed.desc, titleShow: t || 'No title', descShow: d || 'No description', tNone: t ? '' : 'none', dNone: d ? '' : 'none',
+onT: function (e) { ued({ title: e.target.value, tErr: false }); }, onD: function (e) { ued({ desc: e.target.value }); },
+tBad: ed.tErr ? 'bad' : '', tErrOn: !!ed.tErr, tErr: 'Add a title before saving.',
+tTone: !t ? 'bad' : (tLong || tShort) ? 'warn' : 'ok', tPct: String(pct(tPx, 600)),
+tCount: t.length + ' of 60 characters · ' + tPx + ' of 600 px' + (tLong ? ' · too long' : tShort ? ' · a bit short' : ''),
+dTone: !d ? 'bad' : (dLong || dShort) ? 'warn' : 'ok', dPct: String(pct(dPx, 920)),
+dCount: d.length + ' of 160 characters · ' + dPx + ' of 920 px' + (dLong ? ' · too long' : dShort ? ' · a bit short' : ''),
+dHelp: 'Say what the page offers and why to book with Ascend. Aim for 120 to 155 characters.',
+deskOn: ph ? 'false' : 'true', phOn: ph ? 'true' : 'false', desk: function () { ued({ view: 'desk' }); }, phone: function () { ued({ view: 'ph' }); }, serpC: ph ? 'ph' : '',
+crumb: 'ascendmarquees.co.uk' + (moved ? p.prefix + ed.slug : p.path).split('/').filter(Boolean).map(function (s) { return ' › ' + s; }).join(''),
+sT: sT, sD: sD, cutL: (self.soPx(t, 1) > tLim || dPx > dLim) ? 'Text marked "..." is cut off on ' + (ph ? 'phones' : 'desktop') + '.' : 'Shows in full on ' + (ph ? 'phones' : 'desktop') + '.',
+prefix: p.prefix, slug: ed.slug, slugLock: p.slug === '', onSlug: function (e) { ued({ slug: e.target.value.toLowerCase().replace(/\s+/g, '-') }); },
+slugBad: slugErr ? 'bad' : '', slugErrOn: !!slugErr, slugErr: slugErr, slugMoved: moved, slugNote: 'A 301 from ' + p.path + ' will be added for you when you save.',
+canSelf: !ed.canon, canOther: !!ed.canon, onCan: function (e) { ued({ canon: e.target.value === 'other' ? (PAGES[0].id === p.id ? PAGES[1].path : PAGES[0].path) : '' }); },
+canOpts: PAGES.filter(function (x) { return x.id !== p.id && x.index; }).map(function (x) { return { v: x.path, l: x.name + ' · ' + x.path, on: x.path === ed.canon }; }),
+onCanTo: function (e) { ued({ canon: e.target.value }); },
+canHelp: ed.canon ? 'Google will treat ' + ed.canon + ' as the main version and rank that page instead.' : 'Tells Google this page is the main version of itself.',
+idxA: ed.index ? 'true' : 'false', togIdx: function () { ued({ index: !self.state.ed.index }); }, idxS: ed.index ? 'Listed in the sitemap and open to Google.' : 'Noindex. Left out of the sitemap and search results.',
+folA: ed.follow ? 'true' : 'false', togFol: function () { ued({ follow: !self.state.ed.follow }); }, folS: ed.follow ? 'Google follows links from here to other pages.' : 'Nofollow. Links here pass nothing on.',
+pics: picks.map(function (k) { return { src: PH[k], on: k === ed.img ? 'true' : 'false', l: 'Use ' + k.replace(/-/g, ' ') + ' photo', pick: function () { ued({ img: k }); } }; }),
+alt: ed.alt, onAlt: function (e) { ued({ alt: e.target.value }); },
+hasImg: !!ed.img, noImg: !ed.img, img: PH[ed.img] || '', socT: t || p.name, socD: d || 'Marquee and event furniture hire from Ascend Marquees.',
+dirtyL: dirty ? 'Unsaved changes' : 'No changes yet',
+close: close, key: function (e) { if (e.key === 'Escape') close(); },
+save: function () {
+var cur = self.state.ed;
+if (cur.mode === 'custom' && !cur.title.trim()) { ued({ tErr: true }); return; }
+if (slugErr) return;
+var rec = { mode: cur.mode, slug: cur.slug, index: cur.index, follow: cur.follow, imgK: cur.img, alt: cur.alt, canon: cur.canon };
+if (cur.mode === 'custom') { rec.title = cur.title.trim(); rec.desc = cur.desc.trim(); }
+var extra = null, msg = 'SEO saved for ' + p.name;
+if (moved) { extra = { rd: [{ id: 'auto-' + p.id + '-' + RDL.length, old: p.path, to: p.prefix + cur.slug, code: '301', hits: 0, src: 'auto' }].concat(RDL) }; msg += '. Redirect added from the old address.'; }
+var ch = {}; ch[p.id] = rec;
+set({ ed: null });
+applyOv(ch, msg, extra);
+}
+};
+}
+
+// ---------- templates tab ----------
+var tk = st.tplT, TD = D.tok[tk], cur = TPE[tk];
+var draftPages = grade(build(Object.assign({}, TPL, (function () { var o = {}; o[tk] = cur; return o; })())));
+var ofType = draftPages.filter(function (x) { return x.type === tk; }), viaTpl = ofType.filter(function (x) { return x.useT; });
+var smp = BYID[st.tplS[tk]] || ofType[0], smpVals = smp.vals;
+var oT = fill(cur.t, smpVals), oD = fill(cur.d, smpVals), oTpx = self.soPx(oT, 1), oDpx = self.soPx(oD, 0);
+var fit = { ok: 0, long: 0, short: 0 };
+viaTpl.forEach(function (x) { if (x.flags.indexOf('tlong') >= 0 || x.flags.indexOf('dlong') >= 0) fit.long++; else if (x.flags.indexOf('tshort') >= 0 || x.flags.indexOf('dshort') >= 0) fit.short++; else fit.ok++; });
+var tplClean = JSON.stringify(TPE) === JSON.stringify(TPL);
+function setTE(field, v) { var all = Object.assign({}, self.state.tplE || TPL), one = Object.assign({}, all[tk]); one[field] = v; all[tk] = one; set({ tplE: all }); }
+var TNAME = { prod: ['Product', 'product pages'], cat: ['Category', 'category pages'], art: ['Article', 'article pages'] };
+var TP = {
+types: [['prod', 'Product'], ['cat', 'Category'], ['art', 'Article']].map(function (x) { return { l: x[1], on: tk === x[0] ? 'true' : 'false', pick: function () { set({ tplT: x[0] }); } }; }),
+t: cur.t, d: cur.d, onT: function (e) { setTE('t', e.target.value); }, onD: function (e) { setTE('d', e.target.value); },
+focT: function () { if (self.state.tplF !== 't') set({ tplF: 't' }); }, focD: function () { if (self.state.tplF !== 'd') set({ tplF: 'd' }); },
+fieldL: st.tplF === 'd' ? 'description' : 'title',
+toks: TD.map(function (k) { return { l: '{' + k[0] + '}', eg: 'For example: ' + k[1], add: function () { var f = self.state.tplF === 'd' ? 'd' : 't', v = (self.state.tplE || TPL)[tk][f]; setTE(f, (v.replace(/\s+$/, '') + ' {' + k[0] + '}').trim()); } }; }),
+tokHelp: 'Tokens are swapped for each page\'s real details. Click a field first to choose where they go.',
+samples: ofType.map(function (x) { return { v: x.id, l: x.name, on: x.id === smp.id }; }),
+onS: function (e) { var o = Object.assign({}, self.state.tplS); o[tk] = e.target.value; set({ tplS: o }); },
+crumb: 'ascendmarquees.co.uk' + smp.path.split('/').filter(Boolean).map(function (s) { return ' › ' + s; }).join(''),
+sT: self.soCut(oT, 600, 1), sD: self.soCut(oD, 920, 0),
+tTone: (oT.length > 60 || oTpx > 600) ? 'warn' : oT.length < 30 ? 'warn' : 'ok', tPct: String(pct(oTpx, 600)), tCount: oT.length + ' chars · ' + oTpx + ' px',
+dTone: (oD.length > 160 || oDpx > 920) ? 'warn' : oD.length < 70 ? 'warn' : 'ok', dPct: String(pct(oDpx, 920)), dCount: oD.length + ' chars · ' + oDpx + ' px',
+clean: tplClean, saveL: 'Save and update ' + viaTpl.length + ' ' + TNAME[tk][1],
+dirtyL: tplClean ? 'Saved. Live on ' + viaTpl.length + ' ' + TNAME[tk][1] + '.' : 'Not saved yet. The live site still uses the old pattern.',
+save: function () { var prev = self.state.tpl, now = self.state.tplE; set({ tpl: now }); self.toast(TNAME[tk][0] + ' template saved. ' + viaTpl.length + ' pages updated and the sitemap will rebuild.', function () { self.setState({ tpl: prev, tplE: prev }); }); },
+reset: function () { set({ tplE: TPL }); },
+dflt: function () { var all = Object.assign({}, self.state.tplE || TPL); all[tk] = D.tplDefault[tk]; set({ tplE: all }); },
+allL: ofType.length + ' ' + TNAME[tk][1],
+fit: { ok: String(fit.ok), long: String(fit.long), short: String(fit.short) },
+longest: viaTpl.slice().sort(function (a, b) { return b.tPx - a.tPx; }).slice(0, 5).map(function (x) { return { t: x.title, n: String(x.tLen), pct: String(pct(x.tPx, 600)), tone: (x.tLen > 60 || x.tPx > 600) ? 'warn' : 'ok' }; }),
+cust: ofType.filter(function (x) { return !x.useT; }).map(function (x) { var real = BYID[x.id]; return { name: x.name, open: function () { openEd(real); }, back: function () { var ch = {}; ch[x.id] = { mode: 'template' }; applyOv(ch, x.name + ' now uses the template'); } }; })
+};
+TP.hasCust = TP.cust.length > 0; TP.noCust = !TP.hasCust;
+
+// ---------- redirects tab ----------
+var rq = st.rq.trim().toLowerCase();
+var rBase = RDL.filter(function (r) { return !rq || (r.old + ' ' + (r.to || '')).toLowerCase().indexOf(rq) >= 0; });
+function rPass(r, f) { return f === 'all' || (f === 'ok' && r.to) || (f === 'bad' && !r.to) || (f === 'here' && (r.src === 'manual' || r.src === 'auto' || r.src === 'csv' || r.src === 'fix')); }
+var rList = rBase.filter(function (r) { return rPass(r, st.rf); }).sort(function (a, b) { return (a.to ? 1 : 0) - (b.to ? 1 : 0) || b.hits - a.hits; });
+var SRCL = { site: 'Found on the old site', manual: 'Added by Sam', auto: 'Added when an address changed', csv: 'Imported from CSV', fix: 'Mapped to suggestion' };
+function runTest(ids) {
+var o = Object.assign({}, self.state.rtest); ids.forEach(function (id) { o[id] = 'run'; }); set({ rtest: o });
+setTimeout(function () { var o2 = Object.assign({}, self.state.rtest); ids.forEach(function (id) { o2[id] = 'done'; }); self.setState({ rtest: o2 }); }, 700);
+}
+function openRm(r) { set({ rm: r ? { id: r.id, old: r.old, to: r.to || r.sug || '', code: r.code || '301', tried: false } : { id: '', old: '', to: '', code: '301', tried: false } }); setTimeout(function () { var el = document.getElementById('so-rm-old'); if (el) el.focus(); }, 40); }
+var R = {
+fig: { all: String(RDL.length), ok: String(rdOk.length), bad: String(rdBad.length), badC: rdBad.length ? 'bad' : '', hits: hitAll.toLocaleString('en-GB') },
+hasBad: rdBad.length > 0, badNote: rdBad.length + (rdBad.length === 1 ? ' old link has' : ' old links have') + ' no new page yet. Together they had ' + rdBad.reduce(function (a, r) { return a + r.hits; }, 0) + ' visits in the last 30 days.',
+fixAll: fixBroken, add: function () { openRm(null); }, openImp: function () { set({ im: { txt: '', checked: false } }); },
+testAll: function () { runTest(rdOk.map(function (r) { return r.id; })); },
+chips: [['all', 'All'], ['ok', 'Working'], ['bad', 'Broken'], ['here', 'Added here']].map(function (c) { return { l: c[1], n: String(rBase.filter(function (r) { return rPass(r, c[0]); }).length), on: st.rf === c[0] ? 'true' : 'false', pick: function () { set({ rf: c[0] }); } }; }),
+q: st.rq, onQ: function (e) { set({ rq: e.target.value }); }, clear: function () { set({ rq: '', rf: 'all' }); },
+has: rList.length > 0, none: rList.length === 0,
+rows: rList.map(function (r) {
+var ts = st.rtest[r.id];
+return { old: r.old, srcL: SRCL[r.src] || '', ok: !!r.to, bad: !r.to, to: r.to || '', sugL: r.sug ? 'Use suggested: ' + r.sug : 'Pick a page', code: r.to ? r.code : '404', codeTone: !r.to ? 'bad' : r.code === '302' ? 'warn' : 'info',
+hits: r.hits.toLocaleString('en-GB'), pct: String(Math.max(r.hits ? 3 : 0, Math.round(r.hits / maxHit * 100))),
+stL: r.to ? 'Working' : 'Broken', stTone: r.to ? 'ok' : 'bad', hasTest: !!ts, noTest: !ts, testC: ts === 'run' ? 'run' : '',
+testL: ts === 'run' ? 'Testing...' : r.to ? r.code + ' to ' + r.to + ', page loads' : 'Still a 404',
+testA: 'Test ' + r.old, editA: 'Edit redirect for ' + r.old, delA: 'Delete redirect for ' + r.old,
+useSug: function () { if (!r.sug) { openRm(r); return; } setRd(RDL.map(function (x) { return x.id === r.id ? Object.assign({}, x, { to: r.sug, src: 'fix' }) : x; }), r.old + ' now redirects to ' + r.sug); },
+test: function () { runTest([r.id]); }, edit: function () { openRm(r); },
+del: function () { setRd(RDL.filter(function (x) { return x.id !== r.id; }), 'Redirect for ' + r.old + ' deleted'); }
+};
+})
+};
+
+// redirect modal
+var RM = { on: false };
+if (st.rm) {
+var rm = st.rm, oldN = self.soOld(rm.old);
+var dupR = RDL.some(function (x) { return x.id !== rm.id && x.old === oldN; });
+var oldErr = !oldN ? 'Add the old address.' : oldN.charAt(0) !== '/' ? 'Start with a slash, for example /contact-us/.' : dupR ? 'There is already a redirect for this address.' : '';
+var toErr = !rm.to ? 'Pick where visitors should go.' : rm.to === oldN ? 'This would send the page to itself.' : '';
+function urm(o) { set({ rm: Object.assign({}, self.state.rm, o) }); }
+function rclose() { set({ rm: null }); }
+RM = {
+on: true, title: rm.id ? 'Edit redirect' : 'Add a redirect', old: rm.old, onOld: function (e) { urm({ old: e.target.value }); },
+oldBad: rm.tried && oldErr ? 'bad' : '', oldErrOn: !!(rm.tried && oldErr), oldErr: oldErr,
+toNone: !rm.to, toBad: rm.tried && toErr ? 'bad' : '', toErrOn: !!(rm.tried && toErr), toErr: toErr,
+opts: PAGES.filter(function (x) { return x.index; }).map(function (x) { return { v: x.path, l: x.name + ' · ' + x.path, on: x.path === rm.to }; }),
+onTo: function (e) { urm({ to: e.target.value }); },
+p301: rm.code === '301' ? 'true' : 'false', p302: rm.code === '302' ? 'true' : 'false', set301: function () { urm({ code: '301' }); }, set302: function () { urm({ code: '302' }); },
+codeHelp: rm.code === '301' ? 'Use 301 for pages that have moved for good. Google passes the old page\'s ranking to the new one.' : '302 is for short-term moves only. Rankings stay with the old address.',
+saveL: rm.id ? 'Save redirect' : 'Add redirect', close: rclose, key: function (e) { if (e.key === 'Escape') rclose(); },
+save: function () {
+if (oldErr || toErr) { urm({ tried: true }); return; }
+var list = rm.id ? RDL.map(function (x) { return x.id === rm.id ? Object.assign({}, x, { old: oldN, to: rm.to, code: rm.code }) : x; }) : [{ id: 'm' + Date.now(), old: oldN, to: rm.to, code: rm.code, hits: 0, src: 'manual' }].concat(RDL);
+set({ rm: null }); setRd(list, rm.id ? 'Redirect updated' : 'Redirect added: ' + oldN + ' to ' + rm.to);
+}
+};
+}
+
+// import modal
+var IM = { on: false };
+if (st.im) {
+var known = {}; PAGES.forEach(function (x) { known[x.path] = true; });
+var existing = {}; RDL.forEach(function (x) { existing[x.old] = true; });
+var lines = st.im.txt.split(/\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l && !/^old/i.test(l); });
+var parsed = lines.map(function (l) { var a = l.split(','), o = self.soOld(a[0] || ''), n = (a[1] || '').trim(); var s = !o || o.charAt(0) !== '/' ? 'Old address not valid' : !n ? 'No new address' : !known[n] ? 'New page not found' : existing[o] ? 'Already redirected' : ''; return { o: o, n: n, s: s }; });
+var good = parsed.filter(function (x) { return !x.s; });
+function iclose() { set({ im: null }); }
+IM = {
+on: true, txt: st.im.txt, onTxt: function (e) { set({ im: { txt: e.target.value } }); },
+sample: function () { set({ im: { txt: D.csv } }); }, empty: function () { set({ im: { txt: '' } }); },
+hasRows: parsed.length > 0, sum: good.length + ' ready to import' + (parsed.length - good.length ? ', ' + (parsed.length - good.length) + ' will be skipped' : ''),
+rows: parsed.map(function (x) { return { l: x.o + '  to  ' + (x.n || '?'), s: x.s || 'Ready', c: x.s ? 'bad' : '' }; }),
+off: good.length === 0, goL: good.length ? 'Import ' + good.length + (good.length === 1 ? ' redirect' : ' redirects') : 'Import',
+close: iclose, key: function (e) { if (e.key === 'Escape') iclose(); },
+go: function () { var add = good.map(function (x, i) { return { id: 'csv' + Date.now() + i, old: x.o, to: x.n, code: '301', hits: 0, src: 'csv' }; }); set({ im: null }); setRd(add.concat(RDL), add.length + ' redirects imported'); }
+};
+}
+
+// ---------- sitemap and robots ----------
+var smRows = [['page', 'Pages', 'sitemap-pages.xml'], ['cat', 'Categories', 'sitemap-categories.xml'], ['prod', 'Products', 'sitemap-products.xml'], ['art', 'Articles', 'sitemap-articles.xml']].map(function (g) {
+var L = PAGES.filter(function (p) { return p.type === g[0]; }), inn = L.filter(function (p) { return p.index; }), last = L.reduce(function (a, p) { return p.upd > a ? p.upd : a; }, '');
+return { l: g[1], file: g[2], n: String(st.hide ? 0 : inn.length), x: String(L.length - (st.hide ? 0 : inn.length)), upd: self.soDate(last) };
+});
+var xmlUrls = PAGES.filter(function (p) { return p.index; }).slice(0, 7);
+var sm = {
+rows: smRows, total: String(idxOn), totalX: String(PAGES.length - idxOn), built: st.built, busy: st.smBusy, rebuild: rebuild, rebuildL: st.smBusy ? 'Rebuilding...' : 'Rebuild sitemap',
+xmlOn: st.xml, xmlA: st.xml ? 'true' : 'false', xmlL: st.xml ? 'Hide sitemap.xml' : 'View sitemap.xml', toggleXml: function () { set({ xml: !self.state.xml }); },
+xml: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + xmlUrls.map(function (p) { return '  <url>\n    <loc>https://ascendmarquees.co.uk' + p.path + '</loc>\n    <lastmod>' + p.upd + '</lastmod>\n  </url>'; }).join('\n') + '\n  <!-- ' + (idxOn - xmlUrls.length) + ' more pages -->\n</urlset>',
+autoA: st.auto ? 'true' : 'false', toggleAuto: function () { var v = !self.state.auto; set({ auto: v }); self.toast(v ? 'Sitemap will rebuild on every change' : 'Automatic rebuild off. Rebuild by hand after changes.'); },
+ping: doPing, pingBusy: st.ping === 'run', pingL: st.ping === 'run' ? 'Sending...' : st.pinged ? 'Send again' : 'Ping search engines', pingShow: !!st.ping,
+pings: st.ping === 'run' ? [{ l: 'Sending to Google...', c: 'run' }, { l: 'Sending to Bing...', c: 'run' }] : [{ l: 'Google received the sitemap, today', c: '' }, { l: 'Bing received the sitemap, today', c: '' }]
+};
+var RBO = [['admin', 'Keep the admin out of search', 'Always on. Blocks /admin.', true], ['basket', 'Block basket and request pages', 'Disallow /basket and /request-sent.', false], ['search', 'Block shop search results', 'Stops endless filtered copies of the hire shop.', false], ['sitemap', 'List the sitemap', 'Adds the sitemap address so crawlers find it.', false]];
+var rbt = ['User-agent: *'];
+if (st.hide) rbt.push('Disallow: /'); else { rbt.push('Disallow: /admin'); if (st.rb.basket) { rbt.push('Disallow: /basket'); rbt.push('Disallow: /request-sent'); } if (st.rb.search) rbt.push('Disallow: /hire?q='); rbt.push('Allow: /'); }
+if (st.rb.sitemap) { rbt.push(''); rbt.push('Sitemap: https://ascendmarquees.co.uk/sitemap.xml'); }
+var rb = {
+opts: RBO.map(function (o) { return { l: o[1], s: o[2], lock: o[3], on: st.rb[o[0]] ? 'true' : 'false', tog: function () { if (o[3]) return; var r = Object.assign({}, self.state.rb); r[o[0]] = !r[o[0]]; set({ rb: r }); self.toast('robots.txt updated'); } }; }),
+txt: rbt.join('\n'), hide: st.hide, hideA: st.hide ? 'true' : 'false',
+hideTog: function () { if (self.state.hide) { set({ hide: false }); self.toast('The site is visible to search engines again'); } else set({ hc: true }); }
+};
+var HC = { on: st.hc, close: function () { set({ hc: false }); }, key: function (e) { if (e.key === 'Escape') set({ hc: false }); }, go: function () { set({ hc: false, hide: true }); self.toast('Whole site hidden from search engines', function () { self.setState({ hide: false }); }); } };
+
+// ---------- structured data ----------
+var lb = st.lb, lbErr = { name: !lb.name.trim(), phone: !/^(\+44\s?|0)\d[\d ]{8,12}$/.test(lb.phone.trim()), hours: !lb.hours.trim() };
+var lbN = (lbErr.name ? 1 : 0) + (lbErr.phone ? 1 : 0) + (lbErr.hours ? 1 : 0);
+var noImgArts = PAGES.filter(function (p) { return p.type === 'art' && p.index && !p.imgK; }).length;
+var prodN = PAGES.filter(function (p) { return p.type === 'prod'; }).length, artN = PAGES.filter(function (p) { return p.type === 'art' && p.index; }).length;
+var SDT = [
+['local', 'Local business', 'Home, Contact and About · name, phone, hours, area served', lbN ? ['bad', lbN + (lbN === 1 ? ' error' : ' errors')] : ['ok', 'Valid']],
+['prod', 'Product', 'All ' + prodN + ' product pages · price from and availability', ['ok', 'Valid']],
+['art', 'Article', artN + ' published articles · headline, author, date, image', noImgArts ? ['warn', noImgArts + ' missing image'] : ['ok', 'Valid']],
+['crumb', 'Breadcrumbs', 'Every page except Home · shows the path in results', ['ok', 'Valid']],
+['faq', 'FAQ', 'FAQs page · 8 questions and answers', ['ok', 'Valid']]
+];
+var selK = st.sdSel, selOn = !!st.sd[selK];
+var sdSamp = selK === 'prod' ? (BYID[st.sdS] || BYID.cs915) : selK === 'art' ? (BYID[st.sdS] && BYID[st.sdS].type === 'art' ? BYID[st.sdS] : BYID.a100) : null;
+function json(k) {
+var u = 'https://ascendmarquees.co.uk';
+if (k === 'local') return { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: lb.name, telephone: lb.phone, url: u, image: u + '/images/mq-garden.jpg', address: { '@type': 'PostalAddress', addressLocality: 'Stevenage', addressRegion: 'Hertfordshire', postalCode: 'SG1', addressCountry: 'GB' }, areaServed: lb.area, openingHours: lb.hours, priceRange: '£2.50 to £1,450' };
+if (k === 'prod') { var pr = sdSamp, raw = D.prods.filter(function (x) { return x[0] === pr.id; })[0]; return { '@context': 'https://schema.org', '@type': 'Product', name: pr.name, description: pr.desc, image: u + '/images/' + pr.imgK + '.jpg', brand: { '@type': 'Brand', name: BR }, offers: { '@type': 'Offer', priceCurrency: 'GBP', price: raw[4].toFixed(2), availability: 'https://schema.org/InStock', url: u + pr.path } }; }
+if (k === 'art') { var ar = sdSamp; return { '@context': 'https://schema.org', '@type': 'Article', headline: ar.name, author: { '@type': 'Person', name: ar.vals.author }, datePublished: ar.upd, image: ar.imgK ? u + '/images/' + ar.imgK + '.jpg' : '', publisher: { '@type': 'Organization', name: BR } }; }
+if (k === 'crumb') return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Hire shop', item: u + '/hire' }, { '@type': 'ListItem', position: 2, name: 'Chairs', item: u + '/hire/chairs' }, { '@type': 'ListItem', position: 3, name: 'Chiavari chairs', item: u + '/hire/chairs/chiavari-chairs' }] };
+return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: 'How far in advance should I book?', acceptedAnswer: { '@type': 'Answer', text: 'For summer Saturdays, three to six months ahead. Weekdays and winter dates are often free at a few weeks\' notice.' } }, { '@type': 'Question', name: 'Do you set up and take down?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our own team delivers, builds and collects every marquee.' } }] };
+}
+var selRow = SDT.filter(function (r) { return r[0] === selK; })[0];
+var sdNotes = [];
+if (selK === 'local' && lbN) sdNotes.push({ c: 'bad', t: 'Fix the highlighted fields. Google ignores business details with errors.' });
+if (selK === 'art' && noImgArts) sdNotes.push({ c: 'warn', t: noImgArts + ' published article has no image, so it cannot show as a rich result. Add a share image in its SEO settings.' });
+if (selK === 'prod') sdNotes.push({ c: '', t: 'Prices are hire prices. They show as "from" prices in Google, not as items for sale.' });
+function ulb(k, v) { var o = Object.assign({}, self.state.lb); o[k] = v; set({ lb: o }); }
+var SD = {
+rows: SDT.map(function (r) { var on = !!st.sd[r[0]]; return { l: r[1], where: r[2], sel: selK === r[0] ? 'true' : 'false', on: on ? 'true' : 'false', tone: on ? r[3][0] : '', stL: on ? r[3][1] : 'Off', swL: 'Add ' + r[1] + ' data to pages', pick: function () { set({ sdSel: r[0] }); },
+tog: function () { var o = Object.assign({}, self.state.sd); o[r[0]] = !o[r[0]]; set({ sd: o, sdSel: r[0] }); self.toast(r[1] + ' data ' + (o[r[0]] ? 'switched on' : 'switched off')); } }; }),
+isLocal: selK === 'local', isProd: selK === 'prod', selL: selRow[1] + ' data', selSub: selK === 'local' ? 'As added to the Home, Contact and About pages.' : sdSamp ? 'Sample for ' + sdSamp.name + '.' : 'Sample from a live page.',
+hasSample: selK === 'prod' || selK === 'art',
+samples: (selK === 'prod' || selK === 'art') ? PAGES.filter(function (p) { return p.type === selK && p.index; }).map(function (p) { return { v: p.id, l: p.name, on: p.id === sdSamp.id }; }) : [],
+onSample: function (e) { set({ sdS: e.target.value }); },
+selOn: selOn, selOff: !selOn, json: JSON.stringify(json(selK), null, 2), notes: sdNotes,
+busy: st.sdBusy, checkL: st.sdBusy ? 'Checking...' : 'Check again',
+check: function () { set({ sdBusy: true }); setTimeout(function () { self.setState({ sdBusy: false, sdChecked: 'just now' }); self.toast('Structured data checked. ' + (lbN + (noImgArts ? 1 : 0) ? 'Some items need attention.' : 'Everything is valid.')); }, 900); },
+lb: { name: lb.name, phone: lb.phone, area: lb.area, hours: lb.hours, nameBad: lbErr.name ? 'bad' : '', phoneBad: lbErr.phone ? 'bad' : '', hoursBad: lbErr.hours ? 'bad' : '', nameErrOn: lbErr.name, phoneErrOn: lbErr.phone, hoursErrOn: lbErr.hours,
+onName: function (e) { ulb('name', e.target.value); }, onPhone: function (e) { ulb('phone', e.target.value); }, onArea: function (e) { ulb('area', e.target.value); }, onHours: function (e) { ulb('hours', e.target.value); } }
+};
+
+// ---------- issues tab ----------
+var shown = live.filter(function (i) { return st.isev === 'all' || i.sev === st.isev; });
+var I = {
+segs: [['all', 'All ' + live.length], ['crit', 'Critical ' + grp.crit], ['warn', 'Warnings ' + grp.warn], ['note', 'Notices ' + grp.note]].map(function (s) { return { l: s[1], on: st.isev === s[0] ? 'true' : 'false', pick: function () { set({ isev: s[0] }); } }; }),
+list: shown.map(function (i) {
+var items = i.list ? pageItems(i.list) : i.links ? i.links.map(function (r) { return { l: r.old + ' · ' + r.hits + ' visits', btn: false, txt: true, open: function () {} }; }) : i.alt ? altList.map(function (p) { return { l: p.name + ' · ' + D.noAlt[p.id] + ' photos', btn: false, txt: true, open: function () {} }; }) : [{ l: 'Essential package', btn: false, txt: true, open: function () {} }, { l: 'Soft play and toddler package', btn: false, txt: true, open: function () {} }, { l: 'Planning a winter marquee', btn: false, txt: true, open: function () {} }];
+return { sev: i.sev, sevL: SEVL[i.sev][0], tone: SEVL[i.sev][1], t: i.t, d: i.d, items: items, fixL: i.fixL,
+fix: function () { i.fix(i.list); },
+ign: function () { var prev = self.state.ign, o = Object.assign({}, prev); o[i.k] = true; set({ ign: o }); self.toast('Issue ignored: ' + i.t, function () { self.setState({ ign: prev }); }); } };
+}),
+empty: shown.length === 0, emptyT: live.length === 0 ? 'Nothing to fix. Every page is in good shape.' : 'Nothing at this level.',
+hasIgn: issues.length > live.length, ignL: (issues.length - live.length) + ' ignored ' + (issues.length - live.length === 1 ? 'issue is' : 'issues are') + ' hidden.', unIgn: function () { set({ ign: {} }); }
+};
+
+var gIdx = Math.min(idxOn, st.pinged ? idxOn : idxOn - 3);
+return {
+gscTip: 'Property ascendmarquees.co.uk, connected by Sam Mitchell',
+goRd: function () { set({ tab: 'rd' }); },
+ring: { v: String(score), dash: (C * score / 100).toFixed(1) + ' ' + C.toFixed(1), col: score >= 85 ? '#7E9A88' : score >= 65 ? '#E3BC5E' : '#D9785C', grade: score >= 85 ? 'In good shape' : score >= 65 ? 'Needs some work' : 'Needs attention', gc: score >= 85 ? 'ok' : '',
+note: grp.crit ? 'Fix the ' + cnt.crit + ' critical ' + (cnt.crit === 1 ? 'item' : 'items') + ' to reach ' + ifCrit + ' before switch-over.' : live.length ? 'No critical issues. The rest are quick tidy-ups.' : 'Every check passes. Ready for switch-over.', when: 'Checked just now' },
+idx: { on: String(idxOn), all: String(PAGES.length), g: String(Math.max(0, gIdx)) },
+map: map, sev: sev, sevTot: live.length + (live.length === 1 ? ' check' : ' checks'),
+bf: { built: st.built, urls: String(idxOn), rd: rdOk.length + ' of ' + RDL.length, share: (hitAll ? Math.round(hitOk / hitAll * 100) : 100) + '%' },
+tabs: tabs, T: { pages: st.tab === 'pages', tpl: st.tab === 'tpl', rd: st.tab === 'rd', sm: st.tab === 'sm', sd: st.tab === 'sd', iss: st.tab === 'iss' },
+P: P, TP: TP, R: R, sm: sm, rb: rb, SD: SD, I: I, E: E, RM: RM, IM: IM, HC: HC,
+stop: function (e) { e.stopPropagation(); }
+};
+}
+soPx(s, big) {
+var w = 0, str = String(s || '');
+for (var i = 0; i < str.length; i++) {
+var c = str.charAt(i);
+if (c === ' ') w += 5.2; else if ('iljI.,:;\'!|·()'.indexOf(c) >= 0) w += 4.8; else if ('mwMW'.indexOf(c) >= 0) w += 15; else if (/[A-Z]/.test(c)) w += 12.4; else if (/[0-9£]/.test(c)) w += 10.4; else if ('frt'.indexOf(c) >= 0) w += 6.4; else w += 9.6;
+}
+return Math.round(w * (big ? 1 : 0.64));
+}
+soCut(s, lim, big) {
+var str = String(s || '');
+if (this.soPx(str, big) <= lim) return str;
+var out = str;
+while (out.length && this.soPx(out + ' ...', big) > lim) out = out.slice(0, out.lastIndexOf(' ') > 0 ? out.lastIndexOf(' ') : out.length - 1);
+return out.replace(/[,.;:|·-]+$/, '').trim() + ' ...';
+}
+soSlug(s) { return String(s).toLowerCase().replace(/×/g, 'x').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+soOld(s) { var v = String(s || '').trim().replace(/^https?:\/\//, '').replace(/^(www\.)?ascendmarquees\.co\.uk/, ''); return v; }
+soDate(iso) { if (!iso) return ''; var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]; }
+soData() {
+var ph = { 'mq-garden': 'photos/mq-garden.jpg', 'mq-lawn': 'photos/mq-lawn.jpg', 'mq-dusk': 'photos/mq-dusk.jpg', 'mq-house': 'photos/mq-house.jpg', 'mq-side': 'photos/mq-side.jpg', 'mq-small': 'photos/mq-small.jpg', 'hero': 'photos/hero.jpg', 'int-wedding': 'photos/int-wedding.jpg', 'int-banquet': 'photos/int-banquet.jpg', 'int-festoon': 'photos/int-festoon.jpg', 'int-small': 'photos/int-small.jpg', 'int-long': 'photos/int-long.jpg', 'int-round': 'photos/int-round.jpg', 'chiavari': 'photos/chiavari.jpg', 'chiavari-set': 'photos/chiavari-set.jpg', 'fanback': 'photos/fanback.jpg', 'poseur': 'photos/poseur.jpg', 'round-tables': 'photos/round-tables.jpg', 'trestle': 'photos/trestle.jpg', 'table-setting': 'photos/table-setting.jpg', 'festoon': 'photos/festoon.jpg', 'fairy': 'photos/fairy.jpg', 'uplight': 'photos/uplight.jpg', 'chandelier': 'photos/chandelier.jpg', 'heater': 'photos/heater.jpg', 'night-garden': 'photos/night-garden.jpg', 'dancefloor': 'photos/dancefloor.jpg', 'stage': 'photos/stage.jpg', 'pa': 'photos/pa.jpg', 'bouncy': 'photos/bouncy.jpg', 'bouncy-white': 'photos/bouncy-white.jpg', 'softplay': 'photos/softplay.jpg', 'dinner': 'photos/dinner.jpg', 'garden-wide': 'photos/garden-wide.jpg', 'corporate': 'photos/corporate.jpg' };
+// [id, name, slug, title, desc, index, image, updated, alt]
+var stat = [
+['home', 'Home', '', 'Marquee and event furniture hire | Ascend Marquees', 'Marquees, chairs, tables, lighting and heating to hire for weddings, parties and company events. Pick your items, check dates and request a quote online.', true, 'hero', '2026-12-12', 'Clear span marquee lit up at dusk'],
+['hire', 'Hire shop', 'hire', 'Event hire shop: marquees and furniture | Ascend Marquees', 'Everything we hire in one place, with live availability for your date. Add marquees, furniture, lighting and extras to one request.', true, 'garden-wide', '2026-12-12', 'Garden marquee with furniture set out'],
+['plan', 'Plan my marquee', 'plan-my-marquee', 'Plan my marquee: size, layout and extras | Ascend Marquees', 'Tell us your guest numbers and style of event and we suggest a marquee size, furniture and lighting, with a price before you request.', true, 'int-long', '2026-12-08', 'Long tables inside a marquee'],
+['quote', 'Request a quote', 'request-a-quote', 'Request a quote | Ascend Marquees', 'Send your date, guest numbers and the items you want. We check stock, confirm the price and send a payment link once you are happy.', true, 'int-wedding', '2026-12-08', 'Wedding marquee interior'],
+['faqs', 'FAQs', 'faqs', 'Marquee hire questions answered | Ascend Marquees', 'How far ahead to book, what ground a marquee needs, set-up times, deposits and what happens if it rains. Straight answers from our team.', true, 'mq-lawn', '2026-11-30', 'Marquee on a lawn'],
+['about', 'About us', 'about', 'About Ascend Marquees | Family run event hire', 'A family run marquee and event hire business working from our yard in Stevenage. Our own team delivers, builds and collects every hire.', true, 'mq-house', '2026-11-18', 'Marquee beside a house'],
+['contact', 'Contact', 'contact', 'Contact', 'Call, email or visit our yard in Stevenage. Open Monday to Saturday.', true, 'mq-side', '2026-11-18', 'Side view of a marquee'],
+['terms', 'Terms of hire', 'terms', 'Terms of hire | Ascend Marquees', 'Our hire terms in plain English: deposits, payment, cancellations, damage, access and what we need from you on the day of set-up.', true, '', '2026-10-02', ''],
+['privacy', 'Privacy notice', 'privacy', 'Privacy notice | Ascend Marquees', '', true, '', '2026-10-02', ''],
+['basket', 'Request basket', 'basket', 'Your request basket | Ascend Marquees', 'Items you have added to your hire request.', false, '', '2026-12-01', ''],
+['sent', 'Request sent', 'request-sent', 'Request sent | Ascend Marquees', 'Thanks, we have your request.', false, '', '2026-12-01', '']
+];
+// [key, name, slug, image, product count, updated]
+var cats = [['marquees', 'Marquees & packages', 'marquees', 'mq-garden', 7, '2026-12-12'], ['chairs', 'Chairs', 'chairs', 'chiavari-set', 2, '2026-12-10'], ['tables', 'Tables & linen', 'tables-and-linen', 'round-tables', 4, '2026-12-01'], ['lighting', 'Lighting', 'lighting', 'festoon', 4, '2026-12-12'], ['heating', 'Heating', 'heating', 'heater', 2, '2026-12-14'], ['flooring', 'Floors & staging', 'floors-and-staging', 'dancefloor', 2, '2026-11-02'], ['extras', 'Inflatables & sound', 'inflatables-and-sound', 'bouncy', 4, '2026-12-08'], ['winter', 'Winter extras', 'winter-extras', 'night-garden', 4, '2026-12-14']];
+// [id, cat, name, summary, price, -, unit, image, updated]
+var prods = [
+['cs915', 'marquees', 'Clear span 9×15', '9m × 15m, seats up to 120', 1450, 0, 'per hire', 'mq-dusk', '2026-12-12'],
+['cs612', 'marquees', 'Clear span 6×12', '6m × 12m, seats up to 70', 780, 0, 'per hire', 'mq-garden', '2026-12-03'],
+['frame', 'marquees', 'Frame marquee', '14 sizes, 3×6m to 6×14m', 325, 0, 'per hire', 'mq-lawn', '2026-11-26'],
+['pk-ess', 'marquees', 'Essential package', '3×6m to 4×6m with chairs and tables', 495, 0, 'per hire', 'int-small', '2026-11-20'],
+['pk-std', 'marquees', 'Standard package', '4×6m or 4×8m, lit and furnished', 595, 0, 'per hire', 'int-festoon', '2026-11-20'],
+['pk-pre', 'marquees', 'Premium package', '4×8m to 6×6m with dance floor', 865, 0, 'per hire', 'int-wedding', '2026-11-20'],
+['pk-lrg', 'marquees', 'Large Event package', '6×8m to 6×12m, everything included', 1295, 0, 'per hire', 'int-banquet', '2026-10-02'],
+['chiavari', 'chairs', 'Chiavari chairs', 'Limewash finish, white seat pad', 4.5, 0, 'per chair', 'chiavari', '2026-12-10'],
+['fanback', 'chairs', 'Fanback folding chairs', 'White, folding, fan back', 2.5, 0, 'per chair', 'fanback', '2026-11-28'],
+['round', 'tables', 'Round tables', '5ft round, seats 8 to 10', 9, 0, 'per table', 'round-tables', '2026-11-14'],
+['trestle', 'tables', 'Trestle tables', '6ft long, folding', 7, 0, 'per table', 'trestle', '2026-11-14'],
+['poseur', 'tables', 'Poseur tables', 'Chrome, bar height', 12, 0, 'per table', 'poseur', '2026-12-01'],
+['linen', 'tables', 'White table linen', 'For round or trestle tables', 5, 0, 'per cloth', 'table-setting', '2026-10-21'],
+['chandelier', 'lighting', 'Crystal chandelier', 'Installed by our team', 45, 0, 'each', 'chandelier', '2026-12-12'],
+['uplight', 'lighting', 'Colour LED uplighting', 'Colour-changing, battery powered', 15, 0, 'each', 'uplight', '2026-11-30'],
+['festoon', 'lighting', 'Festoon lights', '10m run, warm white', 25, 0, 'per set', 'festoon', '2026-11-09'],
+['fairy', 'lighting', 'Fairy light canopy', 'Fitted to your marquee size', 60, 0, 'per set', 'fairy', '2026-09-30'],
+['patio', 'heating', 'Patio heaters', 'Gas, 13kW, with bottle', 35, 0, 'each', 'heater', '2026-12-14'],
+['mheater', 'heating', 'Marquee heater', 'Ducted, thermostatic, runs outside', 120, 0, 'per hire', 'night-garden', '2026-12-08'],
+['dance', 'flooring', 'Dance floor', 'Black and white panels, sized to fit', 150, 0, 'per hire', 'dancefloor', '2026-10-15'],
+['stage', 'flooring', 'Staging', 'Modular, skirted, with steps', 180, 0, 'per hire', 'stage', '2026-11-02'],
+['pa', 'extras', 'PA system', '2 speakers, mic and Bluetooth', 95, 0, 'per hire', 'pa', '2026-11-25'],
+['bouncy', 'extras', 'Classic bouncy castle', 'Blower and safety mats included', 85, 0, 'per hire', 'bouncy', '2026-12-08'],
+['whitecastle', 'extras', 'White bouncy castle', 'Blower and safety mats included', 120, 0, 'per hire', 'bouncy-white', '2026-10-28'],
+['softplay', 'extras', 'Soft play and toddler package', 'Set up and collected by us', 110, 0, 'per hire', 'softplay', '2026-09-12']
+];
+// [id, title, slug, excerpt, published, date, image, author]
+var arts = [
+['a100', 'How big a marquee do I need for 100 guests?', 'how-big-a-marquee-do-i-need-for-100-guests', 'Seated dinner, buffet or standing drinks: the floor space 100 guests need, and the clear span and frame sizes that fit.', true, '2026-12-02', 'int-banquet', 'Sam Mitchell'],
+['aclr', 'Clear span or frame marquee: which suits your garden?', 'clear-span-or-frame-marquee', 'How the two types differ on space, ground, set-up time and price, with photos of both in real gardens.', true, '2026-11-20', 'mq-lawn', 'Sam Mitchell'],
+['awin', 'Planning a winter marquee', 'planning-a-winter-marquee', 'Heating, flooring, lighting and walkways for a marquee between November and March, and what each adds to the price.', true, '2026-12-11', 'night-garden', 'Jordan Ellis'],
+['awed', 'Marquee wedding checklist, month by month', 'marquee-wedding-checklist', 'From booking the marquee a year out to the final walk-through the day before, a simple plan that keeps your wedding on track.', true, '2026-10-14', '', 'Sam Mitchell'],
+['acost', 'Marquee hire prices: a plain guide', 'marquee-hire-cost-guide', 'Real prices for marquees, furniture, lighting and heating, with three example events from a garden party to a 120 guest wedding.', true, '2026-11-05', 'mq-house', 'Sam Mitchell'],
+['aplan', 'Do you need planning permission for a marquee?', 'planning-permission-for-a-marquee', 'Most private marquees up for a few days need no permission. Here is when they do, and who to ask.', false, '2026-12-13', 'mq-side', 'Jordan Ellis']
+];
+var cust = {
+'pk-ess': { mode: 'custom', title: 'Marquee package hire | Ascend Marquees', desc: 'A small marquee with chairs and tables, ready for garden parties of up to 30 guests. Delivered, built and collected by our own team.' },
+'pk-std': { mode: 'custom', title: 'Marquee package hire | Ascend Marquees', desc: 'A lit and furnished marquee for 30 to 50 guests, with chairs, tables and festoon lighting. One price, set up and collected by us.' },
+'pk-lrg': { mode: 'custom', title: 'Large Event package hire | Ascend Marquees', desc: 'Our biggest package.' },
+'cs915': { mode: 'custom', title: 'Clear span 9×15 marquee hire, seats 120 | Ascend Marquees', desc: 'A 9m × 15m clear span marquee with no centre poles, seating up to 120 guests. Built and taken down by our own crew. From £1,450.' },
+'c-lighting': { mode: 'custom', title: 'Marquee and party lighting hire | Ascend Marquees', desc: 'Festoon lights, fairy light canopies, chandeliers and colour uplighting to hire, fitted by our team so your marquee glows after dark.' }
+};
+var tplDefault = {
+prod: { t: '{product name} hire from {price from} | {brand}', d: 'Hire {product name} from {price from} {unit}. {summary}. Delivered and set up by our own team from Stevenage. Check your date online.' },
+cat: { t: '{category} to hire | {brand}', d: '{category} to hire from {price from}. {product count} items with live availability. Add them to one request and we confirm within a working day.' },
+art: { t: '{article title} | {brand}', d: '{excerpt}' }
+};
+var tok = {
+prod: [['product name', 'Chiavari chairs'], ['price from', '£4.50'], ['unit', 'per chair'], ['category', 'Chairs'], ['summary', 'Limewash finish, white seat pad'], ['brand', 'Ascend Marquees']],
+cat: [['category', 'Lighting'], ['price from', '£15'], ['product count', '4'], ['brand', 'Ascend Marquees']],
+art: [['article title', 'How big a marquee do I need for 100 guests?'], ['excerpt', 'The first line of the article'], ['author', 'Sam Mitchell'], ['brand', 'Ascend Marquees']]
+};
+var fb = {
+privacy: 'How Ascend Marquees collects, uses and protects your details when you request a quote, book a hire or contact our team in Stevenage.',
+contact: 'Call 07502 250577, email or visit our yard in Stevenage. Open Monday to Saturday, and we reply to every request within one working day.'
+};
+var noAlt = { pa: 2, softplay: 3, whitecastle: 2, 'pk-lrg': 3, uplight: 2, trestle: 2 };
+var imgFb = { awed: 'int-wedding', terms: 'mq-garden', privacy: 'mq-garden' };
+var picks = ['hero', 'mq-garden', 'mq-dusk', 'mq-lawn', 'int-wedding', 'int-banquet', 'int-festoon', 'chiavari-set', 'round-tables', 'festoon', 'garden-wide', 'night-garden'];
+// [id, old address, new page, hits in 30 days, source, suggestion]
+var rd = [
+['r1', '/marquee-hire/', '/hire/marquees', 412], ['r2', '/marquee-hire/clear-span-marquees/', '/hire/marquees/clear-span-9x15', 188], ['r3', '/marquee-hire/frame-marquees/', '/hire/marquees/frame-marquee', 141],
+['r4', '/wedding-marquees/', '/hire/marquees', 236], ['r5', '/party-marquee-hire/', '/hire/marquees', 97], ['r6', '/packages/', '/hire/marquees', 84],
+['r7', '/furniture-hire/', '/hire/chairs', 73], ['r8', '/furniture-hire/chiavari-chairs/', '/hire/chairs/chiavari-chairs', 129], ['r9', '/furniture-hire/round-tables/', '/hire/tables-and-linen/round-tables', 66],
+['r10', '/lighting-hire/', '/hire/lighting', 58], ['r11', '/lighting-hire/festoon-lighting/', '/hire/lighting/festoon-lights', 71], ['r12', '/heating-hire/', '', 44, '/hire/heating'],
+['r13', '/marquee-size-calculator/', '', 117, '/plan-my-marquee'], ['r14', '/blog/how-big-a-marquee-for-100-guests/', '/articles/how-big-a-marquee-do-i-need-for-100-guests', 203], ['r15', '/blog/winter-weddings-in-a-marquee/', '', 39, '/articles/planning-a-winter-marquee'],
+['r16', '/get-a-quote/', '/request-a-quote', 154], ['r17', '/about-us/', '/about', 48], ['r18', '/contact-us/', '/contact', 162], ['r19', '/faq/', '/faqs', 88], ['r20', '/terms-and-conditions/', '/terms', 21]
+].map(function (r) { return { id: r[0], old: r[1], to: r[2], code: '301', hits: r[3], src: 'site', sug: r[4] || '' }; });
+var csv = 'old,new\n/marquee-hire/stretch-tents/,/hire/marquees\n/furniture-hire/poseur-tables/,/hire/tables-and-linen/poseur-tables\n/lighting-hire/chandeliers/,/hire/lighting/crystal-chandelier\n/dance-floor-hire/,/hire/floors-and-staging/dance-floor\n/gallery/,/about\n/old-offers-2019/,/specials';
+return { ph: ph, stat: stat, cats: cats, prods: prods, arts: arts, cust: cust, tplDefault: tplDefault, tok: tok, fb: fb, noAlt: noAlt, imgFb: imgFb, picks: picks, rd: rd, csv: csv };
+}
+renderVals() { var V = this._screen ? this._screen() : {}; V.sb = this.b2Side(); V.sh = this.b2Shell(); return V; }
+}
+</script>
+</body>
+</html>

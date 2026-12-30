@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin · Holds and reservation rules</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#8A6416}a:hover{color:#23362C}
+.sb{flex:0 0 252px;transition:flex-basis .22s ease;position:relative;z-index:3}
+.sb.sb-c{flex-basis:76px}
+.sb-in{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;padding:16px 12px 14px;min-height:100vh;box-sizing:border-box}
+.sb-top{display:flex;align-items:center;gap:10px;padding:2px 4px 0;min-height:40px}
+.sb-logo{flex:none;width:38px;height:38px;border-radius:10px;background:#E3BC5E;color:#22201C;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.sb-brand{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;white-space:nowrap}
+.sb-brand b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.sb-brand small{font-size:11.5px;color:rgba(250,247,241,.6);letter-spacing:.04em}
+.sb-btn{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:rgba(250,247,241,.08);color:rgba(250,247,241,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.sb-btn:hover{background:rgba(250,247,241,.16);color:#FFFFFF}
+.sb-burger{display:none;margin-left:auto}
+.sb-body{display:flex;flex-direction:column;gap:12px;flex:1}
+.sb-it{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:10px;color:rgba(250,247,241,.74);text-decoration:none;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;border:0;background:none;cursor:pointer;width:100%;box-sizing:border-box}
+a.sb-it{color:rgba(250,247,241,.74)}
+.sb-it:hover,a.sb-it:hover{background:rgba(250,247,241,.08);color:#FFFFFF}
+.sb-it[aria-current="page"],a.sb-it[aria-current="page"]{background:#E3BC5E;color:#22201C}
+.sb-it[aria-current="page"] .sb-bd{background:#22201C !important;color:#F1D894 !important}
+.sb-it:focus-visible,.sb-btn:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.sb-ic{position:relative;flex:none;width:22px;display:inline-flex;justify-content:center}
+.sb-dot{display:none;position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px #23362C}
+.sb-bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sb-search{background:rgba(250,247,241,.07);border:1px solid rgba(250,247,241,.1);color:rgba(250,247,241,.62)}
+.sb-search kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(250,247,241,.1);color:rgba(250,247,241,.7)}
+.sb-grp{display:flex;flex-direction:column;gap:2px}
+.sb-sec-t{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,247,241,.45);padding:0 10px 4px;white-space:nowrap}
+.sb-rule{display:none;height:1px;margin:2px 12px 6px;background:rgba(250,247,241,.12)}
+.sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid rgba(250,247,241,.12)}
+.sb-user{height:auto;padding:8px 10px;margin-top:4px;background:rgba(250,247,241,.06)}
+.sb-uname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sb-av{flex:none;width:30px;height:30px;border-radius:50%;background:#F1D894;color:#23362C;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:-4px}
+@media (min-width:761px){
+.sb-c .sb-lbl,.sb-c .sb-sec-t{display:none}
+.sb-c .sb-rule{display:block}
+.sb-c .sb-dot{display:block}
+.sb-c .sb-top{flex-direction:column;gap:10px;padding:2px 0 0}
+.sb-c .sb-it{justify-content:center;padding:0}
+.sb-c .sb-user{padding:6px 0}
+.sb-c .sb-av{margin:0}
+.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#22201C;color:#FAF7F1;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(34,32,28,.22);z-index:10}
+.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{content:"";position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#22201C;border-left:0;z-index:10}
+}
+@media (max-width:760px){
+.sb,.sb.sb-c{flex:1 1 100%}
+.sb-in{min-height:0;position:relative;padding:12px 16px}
+.sb-col{display:none}
+.sb-burger{display:inline-flex}
+.sb-body{display:none}
+.sb-mopen .sb-body{display:flex}
+}
+
+.sb-edge{position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:16px;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;filter:drop-shadow(3px 0 3px rgba(34,32,28,.13));z-index:2}
+.sb-edge i{flex:0 0 22px;width:15px;transform-origin:0 50%;background:linear-gradient(#23362C,#23362C) 0 0/1px 100% no-repeat,radial-gradient(circle at 1px 50%,#23362C 9.5px,transparent 10px) 0 0/15px 22px no-repeat}
+.sb:hover .sb-edge i{animation:sbSway 1.1s ease-in-out}
+@keyframes sbSway{0%,100%{transform:scaleX(1)}35%{transform:scaleX(1.35)}70%{transform:scaleX(.85)}}
+@media (prefers-reduced-motion:reduce){.sb:hover .sb-edge i{animation:none}}
+@media (min-width:761px){.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{left:calc(100% + 26px) !important}.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{left:calc(100% + 20px) !important}}
+@media (max-width:760px){.sb-edge{display:none}.sb::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;background:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 3px rgba(34,32,28,.13));pointer-events:none}main{padding-top:34px !important}}
+
+
+.sb-in{height:100vh;min-height:0 !important}
+.sb-body{overflow-y:auto;scrollbar-width:none}
+.sb-body::-webkit-scrollbar{display:none}
+.sb-it{height:35px}
+@media (max-width:760px){.sb-in{height:auto}}
+/* ===== B2 kit: Ascend website colours ===== */
+:root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
+.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.b2-head>div:first-child{flex:1;min-width:240px}
+.b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.b2-crumb{margin:0;font-size:12.5px;color:var(--mut)}.b2-crumb a{color:var(--mut);text-decoration:none}.b2-crumb a:hover{color:var(--ink);text-decoration:underline}
+.b2-h1{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.b2-sub{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.b2-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.b2-h3{margin:0;font-size:13.5px;font-weight:600}
+.b2-muted{color:var(--mut)}.b2-small{font-size:12.5px}
+.b2-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.b2-grid>*{grid-column:span 12 !important}}
+.b2-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(34,32,28,.04);min-width:0;box-sizing:border-box}
+.b2-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b2-band{background:var(--forest);color:var(--cream);border-radius:18px;padding:18px 22px}
+.b2-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.b2-btn:hover{background:var(--forest2);color:#FFFFFF}
+.b2-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.b2-btn.gold:hover{background:#D9AE48}
+.b2-btn.ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}.b2-btn.ghost:hover{border-color:var(--ink2);background:var(--paper)}
+.b2-btn.quiet{background:transparent;border-color:transparent;color:var(--ink2)}.b2-btn.quiet:hover{background:var(--sand)}
+.b2-btn.danger{background:var(--paper);border-color:#E2B5A7;color:var(--rustt)}.b2-btn.danger:hover{background:var(--rustl)}
+.b2-btn.danger.solid{background:var(--rust);border-color:var(--rust);color:#FFFFFF}
+.b2-btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.b2-btn[disabled],.b2-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.b2-ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0;flex:none}.b2-ib:hover{border-color:var(--line2);color:var(--ink)}
+.b2-btn:focus-visible,.b2-ib:focus-visible,.b2-input:focus-visible,.b2-tab:focus-visible,.b2-seg button:focus-visible,.b2-row:focus-visible,.b2-sw:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.b2-label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.b2-help{font-size:12px;color:var(--mut)}.b2-err{font-size:12px;color:var(--rustt);font-weight:600}
+.b2-input{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;width:100%;min-width:0}
+textarea.b2-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
+select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A453D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.b2-input:hover{border-color:var(--ink2)}.b2-input.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.b2-search{position:relative;display:flex;align-items:center}.b2-search svg{position:absolute;left:11px;color:var(--mut);pointer-events:none}.b2-search .b2-input{padding-left:34px}
+.b2-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper);border:1px solid var(--line);gap:2px}
+.b2-seg button{border:0;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-seg button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.b2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.b2-tab{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b2-tab:hover{color:var(--ink)}.b2-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.b2-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--sand2);color:var(--ink2)}
+.b2-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b2-pill.ok{background:var(--okl);color:var(--ok)}.b2-pill.warn{background:var(--goldbg);color:#6B4F0F}.b2-pill.bad{background:var(--rustl);color:#8A3520}.b2-pill.info{background:var(--sagel);color:var(--forest)}.b2-pill.dark{background:var(--forest);color:var(--goldl)}
+.b2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.b2-count{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--sand2);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.b2-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.b2-table th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1;white-space:nowrap}
+.b2-table td{padding:11px 12px;border-bottom:1px solid #F1EBDF;vertical-align:middle}
+.b2-table tr:last-child td{border-bottom:0}
+.b2-table tbody tr{transition:background .12s}.b2-table tbody tr:hover{background:#FBF8F2}
+.b2-table tr.sel{background:#FBF3DF}
+.b2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.b2-sortbtn{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.b2-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.b2-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}.b2-row:hover{background:var(--sand)}
+.b2-av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--sagel);color:var(--forest)}
+.b2-kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 14px;margin:0;font-size:13.5px}.b2-kv dt{color:var(--mut)}.b2-kv dd{margin:0;font-weight:500;min-width:0}
+.b2-bar{height:6px;border-radius:3px;background:var(--sand2);overflow:hidden}.b2-bar>i{display:block;height:100%;border-radius:3px;background:var(--forest)}
+.b2-sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--line2);cursor:pointer;padding:0;flex:none;transition:background .15s}
+.b2-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.b2-sw[aria-checked="true"]{background:var(--forest)}.b2-sw[aria-checked="true"]::after{left:19px}
+.b2-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.b2-check input{width:16px;height:16px;accent-color:var(--forest);margin:0}
+.b2-divider{height:1px;background:var(--line);border:0;margin:14px 0}
+.b2-empty{border:1.5px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13.5px}
+.b2-note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2)}
+.b2-note.warn{background:var(--goldbg);color:#5C4410}.b2-note.bad{background:var(--rustl);color:#7A2F1C}.b2-note.ok{background:var(--okl);color:#1F5537}
+.b2-overlay{position:fixed;inset:0;background:rgba(34,32,28,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.b2-modal{background:var(--paper);border-radius:18px;box-shadow:0 30px 70px rgba(34,32,28,.3);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;box-sizing:border-box}
+.b2-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.b2-modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.b2-drawer-wrap{position:fixed;inset:0;background:rgba(34,32,28,.32);z-index:50;display:flex;justify-content:flex-end}
+.b2-drawer{background:var(--paper);width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-sizing:border-box;box-shadow:-20px 0 50px rgba(34,32,28,.18);display:flex;flex-direction:column;gap:14px}
+.b2-menu{position:absolute;z-index:30;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(34,32,28,.16);padding:6px}
+.b2-menu button,.b2-menu a{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:left;box-sizing:border-box}
+.b2-menu button:hover,.b2-menu a:hover{background:var(--sand)}
+.b2-skel{border-radius:8px;background:linear-gradient(90deg,var(--sand2),#F7F2E8,var(--sand2));background-size:200% 100%;animation:b2sk 1.2s linear infinite}
+@keyframes b2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.b2-stat{display:flex;flex-direction:column;gap:2px}.b2-stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.b2-stat span{font-size:12.5px;color:var(--mut)}
+.b2-steps{display:flex;gap:6px;flex-wrap:wrap}
+.b2-kbd{font:inherit;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);border:1px solid var(--line);color:var(--ink2)}
+.b2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.b2-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.b2-toast button{border:0;border-radius:8px;background:var(--gold);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer}
+.b2-pal{background:var(--paper);border-radius:16px;box-shadow:0 30px 70px rgba(34,32,28,.32);width:min(560px,100%);overflow:hidden;align-self:flex-start;margin-top:8vh}
+.b2-pal input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+.b2-pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.b2-pal a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
+.b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
+@media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+/* ===== B2 motion layer ===== */
+:root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+
+/* micro interactions */
+.b2-btn,.b2-ib,.b2-chip,.b2-seg button,.b2-tab,.b2-row,.b2-input,.b2-menu button,.b2-menu a,.b2-pal a,.b2-card,.sb-it{transition:background-color .18s var(--ez),border-color .18s var(--ez),color .18s var(--ez),box-shadow .22s var(--ez),transform .2s var(--ez),opacity .18s}
+.b2-btn:active:not([disabled]),.b2-ib:active,.b2-chip:active,.b2-seg button:active,.b2-sw:active{transform:scale(.95)}
+.b2-btn:hover:not([disabled]){box-shadow:0 5px 14px rgba(34,32,28,.14)}
+.b2-btn.gold:hover:not([disabled]){box-shadow:0 6px 18px rgba(205,155,45,.36)}
+.b2-btn.quiet:hover,.b2-btn.ghost:hover{box-shadow:0 3px 10px rgba(34,32,28,.07)}
+.b2-btn svg,.b2-ib svg{transition:transform .25s var(--ez)}
+.b2-btn:hover svg{transform:translateX(1px) scale(1.06)}
+.b2-ib:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(34,32,28,.08)}
+.b2-input{transition:border-color .18s var(--ez),box-shadow .22s var(--ez)}
+.b2-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,188,94,.22)}
+.b2-tab{position:relative;border-bottom-color:transparent !important}
+.b2-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transition:transform .32s var(--ez)}
+.b2-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.b2-seg button[aria-pressed="true"],.b2-chip[aria-pressed="true"]{animation:b2Press .34s var(--ezb)}
+@keyframes b2Press{0%{transform:scale(.9)}100%{transform:none}}
+.b2-sw{transition:background-color .22s var(--ez),transform .18s}
+.b2-sw::after{transition:left .34s var(--ezb),width .2s}
+.b2-sw:active::after{width:20px}
+.b2-card:hover{box-shadow:0 1px 2px rgba(34,32,28,.04),0 10px 26px rgba(34,32,28,.06)}
+a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.b2-table td{transition:background-color .16s,box-shadow .2s var(--ez)}
+.b2-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.b2-row:hover{transform:translateX(3px)}
+.b2-menu a:hover,.b2-menu button:hover,.b2-pal a:hover{transform:translateX(2px)}
+.b2-bar>i{transition:width .6s var(--ez)}
+.b2-pill i{animation:none}
+.b2-pill.bad i,.b2-pill.warn i{animation:b2Beat 2.2s ease-in-out infinite}
+@keyframes b2Beat{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+.sb-ic svg{transition:transform .25s var(--ezb)}
+.sb-it:hover .sb-ic svg{transform:scale(1.12)}
+.sb-it[aria-current="page"] .sb-ic svg{animation:b2Press .5s var(--ezb)}
+.b2-toast{transition:opacity .25s var(--ez),transform .5s var(--ezb)}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes b2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b2Fade{from{opacity:0}to{opacity:1}}
+@keyframes b2Row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes b2Modal{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes b2Drop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes b2Drawer{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes b2Menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes b2Side{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes b2Swag{from{transform:scaleX(0)}60%{transform:scaleX(1.25)}to{transform:scaleX(1)}}
+@keyframes b2Out{to{opacity:0;transform:translateY(-10px)}}
+
+/* page load: the page content rises in, block by block */
+.b2-main>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>*:nth-child(1){animation-delay:.04s}.b2-main>*:nth-child(2){animation-delay:.1s}.b2-main>*:nth-child(3){animation-delay:.16s}.b2-main>*:nth-child(4){animation-delay:.22s}.b2-main>*:nth-child(5){animation-delay:.28s}.b2-main>*:nth-child(6){animation-delay:.34s}.b2-main>*:nth-child(7){animation-delay:.4s}.b2-main>*:nth-child(8){animation-delay:.46s}.b2-main>*:nth-child(n+9){animation-delay:.52s}
+.b2-main>.b2-grid{animation:none}
+.b2-main>.b2-grid>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>.b2-grid>*:nth-child(1){animation-delay:.14s}.b2-main>.b2-grid>*:nth-child(2){animation-delay:.21s}.b2-main>.b2-grid>*:nth-child(3){animation-delay:.28s}.b2-main>.b2-grid>*:nth-child(4){animation-delay:.35s}.b2-main>.b2-grid>*:nth-child(5){animation-delay:.42s}.b2-main>.b2-grid>*:nth-child(n+6){animation-delay:.49s}
+.b2-table tbody tr{animation:b2Row .46s var(--ez) backwards}
+.b2-table tbody tr:nth-child(1){animation-delay:.26s}.b2-table tbody tr:nth-child(2){animation-delay:.29s}.b2-table tbody tr:nth-child(3){animation-delay:.32s}.b2-table tbody tr:nth-child(4){animation-delay:.35s}.b2-table tbody tr:nth-child(5){animation-delay:.38s}.b2-table tbody tr:nth-child(6){animation-delay:.41s}.b2-table tbody tr:nth-child(7){animation-delay:.44s}.b2-table tbody tr:nth-child(8){animation-delay:.47s}.b2-table tbody tr:nth-child(9){animation-delay:.5s}.b2-table tbody tr:nth-child(10){animation-delay:.53s}.b2-table tbody tr:nth-child(n+11){animation-delay:.56s}
+
+/* overlays open with motion */
+.b2-overlay,.b2-drawer-wrap{animation:b2Fade .24s ease-out}
+.b2-modal{animation:b2Modal .4s var(--ezb)}
+.b2-pal{animation:b2Drop .32s var(--ez)}
+.b2-drawer{animation:b2Drawer .42s var(--ez)}
+.b2-menu{animation:b2Menu .22s var(--ez);transform-origin:top center}
+
+/* first visit: the sidebar settles in and the curtain edge drops swag by swag */
+.b2-intro .sb-top,.b2-intro .sb-search,.b2-intro .sb-grp,.b2-intro .sb-foot{animation:b2Side .55s var(--ez) backwards}
+.b2-intro .sb-top{animation-delay:.02s}.b2-intro .sb-search{animation-delay:.08s}
+.b2-intro .sb-grp:nth-of-type(1){animation-delay:.14s}.b2-intro .sb-grp:nth-of-type(2){animation-delay:.2s}.b2-intro .sb-grp:nth-of-type(3){animation-delay:.26s}.b2-intro .sb-grp:nth-of-type(4){animation-delay:.32s}.b2-intro .sb-foot{animation-delay:.38s}
+.b2-intro .sb-edge i{animation:b2Swag .6s var(--ez) backwards}
+
+/* page change: the content lifts away before the next screen opens */
+.b2-leaving .b2-main,.b2-leaving .lg-main,.b2-leaving .lg-side>*{animation:b2Out .22s var(--ez) forwards !important}
+
+/* sign in screen */
+.lg-side>*{animation:b2Side .6s var(--ez) backwards}
+.lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
+.lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+/* screen */
+.rs-band{background:var(--forest);color:var(--cream);border-radius:18px;overflow:hidden}
+.rs-figs{display:flex;flex-wrap:wrap;row-gap:14px;padding:18px 0 4px}
+.rs-fig{flex:1 1 200px;min-width:0;padding:2px 22px;border-left:1px solid rgba(250,247,241,.14);display:flex;flex-direction:column;gap:4px}
+.rs-fig:first-child{border-left:0}
+.rs-fig span{font-size:12.5px;color:rgba(250,247,241,.68)}
+.rs-fig b{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.rs-fig em{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(227,188,94,.16);color:var(--goldl)}
+.rs-fig small{font-size:12px;color:rgba(250,247,241,.62)}
+.rs-clock{margin-top:14px;padding:14px 22px 6px;border-top:1px solid rgba(250,247,241,.14)}
+.rs-axis{position:relative;height:18px;margin-left:150px;font-size:10.5px;color:rgba(250,247,241,.6)}
+.rs-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.rs-axis span:first-child{transform:none;color:var(--goldl);font-weight:600}
+.rs-axis span:last-child{transform:translateX(-100%)}
+.rs-lanes{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.rs-lane{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0}
+.rs-lane>span{font-size:12px;color:rgba(250,247,241,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.rs-track{position:relative;height:22px;border-radius:6px;background:rgba(250,247,241,.06)}
+.rs-tick{position:absolute;top:-4px;bottom:-4px;width:1px;background:rgba(250,247,241,.12)}
+.rs-bar{position:absolute;top:3px;bottom:3px;border-radius:5px;border:0;padding:0 8px;font:inherit;font-size:11px;font-weight:600;color:var(--ink);text-align:right;cursor:pointer;white-space:nowrap;overflow:hidden;min-width:34px;box-sizing:border-box}
+.rs-bar.cut{border-top-left-radius:0;border-bottom-left-radius:0}
+.rs-bar:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
+.rs-rem{position:absolute;top:-2px;width:3px;height:26px;margin-left:-1px;border-radius:2px;background:var(--cream);opacity:.85;pointer-events:none}
+.rs-now{position:absolute;left:0;top:-6px;bottom:-6px;width:2px;background:var(--goldl)}
+.rs-out{margin:10px 0 0;padding:10px 22px;border-top:1px solid rgba(250,247,241,.14);background:rgba(0,0,0,.12);font-size:13px;color:rgba(250,247,241,.86)}
+.rs-hold{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .15s,opacity .3s}
+.rs-hold.soon{border-color:#E2B5A7;background:#FDF8F5}
+.rs-hold:hover{border-color:var(--line2)}
+.rs-ring{position:relative;width:76px;height:76px}
+.rs-ring svg{display:block;transform:rotate(-90deg)}
+.rs-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:-.01em;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.rs-ring small{font-family:Inter,sans-serif;font-size:10.5px;font-weight:500;color:var(--mut)}
+.rs-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut);margin-top:3px}
+.rs-items{margin:8px 0 0;font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px}
+.rs-it{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px 0 3px;border-radius:9px;background:var(--sand);max-width:100%;box-sizing:border-box}
+.rs-it span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-ph{display:block;flex:none;width:28px;height:28px;border-radius:7px;object-fit:cover;background:#EFE8DA}
+.rs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rs-seg{display:flex;flex-wrap:wrap;gap:6px}
+.rs-opt{border:1px solid var(--line2);background:var(--paper);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;min-width:64px}
+.rs-opt[aria-pressed="true"],.rs-opt[aria-checked="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.rs-opt:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.rs-opt small{display:block;font-weight:400;font-size:11.5px;opacity:.8;margin-top:1px}
+.rs-tg{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid #F1EBDF}
+.rs-tg:first-child{border-top:0}
+.rs-tg.dim{opacity:.5}
+.rs-tg b{display:block;font-size:13.5px;font-weight:600}
+.rs-tg small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.rs-step{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--paper)}
+.rs-step button{width:30px;height:32px;border:0;background:none;font:inherit;font-size:16px;color:var(--ink2);cursor:pointer}
+.rs-step button:hover{background:var(--sand)}
+.rs-step button[disabled]{opacity:.35;cursor:not-allowed}
+.rs-step button:focus-visible{outline:2px solid var(--goldt);outline-offset:-2px}
+.rs-step span{min-width:58px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.rs-buf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #F1EBDF;font-size:13px}
+.rs-buf:first-child{border-top:0}
+.rs-buf small{display:block;font-size:12px;color:var(--mut)}
+.rs-sec{padding:16px 0;border-top:1px solid var(--line)}
+.rs-sec:first-of-type{border-top:0;padding-top:4px}
+.rs-save{position:relative;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:6px -6px -6px;border-radius:12px;background:var(--sand);border:1px solid var(--line)}
+.rs-save.dirty{position:sticky;bottom:12px;box-shadow:0 10px 24px rgba(34,32,28,.22);background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.rs-save.dirty .b2-btn.ghost{background:transparent;color:var(--cream);border-color:rgba(250,247,241,.4)}
+.rs-prev{padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2);line-height:1.5}
+.rs-prev b{color:var(--ink);font-weight:600}
+.rs-tl{position:relative;height:30px;margin:12px 4px 4px}
+.rs-tl i{position:absolute;top:13px;left:0;right:0;height:4px;border-radius:2px;background:var(--sand2)}
+.rs-tl span{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line2)}
+.rs-tll{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+.rs-bulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:var(--forest);color:var(--cream);font-size:13px;margin-bottom:10px}
+.rs-bulk .b2-btn.ghost{background:transparent;color:var(--cream);border-color:rgba(250,247,241,.4)}
+.rs-colmenu{position:relative}
+.rs-colmenu .b2-menu{right:0;top:38px}
+.rs-pg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.rs-pg button[aria-current="page"]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+mark{background:var(--goldbg);color:inherit;border-radius:3px;padding:0 1px}
+mark:empty{display:none}
+.rs-who{white-space:nowrap}
+@media (max-width:760px){.rs-lane{grid-template-columns:76px minmax(0,1fr)}.rs-lane>span{font-size:11px}.rs-axis{margin-left:76px}.rs-axis span:not(:first-child):not(:last-child){display:none}.rs-hold{grid-template-columns:1fr}.rs-fig{flex-basis:45%;border-left:0}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<nav aria-label="Main" class="sb {{ sb.cls }}" style="background: #23362C; color: #FAF7F1">
+<div class="sb-edge" aria-hidden="true"><template data-sc-for list="{{ sb.swags }}" as="w" hint-placeholder-count="60"><i style="animation-delay: {{ w.d }}ms"></i></template></div>
+<div class="sb-in">
+<div class="sb-top">
+<span aria-hidden="true" class="sb-logo">A</span>
+<span class="sb-lbl sb-brand"><b>Ascend Events</b><small>Operations</small></span>
+<button type="button" class="sb-col sb-btn" onClick="{{ sb.toggle }}" aria-expanded="{{ sb.exp }}" aria-label="{{ sb.colL }}" data-tip="{{ sb.colL }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sb.colD }}"></path></svg></button>
+<button type="button" class="sb-burger sb-btn" onClick="{{ sb.mToggle }}" aria-expanded="{{ sb.mExp }}" aria-label="{{ sb.mL }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ sb.mD }}"></path></svg></button>
+</div>
+<div class="sb-body">
+<button type="button" class="sb-search sb-it" onClick="{{ sh.palOpen }}" data-tip="Search or jump to  ⌘K" aria-label="Search or jump to, shortcut Command K"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span class="sb-lbl" style="flex: 1; text-align: left">Search or jump to</span><kbd class="sb-lbl">⌘K</kbd></button>
+<template data-sc-for list="{{ sb.groups }}" as="g" hint-placeholder-count="4">
+<div class="sb-grp" role="group" aria-label="{{ g.t }}">
+<span class="sb-sec-t">{{ g.t }}</span><i class="sb-rule" aria-hidden="true"></i>
+<template data-sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+<a href="{{ n.href }}" class="sb-it" aria-current="{{ n.cur }}" data-tip="{{ n.tip }}" aria-label="{{ n.aria }}"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><i class="sb-dot" style="background: {{ n.bc }}"></i></template></span><span class="sb-lbl" style="flex: 1">{{ n.l }}</span><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><span class="sb-lbl sb-bd" style="background: {{ n.bc }}; color: {{ n.bt }}">{{ n.b }}</span></template></a>
+</template>
+</div>
+</template>
+<div class="sb-foot">
+<a href="V5-Home.html" class="sb-it" data-tip="View the live website" aria-label="View the live website, opens in a new tab"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"></path></svg></span><span class="sb-lbl">View live website</span></a>
+<a href="#" class="sb-it" data-tip="Help and guides" aria-label="Help and guides"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"></path></svg></span><span class="sb-lbl">Help and guides</span></a>
+<a href="B2-Account.html" class="sb-user sb-it" aria-current="{{ sb.acct }}" data-tip="Sam Mitchell · Owner" aria-label="My account, Sam Mitchell, Owner"><span class="sb-av" aria-hidden="true">SM</span><span class="sb-lbl sb-uname"><b style="font-weight: 600; font-size: 13px">Sam Mitchell</b><small style="font-size: 11.5px; color: rgba(250,247,241,.6)">Owner · signed in</small></span><svg class="sb-lbl" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"></path></svg></a>
+</div>
+</div>
+</div>
+</nav>
+
+<main class="b2-main">
+<div class="b2-head">
+<div><p class="b2-eyebrow">Today · holds</p><h1 class="b2-h1">Holds and reservation rules</h1><p class="b2-sub">When you approve a request and send the payment link, the items are held for the customer. Watch the clock, extend or release holds, and set how long they last.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="b2-btn ghost" href="B2-Availability.html">Availability calendar</a><a class="b2-btn gold" href="B2-Bookings.html">Requests to review</a></div>
+</div>
+
+<section class="rs-band" aria-label="Hold clock">
+<div class="rs-figs"><template data-sc-for list="{{ figs }}" as="f" hint-placeholder-count="4"><div class="rs-fig"><span>{{ f.l }}</span><b>{{ f.v }}<em>{{ f.tag }}</em></b><small>{{ f.sub }}</small></div></template></div>
+<div class="rs-clock">
+<div class="rs-axis" aria-hidden="true"><template data-sc-for list="{{ axis }}" as="a" hint-placeholder-count="6"><span style="left: {{ a.x }}%">{{ a.l }}</span></template></div>
+<div class="rs-lanes" role="group" aria-label="Live holds over the next 48 hours">
+<template data-sc-for list="{{ lanes }}" as="h" hint-placeholder-count="4"><div class="rs-lane"><span>{{ h.ref }} · {{ h.who }}</span><div class="rs-track"><template data-sc-for list="{{ ticks }}" as="t" hint-placeholder-count="6"><i class="rs-tick" style="left: {{ t.x }}%"></i></template><i class="rs-now" aria-hidden="true"></i><button type="button" class="rs-bar {{ h.cut }}" style="left: {{ h.l }}%; width: {{ h.w }}%; background: {{ h.c }}" aria-label="{{ h.aria }}" onMouseEnter="{{ h.hov }}" onFocus="{{ h.hov }}" onClick="{{ h.ext }}">{{ h.left }}</button><template data-sc-if value="{{ h.hasRem }}" hint-placeholder-val="{{ true }}"><i class="rs-rem" style="left: {{ h.r }}%"></i></template></div></div></template>
+<template data-sc-if value="{{ noHolds }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 0; font-size: 13px; color: rgba(250,247,241,.7)">No holds running. The clock fills when you approve a request.</p></template>
+</div>
+</div>
+<p class="rs-out" aria-live="polite">{{ clockOut }}</p>
+</section>
+
+<div class="b2-grid">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<section class="b2-card" aria-labelledby="rs-live-h">
+<div class="b2-card-h"><div><h2 id="rs-live-h" class="b2-h2">Live holds <span class="b2-count">{{ holdN }}</span></h2><p class="b2-sub" style="margin-top: 2px">Approved, payment link out. Counting down now.</p></div>
+<div class="b2-seg" role="group" aria-label="Sort holds"><template data-sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.l }}</button></template></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<template data-sc-for list="{{ holds }}" as="h" hint-placeholder-count="3"><article class="rs-hold {{ h.cls }}" aria-label="{{ h.aria }}">
+<div class="rs-ring" role="img" aria-label="{{ h.ringA }}"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="none" stroke="#EFE8DA" stroke-width="7"></circle><circle cx="38" cy="38" r="32" fill="none" stroke="{{ h.rc }}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ h.dash }}"></circle></svg><b>{{ h.left }}<small>left</small></b></div>
+<div style="min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><b style="font-size: 14.5px; font-weight: 600">{{ h.ref }} · {{ h.who }}</b><template data-sc-for list="{{ h.pills }}" as="p" hint-placeholder-count="1"><span class="b2-pill {{ p.c }}"><i></i>{{ p.l }}</span></template><span style="margin-left: auto; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">{{ h.value }}</span></div>
+<div class="rs-meta"><span>Event {{ h.event }}</span><span>{{ h.pc }}</span><span>Link sent {{ h.sent }}</span><span>Ends {{ h.ends }}</span></div>
+<div class="rs-items"><template data-sc-for list="{{ h.its }}" as="i" hint-placeholder-count="3"><span class="rs-it"><img class="rs-ph" src="{{ i.ph }}" alt="" loading="lazy"><span>{{ i.t }}</span></span></template></div>
+<template data-sc-if value="{{ h.hasNote }}" hint-placeholder-val="{{ false }}"><div class="b2-note {{ h.noteCls }}" style="margin-top: 8px; padding: 8px 11px; font-size: 12.5px">{{ h.note }}</div></template>
+<div class="rs-acts"><button type="button" class="b2-btn sm" onClick="{{ h.ext }}" aria-label="{{ h.extL }}">Extend</button><button type="button" class="b2-btn ghost sm" onClick="{{ h.resend }}" aria-label="{{ h.resL }}">Resend link</button><button type="button" class="b2-btn danger sm" onClick="{{ h.rel }}" aria-label="{{ h.relL }}">Release now</button><a class="b2-btn quiet sm" href="B2-BookingDetail.html">Open booking</a></div>
+</div>
+</article></template>
+<template data-sc-if value="{{ noHolds }}" hint-placeholder-val="{{ false }}"><div class="b2-empty"><b style="display: block; color: #22201C; margin-bottom: 4px">No items are on hold right now</b>Holds appear here when you approve a request and send the payment link.</div></template>
+</div>
+</section>
+
+<section class="b2-card" aria-labelledby="rs-his-h">
+<div class="b2-card-h"><div><h2 id="rs-his-h" class="b2-h2">Hold history</h2><p class="b2-sub" style="margin-top: 2px">Last 14 days: confirmed on payment, expired or released.</p></div><button type="button" class="b2-btn ghost sm" onClick="{{ T.exportAll }}">Export CSV</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px">
+<div class="b2-search" style="flex: 1; min-width: 200px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="b2-input" type="search" placeholder="Search history" value="{{ T.q }}" onInput="{{ T.onQ }}" aria-label="Search hold history"></div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><template data-sc-for list="{{ T.chips }}" as="c" hint-placeholder-count="4"><button type="button" class="b2-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }} <span class="b2-count">{{ c.n }}</span></button></template></div>
+<div class="rs-colmenu"><button type="button" class="b2-btn ghost sm" aria-expanded="{{ T.colOpen }}" aria-haspopup="true" onClick="{{ T.toggleCols }}">Columns</button>
+<template data-sc-if value="{{ T.colShow }}" hint-placeholder-val="{{ false }}"><div class="b2-menu" role="group" aria-label="Show columns"><template data-sc-for list="{{ T.colOpts }}" as="o" hint-placeholder-count="3"><label class="b2-check" style="padding: 7px 10px"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}">{{ o.l }}</label></template></div></template></div>
+</div>
+<template data-sc-if value="{{ T.hasSel }}" hint-placeholder-val="{{ false }}"><div class="rs-bulk" aria-live="polite"><b>{{ T.selN }} selected</b><button type="button" class="b2-btn gold sm" onClick="{{ T.exportSel }}">Export selected</button><button type="button" class="b2-btn ghost sm" onClick="{{ T.clearSel }}">Clear</button></div></template>
+<div class="b2-tablewrap"><table class="b2-table">
+<thead><tr><th style="width: 34px"><input type="checkbox" class="b2-check" aria-label="Select all rows on this page" checked="{{ T.allOn }}" onChange="{{ T.toggleAll }}" style="width: 16px; height: 16px; accent-color: #23362C"></th>
+<template data-sc-for list="{{ T.heads }}" as="h" hint-placeholder-count="4"><th aria-sort="{{ h.sort }}" class="{{ h.cls }}"><template data-sc-if value="{{ h.canSort }}" hint-placeholder-val="{{ true }}"><button type="button" class="b2-sortbtn" onClick="{{ h.pick }}">{{ h.l }}<span aria-hidden="true">{{ h.arrow }}</span></button></template><template data-sc-if value="{{ h.plain }}" hint-placeholder-val="{{ false }}">{{ h.l }}</template></th></template><th class="b2-hide-m"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+<tbody><template data-sc-for list="{{ T.rows }}" as="r" hint-placeholder-count="5"><tr class="{{ r.cls }}">
+<td><input type="checkbox" aria-label="{{ r.selL }}" checked="{{ r.on }}" onChange="{{ r.toggle }}" style="width: 16px; height: 16px; accent-color: #23362C"></td>
+<td><div style="display: flex; align-items: center; gap: 10px"><span class="b2-av" aria-hidden="true">{{ r.ini }}</span><span class="rs-who" style="line-height: 1.25"><b style="font-weight: 600">{{ r.ref.a }}<mark>{{ r.ref.m }}</mark>{{ r.ref.b }}</b><small style="display: block; font-size: 12px; color: #6A6358">{{ r.who.a }}<mark>{{ r.who.m }}</mark>{{ r.who.b }}</small></span></div></td>
+<template data-sc-if value="{{ T.showOut }}" hint-placeholder-val="{{ true }}"><td><span class="b2-pill {{ r.pill }}"><i></i>{{ r.out }}</span></td></template>
+<template data-sc-if value="{{ T.showWhen }}" hint-placeholder-val="{{ true }}"><td style="white-space: nowrap; color: #4A453D">{{ r.when }}</td></template>
+<template data-sc-if value="{{ T.showDet }}" hint-placeholder-val="{{ true }}"><td class="b2-hide-m" style="color: #4A453D; min-width: 200px; font-size: 13px">{{ r.det.a }}<mark>{{ r.det.m }}</mark>{{ r.det.b }}</td></template>
+<td class="b2-hide-m"><a class="b2-btn quiet sm" href="B2-BookingDetail.html" aria-label="{{ r.openL }}">Open</a></td>
+</tr></template></tbody>
+</table>
+<template data-sc-if value="{{ T.none }}" hint-placeholder-val="{{ false }}"><div style="padding: 26px 16px; text-align: center; color: #6A6358; font-size: 13.5px"><b style="display: block; color: #22201C; margin-bottom: 4px">No holds match</b>Try a shorter search or another outcome.<div style="margin-top: 10px"><button type="button" class="b2-btn ghost sm" onClick="{{ T.reset }}">Reset filters</button></div></div></template>
+</div>
+<div class="rs-pg"><span aria-live="polite">{{ T.foot }}</span><div style="display: flex; align-items: center; gap: 6px"><label class="b2-hide-m" for="rs-size">Rows</label><select id="rs-size" class="b2-input" style="width: 76px; height: 30px" onChange="{{ T.onSize }}"><template data-sc-for list="{{ T.sizes }}" as="z" hint-placeholder-count="3"><option value="{{ z.v }}" selected="{{ z.on }}">{{ z.v }}</option></template></select><button type="button" class="b2-ib" style="width: 30px; height: 30px" aria-label="Previous page" disabled="{{ T.noPrev }}" onClick="{{ T.prev }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg></button><template data-sc-for list="{{ T.pages }}" as="p" hint-placeholder-count="2"><button type="button" class="b2-ib" style="width: 30px; height: 30px; font-size: 12.5px; font-weight: 600" aria-current="{{ p.cur }}" aria-label="{{ p.l }}" onClick="{{ p.pick }}">{{ p.n }}</button></template><button type="button" class="b2-ib" style="width: 30px; height: 30px" aria-label="Next page" disabled="{{ T.noNext }}" onClick="{{ T.next }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg></button></div></div>
+</section>
+</div>
+
+<section class="b2-card" style="grid-column: span 5; align-self: start" aria-labelledby="rs-rules-h">
+<div class="b2-card-h" style="margin-bottom: 4px"><div><h2 id="rs-rules-h" class="b2-h2">Reservation rules</h2><p class="b2-sub" style="margin-top: 2px">Changes apply to new holds only.</p></div><span class="b2-pill {{ R.statePill }}">{{ R.stateL }}</span></div>
+
+<div class="rs-sec">
+<h3 class="b2-h3" id="rs-len-l">How long a hold lasts</h3>
+<p class="b2-help" style="margin: 2px 0 10px">Starts when the payment link is sent.</p>
+<div class="rs-seg" role="radiogroup" aria-labelledby="rs-len-l"><template data-sc-for list="{{ R.lens }}" as="o" hint-placeholder-count="5"><button type="button" class="rs-opt" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}">{{ o.l }}</button></template></div>
+<template data-sc-if value="{{ R.custom }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; margin-top: 10px; align-items: flex-start"><label class="b2-field" style="width: 110px"><span class="b2-label">Length</span><input class="b2-input {{ R.cCls }}" type="number" min="1" value="{{ R.cNum }}" onInput="{{ R.onCNum }}" aria-invalid="{{ R.cBad }}" aria-describedby="rs-cerr"></label><label class="b2-field" style="width: 130px"><span class="b2-label">Unit</span><select class="b2-input" onChange="{{ R.onCUnit }}"><template data-sc-for list="{{ R.units }}" as="u" hint-placeholder-count="3"><option value="{{ u.v }}" selected="{{ u.on }}">{{ u.l }}</option></template></select></label></div>
+<template data-sc-if value="{{ R.hasCErr }}" hint-placeholder-val="{{ false }}"><p id="rs-cerr" class="b2-err" role="alert" style="margin: 6px 0 0">{{ R.cErr }}</p></template></template>
+</div>
+
+<div class="rs-sec">
+<div style="display: flex; align-items: center; gap: 12px"><button type="button" class="b2-sw" role="switch" aria-checked="{{ R.remOn }}" aria-labelledby="rs-rem-l" onClick="{{ R.toggleRem }}"></button><div><b id="rs-rem-l" style="font-size: 13.5px; font-weight: 600">Remind the customer before the hold ends</b><small style="display: block; font-size: 12.5px; color: #6A6358">A short email with the payment link again.</small></div></div>
+<template data-sc-if value="{{ R.remind }}" hint-placeholder-val="{{ true }}"><div class="rs-seg" role="radiogroup" aria-label="Reminder time" style="margin-top: 10px"><template data-sc-for list="{{ R.rems }}" as="o" hint-placeholder-count="3"><button type="button" class="rs-opt" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}">{{ o.l }}<small>before the end</small></button></template></div>
+<template data-sc-if value="{{ R.remWarn }}" hint-placeholder-val="{{ false }}"><div class="b2-note warn" style="margin-top: 10px">The hold is shorter than this, so the reminder goes out with the payment link. Pick a shorter reminder.</div></template></template>
+<div class="rs-tl" aria-hidden="true"><i></i><span style="left: 0%; background: #23362C"></span><template data-sc-if value="{{ R.showRem }}" hint-placeholder-val="{{ true }}"><span style="left: {{ R.remX }}%; background: #E3BC5E"></span></template><span style="left: 100%; background: #B5543A"></span></div>
+<div class="rs-tll" aria-hidden="true"><span>Link sent</span><template data-sc-if value="{{ R.showRem }}" hint-placeholder-val="{{ true }}"><span>Reminder</span></template><span>{{ R.endL }}</span></div>
+</div>
+
+<div class="rs-sec">
+<h3 class="b2-h3" style="margin-bottom: 2px">At the end of a hold, and on payment</h3>
+<template data-sc-for list="{{ R.tgls }}" as="t" hint-placeholder-count="4"><div class="rs-tg {{ t.dim }}"><button type="button" class="b2-sw" role="switch" aria-checked="{{ t.on }}" aria-label="{{ t.l }}" disabled="{{ t.off }}" onClick="{{ t.toggle }}" style="margin-top: 1px"></button><span><b>{{ t.l }}</b><small>{{ t.s }}</small></span></div></template>
+</div>
+
+<div class="rs-sec">
+<h3 class="b2-h3">Buffer days</h3>
+<p class="b2-help" style="margin: 2px 0 6px">Days kept free after a collection to clean, dry and check items before they can go out again. The calendar and website both use these.</p>
+<template data-sc-for list="{{ R.bufs }}" as="b" hint-placeholder-count="4"><div class="rs-buf"><span>{{ b.l }}<small>{{ b.s }}</small></span><span class="rs-step"><button type="button" aria-label="{{ b.decL }}" disabled="{{ b.decOff }}" onClick="{{ b.dec }}">−</button><span aria-live="polite">{{ b.v }}</span><button type="button" aria-label="{{ b.incL }}" disabled="{{ b.incOff }}" onClick="{{ b.inc }}">+</button></span></div></template>
+<div class="rs-buf" style="border-top: 1px solid #E3DACB; margin-top: 4px"><span>Minimum notice for website requests<small>Customers can't request a delivery sooner than this.</small></span><span class="rs-step"><button type="button" aria-label="One day less notice" disabled="{{ R.ntDecOff }}" onClick="{{ R.ntDec }}">−</button><span aria-live="polite">{{ R.notice }}</span><button type="button" aria-label="One day more notice" disabled="{{ R.ntIncOff }}" onClick="{{ R.ntInc }}">+</button></span></div>
+</div>
+
+<div class="rs-sec">
+<h3 class="b2-h3" id="rs-can-l">When a confirmed booking is cancelled, release the items</h3>
+<div class="rs-seg" role="radiogroup" aria-labelledby="rs-can-l" style="margin-top: 10px"><template data-sc-for list="{{ R.cans }}" as="c" hint-placeholder-count="3"><button type="button" class="rs-opt" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }}</button></template></div>
+<p class="b2-help" style="margin: 8px 0 0">{{ R.canDesc }}</p>
+</div>
+
+<div class="rs-sec">
+<h3 class="b2-h3" style="margin-bottom: 8px">What this means</h3>
+<p class="rs-prev" aria-live="polite">{{ R.preview }}</p>
+</div>
+
+<div class="rs-save {{ R.saveCls }}"><span style="flex: 1; font-size: 13px; font-weight: 600" aria-live="polite">{{ R.dirtyText }}</span><button type="button" class="b2-btn ghost sm" disabled="{{ R.clean }}" onClick="{{ R.discard }}">Discard</button><button type="button" class="b2-btn gold sm" disabled="{{ R.cantSave }}" onClick="{{ R.save }}">Save rules</button></div>
+</section>
+</div>
+</main>
+<template data-sc-if value="{{ M.open }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ M.close }}"><div class="b2-modal" role="{{ M.role }}" aria-modal="true" aria-labelledby="rs-m-h" aria-describedby="rs-m-b" onClick="{{ M.stop }}" onKeyDown="{{ M.key }}">
+<div class="b2-modal-h"><div><h2 id="rs-m-h" class="b2-h2">{{ M.title }}</h2><p id="rs-m-b" class="b2-sub" style="margin-top: 4px">{{ M.body }}</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ M.close }}" data-rsclose="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<template data-sc-if value="{{ M.isExt }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><label for="rs-ext" class="b2-label">Extend by</label><b style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">+{{ M.ext }} h</b></div>
+<input id="rs-ext" type="range" min="1" max="48" step="1" value="{{ M.ext }}" onInput="{{ M.onExt }}" style="width: 100%; accent-color: #23362C; margin: 8px 0" aria-valuetext="{{ M.extText }}">
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><template data-sc-for list="{{ M.quick }}" as="q" hint-placeholder-count="3"><button type="button" class="b2-chip" aria-pressed="{{ q.on }}" onClick="{{ q.pick }}">{{ q.l }}</button></template></div>
+<div class="b2-note" style="margin-top: 12px">New end: <b style="margin-left: 4px">{{ M.newEnd }}</b></div>
+</template>
+<template data-sc-if value="{{ M.isRel }}" hint-placeholder-val="{{ false }}"><div class="b2-note bad">{{ M.relNote }}</div></template>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 14px"><button type="button" class="b2-sw" role="switch" aria-checked="{{ M.tell }}" aria-labelledby="rs-m-t" onClick="{{ M.toggleTell }}"></button><span id="rs-m-t" style="font-size: 13.5px">Email {{ M.who }} about this</span></div>
+<div class="b2-modal-f"><button type="button" class="b2-btn ghost" onClick="{{ M.close }}">Cancel</button><button type="button" class="{{ M.okCls }}" onClick="{{ M.ok }}">{{ M.okL }}</button></div>
+</div></div></template>
+<div class="b2-toast {{ sh.tCls }}" role="status" aria-live="polite"><span>{{ sh.tMsg }}</span><template data-sc-if value="{{ sh.tUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sh.undo }}">Undo</button></template></div>
+<template data-sc-if value="{{ sh.pal }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ sh.palClose }}"><div class="b2-pal" role="dialog" aria-modal="true" aria-label="Search or jump to" onClick="{{ sh.palStop }}"><input type="text" placeholder="Search screens, or type a booking" value="{{ sh.palQ }}" onInput="{{ sh.palInput }}" onKeyDown="{{ sh.palKey }}" aria-label="Search screens"><ul><template data-sc-for list="{{ sh.palList }}" as="p" hint-placeholder-count="6"><li><a href="{{ p.href }}" aria-selected="{{ p.sel }}">{{ p.l }}<small>{{ p.g }}</small></a></li></template></ul><template data-sc-if value="{{ sh.palEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; color: #6A6358; font-size: 13.5px">Nothing matches. Try a screen name such as Payments.</p></template></div></div></template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2194}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._navCur = "Holds";
+this.state = Object.assign({ sbc: false, mOpen: false, palOpen: false, palQ: '', palI: 0, toast: null }, { rsTick: 0, rsHov: null, rsSort: 'end', rsDlg: null, rsExt: 24, rsTell: true, rsOut: 'all', rsQ: '', rsSortK: 'when', rsSortD: 'desc', rsPage: 1, rsSize: 5, rsSel: {}, rsCols: { out: true, when: true, det: true }, rsColOpen: false, rsResent: {},
+rsRules: { len: '24h', cNum: '12', cUnit: 'hours', remind: true, rem: '3h', autoRelease: true, emailCust: true, autoConfirm: true, pendCount: true, cancel: 'refund', buf: { marquees: 1, furniture: 0, heatlight: 0, linen: 2 }, notice: 3 },
+rsSaved: { len: '24h', cNum: '12', cUnit: 'hours', remind: true, rem: '3h', autoRelease: true, emailCust: true, autoConfirm: true, pendCount: true, cancel: 'refund', buf: { marquees: 1, furniture: 0, heatlight: 0, linen: 2 }, notice: 3 },
+rsHolds: [
+{ ref: 'ASC-2045', who: 'Harjit B.', exp: 2294, total: 86400, sent: 'Sun 13 Dec, 12:20', event: 'Mon 21 Dec', pc: 'SG6 · 7 mi', value: 566, link: 170, items: '6 Round tables, 50 Chiavari chairs, 2 Patio heaters', frees: '2 Patio heaters on Sun 20 and Mon 21 Dec, which clears the heater clash', declined: true },
+{ ref: 'ASC-2047', who: 'Tom R.', exp: 24480, total: 86400, sent: 'Sun 13 Dec, 18:30', event: 'Sat 16 Jan', pc: 'AL1 · 14 mi', value: 880, link: 264, items: 'Clear span 6×12, 3 Patio heaters', frees: '1 Clear span 6×12 and 3 Patio heaters for 15 to 17 Jan', declined: false },
+{ ref: 'ASC-2046', who: 'Grace M.', exp: 76980, total: 86400, sent: 'Mon 14 Dec, 09:05', event: 'Sat 9 Jan', pc: 'SG1 · 3 mi', value: 1240, link: 372, items: 'Clear span 6×12, 60 Chiavari chairs, 4 Patio heaters', frees: '1 Clear span 6×12, 60 Chiavari chairs and 4 Patio heaters for 8 to 10 Jan', declined: false },
+{ ref: 'ASC-2054', who: 'Nadia H.', exp: 81180, total: 86400, sent: 'Mon 14 Dec, 10:15', event: 'Thu 31 Dec', pc: 'SG2 · 2 mi', value: 780, link: 234, items: 'Clear span 6×12, 2 Patio heaters, 2 Festoon lights', frees: '1 Clear span 6×12 for New Year, the last one free that week', declined: false }
+],
+rsHist: [
+{ id: 'h1', ref: 'ASC-2044', who: 'Marcus B.', k: 'conf', when: 'Sun 13 Dec, 19:05', n: 12, det: 'Paid £1,445 in full by card. Booking confirmed automatically.' },
+{ id: 'h2', ref: 'ASC-2041', who: 'Priya S.', k: 'conf', when: 'Sat 12 Dec, 14:22', n: 11, det: 'Deposit of £200 paid. Confirmed automatically, balance due 7 days before.' },
+{ id: 'h3', ref: 'ASC-2037', who: 'Chris N.', k: 'exp', when: 'Thu 10 Dec, 16:05', n: 10, det: 'No payment in 24 hours. Items released and the customer emailed.' },
+{ id: 'h4', ref: 'ASC-2043', who: 'Daniel O.', k: 'conf', when: 'Thu 10 Dec, 10:48', n: 9, det: 'Deposit of £384 paid by card. Confirmed automatically.' },
+{ id: 'h5', ref: 'ASC-2040', who: 'Sophie T.', k: 'conf', when: 'Wed 9 Dec, 18:30', n: 8, det: 'Paid £1,120 in full. Confirmed automatically.' },
+{ id: 'h6', ref: 'ASC-2039', who: 'Mark L.', k: 'conf', when: 'Tue 8 Dec, 16:30', n: 7, det: 'Paid £1,260 in full by bank transfer. Confirmed by Sam.' },
+{ id: 'h7', ref: 'ASC-2036', who: 'Leah K.', k: 'rel', when: 'Mon 7 Dec, 15:30', n: 6, det: 'Customer asked to move the date. New request ASC-2053 sent instead.' },
+{ id: 'h8', ref: 'ASC-2038', who: 'Ruth D.', k: 'conf', when: 'Sun 6 Dec, 11:10', n: 5, det: 'Deposit of £356 paid. Confirmed automatically.' },
+{ id: 'h9', ref: 'ASC-2035', who: 'James W.', k: 'exp', when: 'Sat 5 Dec, 09:00', n: 4, det: 'No payment in 24 hours after a reminder. Items released.' },
+{ id: 'h10', ref: 'ASC-2034', who: 'Sophie T.', k: 'rel', when: 'Fri 4 Dec, 12:00', n: 3, det: 'Duplicate request. Kept ASC-2040 and released this one.' },
+{ id: 'h11', ref: 'ASC-2033', who: 'Mark L.', k: 'conf', when: 'Thu 3 Dec, 17:45', n: 2, det: 'Paid in full by card. Confirmed automatically.' },
+{ id: 'h12', ref: 'ASC-2032', who: 'Priya S.', k: 'conf', when: 'Wed 2 Dec, 08:30', n: 1, det: 'Deposit paid by card. Confirmed automatically.' }
+] });
+try { this.state.sbc = window.localStorage.getItem('ascendNavCollapsed') === '1'; } catch (e) {}
+var self = this;
+this.b2MotionEarly(); setTimeout(function () { self.b2Motion(); }, 0);
+if (!window.__b2k) { window.__b2k = true; window.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); var b = document.querySelector('.sb-search'); if (b) b.click(); } }); }
+}
+
+toast(msg, undo) { var self = this; clearTimeout(this._tt); this._tt = setTimeout(function () { self.setState({ toast: null }); }, 4200); this.setState({ toast: { msg: msg, undo: undo || null } }); }
+b2Nav() {
+return [['Today', [['Overview', 'B2-Dashboard'], ['Bookings', 'B2-Bookings', 3, 'to review', 'gold'], ['Calendar', 'B2-Availability'], ['Deliveries', 'B2-Deliveries', 1, 'van out now', 'cream'], ['Holds', 'B2-Reservations', 4, 'live holds', 'gold']]],
+['Catalogue', [['Products', 'B2-Products'], ['Categories', 'B2-Categories'], ['Stock', 'B2-Inventory', 4, 'items fully out soon', 'rust'], ['Delivery pricing', 'B2-DeliveryPricing']]],
+['People and money', [['Customers', 'B2-Customers'], ['Enquiries', 'B2-Enquiries', 2, 'new, not answered', 'gold'], ['Payments', 'B2-Payments', 1, 'card declined', 'rust'], ['Documents', 'B2-Documents']]],
+['Website', [['SEO', 'B2-Seo', 3, 'pages need attention', 'gold'], ['Articles', 'B2-Articles']]],
+['Setup', [['Reports', 'B2-Reports'], ['Team', 'B2-Users']]]];
+}
+b2Side() {
+var self = this, st = this.state, c = st.sbc, cur = this._navCur || '';
+var I = { Overview: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z', Bookings: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', Calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', Deliveries: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z', Holds: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2', Products: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', Categories: 'M3 6h7l2 2h9v11H3z', Stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'Delivery pricing': 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z', Customers: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', Enquiries: 'M4 5h16v11H9l-5 4z', Payments: 'M3 6h18v12H3zM3 10h18', Documents: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', Reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3', SEO: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M7.5 10.5h6M10.5 7.5v6', Articles: 'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4', Team: 'M9 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M1.5 19c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3M17 8a3 3 0 1 1-6 0M13.5 14.9c.7-.1 1.5-.2 2.5-.2 2.1 0 3.9 1.5 4.5 4.3', Integrations: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3', Notifications: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' };
+var BC = { gold: ['#E3BC5E', '#22201C'], cream: ['#FAF7F1', '#23362C'], rust: ['#D9735A', '#FFFFFF'] };
+function save(v) { try { window.localStorage.setItem('ascendNavCollapsed', v ? '1' : '0'); } catch (e) {} }
+return {
+swags: (function () { var a = []; for (var i = 0; i < 72; i++) a.push({ d: i * 28 }); return a; })(),
+cls: (c ? 'sb-c' : '') + (st.mOpen ? ' sb-mopen' : ''), acct: cur === 'Account' ? 'page' : 'false',
+exp: c ? 'false' : 'true', colL: c ? 'Expand menu' : 'Collapse menu', colD: c ? 'M9 6l6 6-6 6M4 4v16' : 'M15 6l-6 6 6 6M20 4v16',
+toggle: function () { save(!self.state.sbc); self.setState({ sbc: !self.state.sbc }); },
+mExp: st.mOpen ? 'true' : 'false', mL: st.mOpen ? 'Close menu' : 'Open menu', mD: st.mOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+mToggle: function () { self.setState({ mOpen: !self.state.mOpen }); },
+groups: this.b2Nav().map(function (g) { return { t: g[0], items: g[1].map(function (x) { var n = x[2] || 0, on = cur === x[0]; var det = n ? n + ' ' + x[3] : ''; return { l: x[0], href: x[1] + '.html', d: I[x[0]], cur: on ? 'page' : 'false', hasB: !!n, b: n, bc: n ? BC[x[4]][0] : '', bt: n ? BC[x[4]][1] : '', tip: x[0] + (det ? ' · ' + det : ''), aria: x[0] + (det ? ', ' + det : '') }; }) }; })
+};
+}
+b2Shell() {
+var self = this, st = this.state, q = (st.palQ || '').toLowerCase().trim();
+var all = []; this.b2Nav().forEach(function (g) { g[1].forEach(function (x) { all.push([x[0], x[1], g[0]]); }); });
+all = all.concat([['New booking request', 'B2-BookingNew', 'Create'], ['Booking ASC-2048 · Priya S.', 'B2-BookingDetail', 'Recent'], ['Edit product · Clear span 9×15', 'B2-ProductEdit', 'Recent'], ['Write a new article', 'B2-ArticleEdit', 'Create'], ['My account', 'B2-Account', 'You'], ['Screen states', 'B2-States', 'Reference'], ['Sign in screen', 'B2-Login', 'Reference']]);
+var list = all.filter(function (x) { return !q || (x[0] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0; });
+var sel = Math.min(st.palI || 0, Math.max(0, list.length - 1));
+var t = st.toast;
+return {
+pal: !!st.palOpen, palQ: st.palQ || '', palEmpty: list.length === 0,
+palList: list.map(function (x, i) { return { l: x[0], g: x[2], href: x[1] + '.html', sel: i === sel ? 'true' : 'false' }; }),
+palOpen: function () { self.setState({ palOpen: true, palQ: '', palI: 0 }); setTimeout(function () { var el = document.querySelector('.b2-pal input'); if (el) el.focus(); }, 30); },
+palClose: function () { self.setState({ palOpen: false }); },
+palStop: function (e) { e.stopPropagation(); },
+palInput: function (e) { self.setState({ palQ: e.target.value, palI: 0 }); },
+palKey: function (e) { if (e.key === 'Escape') self.setState({ palOpen: false }); else if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ palI: Math.min(sel + 1, list.length - 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ palI: Math.max(sel - 1, 0) }); } else if (e.key === 'Enter') { var a = document.querySelector('.b2-pal a[aria-selected="true"]'); if (a) a.click(); } },
+tCls: t ? 'on' : '', tMsg: t ? t.msg : '', tUndo: !!(t && t.undo), undo: function () { var u = self.state.toast && self.state.toast.undo; self.setState({ toast: null }); if (u) u(); }
+};
+}
+b2MotionEarly() {
+try {
+var root = document.documentElement, came = false;
+try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
+root.classList.add(came ? 'b2-came' : 'b2-intro');
+setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
+} catch (e) {}
+}
+b2Motion() {
+if (window.__b2m) return; window.__b2m = true;
+var self = this, root = document.documentElement;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
+document.addEventListener('click', function (e) {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+var h = a.getAttribute('href') || '';
+if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
+if (reduce) return;
+e.preventDefault(); root.classList.add('b2-leaving');
+var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
+});
+window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+if (reduce || !Element.prototype.animate) return;
+var n = 0;
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+}
+b2Animate(main, EZ, EZB) {
+var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+function later(box, anim) { anim.pause(); if (!io) { anim.play(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { anim.play(); }); }
+function boxOf(el) { return el.closest('.b2-card, .b2-band, section, article') || el; }
+function skip(el) { return !!el.closest('.pl-sec, .b2-overlay, .b2-drawer-wrap, button, .b2-ib'); }
+// charts draw themselves in
+Array.prototype.forEach.call(main.querySelectorAll('svg'), function (svg) {
+if (skip(svg)) return;
+var r = svg.getBoundingClientRect(); if (r.width < 90 || r.height < 36) return;
+var box = boxOf(svg), vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : r.width, k = 0;
+Array.prototype.slice.call(svg.querySelectorAll('path, polyline, line, rect, circle, ellipse, polygon, text'), 0, 260).forEach(function (el) {
+var cs = getComputedStyle(el), tag = el.tagName.toLowerCase(), d = Math.min(k++ * 18, 700) + 150, a = null;
+try {
+if (el.getAttribute('transform') || cs.transform !== 'none') { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d, easing: EZ, fill: 'backwards' }); }
+else if ((tag === 'path' || tag === 'polyline' || tag === 'line') && cs.stroke !== 'none' && (cs.fill === 'none' || tag === 'line') && cs.strokeDasharray === 'none' && el.getTotalLength) {
+var L = el.getTotalLength(); if (L < 24) a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: d, fill: 'backwards' });
+else a = el.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: Math.min(1400, 600 + L * 0.8), delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+} else if (tag === 'rect') {
+var b = el.getBBox(); if (b.width >= vw * 0.9 || b.width < 1 || b.height < 1) return;
+var vert = b.height >= b.width, o = vert ? (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px' : b.x + 'px ' + (b.y + b.height / 2) + 'px';
+a = el.animate([{ transformOrigin: o, transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transformOrigin: o, transform: 'none' }], { duration: 700, delay: d, easing: EZ, fill: 'backwards' });
+} else if (tag === 'circle' && +el.getAttribute('r') <= 9) {
+var c = el.getAttribute('cx') + 'px ' + el.getAttribute('cy') + 'px';
+a = el.animate([{ transformOrigin: c, transform: 'scale(0)' }, { transformOrigin: c, transform: 'none' }], { duration: 520, delay: d, easing: EZB, fill: 'backwards' });
+} else { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: d, easing: EZ, fill: 'backwards' }); }
+} catch (x) { a = null; }
+if (a) later(box, a);
+});
+});
+// html bars grow from their base
+Array.prototype.forEach.call(main.querySelectorAll('[style*="width"], [style*="height"], .b2-bar > i'), function (el) {
+if (skip(el)) return;
+var st = el.getAttribute('style') || '', cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, o = null, from = null;
+if (cs.transform !== 'none' || cs.position === 'absolute' && !/height:\s*[\d.]+%/.test(st) || !w || !h) return;
+if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
+if ((/(^|[;\s])width:\s*[\d.]+%/.test(st) || el.matches('.b2-bar > i')) && h <= 18) { o = 'left center'; from = 'scaleX(0)'; }
+else if (/(^|[;\s])height:\s*[\d.]+%/.test(st) && w <= 70) { o = 'center bottom'; from = 'scaleY(0)'; }
+if (!o) return;
+var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+later(boxOf(el), el.animate([{ transformOrigin: o, transform: from }, { transformOrigin: o, transform: 'none' }], { duration: 800, delay: 220 + Math.min(idx, 24) * 30, easing: EZ, fill: 'backwards' }));
+});
+// big figures count up
+var RX = /^([£$]?)(\d[\d,]*)(\.\d+)?([%kKm]?)$/;
+Array.prototype.forEach.call(main.querySelectorAll('b, strong, span, div, p, dd, td, h1, h2, h3, em'), function (el) {
+if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || skip(el)) return;
+var txt = el.firstChild.nodeValue.trim(), m = txt.match(RX); if (!m || /^(19|20)\d\d$/.test(txt)) return;
+if (parseFloat(getComputedStyle(el).fontSize) < 19) return;
+var dec = m[3] ? m[3].length - 1 : 0, val = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0 || val >= 10000;
+if (!(val >= 3)) return;
+var node = el.firstChild, orig = node.nodeValue;
+function fmt(v) { var s = v.toFixed(dec), p = s.split('.'); if (comma) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return orig.replace(txt, m[1] + p.join('.') + m[4]); }
+var box = boxOf(el), last = null, done = false, br = box.getBoundingClientRect();
+if (br.top < window.innerHeight && br.bottom > 0) requestAnimationFrame(function () { if (!done && last === null && node.nodeValue === orig) { last = fmt(0); node.nodeValue = last; } });
+function finish() { if (done) return; done = true; if (last === null || node.nodeValue === last) node.nodeValue = orig; }
+function run() { var t0 = 0; setTimeout(finish, 1500); requestAnimationFrame(function step(ts) { if (done) return; if (last === null) { last = fmt(0); node.nodeValue = last; } else if (node.nodeValue !== last) { done = true; return; } t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3); if (p >= 1) { finish(); return; } last = fmt(val * e); node.nodeValue = last; requestAnimationFrame(step); }); }
+if (!io) { run(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { setTimeout(run, 180); });
+});
+// content that appears later (tabs, filters, new rows) eases in
+var ready = false; setTimeout(function () { ready = true; }, 1300);
+if (window.MutationObserver) new MutationObserver(function (ms) {
+if (!ready || document.querySelector('.pl-ghost')) return;
+var c = 0;
+ms.forEach(function (mu) { Array.prototype.forEach.call(mu.addedNodes, function (nd) {
+if (nd.nodeType !== 1 || c > 30 || !nd.isConnected || nd.closest('.pl-sec, .b2-toast, .b2-overlay, .b2-drawer-wrap, .b2-menu') || nd.offsetHeight < 14) return;
+nd.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(c++, 14) * 24, easing: EZ, fill: 'backwards' });
+}); });
+}).observe(main, { childList: true, subtree: true });
+}
+
+rsPhoto(t) {
+var s = String(t).toLowerCase(), M = [[/clear span 9|9×15|9x15/, 'photos/mq-garden.jpg'], [/clear span 6|6×12|6x12/, 'photos/mq-lawn.jpg'], [/frame marquee|4×8/, 'photos/mq-small.jpg'], [/marquee/, 'photos/mq-side.jpg'], [/chiavari/, 'photos/chiavari-set.jpg'], [/fanback/, 'photos/fanback.jpg'], [/poseur/, 'photos/poseur.jpg'], [/chair/, 'photos/fanback.jpg'], [/round table/, 'photos/round-tables.jpg'], [/trestle/, 'photos/trestle.jpg'], [/linen/, 'photos/table-setting.jpg'], [/festoon/, 'photos/festoon.jpg'], [/fairy/, 'photos/fairy.jpg'], [/uplight/, 'photos/uplight.jpg'], [/chandelier/, 'photos/chandelier.jpg'], [/heater/, 'photos/heater.jpg'], [/dance/, 'photos/dancefloor.jpg'], [/stag/, 'photos/stage.jpg'], [/\bpa\b/, 'photos/pa.jpg'], [/matting/, 'photos/int-long.jpg'], [/bouncy/, 'photos/bouncy.jpg'], [/soft play/, 'photos/softplay.jpg']];
+for (var i = 0; i < M.length; i++) if (M[i][0].test(s)) return M[i][1];
+return 'photos/int-wedding.jpg';
+}
+rsPhotos(items, n) { var self = this, seen = {}, out = []; String(items).split(', ').forEach(function (p) { var u = self.rsPhoto(p); if (!seen[u] && out.length < (n || 3)) { seen[u] = 1; out.push({ src: u }); } }); return out; }
+rsClock(sec, withDay) {
+var base = 11 * 3600 + 42 * 60, t = base + sec, day = Math.floor(t / 86400), s = ((t % 86400) + 86400) % 86400;
+var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+var DN = ['Mon 14 Dec', 'Tue 15 Dec', 'Wed 16 Dec', 'Thu 17 Dec', 'Fri 18 Dec', 'Sat 19 Dec', 'Sun 20 Dec'];
+var hm = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+if (!withDay) return hm;
+return (day === 0 ? 'today' : day === 1 ? 'tomorrow' : DN[day] || DN[6]) + ', ' + hm;
+}
+rsLeft(s) {
+if (s <= 0) return '0m 00s';
+var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+if (d) return d + 'd ' + h + 'h';
+return h ? h + 'h ' + (m < 10 ? '0' : '') + m + 'm' : m + 'm ' + (sec < 10 ? '0' : '') + sec + 's';
+}
+rsTickRun() {
+var self = this, st = this.state, now = st.rsTick + 1, gone = st.rsHolds.filter(function (h) { return h.exp <= now; });
+var o = { rsTick: now };
+if (gone.length) {
+var R = st.rsSaved;
+if (R.autoRelease) {
+o.rsHolds = st.rsHolds.filter(function (h) { return h.exp > now; });
+o.rsHist = gone.map(function (h) { return { id: 'x' + h.ref + now, ref: h.ref, who: h.who, k: 'exp', when: 'Today, ' + self.rsClock(now), n: 100 + now, det: 'No payment before the hold ended. Items released' + (R.emailCust ? ' and the customer emailed.' : '.') }; }).concat(st.rsHist);
+setTimeout(function () { self.toast(gone[0].ref + ' hold ended unpaid. Items are back in stock'); }, 0);
+}
+}
+this.setState(o);
+}
+_screen() {
+var self = this, st = this.state, R = st.rsRules, S = st.rsSaved, now = st.rsTick;
+function set(o) { self.setState(o); }
+if (!this.rsIv && typeof window !== 'undefined' && window.setInterval) this.rsIv = window.setInterval(function () { self.rsTickRun(); }, 1000);
+function gbp(n) { return '£' + n.toLocaleString('en-GB'); }
+function rule(k, v) { var r = Object.assign({}, self.state.rsRules); r[k] = v; set({ rsRules: r }); }
+
+// rule maths
+var LENS = [['30m', '30 min', 1800], ['2h', '2 hours', 7200], ['24h', '24 hours', 86400], ['48h', '48 hours', 172800], ['custom', 'Custom', 0]];
+var UNIT = { minutes: [60, 15, 1440, 'minute'], hours: [3600, 1, 168, 'hour'], days: [86400, 1, 14, 'day'] };
+var REMS = [['1h', '1 hour', 3600], ['3h', '3 hours', 10800], ['6h', '6 hours', 21600]];
+function lenOf(r) { if (r.len !== 'custom') return LENS.filter(function (l) { return l[0] === r.len; })[0][2]; var n = parseInt(r.cNum, 10), u = UNIT[r.cUnit]; return n >= u[1] && n <= u[2] && String(n) === String(r.cNum).trim() ? n * u[0] : 0; }
+function lenText(r) { if (r.len !== 'custom') return LENS.filter(function (l) { return l[0] === r.len; })[0][1]; var n = parseInt(r.cNum, 10); return n + ' ' + UNIT[r.cUnit][3] + (n === 1 ? '' : 's'); }
+var cErr = '';
+if (R.len === 'custom') { var cn = parseInt(R.cNum, 10), cu = UNIT[R.cUnit]; if (!String(R.cNum).trim()) cErr = 'Enter a length.'; else if (isNaN(cn) || String(cn) !== String(R.cNum).trim()) cErr = 'Use a whole number.'; else if (cn < cu[1]) cErr = 'The shortest hold is ' + cu[1] + ' ' + cu[3] + (cu[1] === 1 ? '' : 's') + '.'; else if (cn > cu[2]) cErr = 'The longest hold is ' + cu[2] + ' ' + cu[3] + 's. Longer holds keep stock away from other customers.'; }
+var lenSec = cErr ? 0 : lenOf(R), remSec = REMS.filter(function (x) { return x[0] === R.rem; })[0][2], remWarn = R.remind && lenSec > 0 && remSec >= lenSec;
+var dirty = JSON.stringify(R) !== JSON.stringify(S);
+var TG = [
+['autoRelease', 'Release the items when a hold ends unpaid', R.autoRelease ? 'The items go back into stock straight away.' : 'The booking shows as overdue in Bookings until staff decide.', false],
+['emailCust', 'Email the customer when a hold ends', R.autoRelease ? 'Uses the hold expired email. Staff are always told.' : 'Only applies when items release automatically.', !R.autoRelease],
+['autoConfirm', 'Confirm the booking automatically on payment', R.autoConfirm ? 'The hold becomes a confirmed booking and the customer gets the confirmation email.' : 'Marked as paid. Items stay held until a member of staff confirms.', false],
+['pendCount', 'Pending requests count against stock', R.pendCount ? 'Stops two customers asking for the last items on the same date. Shown as pending on the calendar.' : 'Pending requests don\'t reduce what customers see as available.', false]
+];
+var BUF = [['marquees', 'Marquees', 'Dry covers and check frames'], ['furniture', 'Chairs and tables', 'Wipe down and stack'], ['heatlight', 'Heating and lighting', 'Gas check and PAT test'], ['linen', 'Linen', 'Laundry turnaround']];
+var CAN = [['now', 'Straight away', 'Items are free for other bookings as soon as you cancel.'], ['refund', 'After any refund', 'Items stay allocated until the refund is done in Payments, so nothing is double booked while money is moving.'], ['manual', 'When staff release', 'Items stay allocated until someone releases them from the booking. Use this if you often rebook the same customer.']];
+var endX = R.autoRelease ? 'Ends, items released' : 'Ends, staff decide';
+var pvEnd = lenSec ? self.rsClock(lenSec, true) : '';
+var preview = cErr ? 'Fix the hold length to see how a hold would run.' : 'If you approve ASC-2050 for Aisha N. now, the items are held until ' + pvEnd + (R.remind && !remWarn ? ', with a reminder at ' + self.rsClock(lenSec - remSec, true) : '') + '. ' + (R.autoRelease ? 'If she hasn\'t paid by then, the items go back into stock' + (R.emailCust ? ' and she gets an email.' : '.') : 'If she hasn\'t paid, the booking waits for you to decide.') + ' ' + (R.autoConfirm ? 'Paying confirms the booking straight away.' : 'Once paid, you confirm it by hand.') + ' Marquees stay unavailable for ' + R.buf.marquees + (R.buf.marquees === 1 ? ' day' : ' days') + ' after collection.';
+
+// live holds
+var list = st.rsHolds.slice();
+if (st.rsSort === 'end') list.sort(function (a, b) { return a.exp - b.exp; });
+else if (st.rsSort === 'value') list.sort(function (a, b) { return b.value - a.value; });
+else list.sort(function (a, b) { return a.event < b.event ? -1 : 1; });
+var evOrder = { 'Mon 21 Dec': 1, 'Thu 31 Dec': 2, 'Sat 9 Jan': 3, 'Sat 16 Jan': 4 };
+if (st.rsSort === 'event') list.sort(function (a, b) { return (evOrder[a.event] || 9) - (evOrder[b.event] || 9); });
+function openDlg(type, ref) { set({ rsDlg: { type: type, ref: ref }, rsExt: 24, rsTell: true }); setTimeout(function () { var el = document.querySelector('[data-rsclose]'); if (el) el.focus(); }, 40); }
+var holds = list.map(function (h) {
+var left = Math.max(0, h.exp - now), soon = left < 3600, pct = Math.max(1, Math.min(100, left / h.total * 100)), pills = [];
+if (h.declined) pills.push({ l: 'Card declined', c: 'bad' });
+if (soon) pills.push({ l: 'Ending soon', c: 'warn' });
+if (st.rsResent[h.ref]) pills.push({ l: 'Link resent', c: 'info' });
+return { ref: h.ref, who: h.who, event: h.event, pc: h.pc, sent: h.sent, ends: self.rsClock(h.exp, true), items: h.items, its: h.items.split(', ').map(function (p) { return { t: p, ph: self.rsPhoto(p) }; }), value: gbp(h.value), left: self.rsLeft(left), pills: pills,
+cls: soon ? 'soon' : '', rc: soon ? '#B5543A' : left < 6 * 3600 ? '#CD9B2D' : '#23362C', dash: pct.toFixed(2) + ' 100', ringA: self.rsLeft(left) + ' left of ' + Math.round(h.total / 3600) + ' hours',
+aria: h.ref + ', ' + h.who + ', ' + self.rsLeft(left) + ' left',
+hasNote: true, noteCls: h.declined ? 'bad' : '', note: h.declined ? 'Deposit card declined at 08:14. A new payment link went out automatically. Call ' + h.who + ' if it runs out.' : 'Deposit link for ' + gbp(h.link) + '. Releasing frees ' + h.frees + '.',
+extL: 'Extend the hold on ' + h.ref, relL: 'Release the hold on ' + h.ref, resL: 'Resend the payment link for ' + h.ref,
+ext: function () { openDlg('ext', h.ref); }, rel: function () { openDlg('rel', h.ref); },
+resend: function () { var r = Object.assign({}, self.state.rsResent); r[h.ref] = true; set({ rsResent: r }); self.toast('Payment link for ' + gbp(h.link) + ' sent again to ' + h.who); } };
+});
+
+// clock band
+var W = 48 * 3600;
+var MARK = [[0, 'Now ' + self.rsClock(0)], [22680, 'Mon 18:00'], [44280, 'Tue 00:00'], [87480, 'Tue 12:00'], [130680, 'Wed 00:00'], [W, 'Wed ' + self.rsClock(W)]];
+var axis = MARK.map(function (m) { return { x: (m[0] / W * 100).toFixed(2), l: m[1] }; });
+var ticks = MARK.slice(1, 5).map(function (m) { return { x: (m[0] / W * 100).toFixed(2) }; });
+var lanes = st.rsHolds.slice().sort(function (a, b) { return a.exp - b.exp; }).map(function (h) {
+var left = Math.max(0, h.exp - now), sentAt = h.exp - h.total - now, l = Math.max(0, sentAt / W * 100), w = Math.max(3, Math.min(100, left / W * 100) - l), soon = left < 3600;
+var rAt = (S.remind ? left - remSec : -1);
+return { ref: h.ref, who: h.who, l: l.toFixed(2), w: w.toFixed(2), cut: sentAt < 0 ? 'cut' : '', c: soon ? '#E8A08A' : '#E3BC5E', left: self.rsLeft(left), hasRem: rAt > 0 && rAt < W, r: (Math.max(0, rAt) / W * 100).toFixed(2),
+aria: h.ref + ', ' + h.who + ': hold ends ' + self.rsClock(h.exp, true) + ', ' + self.rsLeft(left) + ' left. Press to extend.', hov: function () { if (self.state.rsHov !== h.ref) set({ rsHov: h.ref }); }, ext: function () { openDlg('ext', h.ref); } };
+});
+var hv = st.rsHolds.filter(function (h) { return h.ref === st.rsHov; })[0];
+var clockOut = hv ? hv.ref + ' for ' + hv.who + ' ends ' + self.rsClock(hv.exp, true) + '. ' + (S.remind && hv.exp - now > remSec ? 'Reminder email at ' + self.rsClock(hv.exp - remSec, true) + '. ' : 'Reminder already sent. ') + gbp(hv.value) + ' of hire waiting on a ' + gbp(hv.link) + ' deposit.' : 'Next 48 hours. Each bar runs to the moment a hold ends, the white mark is the reminder email. Point at a bar for detail, or press it to extend.';
+
+// history table
+var OUT = { conf: ['Paid', 'ok'], exp: ['Expired', ''], rel: ['Released', 'bad'] };
+var q = st.rsQ.trim().toLowerCase();
+function hi(text) { var s = String(text), i = q ? s.toLowerCase().indexOf(q) : -1; return i < 0 ? { a: s, m: '', b: '' } : { a: s.slice(0, i), m: s.slice(i, i + q.length), b: s.slice(i + q.length) }; }
+var all = st.rsHist;
+var filt = all.filter(function (r) { return (st.rsOut === 'all' || r.k === st.rsOut) && (!q || (r.ref + ' ' + r.who + ' ' + r.det).toLowerCase().indexOf(q) >= 0); });
+var sk = st.rsSortK, dir = st.rsSortD === 'asc' ? 1 : -1;
+filt.sort(function (a, b) { var x, y; if (sk === 'when') { x = a.n; y = b.n; return (x - y) * dir; } if (sk === 'out') { x = OUT[a.k][0]; y = OUT[b.k][0]; } else { x = a.ref; y = b.ref; } return x.localeCompare(y, 'en-GB', { numeric: true }) * dir; });
+var size = st.rsSize, pages = Math.max(1, Math.ceil(filt.length / size)), page = Math.min(st.rsPage, pages), rows = filt.slice((page - 1) * size, page * size);
+var selIds = Object.keys(st.rsSel).filter(function (k) { return st.rsSel[k] && all.some(function (r) { return r.id === k; }); });
+var allOn = rows.length > 0 && rows.every(function (r) { return st.rsSel[r.id]; });
+var COLS = [['ref', 'Booking', true, true], ['out', 'Outcome', true, st.rsCols.out], ['when', 'When', true, st.rsCols.when], ['det', 'Details', false, st.rsCols.det]];
+var T = {
+q: st.rsQ, onQ: function (e) { set({ rsQ: e.target.value, rsPage: 1 }); },
+chips: [['all', 'All'], ['conf', 'Confirmed'], ['exp', 'Expired'], ['rel', 'Released']].map(function (c) { return { l: c[1], n: String(all.filter(function (r) { return c[0] === 'all' || r.k === c[0]; }).length), on: st.rsOut === c[0] ? 'true' : 'false', pick: function () { set({ rsOut: c[0], rsPage: 1 }); } }; }),
+colOpen: st.rsColOpen ? 'true' : 'false', colShow: st.rsColOpen, toggleCols: function () { set({ rsColOpen: !self.state.rsColOpen }); },
+colOpts: COLS.slice(1).map(function (c) { return { l: c[1], on: !!st.rsCols[c[0]], toggle: function () { var o = Object.assign({}, self.state.rsCols); o[c[0]] = !o[c[0]]; set({ rsCols: o }); } }; }),
+showOut: !!st.rsCols.out, showWhen: !!st.rsCols.when, showDet: !!st.rsCols.det,
+heads: COLS.filter(function (c) { return c[3]; }).map(function (c) { var on = sk === c[0]; return { l: c[1], canSort: c[2], plain: !c[2], cls: c[0] === 'det' ? 'b2-hide-m' : '', sort: on ? (st.rsSortD === 'asc' ? 'ascending' : 'descending') : 'none', arrow: on ? (st.rsSortD === 'asc' ? '↑' : '↓') : '↕', pick: function () { set({ rsSortK: c[0], rsSortD: on && self.state.rsSortD === 'asc' ? 'desc' : 'asc', rsPage: 1 }); } }; }),
+rows: rows.map(function (r) { var on = !!st.rsSel[r.id]; return { ref: hi(r.ref), who: hi(r.who), det: hi(r.det), ini: r.who.split(' ').map(function (w) { return w.charAt(0); }).join('').replace('.', ''), out: OUT[r.k][0], pill: OUT[r.k][1], when: r.when, cls: on ? 'sel' : '', on: on, selL: 'Select ' + r.ref, openL: 'Open booking ' + r.ref, toggle: function () { var o = Object.assign({}, self.state.rsSel); o[r.id] = !o[r.id]; set({ rsSel: o }); } }; }),
+allOn: allOn, toggleAll: function () { var o = Object.assign({}, self.state.rsSel); rows.forEach(function (r) { o[r.id] = !allOn; }); set({ rsSel: o }); },
+hasSel: selIds.length > 0, selN: String(selIds.length), clearSel: function () { set({ rsSel: {} }); },
+exportSel: function () { self.toast('Exported ' + selIds.length + (selIds.length === 1 ? ' hold' : ' holds') + ' to CSV'); set({ rsSel: {} }); },
+exportAll: function () { self.toast('Exported ' + filt.length + ' holds to CSV'); },
+none: filt.length === 0, reset: function () { set({ rsQ: '', rsOut: 'all', rsPage: 1 }); },
+foot: filt.length ? 'Showing ' + ((page - 1) * size + 1) + ' to ' + Math.min(page * size, filt.length) + ' of ' + filt.length : 'No holds to show',
+sizes: [5, 10, 25].map(function (v) { return { v: String(v), on: size === v }; }), onSize: function (e) { set({ rsSize: +e.target.value, rsPage: 1 }); },
+noPrev: page <= 1, noNext: page >= pages, prev: function () { set({ rsPage: Math.max(1, page - 1) }); }, next: function () { set({ rsPage: Math.min(pages, page + 1) }); },
+pages: (function () { var a = []; for (var i = 1; i <= pages; i++) (function (n) { a.push({ n: String(n), cur: n === page ? 'page' : 'false', l: 'Page ' + n, pick: function () { set({ rsPage: n }); } }); })(i); return a; })()
+};
+
+// figures
+var soonN = st.rsHolds.filter(function (h) { return h.exp - now < 3600; }).length, heldV = st.rsHolds.reduce(function (t, h) { return t + h.value; }, 0);
+var confN = all.filter(function (r) { return r.k === 'conf'; }).length, rate = all.length ? Math.round(confN / all.length * 100) : 0;
+var figs = [['Live holds', String(st.rsHolds.length), lenText(S) + ' each', 'Payment link out, items held'], ['Ending within 1 hour', String(soonN), soonN ? 'Call now' : 'Calm', soonN ? 'Worth a quick phone call' : 'Nothing urgent'], ['Hire value on hold', gbp(heldV), st.rsHolds.length + ' bookings', 'Waiting on deposits'], ['Paid before the hold ended', rate + '%', confN + ' of ' + all.length, 'Last 14 days']].map(function (f) { return { l: f[0], v: f[1], tag: f[2], sub: f[3] }; });
+
+// modal
+var M = { open: false };
+if (st.rsDlg) {
+var ref = st.rsDlg.ref, isExt = st.rsDlg.type === 'ext', cur = st.rsHolds.filter(function (h) { return h.ref === ref; })[0];
+if (cur) M = { open: true, isExt: isExt, isRel: !isExt, role: isExt ? 'dialog' : 'alertdialog', who: cur.who,
+title: isExt ? 'Extend the hold on ' + ref : 'Release the hold on ' + ref + '?',
+body: isExt ? cur.who + ' keeps the items for longer. The payment link stays the same.' : cur.who + ' loses the hold and the payment link stops working.',
+relNote: 'Back into stock now: ' + cur.items + '. You can approve the request again later if there is still stock.',
+ext: String(st.rsExt), extText: st.rsExt + ' hours', newEnd: self.rsClock(cur.exp + st.rsExt * 3600, true),
+quick: [[1, '1 hour'], [6, '6 hours'], [24, '24 hours'], [48, '48 hours']].map(function (x) { return { l: x[1], on: st.rsExt === x[0] ? 'true' : 'false', pick: function () { set({ rsExt: x[0] }); } }; }),
+onExt: function (e) { set({ rsExt: +e.target.value }); },
+tell: st.rsTell ? 'true' : 'false', toggleTell: function () { set({ rsTell: !self.state.rsTell }); },
+okL: isExt ? 'Extend by ' + st.rsExt + (st.rsExt === 1 ? ' hour' : ' hours') : 'Release items', okCls: isExt ? 'b2-btn' : 'b2-btn danger solid',
+close: function () { set({ rsDlg: null }); }, stop: function (e) { e.stopPropagation(); }, key: function (e) { if (e.key === 'Escape') set({ rsDlg: null }); },
+ok: function () {
+var s2 = self.state, prevH = s2.rsHolds, prevHi = s2.rsHist, tell = s2.rsTell, ext = s2.rsExt;
+if (isExt) {
+set({ rsDlg: null, rsHolds: prevH.map(function (h) { return h.ref === ref ? Object.assign({}, h, { exp: h.exp + ext * 3600, total: h.total + ext * 3600 }) : h; }) });
+self.toast(ref + ' held for ' + ext + ' more ' + (ext === 1 ? 'hour' : 'hours') + (tell ? ', ' + cur.who + ' emailed' : ''), function () { self.setState({ rsHolds: prevH }); });
+} else {
+set({ rsDlg: null, rsHolds: prevH.filter(function (h) { return h.ref !== ref; }), rsHist: [{ id: 'r' + ref + s2.rsTick, ref: ref, who: cur.who, k: 'rel', when: 'Today, ' + self.rsClock(s2.rsTick), n: 100 + s2.rsTick, det: 'Released early by Sam. Items back in stock' + (tell ? ', customer emailed.' : '.') }].concat(prevHi) });
+self.toast(ref + ' released. Items are back in stock', function () { self.setState({ rsHolds: prevH, rsHist: prevHi }); });
+}
+} };
+}
+
+return {
+figs: figs, axis: axis, ticks: ticks, lanes: lanes, clockOut: clockOut,
+holds: holds, holdN: String(holds.length), noHolds: holds.length === 0,
+sorts: [['end', 'Ending first'], ['event', 'Event date'], ['value', 'Value']].map(function (s) { return { l: s[1], on: st.rsSort === s[0] ? 'true' : 'false', pick: function () { set({ rsSort: s[0] }); } }; }),
+T: T, M: M,
+R: {
+statePill: dirty ? 'warn' : 'ok', stateL: dirty ? 'Unsaved' : 'Saved',
+lens: LENS.map(function (l) { return { l: l[1], on: R.len === l[0] ? 'true' : 'false', pick: function () { rule('len', l[0]); } }; }),
+custom: R.len === 'custom', cNum: R.cNum, onCNum: function (e) { rule('cNum', e.target.value); }, onCUnit: function (e) { rule('cUnit', e.target.value); },
+units: [['minutes', 'Minutes'], ['hours', 'Hours'], ['days', 'Days']].map(function (u) { return { v: u[0], l: u[1], on: R.cUnit === u[0] }; }),
+hasCErr: !!cErr, cErr: cErr, cBad: cErr ? 'true' : 'false', cCls: cErr ? 'bad' : '',
+remind: R.remind, remOn: R.remind ? 'true' : 'false', toggleRem: function () { rule('remind', !self.state.rsRules.remind); },
+rems: REMS.map(function (x) { return { l: x[1], on: R.rem === x[0] ? 'true' : 'false', pick: function () { rule('rem', x[0]); } }; }),
+remWarn: remWarn, showRem: R.remind && !remWarn && lenSec > 0, remX: lenSec ? Math.max(8, Math.min(88, (lenSec - remSec) / lenSec * 100)).toFixed(1) : '50', endL: endX,
+tgls: TG.map(function (t) { return { l: t[1], s: t[2], on: R[t[0]] ? 'true' : 'false', off: t[3], dim: t[3] ? 'dim' : '', toggle: function () { if (t[3]) return; rule(t[0], !self.state.rsRules[t[0]]); } }; }),
+bufs: BUF.map(function (b) { var v = R.buf[b[0]]; function setB(n) { var bb = Object.assign({}, self.state.rsRules.buf); bb[b[0]] = n; rule('buf', bb); } return { l: b[1], s: b[2], v: v === 0 ? 'None' : v + (v === 1 ? ' day' : ' days'), decOff: v <= 0, incOff: v >= 5, decL: 'One day fewer for ' + b[1], incL: 'One day more for ' + b[1], dec: function () { if (v > 0) setB(v - 1); }, inc: function () { if (v < 5) setB(v + 1); } }; }),
+notice: R.notice + (R.notice === 1 ? ' day' : ' days'), ntDecOff: R.notice <= 0, ntIncOff: R.notice >= 14, ntDec: function () { if (R.notice > 0) rule('notice', R.notice - 1); }, ntInc: function () { if (R.notice < 14) rule('notice', R.notice + 1); },
+cans: CAN.map(function (c) { return { l: c[1], on: R.cancel === c[0] ? 'true' : 'false', pick: function () { rule('cancel', c[0]); } }; }),
+canDesc: CAN.filter(function (c) { return c[0] === R.cancel; })[0][2],
+preview: preview,
+saveCls: dirty ? 'dirty' : '', dirtyText: cErr ? 'Fix the hold length before saving' : dirty ? 'You have unsaved changes' : 'All changes saved',
+clean: !dirty, cantSave: !dirty || !!cErr,
+discard: function () { var prev = self.state.rsRules; set({ rsRules: self.state.rsSaved }); self.toast('Changes discarded', function () { self.setState({ rsRules: prev }); }); },
+save: function () { if (cErr || !dirty) return; var prev = self.state.rsSaved; set({ rsSaved: self.state.rsRules }); self.toast('Reservation rules saved. New holds use them from now on', function () { self.setState({ rsSaved: prev, rsRules: prev }); }); }
+}
+};
+}
+renderVals() { var V = this._screen ? this._screen() : {}; V.sb = this.b2Side(); V.sh = this.b2Shell(); return V; }
+}
+</script>
+</body>
+</html>

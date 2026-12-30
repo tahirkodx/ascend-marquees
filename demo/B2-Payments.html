@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin · Payments</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#8A6416}a:hover{color:#23362C}
+.sb{flex:0 0 252px;transition:flex-basis .22s ease;position:relative;z-index:3}
+.sb.sb-c{flex-basis:76px}
+.sb-in{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;padding:16px 12px 14px;min-height:100vh;box-sizing:border-box}
+.sb-top{display:flex;align-items:center;gap:10px;padding:2px 4px 0;min-height:40px}
+.sb-logo{flex:none;width:38px;height:38px;border-radius:10px;background:#E3BC5E;color:#22201C;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.sb-brand{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0;white-space:nowrap}
+.sb-brand b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.sb-brand small{font-size:11.5px;color:rgba(250,247,241,.6);letter-spacing:.04em}
+.sb-btn{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:rgba(250,247,241,.08);color:rgba(250,247,241,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.sb-btn:hover{background:rgba(250,247,241,.16);color:#FFFFFF}
+.sb-burger{display:none;margin-left:auto}
+.sb-body{display:flex;flex-direction:column;gap:12px;flex:1}
+.sb-it{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:10px;color:rgba(250,247,241,.74);text-decoration:none;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;border:0;background:none;cursor:pointer;width:100%;box-sizing:border-box}
+a.sb-it{color:rgba(250,247,241,.74)}
+.sb-it:hover,a.sb-it:hover{background:rgba(250,247,241,.08);color:#FFFFFF}
+.sb-it[aria-current="page"],a.sb-it[aria-current="page"]{background:#E3BC5E;color:#22201C}
+.sb-it[aria-current="page"] .sb-bd{background:#22201C !important;color:#F1D894 !important}
+.sb-it:focus-visible,.sb-btn:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.sb-ic{position:relative;flex:none;width:22px;display:inline-flex;justify-content:center}
+.sb-dot{display:none;position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px #23362C}
+.sb-bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.sb-search{background:rgba(250,247,241,.07);border:1px solid rgba(250,247,241,.1);color:rgba(250,247,241,.62)}
+.sb-search kbd{font:inherit;font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(250,247,241,.1);color:rgba(250,247,241,.7)}
+.sb-grp{display:flex;flex-direction:column;gap:2px}
+.sb-sec-t{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,247,241,.45);padding:0 10px 4px;white-space:nowrap}
+.sb-rule{display:none;height:1px;margin:2px 12px 6px;background:rgba(250,247,241,.12)}
+.sb-foot{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid rgba(250,247,241,.12)}
+.sb-user{height:auto;padding:8px 10px;margin-top:4px;background:rgba(250,247,241,.06)}
+.sb-uname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sb-av{flex:none;width:30px;height:30px;border-radius:50%;background:#F1D894;color:#23362C;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:-4px}
+@media (min-width:761px){
+.sb-c .sb-lbl,.sb-c .sb-sec-t{display:none}
+.sb-c .sb-rule{display:block}
+.sb-c .sb-dot{display:block}
+.sb-c .sb-top{flex-direction:column;gap:10px;padding:2px 0 0}
+.sb-c .sb-it{justify-content:center;padding:0}
+.sb-c .sb-user{padding:6px 0}
+.sb-c .sb-av{margin:0}
+.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#22201C;color:#FAF7F1;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(34,32,28,.22);z-index:10}
+.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{content:"";position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:#22201C;border-left:0;z-index:10}
+}
+@media (max-width:760px){
+.sb,.sb.sb-c{flex:1 1 100%}
+.sb-in{min-height:0;position:relative;padding:12px 16px}
+.sb-col{display:none}
+.sb-burger{display:inline-flex}
+.sb-body{display:none}
+.sb-mopen .sb-body{display:flex}
+}
+
+.sb-edge{position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:16px;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;filter:drop-shadow(3px 0 3px rgba(34,32,28,.13));z-index:2}
+.sb-edge i{flex:0 0 22px;width:15px;transform-origin:0 50%;background:linear-gradient(#23362C,#23362C) 0 0/1px 100% no-repeat,radial-gradient(circle at 1px 50%,#23362C 9.5px,transparent 10px) 0 0/15px 22px no-repeat}
+.sb:hover .sb-edge i{animation:sbSway 1.1s ease-in-out}
+@keyframes sbSway{0%,100%{transform:scaleX(1)}35%{transform:scaleX(1.35)}70%{transform:scaleX(.85)}}
+@media (prefers-reduced-motion:reduce){.sb:hover .sb-edge i{animation:none}}
+@media (min-width:761px){.sb-c [data-tip]:hover::after,.sb-c [data-tip]:focus-visible::after{left:calc(100% + 26px) !important}.sb-c [data-tip]:hover::before,.sb-c [data-tip]:focus-visible::before{left:calc(100% + 20px) !important}}
+@media (max-width:760px){.sb-edge{display:none}.sb::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:14px;background:radial-gradient(circle at 50% 0,#23362C 9.5px,transparent 10px) 0 0/22px 14px repeat-x;filter:drop-shadow(0 3px 3px rgba(34,32,28,.13));pointer-events:none}main{padding-top:34px !important}}
+
+
+.sb-in{height:100vh;min-height:0 !important}
+.sb-body{overflow-y:auto;scrollbar-width:none}
+.sb-body::-webkit-scrollbar{display:none}
+.sb-it{height:35px}
+@media (max-width:760px){.sb-in{height:auto}}
+/* ===== B2 kit: Ascend website colours ===== */
+:root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
+.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.b2-head>div:first-child{flex:1;min-width:240px}
+.b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.b2-crumb{margin:0;font-size:12.5px;color:var(--mut)}.b2-crumb a{color:var(--mut);text-decoration:none}.b2-crumb a:hover{color:var(--ink);text-decoration:underline}
+.b2-h1{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.b2-sub{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.b2-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.b2-h3{margin:0;font-size:13.5px;font-weight:600}
+.b2-muted{color:var(--mut)}.b2-small{font-size:12.5px}
+.b2-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.b2-grid>*{grid-column:span 12 !important}}
+.b2-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(34,32,28,.04);min-width:0;box-sizing:border-box}
+.b2-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b2-band{background:var(--forest);color:var(--cream);border-radius:18px;padding:18px 22px}
+.b2-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.b2-btn:hover{background:var(--forest2);color:#FFFFFF}
+.b2-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.b2-btn.gold:hover{background:#D9AE48}
+.b2-btn.ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}.b2-btn.ghost:hover{border-color:var(--ink2);background:var(--paper)}
+.b2-btn.quiet{background:transparent;border-color:transparent;color:var(--ink2)}.b2-btn.quiet:hover{background:var(--sand)}
+.b2-btn.danger{background:var(--paper);border-color:#E2B5A7;color:var(--rustt)}.b2-btn.danger:hover{background:var(--rustl)}
+.b2-btn.danger.solid{background:var(--rust);border-color:var(--rust);color:#FFFFFF}
+.b2-btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.b2-btn[disabled],.b2-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.b2-ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0;flex:none}.b2-ib:hover{border-color:var(--line2);color:var(--ink)}
+.b2-btn:focus-visible,.b2-ib:focus-visible,.b2-input:focus-visible,.b2-tab:focus-visible,.b2-seg button:focus-visible,.b2-row:focus-visible,.b2-sw:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.b2-label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.b2-help{font-size:12px;color:var(--mut)}.b2-err{font-size:12px;color:var(--rustt);font-weight:600}
+.b2-input{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;width:100%;min-width:0}
+textarea.b2-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
+select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A453D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.b2-input:hover{border-color:var(--ink2)}.b2-input.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.b2-search{position:relative;display:flex;align-items:center}.b2-search svg{position:absolute;left:11px;color:var(--mut);pointer-events:none}.b2-search .b2-input{padding-left:34px}
+.b2-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper);border:1px solid var(--line);gap:2px}
+.b2-seg button{border:0;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-seg button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.b2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.b2-tab{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b2-tab:hover{color:var(--ink)}.b2-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.b2-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--sand2);color:var(--ink2)}
+.b2-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b2-pill.ok{background:var(--okl);color:var(--ok)}.b2-pill.warn{background:var(--goldbg);color:#6B4F0F}.b2-pill.bad{background:var(--rustl);color:#8A3520}.b2-pill.info{background:var(--sagel);color:var(--forest)}.b2-pill.dark{background:var(--forest);color:var(--goldl)}
+.b2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.b2-count{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--sand2);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.b2-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.b2-table th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1;white-space:nowrap}
+.b2-table td{padding:11px 12px;border-bottom:1px solid #F1EBDF;vertical-align:middle}
+.b2-table tr:last-child td{border-bottom:0}
+.b2-table tbody tr{transition:background .12s}.b2-table tbody tr:hover{background:#FBF8F2}
+.b2-table tr.sel{background:#FBF3DF}
+.b2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.b2-sortbtn{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.b2-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.b2-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}.b2-row:hover{background:var(--sand)}
+.b2-av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--sagel);color:var(--forest)}
+.b2-kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 14px;margin:0;font-size:13.5px}.b2-kv dt{color:var(--mut)}.b2-kv dd{margin:0;font-weight:500;min-width:0}
+.b2-bar{height:6px;border-radius:3px;background:var(--sand2);overflow:hidden}.b2-bar>i{display:block;height:100%;border-radius:3px;background:var(--forest)}
+.b2-sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--line2);cursor:pointer;padding:0;flex:none;transition:background .15s}
+.b2-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.b2-sw[aria-checked="true"]{background:var(--forest)}.b2-sw[aria-checked="true"]::after{left:19px}
+.b2-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.b2-check input{width:16px;height:16px;accent-color:var(--forest);margin:0}
+.b2-divider{height:1px;background:var(--line);border:0;margin:14px 0}
+.b2-empty{border:1.5px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13.5px}
+.b2-note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2)}
+.b2-note.warn{background:var(--goldbg);color:#5C4410}.b2-note.bad{background:var(--rustl);color:#7A2F1C}.b2-note.ok{background:var(--okl);color:#1F5537}
+.b2-overlay{position:fixed;inset:0;background:rgba(34,32,28,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.b2-modal{background:var(--paper);border-radius:18px;box-shadow:0 30px 70px rgba(34,32,28,.3);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;box-sizing:border-box}
+.b2-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.b2-modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.b2-drawer-wrap{position:fixed;inset:0;background:rgba(34,32,28,.32);z-index:50;display:flex;justify-content:flex-end}
+.b2-drawer{background:var(--paper);width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-sizing:border-box;box-shadow:-20px 0 50px rgba(34,32,28,.18);display:flex;flex-direction:column;gap:14px}
+.b2-menu{position:absolute;z-index:30;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(34,32,28,.16);padding:6px}
+.b2-menu button,.b2-menu a{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:left;box-sizing:border-box}
+.b2-menu button:hover,.b2-menu a:hover{background:var(--sand)}
+.b2-skel{border-radius:8px;background:linear-gradient(90deg,var(--sand2),#F7F2E8,var(--sand2));background-size:200% 100%;animation:b2sk 1.2s linear infinite}
+@keyframes b2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.b2-stat{display:flex;flex-direction:column;gap:2px}.b2-stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.b2-stat span{font-size:12.5px;color:var(--mut)}
+.b2-steps{display:flex;gap:6px;flex-wrap:wrap}
+.b2-kbd{font:inherit;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);border:1px solid var(--line);color:var(--ink2)}
+.b2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.b2-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.b2-toast button{border:0;border-radius:8px;background:var(--gold);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer}
+.b2-pal{background:var(--paper);border-radius:16px;box-shadow:0 30px 70px rgba(34,32,28,.32);width:min(560px,100%);overflow:hidden;align-self:flex-start;margin-top:8vh}
+.b2-pal input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+.b2-pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.b2-pal a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
+.b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
+@media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+/* ===== B2 motion layer ===== */
+:root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+
+/* micro interactions */
+.b2-btn,.b2-ib,.b2-chip,.b2-seg button,.b2-tab,.b2-row,.b2-input,.b2-menu button,.b2-menu a,.b2-pal a,.b2-card,.sb-it{transition:background-color .18s var(--ez),border-color .18s var(--ez),color .18s var(--ez),box-shadow .22s var(--ez),transform .2s var(--ez),opacity .18s}
+.b2-btn:active:not([disabled]),.b2-ib:active,.b2-chip:active,.b2-seg button:active,.b2-sw:active{transform:scale(.95)}
+.b2-btn:hover:not([disabled]){box-shadow:0 5px 14px rgba(34,32,28,.14)}
+.b2-btn.gold:hover:not([disabled]){box-shadow:0 6px 18px rgba(205,155,45,.36)}
+.b2-btn.quiet:hover,.b2-btn.ghost:hover{box-shadow:0 3px 10px rgba(34,32,28,.07)}
+.b2-btn svg,.b2-ib svg{transition:transform .25s var(--ez)}
+.b2-btn:hover svg{transform:translateX(1px) scale(1.06)}
+.b2-ib:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(34,32,28,.08)}
+.b2-input{transition:border-color .18s var(--ez),box-shadow .22s var(--ez)}
+.b2-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,188,94,.22)}
+.b2-tab{position:relative;border-bottom-color:transparent !important}
+.b2-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transition:transform .32s var(--ez)}
+.b2-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.b2-seg button[aria-pressed="true"],.b2-chip[aria-pressed="true"]{animation:b2Press .34s var(--ezb)}
+@keyframes b2Press{0%{transform:scale(.9)}100%{transform:none}}
+.b2-sw{transition:background-color .22s var(--ez),transform .18s}
+.b2-sw::after{transition:left .34s var(--ezb),width .2s}
+.b2-sw:active::after{width:20px}
+.b2-card:hover{box-shadow:0 1px 2px rgba(34,32,28,.04),0 10px 26px rgba(34,32,28,.06)}
+a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.b2-table td{transition:background-color .16s,box-shadow .2s var(--ez)}
+.b2-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.b2-row:hover{transform:translateX(3px)}
+.b2-menu a:hover,.b2-menu button:hover,.b2-pal a:hover{transform:translateX(2px)}
+.b2-bar>i{transition:width .6s var(--ez)}
+.b2-pill i{animation:none}
+.b2-pill.bad i,.b2-pill.warn i{animation:b2Beat 2.2s ease-in-out infinite}
+@keyframes b2Beat{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+.sb-ic svg{transition:transform .25s var(--ezb)}
+.sb-it:hover .sb-ic svg{transform:scale(1.12)}
+.sb-it[aria-current="page"] .sb-ic svg{animation:b2Press .5s var(--ezb)}
+.b2-toast{transition:opacity .25s var(--ez),transform .5s var(--ezb)}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes b2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b2Fade{from{opacity:0}to{opacity:1}}
+@keyframes b2Row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes b2Modal{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes b2Drop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes b2Drawer{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes b2Menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes b2Side{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes b2Swag{from{transform:scaleX(0)}60%{transform:scaleX(1.25)}to{transform:scaleX(1)}}
+@keyframes b2Out{to{opacity:0;transform:translateY(-10px)}}
+
+/* page load: the page content rises in, block by block */
+.b2-main>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>*:nth-child(1){animation-delay:.04s}.b2-main>*:nth-child(2){animation-delay:.1s}.b2-main>*:nth-child(3){animation-delay:.16s}.b2-main>*:nth-child(4){animation-delay:.22s}.b2-main>*:nth-child(5){animation-delay:.28s}.b2-main>*:nth-child(6){animation-delay:.34s}.b2-main>*:nth-child(7){animation-delay:.4s}.b2-main>*:nth-child(8){animation-delay:.46s}.b2-main>*:nth-child(n+9){animation-delay:.52s}
+.b2-main>.b2-grid{animation:none}
+.b2-main>.b2-grid>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>.b2-grid>*:nth-child(1){animation-delay:.14s}.b2-main>.b2-grid>*:nth-child(2){animation-delay:.21s}.b2-main>.b2-grid>*:nth-child(3){animation-delay:.28s}.b2-main>.b2-grid>*:nth-child(4){animation-delay:.35s}.b2-main>.b2-grid>*:nth-child(5){animation-delay:.42s}.b2-main>.b2-grid>*:nth-child(n+6){animation-delay:.49s}
+.b2-table tbody tr{animation:b2Row .46s var(--ez) backwards}
+.b2-table tbody tr:nth-child(1){animation-delay:.26s}.b2-table tbody tr:nth-child(2){animation-delay:.29s}.b2-table tbody tr:nth-child(3){animation-delay:.32s}.b2-table tbody tr:nth-child(4){animation-delay:.35s}.b2-table tbody tr:nth-child(5){animation-delay:.38s}.b2-table tbody tr:nth-child(6){animation-delay:.41s}.b2-table tbody tr:nth-child(7){animation-delay:.44s}.b2-table tbody tr:nth-child(8){animation-delay:.47s}.b2-table tbody tr:nth-child(9){animation-delay:.5s}.b2-table tbody tr:nth-child(10){animation-delay:.53s}.b2-table tbody tr:nth-child(n+11){animation-delay:.56s}
+
+/* overlays open with motion */
+.b2-overlay,.b2-drawer-wrap{animation:b2Fade .24s ease-out}
+.b2-modal{animation:b2Modal .4s var(--ezb)}
+.b2-pal{animation:b2Drop .32s var(--ez)}
+.b2-drawer{animation:b2Drawer .42s var(--ez)}
+.b2-menu{animation:b2Menu .22s var(--ez);transform-origin:top center}
+
+/* first visit: the sidebar settles in and the curtain edge drops swag by swag */
+.b2-intro .sb-top,.b2-intro .sb-search,.b2-intro .sb-grp,.b2-intro .sb-foot{animation:b2Side .55s var(--ez) backwards}
+.b2-intro .sb-top{animation-delay:.02s}.b2-intro .sb-search{animation-delay:.08s}
+.b2-intro .sb-grp:nth-of-type(1){animation-delay:.14s}.b2-intro .sb-grp:nth-of-type(2){animation-delay:.2s}.b2-intro .sb-grp:nth-of-type(3){animation-delay:.26s}.b2-intro .sb-grp:nth-of-type(4){animation-delay:.32s}.b2-intro .sb-foot{animation-delay:.38s}
+.b2-intro .sb-edge i{animation:b2Swag .6s var(--ez) backwards}
+
+/* page change: the content lifts away before the next screen opens */
+.b2-leaving .b2-main,.b2-leaving .lg-main,.b2-leaving .lg-side>*{animation:b2Out .22s var(--ez) forwards !important}
+
+/* sign in screen */
+.lg-side>*{animation:b2Side .6s var(--ez) backwards}
+.lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
+.lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+/* screen */
+.py-fig{flex:1 1 200px;min-width:0;padding:4px 22px 2px;border-left:1px solid rgba(250,247,241,.14);display:flex;flex-direction:column;gap:4px}
+.py-fig:first-child{border-left:0}
+.py-fig span{font-size:12.5px;color:rgba(250,247,241,.68)}
+.py-fig b{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.py-fig small{font-size:12px;color:#F1D894}
+.py-strip{display:grid;grid-template-columns:1.3fr repeat(14,minmax(0,1fr));gap:4px;margin:18px 22px 0;align-items:stretch}
+.py-day{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:0;border-radius:8px;min-width:0}
+.py-day:focus-visible{outline:2px solid #F1D894;outline-offset:2px}
+.py-day[aria-pressed="true"]{background:rgba(250,247,241,.08)}
+.py-up{height:62px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px}
+.py-dn{height:22px;display:flex;align-items:flex-start;justify-content:center;padding:0 3px;border-top:1px solid rgba(250,247,241,.25)}
+.py-up i,.py-dn i{display:block;width:100%;max-width:26px;border-radius:4px 4px 1px 1px}
+.py-dn i{border-radius:1px 1px 4px 4px;background:#9DB5A6}
+.py-dl{font-size:10.5px;color:rgba(250,247,241,.6);text-align:center;padding:4px 0 6px;white-space:nowrap;overflow:hidden}
+.py-dlS{display:none}
+.py-day.now .py-dl{color:#F1D894;font-weight:600}
+.py-key{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 22px 0;font-size:11.5px;color:rgba(250,247,241,.68)}
+.py-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.py-ch{display:flex;flex-direction:column;gap:0}
+.py-ci{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid #F1EBDF}
+.py-ci:first-child{border-top:0}
+.py-ci.py-hit{background:#FBF3DF;border-radius:10px;padding-left:8px;padding-right:8px}
+.py-ico{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.py-cim{position:relative;width:48px;height:48px}
+.py-cim img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#EFE8DA;display:block}
+.py-cim .py-ico{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:8px;box-shadow:0 0 0 2px #FFFFFF}
+.py-cim .py-ico svg{width:13px;height:13px}
+.py-who{display:flex;align-items:center;gap:10px}
+.py-th{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#EFE8DA;display:block;flex:none}
+.py-bk{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #E3DACB;border-radius:14px;text-decoration:none;color:#22201C;background:#FFFFFF}
+.py-bk:hover{border-color:#C9C1AE;background:#FBF8F2}
+.py-bk:focus-visible{outline:2px solid #8A6416;outline-offset:2px}
+.py-bk img{width:72px;height:54px;border-radius:10px;object-fit:cover;background:#EFE8DA;display:block;flex:none}
+.py-bk b{display:block;font-weight:600;font-size:13.5px}
+.py-bk small{display:block;font-size:12px;color:#6A6358;margin-top:2px}
+@media (max-width:760px){.py-cim{display:none}}
+.py-amt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.py-ca{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.py-po{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #F1EBDF;font-size:13px}
+.py-po:first-of-type{border-top:0}
+.py-mt{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:13px;border:1px solid #E3DACB;background:#FFFFFF;font:inherit;font-size:11.5px;font-weight:600;color:#6A6358;cursor:pointer;white-space:nowrap}
+.py-mt[aria-pressed="true"]{background:#DCEBE1;border-color:#B9D6C3;color:#2F7A4F}
+.py-mt:focus-visible{outline:2px solid #8A6416;outline-offset:2px}
+.py-tabs{scrollbar-width:none}.py-tabs::-webkit-scrollbar{display:none}
+.py-pg{display:flex;gap:4px}
+.py-pg button{min-width:30px;height:30px;border-radius:8px;border:1px solid #E3DACB;background:#FFFFFF;font:inherit;font-size:12.5px;font-weight:600;color:#4A453D;cursor:pointer}
+.py-pg button[aria-current="page"]{background:#23362C;border-color:#23362C;color:#FAF7F1}
+.py-pg button[disabled]{opacity:.4;cursor:not-allowed}
+.py-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.py-tools .b2-search{flex:1 1 220px}
+.py-table tbody tr{cursor:pointer}
+.py-table tr.py-on{background:#F6F1E7}
+.py-sub{display:block;font-size:12px;color:#6A6358;white-space:nowrap}
+.py-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 10px 9px 16px;border-radius:14px;background:#22201C;color:#FAF7F1;font-size:13.5px}
+.py-bulk .b2-btn.ghost{background:transparent;border-color:rgba(250,247,241,.3);color:#FAF7F1}
+.py-bulk .b2-btn.ghost:hover{border-color:#FAF7F1}
+.py-tl{list-style:none;margin:0;padding:0}
+.py-tl li{position:relative;padding:0 0 12px 20px;font-size:13px}
+.py-tl li::before{content:"";position:absolute;left:4px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--tc,#C9C1AE)}
+.py-tl li::after{content:"";position:absolute;left:7.5px;top:15px;bottom:0;width:1px;background:#E3DACB}
+.py-tl li:last-child::after{display:none}
+.py-tl small{display:block;color:#6A6358;font-size:12px}
+.py-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #E3DACB;border-radius:12px;overflow:hidden}
+.py-split div{padding:10px 12px}
+.py-split div+div{border-left:1px solid #E3DACB}
+.py-split span{display:block;font-size:12px;color:#6A6358}
+.py-split b{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.py-rng{width:100%;accent-color:#23362C}
+.py-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.py-big{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.py-set{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.py-fig b{font-size:24px}.py-fig{flex-basis:45%;border-left:0;padding:4px 16px 2px}.py-strip{margin:16px 12px 0;gap:2px;grid-template-columns:1.3fr repeat(14,minmax(0,1fr))}.py-dl{font-size:9.5px}.py-dlL{display:none}.py-dlS{display:inline}.py-key{padding:8px 16px 0}.py-ci{grid-template-columns:minmax(0,1fr) auto}.py-ico{display:none}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<nav aria-label="Main" class="sb {{ sb.cls }}" style="background: #23362C; color: #FAF7F1">
+<div class="sb-edge" aria-hidden="true"><template data-sc-for list="{{ sb.swags }}" as="w" hint-placeholder-count="60"><i style="animation-delay: {{ w.d }}ms"></i></template></div>
+<div class="sb-in">
+<div class="sb-top">
+<span aria-hidden="true" class="sb-logo">A</span>
+<span class="sb-lbl sb-brand"><b>Ascend Events</b><small>Operations</small></span>
+<button type="button" class="sb-col sb-btn" onClick="{{ sb.toggle }}" aria-expanded="{{ sb.exp }}" aria-label="{{ sb.colL }}" data-tip="{{ sb.colL }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sb.colD }}"></path></svg></button>
+<button type="button" class="sb-burger sb-btn" onClick="{{ sb.mToggle }}" aria-expanded="{{ sb.mExp }}" aria-label="{{ sb.mL }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="{{ sb.mD }}"></path></svg></button>
+</div>
+<div class="sb-body">
+<button type="button" class="sb-search sb-it" onClick="{{ sh.palOpen }}" data-tip="Search or jump to  ⌘K" aria-label="Search or jump to, shortcut Command K"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><span class="sb-lbl" style="flex: 1; text-align: left">Search or jump to</span><kbd class="sb-lbl">⌘K</kbd></button>
+<template data-sc-for list="{{ sb.groups }}" as="g" hint-placeholder-count="4">
+<div class="sb-grp" role="group" aria-label="{{ g.t }}">
+<span class="sb-sec-t">{{ g.t }}</span><i class="sb-rule" aria-hidden="true"></i>
+<template data-sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+<a href="{{ n.href }}" class="sb-it" aria-current="{{ n.cur }}" data-tip="{{ n.tip }}" aria-label="{{ n.aria }}"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><i class="sb-dot" style="background: {{ n.bc }}"></i></template></span><span class="sb-lbl" style="flex: 1">{{ n.l }}</span><template data-sc-if value="{{ n.hasB }}" hint-placeholder-val="{{ true }}"><span class="sb-lbl sb-bd" style="background: {{ n.bc }}; color: {{ n.bt }}">{{ n.b }}</span></template></a>
+</template>
+</div>
+</template>
+<div class="sb-foot">
+<a href="V5-Home.html" class="sb-it" data-tip="View the live website" aria-label="View the live website, opens in a new tab"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"></path></svg></span><span class="sb-lbl">View live website</span></a>
+<a href="#" class="sb-it" data-tip="Help and guides" aria-label="Help and guides"><span class="sb-ic"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"></path></svg></span><span class="sb-lbl">Help and guides</span></a>
+<a href="B2-Account.html" class="sb-user sb-it" aria-current="{{ sb.acct }}" data-tip="Sam Mitchell · Owner" aria-label="My account, Sam Mitchell, Owner"><span class="sb-av" aria-hidden="true">SM</span><span class="sb-lbl sb-uname"><b style="font-weight: 600; font-size: 13px">Sam Mitchell</b><small style="font-size: 11.5px; color: rgba(250,247,241,.6)">Owner · signed in</small></span><svg class="sb-lbl" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"></path></svg></a>
+</div>
+</div>
+</div>
+</nav>
+
+<main class="b2-main">
+<div class="b2-head">
+<div><p class="b2-eyebrow">People and money</p><h1 class="b2-h1">Payments</h1><p class="b2-sub">Customers never pay when they send a request. Once a booking is approved we send a secure Stripe link. Bank transfers and cash are recorded here by staff.</p></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" class="b2-btn ghost" onClick="{{ rc.open }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Record payment</button>
+<button type="button" class="b2-btn" onClick="{{ ln.openAny }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Send payment link</button>
+</div>
+</div>
+
+<section class="b2-band" aria-label="Money figures and the next 14 days" style="padding: 18px 0 0; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; row-gap: 18px">
+<template data-sc-for list="{{ figs }}" as="f" hint-placeholder-count="4"><div class="py-fig"><span>{{ f.l }}</span><b>{{ f.v }}</b><small>{{ f.d }}</small></div></template>
+</div>
+<div class="py-strip" role="group" aria-label="Money to collect and deposits to return, by day">
+<template data-sc-for list="{{ strip }}" as="d" hint-placeholder-count="15"><button type="button" class="py-day {{ d.cls }}" aria-pressed="{{ d.on }}" aria-label="{{ d.a }}" onClick="{{ d.pick }}" onMouseEnter="{{ d.hov }}" onFocus="{{ d.hov }}"><span class="py-up"><i style="height: {{ d.up }}%; background: {{ d.upC }}"></i></span><span class="py-dn"><i style="height: {{ d.dn }}%"></i></span><span class="py-dl"><span class="py-dlL">{{ d.l }}</span><span class="py-dlS">{{ d.s }}</span></span></button></template>
+</div>
+<div class="py-key" aria-hidden="true"><span><i style="background: #D9735A"></i>Overdue or failed</span><span><i style="background: #E3BC5E"></i>Due or link expiring</span><span><i style="background: #9DB5A6"></i>Security deposits to return</span><span style="margin-left: auto">Click a day to filter the chase list</span></div>
+<p aria-live="polite" style="margin: 12px 0 0; padding: 11px 22px; border-top: 1px solid rgba(250,247,241,.14); background: rgba(0,0,0,.12); font-size: 13px; color: rgba(250,247,241,.86)">{{ stripOut }}</p>
+</section>
+
+<div class="b2-grid">
+<section class="b2-card" aria-labelledby="py-ch-h" style="grid-column: span 7">
+<div class="b2-card-h"><div><h2 id="py-ch-h" class="b2-h2">To chase</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">{{ ch.sub }}</p></div>
+<div role="group" aria-label="Filter the chase list" style="display: flex; gap: 6px; flex-wrap: wrap"><template data-sc-for list="{{ ch.chips }}" as="c" hint-placeholder-count="4"><button type="button" class="b2-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.l }} <span class="b2-count">{{ c.n }}</span></button></template></div></div>
+<template data-sc-if value="{{ ch.dayOn }}" hint-placeholder-val="{{ false }}"><div class="b2-note" style="margin-bottom: 8px; align-items: center"><span style="flex: 1">{{ ch.dayT }}</span><button type="button" class="b2-btn quiet sm" onClick="{{ ch.clearDay }}">Show all days</button></div></template>
+<div class="py-ch" aria-live="polite">
+<template data-sc-for list="{{ ch.items }}" as="o" hint-placeholder-count="5"><div class="py-ci {{ o.cls }}">
+<span class="py-cim"><img src="{{ o.img }}" alt=""><span class="py-ico" aria-hidden="true" style="background: {{ o.icBg }}; color: {{ o.icC }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.ic }}"></path></svg></span></span>
+<div style="min-width: 0"><div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><b style="font-weight: 600">{{ o.who }}</b><a href="B2-BookingDetail.html" class="b2-small" style="color: #8A6416">{{ o.ref }}</a><span class="b2-pill {{ o.pill }}"><i></i>{{ o.tag }}</span></div><span class="py-sub" style="white-space: normal; margin-top: 2px">{{ o.what }}</span><span class="py-sub" style="white-space: normal">{{ o.note }}</span></div>
+<div><div class="py-amt">{{ o.amtT }}</div><div class="b2-small" style="text-align: right; color: {{ o.dueC }}; font-weight: 600">{{ o.dueT }}</div>
+<div class="py-ca"><button type="button" class="b2-btn {{ o.linkCls }} sm" onClick="{{ o.link }}" aria-label="{{ o.linkA }}">{{ o.linkL }}</button><button type="button" class="b2-btn ghost sm" onClick="{{ o.record }}" aria-label="{{ o.recA }}">Record</button></div></div>
+</div></template>
+</div>
+<template data-sc-if value="{{ ch.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty">{{ ch.noneT }}</div></template>
+<p class="b2-help" style="margin: 12px 0 0">Automatic reminders go out 3 days before a balance is due and again on the day. Last run today at 09:00.</p>
+</section>
+
+<section class="b2-card" aria-labelledby="py-po-h" style="grid-column: span 5; display: flex; flex-direction: column; gap: 12px">
+<div><h2 id="py-po-h" class="b2-h2">Payouts to the bank</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">Stripe pays card money into Barclays business account ending 4471, twice a week.</p></div>
+<div style="border-radius: 14px; background: #F6F1E7; padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap">
+<div><span class="b2-small b2-muted">Next payout · {{ po.next.d }}</span><div class="py-big">{{ po.next.net }}</div><span class="b2-small b2-muted">{{ po.next.sub }}</span></div>
+<span class="b2-pill info"><i></i>On its way</span>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b class="b2-h3">Recent payouts</b><span class="b2-small b2-muted">{{ po.matchedT }}</span></div>
+<div style="margin-top: 4px"><template data-sc-for list="{{ po.list }}" as="p" hint-placeholder-count="4"><div class="py-po"><div style="min-width: 0"><b style="font-weight: 600">{{ p.d }}</b><span class="py-sub">{{ p.sub }}</span></div><b style="font-variant-numeric: tabular-nums; font-weight: 600">{{ p.net }}</b><button type="button" class="py-mt" aria-pressed="{{ p.on }}" aria-label="{{ p.a }}" onClick="{{ p.toggle }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.ic }}"></path></svg>{{ p.l }}</button></div></template></div>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #E3DACB">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b class="b2-h3">How December came in</b><span class="b2-small b2-muted">{{ po.mixT }}</span></div>
+<div aria-hidden="true" style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 3px; margin: 10px 0"><template data-sc-for list="{{ po.mix }}" as="m" hint-placeholder-count="3"><span style="width: {{ m.pct }}%; background: {{ m.c }}"></span></template></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px"><template data-sc-for list="{{ po.mix }}" as="m" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 8px; font-size: 13px"><i aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: {{ m.c }}"></i><span style="flex: 1; color: #4A453D">{{ m.l }}</span><b style="font-weight: 600; font-variant-numeric: tabular-nums">{{ m.v }}</b></li></template></ul>
+</div>
+<dl class="b2-kv" style="padding-top: 10px; border-top: 1px solid #E3DACB"><dt>Card fees in December</dt><dd>{{ po.fees }}</dd><dt>Refunds in December</dt><dd>{{ po.refunds }}</dd><dt>Stripe rate</dt><dd>1.5% + 20p per UK card</dd></dl>
+</section>
+</div>
+
+<section class="b2-card" aria-labelledby="py-all-h" style="display: flex; flex-direction: column; gap: 12px">
+<div class="b2-card-h" style="margin: 0"><div><h2 id="py-all-h" class="b2-h2">All payments</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">{{ tb.sub }}</p></div><button type="button" class="b2-btn ghost sm" onClick="{{ tb.exportAll }}">Export CSV</button></div>
+<div class="b2-tabs py-tabs" role="tablist" aria-label="Payment type">
+<template data-sc-for list="{{ tb.tabs }}" as="t" hint-placeholder-count="6"><button type="button" class="b2-tab" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}<span class="b2-count">{{ t.n }}</span></button></template>
+</div>
+<div class="py-tools">
+<label class="b2-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14a7 7 0 0 0 0 14zM20 20l-4-4"></path></svg><input class="b2-input" type="search" placeholder="Booking ref, customer or card ending" aria-label="Search payments" value="{{ tb.q }}" onInput="{{ tb.onQ }}" onKeyDown="{{ tb.qKey }}"></label>
+<select class="b2-input" style="width: auto" aria-label="Payment method" value="{{ tb.meth }}" onChange="{{ tb.onMeth }}"><option value="all">All methods</option><option value="card">Stripe card</option><option value="bank">Bank transfer</option><option value="cash">Cash</option></select>
+<select class="b2-input" style="width: auto" aria-label="Date range" value="{{ tb.range }}" onChange="{{ tb.onRange }}"><option value="all">Any date</option><option value="dec">December 2026</option><option value="nov">November 2026</option><option value="7">Last 7 days</option></select>
+</div>
+<template data-sc-if value="{{ bulk.on }}" hint-placeholder-val="{{ false }}"><div class="py-bulk" role="region" aria-label="Bulk actions"><span aria-live="polite" style="margin-right: auto"><b>{{ bulk.n }}</b> selected · {{ bulk.sum }}</span><button type="button" class="b2-btn gold sm" onClick="{{ bulk.receipts }}">Resend receipts</button><button type="button" class="b2-btn ghost sm" onClick="{{ bulk.remind }}">Send reminders</button><button type="button" class="b2-btn ghost sm" onClick="{{ bulk.exp }}">Export</button><button type="button" class="b2-ib" style="background: transparent; border-color: rgba(250,247,241,.3); color: #FAF7F1; width: 30px; height: 30px" aria-label="Clear selection" onClick="{{ bulk.clear }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></template>
+<div class="b2-tablewrap">
+<table class="b2-table py-table">
+<thead><tr>
+<th style="width: 34px"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #23362C; margin: 0" checked="{{ tb.allOn }}" onChange="{{ tb.toggleAll }}" aria-label="Select all payments shown"></th>
+<th aria-sort="{{ tb.hd.who.aria }}"><button type="button" class="b2-sortbtn" onClick="{{ tb.hd.who.sort }}">Customer<span aria-hidden="true">{{ tb.hd.who.arrow }}</span></button></th>
+<th aria-sort="{{ tb.hd.d.aria }}"><button type="button" class="b2-sortbtn" onClick="{{ tb.hd.d.sort }}">Date<span aria-hidden="true">{{ tb.hd.d.arrow }}</span></button></th>
+<th class="b2-hide-m">Type</th>
+<th class="b2-hide-m">Method</th>
+<th class="num" aria-sort="{{ tb.hd.amount.aria }}"><button type="button" class="b2-sortbtn" onClick="{{ tb.hd.amount.sort }}">Amount<span aria-hidden="true">{{ tb.hd.amount.arrow }}</span></button></th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<template data-sc-for list="{{ tb.rows }}" as="r" hint-placeholder-count="12"><tr class="{{ r.cls }}" onClick="{{ r.open }}">
+<td onClick="{{ stop }}"><input type="checkbox" style="width: 16px; height: 16px; accent-color: #23362C; margin: 0" checked="{{ r.sel }}" onChange="{{ r.pick }}" aria-label="{{ r.selL }}"></td>
+<td><div class="py-who"><img class="py-th" src="{{ r.img }}" alt=""><div><button type="button" class="b2-sortbtn" style="font-weight: 600; text-transform: none; letter-spacing: 0; color: #22201C" onClick="{{ r.openBtn }}" aria-label="{{ r.openL }}">{{ r.who }}</button><span class="py-sub">{{ r.ref }}</span></div></div></td>
+<td style="white-space: nowrap">{{ r.dT }}<span class="py-sub">{{ r.time }}</span></td>
+<td class="b2-hide-m">{{ r.typeT }}<span class="py-sub">{{ r.typeSub }}</span></td>
+<td class="b2-hide-m">{{ r.methT }}<span class="py-sub">{{ r.methSub }}</span></td>
+<td class="num"><b style="font-weight: 600">{{ r.amtT }}</b><template data-sc-if value="{{ r.hasRef }}" hint-placeholder-val="{{ false }}"><span class="py-sub">{{ r.refT }}</span></template></td>
+<td><span class="b2-pill {{ r.pill }}"><i></i>{{ r.stT }}</span></td>
+</tr></template>
+</tbody>
+</table>
+<template data-sc-if value="{{ tb.none }}" hint-placeholder-val="{{ false }}"><div class="b2-empty" style="margin: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px"><b style="color: #22201C">No payments match</b><span>Try another type, method or date range.</span><button type="button" class="b2-btn ghost sm" onClick="{{ tb.reset }}">Clear filters</button></div></template>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><p class="b2-small b2-muted" style="margin: 0" aria-live="polite">{{ tb.foot }}</p><nav class="py-pg" aria-label="Pages"><button type="button" aria-label="Previous page" disabled="{{ tb.prevOff }}" onClick="{{ tb.prev }}">‹</button><template data-sc-for list="{{ tb.pages }}" as="p" hint-placeholder-count="2"><button type="button" aria-current="{{ p.cur }}" aria-label="{{ p.l }}" onClick="{{ p.go }}">{{ p.n }}</button></template><button type="button" aria-label="Next page" disabled="{{ tb.nextOff }}" onClick="{{ tb.next }}">›</button></nav></div>
+</section>
+
+<section class="b2-card" aria-labelledby="py-set-h">
+<div class="b2-card-h"><div><h2 id="py-set-h" class="b2-h2">Deposit rules</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">Used to work out each payment link. Staff can change the amount on any single booking. These also appear in the hire terms.</p></div>
+<div style="display: flex; gap: 8px"><button type="button" class="b2-btn quiet sm" onClick="{{ ds.reset }}" disabled="{{ ds.clean }}">Reset</button><button type="button" class="b2-btn sm" onClick="{{ ds.save }}" disabled="{{ ds.clean }}">Save rules</button></div></div>
+<div class="py-set">
+<label class="b2-field"><span style="display: flex; justify-content: space-between"><span class="b2-label">Booking deposit</span><b class="py-big" style="font-size: 18px">{{ ds.pct }}%</b></span><input class="py-rng" type="range" min="10" max="100" step="5" value="{{ ds.pct }}" onInput="{{ ds.onPct }}"><span class="b2-help">Of the hire total, asked for when a request is approved.</span></label>
+<label class="b2-field"><span style="display: flex; justify-content: space-between"><span class="b2-label">Security deposit</span><b class="py-big" style="font-size: 18px">{{ ds.secT }}</b></span><input class="py-rng" type="range" min="0" max="500" step="10" value="{{ ds.sec }}" onInput="{{ ds.onSec }}"><span class="b2-help">Taken with the balance, returned once the kit is back and checked.</span></label>
+<label class="b2-field"><span style="display: flex; justify-content: space-between"><span class="b2-label">Balance due before the event</span><b class="py-big" style="font-size: 18px">{{ ds.days }} days</b></span><input class="py-rng" type="range" min="0" max="42" step="1" value="{{ ds.days }}" onInput="{{ ds.onDays }}"><span class="b2-help">Requests approved inside this window are asked for the full amount.</span></label>
+</div>
+<div class="b2-note" style="margin-top: 14px"><span>On a £1,000 booking for Sat 19 Jun: <b>{{ ds.ex }}</b></span></div>
+</section>
+</main>
+<template data-sc-if value="{{ dr.on }}" hint-placeholder-val="{{ false }}"><div class="b2-drawer-wrap" onClick="{{ dr.close }}" onKeyDown="{{ dr.key }}">
+<aside class="b2-drawer" role="dialog" aria-modal="true" aria-labelledby="py-dr-h" onClick="{{ stop }}">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start"><div><p class="b2-eyebrow">{{ dr.ref }} · {{ dr.who }}</p><h2 id="py-dr-h" class="b2-h2" style="font-size: 20px; margin-top: 2px">{{ dr.title }}</h2><span class="b2-pill {{ dr.pill }}" style="margin-top: 8px"><i></i>{{ dr.stT }}</span></div><button type="button" class="b2-ib" aria-label="Close payment details" onClick="{{ dr.close }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums">{{ dr.amtT }}</div>
+<template data-sc-if value="{{ dr.failed }}" hint-placeholder-val="{{ false }}"><div class="b2-note bad"><span><b>{{ dr.failT }}</b> The customer can try again from the same link, or you can send a fresh one.</span></div></template>
+<template data-sc-if value="{{ dr.pending }}" hint-placeholder-val="{{ false }}"><div class="b2-note warn"><span>Link sent, not paid yet. It runs out on {{ dr.exp }}.</span></div></template>
+<a class="py-bk" href="B2-BookingDetail.html"><img src="{{ dr.img }}" alt=""><span style="min-width: 0"><b>Booking {{ dr.ref }}</b><small>{{ dr.items }}</small></span></a>
+<dl class="b2-kv"><template data-sc-for list="{{ dr.kv }}" as="k" hint-placeholder-count="6"><dt>{{ k.l }}</dt><dd>{{ k.v }}</dd></template></dl>
+<div><b class="b2-h3" style="display: block; margin-bottom: 10px">Timeline</b><ul class="py-tl"><template data-sc-for list="{{ dr.tl }}" as="t" hint-placeholder-count="3"><li style="--tc: {{ t.c }}">{{ t.t }}<small>{{ t.w }}</small></li></template></ul></div>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #E3DACB">
+<template data-sc-if value="{{ dr.canRefund }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn danger" onClick="{{ dr.refund }}">Refund</button></template>
+<template data-sc-if value="{{ dr.canSec }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn" onClick="{{ dr.sec }}">Return deposit</button></template>
+<template data-sc-if value="{{ dr.canLink }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2-btn gold" onClick="{{ dr.link }}">Send a fresh link</button></template>
+<template data-sc-if value="{{ dr.canReceipt }}" hint-placeholder-val="{{ true }}"><button type="button" class="b2-btn ghost" onClick="{{ dr.receipt }}">Resend receipt</button></template>
+<a class="b2-btn quiet" href="B2-BookingDetail.html">Open booking</a>
+</div>
+</aside></div></template>
+
+<template data-sc-if value="{{ rf.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" style="z-index: 55" onClick="{{ rf.close }}" onKeyDown="{{ rf.key }}">
+<div class="b2-modal" role="alertdialog" aria-modal="true" aria-labelledby="py-rf-h" onClick="{{ stop }}">
+<div class="b2-modal-h"><div><h2 id="py-rf-h" class="b2-h2">Refund {{ rf.ref }}</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">{{ rf.sub }}</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ rf.close }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="b2-seg" role="group" aria-label="Refund amount" style="align-self: flex-start"><template data-sc-for list="{{ rf.modes }}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></template></div>
+<template data-sc-if value="{{ rf.part }}" hint-placeholder-val="{{ false }}"><label class="b2-field"><span class="b2-label">Amount to refund, £</span><input class="b2-input {{ rf.amtBad }}" type="number" min="1" step="1" value="{{ rf.amt }}" onInput="{{ rf.onAmt }}" aria-invalid="{{ rf.amtA }}"><template data-sc-if value="{{ rf.amtErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ rf.amtErr }}</span></template></label></template>
+<div class="py-split"><div><span>Back to the customer</span><b>{{ rf.backT }}</b></div><div><span>Ascend keeps</span><b>{{ rf.keepT }}</b></div></div>
+<label class="b2-field"><span class="b2-label">Reason</span><select class="b2-input" value="{{ rf.reason }}" onChange="{{ rf.onReason }}"><option value="cancel">Customer cancelled, within the terms</option><option value="change">Booking changed, total went down</option><option value="good">Goodwill</option><option value="dup">Paid twice by mistake</option></select></label>
+<label class="b2-field"><span class="b2-label">Note (optional)</span><input class="b2-input" type="text" placeholder="Kept on the payment record" value="{{ rf.note }}" onInput="{{ rf.onNote }}"></label>
+<div class="b2-note warn"><span>{{ rf.methNote }}</span></div>
+</div>
+<div class="b2-modal-f"><button type="button" class="b2-btn ghost" onClick="{{ rf.close }}">Cancel</button><button type="button" class="b2-btn danger solid" onClick="{{ rf.go }}">{{ rf.btn }}</button></div>
+</div></div></template>
+
+<template data-sc-if value="{{ sd.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" style="z-index: 55" onClick="{{ sd.close }}" onKeyDown="{{ sd.key }}">
+<div class="b2-modal" role="dialog" aria-modal="true" aria-labelledby="py-sd-h" onClick="{{ stop }}">
+<div class="b2-modal-h"><div><h2 id="py-sd-h" class="b2-h2">Security deposit, {{ sd.ref }}</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">{{ sd.sub }}</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ sd.close }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="b2-seg" role="group" aria-label="What to do" style="align-self: flex-start"><template data-sc-for list="{{ sd.modes }}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></template></div>
+<template data-sc-if value="{{ sd.keepOn }}" hint-placeholder-val="{{ false }}">
+<label class="b2-field"><span class="b2-label">Amount to keep, £</span><input class="b2-input {{ sd.amtBad }}" type="number" min="1" step="5" value="{{ sd.keep }}" onInput="{{ sd.onKeep }}"><template data-sc-if value="{{ sd.amtErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ sd.amtErr }}</span></template></label>
+<label class="b2-field"><span class="b2-label">What was damaged or missing</span><input class="b2-input {{ sd.whyBad }}" type="text" placeholder="For example: 1 Chiavari chair with a broken leg" value="{{ sd.why }}" onInput="{{ sd.onWhy }}"><template data-sc-if value="{{ sd.whyErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Say what was damaged. The customer sees this.</span></template></label>
+</template>
+<div class="py-split"><div><span>Back to the customer</span><b>{{ sd.backT }}</b></div><div><span>Kept for damage</span><b>{{ sd.keptT }}</b></div></div>
+<p class="b2-help" style="margin: 0">{{ sd.checkT }}</p>
+</div>
+<div class="b2-modal-f"><button type="button" class="b2-btn ghost" onClick="{{ sd.close }}">Cancel</button><button type="button" class="b2-btn" onClick="{{ sd.go }}">{{ sd.btn }}</button></div>
+</div></div></template>
+
+<template data-sc-if value="{{ ln.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" style="z-index: 55" onClick="{{ ln.close }}" onKeyDown="{{ ln.key }}">
+<div class="b2-modal" role="dialog" aria-modal="true" aria-labelledby="py-ln-h" onClick="{{ stop }}" style="width: min(560px, 100%)">
+<div class="b2-modal-h"><div><h2 id="py-ln-h" class="b2-h2">Send a payment link</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">A secure Stripe page for one booking. Only approved bookings can be paid.</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ ln.close }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label class="b2-field"><span class="b2-label">Booking</span><select class="b2-input {{ ln.refBad }}" value="{{ ln.ref }}" onChange="{{ ln.onRef }}"><option value="">Choose a booking</option><template data-sc-for list="{{ ln.opts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></template></select><template data-sc-if value="{{ ln.refErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Choose the booking this payment is for.</span></template></label>
+<template data-sc-if value="{{ ln.has }}" hint-placeholder-val="{{ false }}">
+<div class="b2-field"><span class="b2-label">What for</span><div class="b2-seg" role="group" aria-label="What the link is for" style="align-self: flex-start; flex-wrap: wrap"><template data-sc-for list="{{ ln.kinds }}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}">{{ k.l }}</button></template></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label class="b2-field"><span class="b2-label">Amount, £</span><input class="b2-input {{ ln.amtBad }}" type="number" min="1" step="1" value="{{ ln.amt }}" onInput="{{ ln.onAmt }}" disabled="{{ ln.fixed }}"><template data-sc-if value="{{ ln.amtErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ ln.amtErr }}</span></template></label>
+<label class="b2-field"><span class="b2-label">Link runs out after</span><select class="b2-input" value="{{ ln.exp }}" onChange="{{ ln.onExp }}"><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option></select></label>
+</div>
+<div class="b2-field"><span class="b2-label">Send by</span><div style="display: flex; gap: 6px; flex-wrap: wrap"><template data-sc-for list="{{ ln.vias }}" as="v" hint-placeholder-count="3"><button type="button" class="b2-chip" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}">{{ v.l }}</button></template></div></div>
+<div class="b2-note" style="flex-direction: column; gap: 4px"><b style="font-weight: 600">{{ ln.prevH }}</b><span style="white-space: pre-line">{{ ln.prev }}</span></div>
+</template>
+</div>
+<div class="b2-modal-f"><button type="button" class="b2-btn ghost" onClick="{{ ln.close }}">Cancel</button><button type="button" class="b2-btn" onClick="{{ ln.go }}">{{ ln.btn }}</button></div>
+</div></div></template>
+
+<template data-sc-if value="{{ rc.on }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" style="z-index: 55" onClick="{{ rc.close }}" onKeyDown="{{ rc.key }}">
+<div class="b2-modal" role="dialog" aria-modal="true" aria-labelledby="py-rc-h" onClick="{{ stop }}" style="width: min(560px, 100%)">
+<div class="b2-modal-h"><div><h2 id="py-rc-h" class="b2-h2">Record a payment</h2><p class="b2-small b2-muted" style="margin: 2px 0 0">For bank transfers and cash. Card payments show up on their own.</p></div><button type="button" class="b2-ib" aria-label="Close" onClick="{{ rc.close }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label class="b2-field" style="grid-column: span 2"><span class="b2-label">Booking</span><select class="b2-input {{ rc.refBad }}" value="{{ rc.ref }}" onChange="{{ rc.onRef }}"><option value="">Choose a booking</option><template data-sc-for list="{{ rc.opts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></template></select><template data-sc-if value="{{ rc.refErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Choose the booking.</span></template></label>
+<div class="b2-field" style="grid-column: span 2"><span class="b2-label">Method</span><div class="b2-seg" role="group" aria-label="Method" style="align-self: flex-start"><template data-sc-for list="{{ rc.meths }}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.l }}</button></template></div></div>
+<label class="b2-field"><span class="b2-label">Type</span><select class="b2-input" value="{{ rc.type }}" onChange="{{ rc.onType }}"><option value="deposit">Deposit</option><option value="balance">Balance</option><option value="full">Full payment</option><option value="security">Security deposit</option></select></label>
+<label class="b2-field"><span class="b2-label">Amount, £</span><input class="b2-input {{ rc.amtBad }}" type="number" min="1" step="0.01" value="{{ rc.amt }}" onInput="{{ rc.onAmt }}"><template data-sc-if value="{{ rc.amtErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ rc.amtErr }}</span></template></label>
+<label class="b2-field"><span class="b2-label">Date received</span><input class="b2-input {{ rc.dateBad }}" type="date" value="{{ rc.date }}" onInput="{{ rc.onDate }}"><template data-sc-if value="{{ rc.dateErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ rc.dateErr }}</span></template></label>
+<label class="b2-field"><span class="b2-label">{{ rc.brefL }}</span><input class="b2-input {{ rc.brefBad }}" type="text" placeholder="{{ rc.brefPh }}" value="{{ rc.bref }}" onInput="{{ rc.onBref }}"><template data-sc-if value="{{ rc.brefErr }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Add the reference from the bank statement.</span></template></label>
+</div>
+<template data-sc-if value="{{ rc.hint }}" hint-placeholder-val="{{ false }}"><div class="b2-note" style="margin-top: 12px"><span>{{ rc.hint }}</span></div></template>
+<div class="b2-modal-f"><button type="button" class="b2-btn ghost" onClick="{{ rc.close }}">Cancel</button><button type="button" class="b2-btn" onClick="{{ rc.go }}">Record payment</button></div>
+</div></div></template>
+<div class="b2-toast {{ sh.tCls }}" role="status" aria-live="polite"><span>{{ sh.tMsg }}</span><template data-sc-if value="{{ sh.tUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sh.undo }}">Undo</button></template></div>
+<template data-sc-if value="{{ sh.pal }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ sh.palClose }}"><div class="b2-pal" role="dialog" aria-modal="true" aria-label="Search or jump to" onClick="{{ sh.palStop }}"><input type="text" placeholder="Search screens, or type a booking" value="{{ sh.palQ }}" onInput="{{ sh.palInput }}" onKeyDown="{{ sh.palKey }}" aria-label="Search screens"><ul><template data-sc-for list="{{ sh.palList }}" as="p" hint-placeholder-count="6"><li><a href="{{ p.href }}" aria-selected="{{ p.sel }}">{{ p.l }}<small>{{ p.g }}</small></a></li></template></ul><template data-sc-if value="{{ sh.palEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; color: #6A6358; font-size: 13.5px">Nothing matches. Try a screen name such as Payments.</p></template></div></div></template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2559}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._navCur = "Payments";
+this.state = Object.assign({ sbc: false, mOpen: false, palOpen: false, palQ: '', palI: 0, toast: null }, { tab: 'all', page: 1, q: '', meth: 'all', range: 'all', sort: { k: 'd', d: 'desc' }, sel: {}, dId: null, modal: '', pst: {}, refunds: {}, released: {}, added: [], rf: { mode: 'full', amt: '', reason: 'cancel', note: '' }, rfTry: false, sd: { mode: 'rel', keep: '', why: '' }, sdTry: false, ln: { ref: '', kind: '', amt: '', exp: '7', via: 'email' }, lnTry: false, rc: { ref: '', meth: 'bank', type: 'balance', amt: '', date: '2026-12-14', bref: '' }, rcTry: false, chF: 'all', day: null, hovDay: null, linked: {}, paidOff: {}, matched: { p2: true, p3: true }, ds: { pct: 40, sec: 150, days: 14 }, dsSaved: { pct: 40, sec: 150, days: 14 } });
+try { this.state.sbc = window.localStorage.getItem('ascendNavCollapsed') === '1'; } catch (e) {}
+var self = this;
+this.b2MotionEarly(); setTimeout(function () { self.b2Motion(); }, 0);
+if (!window.__b2k) { window.__b2k = true; window.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); var b = document.querySelector('.sb-search'); if (b) b.click(); } }); }
+}
+
+toast(msg, undo) { var self = this; clearTimeout(this._tt); this._tt = setTimeout(function () { self.setState({ toast: null }); }, 4200); this.setState({ toast: { msg: msg, undo: undo || null } }); }
+b2Nav() {
+return [['Today', [['Overview', 'B2-Dashboard'], ['Bookings', 'B2-Bookings', 3, 'to review', 'gold'], ['Calendar', 'B2-Availability'], ['Deliveries', 'B2-Deliveries', 1, 'van out now', 'cream'], ['Holds', 'B2-Reservations', 4, 'live holds', 'gold']]],
+['Catalogue', [['Products', 'B2-Products'], ['Categories', 'B2-Categories'], ['Stock', 'B2-Inventory', 4, 'items fully out soon', 'rust'], ['Delivery pricing', 'B2-DeliveryPricing']]],
+['People and money', [['Customers', 'B2-Customers'], ['Enquiries', 'B2-Enquiries', 2, 'new, not answered', 'gold'], ['Payments', 'B2-Payments', 1, 'card declined', 'rust'], ['Documents', 'B2-Documents']]],
+['Website', [['SEO', 'B2-Seo', 3, 'pages need attention', 'gold'], ['Articles', 'B2-Articles']]],
+['Setup', [['Reports', 'B2-Reports'], ['Team', 'B2-Users']]]];
+}
+b2Side() {
+var self = this, st = this.state, c = st.sbc, cur = this._navCur || '';
+var I = { Overview: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z', Bookings: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', Calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', Deliveries: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z', Holds: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2', Products: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', Categories: 'M3 6h7l2 2h9v11H3z', Stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'Delivery pricing': 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z', Customers: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', Enquiries: 'M4 5h16v11H9l-5 4z', Payments: 'M3 6h18v12H3zM3 10h18', Documents: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', Reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3', SEO: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M7.5 10.5h6M10.5 7.5v6', Articles: 'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4', Team: 'M9 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M1.5 19c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3M17 8a3 3 0 1 1-6 0M13.5 14.9c.7-.1 1.5-.2 2.5-.2 2.1 0 3.9 1.5 4.5 4.3', Integrations: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3', Notifications: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' };
+var BC = { gold: ['#E3BC5E', '#22201C'], cream: ['#FAF7F1', '#23362C'], rust: ['#D9735A', '#FFFFFF'] };
+function save(v) { try { window.localStorage.setItem('ascendNavCollapsed', v ? '1' : '0'); } catch (e) {} }
+return {
+swags: (function () { var a = []; for (var i = 0; i < 72; i++) a.push({ d: i * 28 }); return a; })(),
+cls: (c ? 'sb-c' : '') + (st.mOpen ? ' sb-mopen' : ''), acct: cur === 'Account' ? 'page' : 'false',
+exp: c ? 'false' : 'true', colL: c ? 'Expand menu' : 'Collapse menu', colD: c ? 'M9 6l6 6-6 6M4 4v16' : 'M15 6l-6 6 6 6M20 4v16',
+toggle: function () { save(!self.state.sbc); self.setState({ sbc: !self.state.sbc }); },
+mExp: st.mOpen ? 'true' : 'false', mL: st.mOpen ? 'Close menu' : 'Open menu', mD: st.mOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+mToggle: function () { self.setState({ mOpen: !self.state.mOpen }); },
+groups: this.b2Nav().map(function (g) { return { t: g[0], items: g[1].map(function (x) { var n = x[2] || 0, on = cur === x[0]; var det = n ? n + ' ' + x[3] : ''; return { l: x[0], href: x[1] + '.html', d: I[x[0]], cur: on ? 'page' : 'false', hasB: !!n, b: n, bc: n ? BC[x[4]][0] : '', bt: n ? BC[x[4]][1] : '', tip: x[0] + (det ? ' · ' + det : ''), aria: x[0] + (det ? ', ' + det : '') }; }) }; })
+};
+}
+b2Shell() {
+var self = this, st = this.state, q = (st.palQ || '').toLowerCase().trim();
+var all = []; this.b2Nav().forEach(function (g) { g[1].forEach(function (x) { all.push([x[0], x[1], g[0]]); }); });
+all = all.concat([['New booking request', 'B2-BookingNew', 'Create'], ['Booking ASC-2048 · Priya S.', 'B2-BookingDetail', 'Recent'], ['Edit product · Clear span 9×15', 'B2-ProductEdit', 'Recent'], ['Write a new article', 'B2-ArticleEdit', 'Create'], ['My account', 'B2-Account', 'You'], ['Screen states', 'B2-States', 'Reference'], ['Sign in screen', 'B2-Login', 'Reference']]);
+var list = all.filter(function (x) { return !q || (x[0] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0; });
+var sel = Math.min(st.palI || 0, Math.max(0, list.length - 1));
+var t = st.toast;
+return {
+pal: !!st.palOpen, palQ: st.palQ || '', palEmpty: list.length === 0,
+palList: list.map(function (x, i) { return { l: x[0], g: x[2], href: x[1] + '.html', sel: i === sel ? 'true' : 'false' }; }),
+palOpen: function () { self.setState({ palOpen: true, palQ: '', palI: 0 }); setTimeout(function () { var el = document.querySelector('.b2-pal input'); if (el) el.focus(); }, 30); },
+palClose: function () { self.setState({ palOpen: false }); },
+palStop: function (e) { e.stopPropagation(); },
+palInput: function (e) { self.setState({ palQ: e.target.value, palI: 0 }); },
+palKey: function (e) { if (e.key === 'Escape') self.setState({ palOpen: false }); else if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ palI: Math.min(sel + 1, list.length - 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ palI: Math.max(sel - 1, 0) }); } else if (e.key === 'Enter') { var a = document.querySelector('.b2-pal a[aria-selected="true"]'); if (a) a.click(); } },
+tCls: t ? 'on' : '', tMsg: t ? t.msg : '', tUndo: !!(t && t.undo), undo: function () { var u = self.state.toast && self.state.toast.undo; self.setState({ toast: null }); if (u) u(); }
+};
+}
+b2MotionEarly() {
+try {
+var root = document.documentElement, came = false;
+try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
+root.classList.add(came ? 'b2-came' : 'b2-intro');
+setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
+} catch (e) {}
+}
+b2Motion() {
+if (window.__b2m) return; window.__b2m = true;
+var self = this, root = document.documentElement;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
+document.addEventListener('click', function (e) {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+var h = a.getAttribute('href') || '';
+if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
+if (reduce) return;
+e.preventDefault(); root.classList.add('b2-leaving');
+var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
+});
+window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+if (reduce || !Element.prototype.animate) return;
+var n = 0;
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+}
+b2Animate(main, EZ, EZB) {
+var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+function later(box, anim) { anim.pause(); if (!io) { anim.play(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { anim.play(); }); }
+function boxOf(el) { return el.closest('.b2-card, .b2-band, section, article') || el; }
+function skip(el) { return !!el.closest('.pl-sec, .b2-overlay, .b2-drawer-wrap, button, .b2-ib'); }
+// charts draw themselves in
+Array.prototype.forEach.call(main.querySelectorAll('svg'), function (svg) {
+if (skip(svg)) return;
+var r = svg.getBoundingClientRect(); if (r.width < 90 || r.height < 36) return;
+var box = boxOf(svg), vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : r.width, k = 0;
+Array.prototype.slice.call(svg.querySelectorAll('path, polyline, line, rect, circle, ellipse, polygon, text'), 0, 260).forEach(function (el) {
+var cs = getComputedStyle(el), tag = el.tagName.toLowerCase(), d = Math.min(k++ * 18, 700) + 150, a = null;
+try {
+if (el.getAttribute('transform') || cs.transform !== 'none') { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d, easing: EZ, fill: 'backwards' }); }
+else if ((tag === 'path' || tag === 'polyline' || tag === 'line') && cs.stroke !== 'none' && (cs.fill === 'none' || tag === 'line') && cs.strokeDasharray === 'none' && el.getTotalLength) {
+var L = el.getTotalLength(); if (L < 24) a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: d, fill: 'backwards' });
+else a = el.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: Math.min(1400, 600 + L * 0.8), delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+} else if (tag === 'rect') {
+var b = el.getBBox(); if (b.width >= vw * 0.9 || b.width < 1 || b.height < 1) return;
+var vert = b.height >= b.width, o = vert ? (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px' : b.x + 'px ' + (b.y + b.height / 2) + 'px';
+a = el.animate([{ transformOrigin: o, transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transformOrigin: o, transform: 'none' }], { duration: 700, delay: d, easing: EZ, fill: 'backwards' });
+} else if (tag === 'circle' && +el.getAttribute('r') <= 9) {
+var c = el.getAttribute('cx') + 'px ' + el.getAttribute('cy') + 'px';
+a = el.animate([{ transformOrigin: c, transform: 'scale(0)' }, { transformOrigin: c, transform: 'none' }], { duration: 520, delay: d, easing: EZB, fill: 'backwards' });
+} else { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: d, easing: EZ, fill: 'backwards' }); }
+} catch (x) { a = null; }
+if (a) later(box, a);
+});
+});
+// html bars grow from their base
+Array.prototype.forEach.call(main.querySelectorAll('[style*="width"], [style*="height"], .b2-bar > i'), function (el) {
+if (skip(el)) return;
+var st = el.getAttribute('style') || '', cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, o = null, from = null;
+if (cs.transform !== 'none' || cs.position === 'absolute' && !/height:\s*[\d.]+%/.test(st) || !w || !h) return;
+if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
+if ((/(^|[;\s])width:\s*[\d.]+%/.test(st) || el.matches('.b2-bar > i')) && h <= 18) { o = 'left center'; from = 'scaleX(0)'; }
+else if (/(^|[;\s])height:\s*[\d.]+%/.test(st) && w <= 70) { o = 'center bottom'; from = 'scaleY(0)'; }
+if (!o) return;
+var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+later(boxOf(el), el.animate([{ transformOrigin: o, transform: from }, { transformOrigin: o, transform: 'none' }], { duration: 800, delay: 220 + Math.min(idx, 24) * 30, easing: EZ, fill: 'backwards' }));
+});
+// big figures count up
+var RX = /^([£$]?)(\d[\d,]*)(\.\d+)?([%kKm]?)$/;
+Array.prototype.forEach.call(main.querySelectorAll('b, strong, span, div, p, dd, td, h1, h2, h3, em'), function (el) {
+if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || skip(el)) return;
+var txt = el.firstChild.nodeValue.trim(), m = txt.match(RX); if (!m || /^(19|20)\d\d$/.test(txt)) return;
+if (parseFloat(getComputedStyle(el).fontSize) < 19) return;
+var dec = m[3] ? m[3].length - 1 : 0, val = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0 || val >= 10000;
+if (!(val >= 3)) return;
+var node = el.firstChild, orig = node.nodeValue;
+function fmt(v) { var s = v.toFixed(dec), p = s.split('.'); if (comma) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return orig.replace(txt, m[1] + p.join('.') + m[4]); }
+var box = boxOf(el), last = null, done = false, br = box.getBoundingClientRect();
+if (br.top < window.innerHeight && br.bottom > 0) requestAnimationFrame(function () { if (!done && last === null && node.nodeValue === orig) { last = fmt(0); node.nodeValue = last; } });
+function finish() { if (done) return; done = true; if (last === null || node.nodeValue === last) node.nodeValue = orig; }
+function run() { var t0 = 0; setTimeout(finish, 1500); requestAnimationFrame(function step(ts) { if (done) return; if (last === null) { last = fmt(0); node.nodeValue = last; } else if (node.nodeValue !== last) { done = true; return; } t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3); if (p >= 1) { finish(); return; } last = fmt(val * e); node.nodeValue = last; requestAnimationFrame(step); }); }
+if (!io) { run(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { setTimeout(run, 180); });
+});
+// content that appears later (tabs, filters, new rows) eases in
+var ready = false; setTimeout(function () { ready = true; }, 1300);
+if (window.MutationObserver) new MutationObserver(function (ms) {
+if (!ready || document.querySelector('.pl-ghost')) return;
+var c = 0;
+ms.forEach(function (mu) { Array.prototype.forEach.call(mu.addedNodes, function (nd) {
+if (nd.nodeType !== 1 || c > 30 || !nd.isConnected || nd.closest('.pl-sec, .b2-toast, .b2-overlay, .b2-drawer-wrap, .b2-menu') || nd.offsetHeight < 14) return;
+nd.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(c++, 14) * 24, easing: EZ, fill: 'backwards' });
+}); });
+}).observe(main, { childList: true, subtree: true });
+}
+
+pyData() {
+function P(id, d, time, ref, who, type, method, amount, status, extra) { return Object.assign({ id: id, d: d, time: time, ref: ref, who: who, type: type, method: method, amount: amount, status: status }, extra || {}); }
+return [
+P('1', '2026-12-13', '21:30', 'ASC-2045', 'Harjit B.', 'full', 'card', 566, 'failed', { card: 'Mastercard ending 2210', fail: 'Card declined: not enough funds.' }),
+P('2', '2026-12-13', '19:22', 'ASC-2040', 'Sophie T.', 'balance', 'card', 369, 'paid', { card: 'Visa ending 1881' }),
+P('3', '2026-12-13', '19:22', 'ASC-2040', 'Sophie T.', 'security', 'card', 150, 'paid', { card: 'Visa ending 1881', held: true }),
+P('4', '2026-12-13', '10:02', 'ASC-2044', 'Marcus B.', 'full', 'card', 1445, 'paid', { card: 'Visa ending 3307' }),
+P('5', '2026-12-12', '11:40', 'ASC-2046', 'Grace M.', 'deposit', 'card', 496, 'pending', { exp: 'Sat 19 Dec' }),
+P('6', '2026-12-11', '16:20', 'ASC-2047', 'Tom R.', 'deposit', 'card', 352, 'pending', { exp: 'Fri 18 Dec' }),
+P('7', '2026-12-10', '08:47', 'ASC-2039', 'Mark L.', 'security', 'card', 150, 'paid', { card: 'Mastercard ending 5100', held: true }),
+P('8', '2026-12-07', '13:05', 'ASC-2043', 'Daniel O.', 'deposit', 'card', 220, 'paid', { card: 'Visa ending 0341' }),
+P('9', '2026-12-04', '16:40', 'ASC-2036', 'Lucy H.', 'full', 'card', 540, 'refunded', { card: 'Visa ending 7720', refunded: 540, rnote: 'Customer cancelled, within the terms' }),
+P('10', '2026-12-03', '09:20', 'ASC-2035', 'Ben A.', 'security', 'card', 150, 'part', { card: 'Amex ending 1005', refunded: 110, rnote: 'Kept £40: 1 Chiavari chair with a broken leg' }),
+P('11', '2026-12-02', '11:58', 'ASC-2038', 'Ruth D.', 'deposit', 'bank', 385, 'paid', { bref: 'R DAVIES MARQUEE' }),
+P('12', '2026-12-01', '18:12', 'ASC-2039', 'Mark L.', 'deposit', 'card', 427, 'paid', { card: 'Mastercard ending 5100' }),
+P('13', '2026-12-01', '10:30', 'ASC-2031', 'Tom H.', 'balance', 'card', 1206, 'paid', { card: 'Visa ending 6612' }),
+P('14', '2026-12-01', '10:30', 'ASC-2031', 'Tom H.', 'security', 'card', 150, 'paid', { card: 'Visa ending 6612', held: true }),
+P('15', '2026-11-20', '09:15', 'ASC-2027', 'Priya S.', 'full', 'bank', 1180, 'paid', { bref: 'PRIYA S PARTY' }),
+P('16', '2026-11-20', '09:15', 'ASC-2027', 'Priya S.', 'security', 'bank', 150, 'paid', { bref: 'PRIYA S DEPOSIT', held: true }),
+P('17', '2026-11-18', '20:31', 'ASC-2041', 'Priya S.', 'deposit', 'card', 200, 'paid', { card: 'Visa ending 4242' }),
+P('18', '2026-11-13', '12:44', 'ASC-2040', 'Sophie T.', 'deposit', 'card', 246, 'paid', { card: 'Visa ending 1881' }),
+P('19', '2026-11-02', '14:10', 'ASC-2035', 'Ben A.', 'full', 'card', 690, 'paid', { card: 'Amex ending 1005' }),
+P('20', '2026-10-02', '19:00', 'ASC-2031', 'Tom H.', 'deposit', 'card', 804, 'paid', { card: 'Visa ending 6612' })
+];
+}
+pyOwed() {
+return [
+{ ref: 'ASC-2038', who: 'Ruth D.', email: 'ruth.d@example.com', kind: 'balance', amt: 385, due: '2026-12-12', what: 'Balance · Christmas party, Sun 27 Dec · SG2', note: 'Two automatic reminders sent. No reply yet.', total: 770 },
+{ ref: 'ASC-2045', who: 'Harjit B.', email: 'harjit.b@example.com', kind: 'failed', amt: 566, due: '2026-12-13', what: 'Full payment · Birthday, Mon 21 Dec · SG6', note: 'Card declined Sun 13 Dec at 21:30. He said he will try another card.', total: 566 },
+{ ref: 'ASC-2039', who: 'Mark L.', email: 'mark.l@example.com', kind: 'balance', amt: 640, due: '2026-12-14', what: 'Balance · Office party, Wed 16 Dec · WD17', note: 'Bank transfer agreed for today.', total: 1067 },
+{ ref: 'ASC-2041', who: 'Priya S.', email: 'priya.s@example.com', kind: 'balance', amt: 595, due: '2026-12-16', what: 'Balance · Garden party, Sat 19 Dec · SG4', note: 'Bank transfer agreed for Wed 16 Dec.', total: 795 },
+{ ref: 'ASC-2047', who: 'Tom R.', email: 'tom.r@example.com', kind: 'link', amt: 352, due: '2026-12-18', what: 'Deposit, 40% · Corporate, Sat 16 Jan · AL1', note: 'Link sent Fri 11 Dec. Runs out Fri 18 Dec.', total: 880 },
+{ ref: 'ASC-2043', who: 'Daniel O.', email: 'daniel.o@example.com', kind: 'balance', amt: 330, due: '2026-12-19', what: 'Balance · Family party, Sun 20 Dec · EN5', note: 'Cash on delivery agreed, Sat 19 Dec.', total: 550 },
+{ ref: 'ASC-2046', who: 'Grace M.', email: 'grace.m@example.com', kind: 'link', amt: 496, due: '2026-12-19', what: 'Deposit, 40% · Garden party, Sat 9 Jan · SG1', note: 'Link sent Sat 12 Dec. Runs out Sat 19 Dec.', total: 1240 }
+];
+}
+pyDate(iso, yr) { var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); var W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return W[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + M[d.getUTCMonth()] + (yr ? ' ' + d.getUTCFullYear() : ''); }
+pyDays(iso) { var p = iso.split('-'); return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(2026, 11, 14)) / 86400000); }
+pyGbp(n, pence) { var v = Math.round(n * 100) / 100; return '£' + (pence || v % 1 ? v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : v.toLocaleString('en-GB')); }
+pyBk(ref) {
+var B = { 'ASC-2045': ['Round tables, Chiavari chairs, patio heaters', 'photos/round-tables.jpg'], 'ASC-2040': ['Clear span 6×12, patio heaters, festoon lights', 'photos/mq-lawn.jpg'], 'ASC-2044': ['Clear span 9×15, staging', 'photos/mq-garden.jpg'], 'ASC-2046': ['Clear span 6×12, patio heaters', 'photos/mq-small.jpg'], 'ASC-2047': ['Clear span 6×12, patio heaters', 'photos/mq-side.jpg'], 'ASC-2039': ['Clear span 9×15, round tables, patio heaters', 'photos/mq-house.jpg'], 'ASC-2043': ['Clear span 6×12, round tables, Chiavari chairs', 'photos/int-round.jpg'], 'ASC-2036': ['Chiavari chairs, round tables', 'photos/chiavari-set.jpg'], 'ASC-2035': ['Chiavari chairs, round tables, linen', 'photos/table-setting.jpg'], 'ASC-2038': ['Clear span 6×12, fairy light canopy', 'photos/int-festoon.jpg'], 'ASC-2031': ['Clear span 9×15, 100 Chiavari chairs', 'photos/int-wedding.jpg'], 'ASC-2027': ['Clear span 6×12, dance floor', 'photos/dancefloor.jpg'], 'ASC-2041': ['Chiavari chairs, festoon lights', 'photos/festoon.jpg'], 'ASC-2048': ['Clear span 9×15, 120 Chiavari chairs, round tables', 'photos/mq-dusk.jpg'], 'ASC-2049': ['Clear span 9×15, 90 chairs, dance floor', 'photos/int-long.jpg'], 'ASC-2050': ['Clear span 6×12, 40 chairs, festoon lights', 'photos/mq-lawn.jpg'] };
+return B[ref] || ['Marquee hire', 'photos/mq-garden.jpg'];
+}
+_screen() {
+var self = this, st = this.state;
+function set(o) { self.setState(o); }
+function gbp(n, p) { return self.pyGbp(n, p); }
+var TYPE = { deposit: 'Deposit', balance: 'Balance', security: 'Security deposit', full: 'Full payment' };
+var METH = { card: 'Stripe card', bank: 'Bank transfer', cash: 'Cash' };
+var STAT = { paid: ['Paid', 'ok'], pending: ['Link sent', 'warn'], failed: ['Failed', 'bad'], refunded: ['Refunded', ''], part: ['Part refunded', 'info'], held: ['Held', 'dark'] };
+function fee(p) { return p.method === 'card' && p.status !== 'failed' && p.status !== 'pending' ? Math.round((p.amount * 0.015 + 0.2) * 100) / 100 : 0; }
+var PAYS = this.pyData().concat(st.added).map(function (p) {
+var x = Object.assign({}, p);
+if (st.pst[p.id]) x.status = st.pst[p.id];
+if (st.refunds[p.id]) { x.refunded = (x.refunded || 0) + st.refunds[p.id].amt; x.rnote = st.refunds[p.id].why; x.status = x.refunded >= x.amount ? 'refunded' : 'part'; }
+if (st.released[p.id] != null) { x.held = false; x.refunded = x.amount - st.released[p.id].keep; x.rnote = st.released[p.id].keep ? 'Kept ' + gbp(st.released[p.id].keep) + ': ' + st.released[p.id].why : 'Returned in full after collection'; x.status = st.released[p.id].keep ? 'part' : 'refunded'; }
+x.stKey = x.type === 'security' && x.held && x.status === 'paid' ? 'held' : x.status;
+return x;
+});
+var BYID = {}; PAYS.forEach(function (p) { BYID[p.id] = p; });
+var OWED = this.pyOwed().filter(function (o) { return !st.paidOff[o.ref]; });
+
+// figures
+var dec = PAYS.filter(function (p) { return p.d >= '2026-12-01' && (p.status === 'paid' || p.status === 'part' || p.status === 'refunded'); });
+var decIn = dec.reduce(function (t, p) { return t + p.amount; }, 0);
+var overdue = OWED.filter(function (o) { return self.pyDays(o.due) < 0 || o.kind === 'failed'; }), overSum = overdue.reduce(function (t, o) { return t + o.amt; }, 0);
+var soon = OWED.filter(function (o) { var n = self.pyDays(o.due); return n >= 0 && n <= 13 && o.kind !== 'failed'; }), soonSum = soon.reduce(function (t, o) { return t + o.amt; }, 0);
+var held = PAYS.filter(function (p) { return p.stKey === 'held'; }), heldSum = held.reduce(function (t, p) { return t + p.amount; }, 0);
+var figs = [{ l: 'Received in December', v: gbp(decIn), d: dec.length + ' payments, card and bank' }, { l: 'To collect, next 14 days', v: gbp(soonSum), d: soon.length + ' balances and deposit links' }, { l: 'Overdue or failed', v: gbp(overSum), d: overdue.length ? overdue.map(function (o) { return o.who; }).join(' and ') : 'nothing late' }, { l: 'Security deposits held', v: gbp(heldSum), d: held.length + ' bookings, return after collection' }];
+
+// 14 day strip
+var RET = { 0: [['Priya S.', 'ASC-2027', 150]], 1: [['Tom H.', 'ASC-2031', 150]], 3: [['Mark L.', 'ASC-2039', 150]], 7: [['Sophie T.', 'ASC-2040', 150]] };
+var heldRefs = {}; held.forEach(function (p) { heldRefs[p.ref] = true; });
+var days = [{ k: 'over', l: 'Late', due: overdue, ret: [] }];
+for (var i = 0; i < 14; i++) (function (n) { var d = new Date(Date.UTC(2026, 11, 14 + n)), iso = d.toISOString().slice(0, 10); days.push({ k: n, iso: iso, l: (n === 0 ? 'Today' : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][d.getUTCDay()] + ' ' + d.getUTCDate()), due: OWED.filter(function (o) { return o.kind !== 'failed' && self.pyDays(o.due) === n; }), ret: (RET[n] || []).filter(function (r) { return heldRefs[r[1]]; }) }); })(i);
+var maxUp = Math.max.apply(null, days.map(function (d) { return d.due.reduce(function (t, o) { return t + o.amt; }, 0); }).concat([1]));
+var hv = st.hovDay != null ? days.filter(function (d) { return String(d.k) === String(st.hovDay); })[0] : null;
+function dayText(d) { var up = d.due.reduce(function (t, o) { return t + o.amt; }, 0), dn = d.ret.reduce(function (t, r) { return t + r[2]; }, 0); var name = d.k === 'over' ? 'Late now' : self.pyDate(d.iso); var bits = []; if (up) bits.push(gbp(up) + ' to collect from ' + d.due.map(function (o) { return o.who; }).join(', ')); if (dn) bits.push(gbp(dn) + ' in security deposits to return to ' + d.ret.map(function (r) { return r[0]; }).join(', ')); return name + ': ' + (bits.length ? bits.join('. ') + '.' : 'nothing due.'); }
+var strip = days.map(function (d) { var up = d.due.reduce(function (t, o) { return t + o.amt; }, 0), dn = d.ret.reduce(function (t, r) { return t + r[2]; }, 0);
+return { l: d.l, s: d.k === 'over' ? 'Late' : d.iso.slice(8).replace(/^0/, ''), cls: d.k === 0 ? 'now' : '', on: String(st.day) === String(d.k) ? 'true' : 'false', up: up ? Math.max(8, Math.round(up / maxUp * 100)) : 0, upC: d.k === 'over' ? '#D9735A' : '#E3BC5E', dn: dn ? Math.min(100, Math.round(dn / 300 * 100)) : 0, a: dayText(d),
+hov: function () { if (self.state.hovDay !== d.k) set({ hovDay: d.k }); }, pick: function () { set({ day: String(self.state.day) === String(d.k) ? null : d.k, chF: 'all' }); } }; });
+var stripOut = hv ? dayText(hv) : 'Next 14 days: ' + gbp(soonSum) + ' to collect, ' + gbp(overSum) + ' already late, and ' + gbp(Object.keys(RET).reduce(function (t, k) { return t + RET[k].filter(function (r) { return heldRefs[r[1]]; }).reduce(function (a, r) { return a + r[2]; }, 0); }, 0)) + ' in security deposits to return after collections. Point at a day for the detail.';
+
+// chase list
+var CHF = [['all', 'All'], ['late', 'Late'], ['links', 'Links out'], ['soon', 'Due soon']];
+function inCh(o, f) { var n = self.pyDays(o.due), late = n < 0 || o.kind === 'failed'; return f === 'all' || (f === 'late' && late) || (f === 'links' && o.kind === 'link') || (f === 'soon' && !late && o.kind !== 'link'); }
+var dayF = st.day != null ? days.filter(function (d) { return String(d.k) === String(st.day); })[0] : null;
+var chList = OWED.filter(function (o) { return inCh(o, st.chF) && (!dayF || dayF.due.indexOf(o) >= 0 || (dayF.k === 'over' && overdue.indexOf(o) >= 0)); }).sort(function (a, b) { var la = a.kind === 'failed' || self.pyDays(a.due) < 0 ? 0 : 1, lb = b.kind === 'failed' || self.pyDays(b.due) < 0 ? 0 : 1; return la - lb || (a.due < b.due ? -1 : 1); });
+var IC = { late: ['M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', '#F2D3C8', '#8A3520'], failed: ['M3 6h18v12H3zM3 10h18M15 15h3', '#F2D3C8', '#8A3520'], link: ['M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1', '#DCE5DE', '#23362C'], due: ['M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM12 7v5l3 2', '#F7E7BC', '#6B4F0F'] };
+var ch = { sub: OWED.length ? OWED.length + ' bookings with money still to come in, ' + gbp(OWED.reduce(function (t, o) { return t + o.amt; }, 0)) + ' in all' : 'Nothing to chase. Every approved booking is paid up.',
+chips: CHF.map(function (c) { return { l: c[1], n: OWED.filter(function (o) { return inCh(o, c[0]); }).length, on: st.chF === c[0] && st.day == null ? 'true' : 'false', pick: function () { set({ chF: c[0], day: null }); } }; }),
+dayOn: !!dayF, dayT: dayF ? 'Showing ' + (dayF.k === 'over' ? 'what is late now' : self.pyDate(dayF.iso)) + ' only.' : '', clearDay: function () { set({ day: null }); },
+none: chList.length === 0, noneT: OWED.length ? 'Nothing here for this filter.' : 'All caught up. Nothing to chase.',
+items: chList.map(function (o) { var n = self.pyDays(o.due), late = n < 0, k = o.kind === 'failed' ? 'failed' : late ? 'late' : o.kind === 'link' ? 'link' : 'due', sent = st.linked[o.ref];
+return { who: o.who, ref: o.ref, img: self.pyBk(o.ref)[1], what: o.what, note: sent ? 'Fresh link sent ' + sent + '. ' + o.note : o.note, amtT: gbp(o.amt), ic: IC[k][0], icBg: IC[k][1], icC: IC[k][2], cls: '',
+tag: k === 'failed' ? 'Card declined' : k === 'late' ? 'Overdue' : k === 'link' ? 'Link out' : 'Due', pill: k === 'failed' || k === 'late' ? 'bad' : k === 'link' ? 'info' : 'warn',
+dueT: o.kind === 'failed' ? 'Declined ' + self.pyDate(o.due) : late ? 'Overdue ' + (-n) + (n === -1 ? ' day' : ' days') : n === 0 ? 'Due today' : o.kind === 'link' ? 'Runs out in ' + n + ' days' : 'Due in ' + n + (n === 1 ? ' day' : ' days'),
+dueC: o.kind === 'failed' || late ? '#A4462E' : n === 0 ? '#8A6416' : '#6A6358',
+linkL: sent ? 'Link sent' : o.kind === 'link' || o.kind === 'failed' ? 'Resend link' : 'Send link', linkCls: k === 'failed' || k === 'late' ? 'gold' : 'ghost', linkA: 'Send a payment link to ' + o.who + ' for ' + gbp(o.amt), recA: 'Record a bank or cash payment from ' + o.who,
+link: function () { set({ modal: 'link', lnTry: false, ln: { ref: o.ref, kind: o.kind === 'link' ? 'deposit' : o.kind === 'failed' ? 'full' : 'balance', amt: String(o.amt), exp: '7', via: 'email' } }); },
+record: function () { set({ modal: 'record', rcTry: false, rc: { ref: o.ref, meth: 'bank', type: o.kind === 'link' ? 'deposit' : o.kind === 'failed' ? 'full' : 'balance', amt: String(o.amt), date: '2026-12-14', bref: '' } }); } }; }) };
+
+// payouts
+var PO = [['p0', 'Tue 15 Dec', ['2', '3', '4'], 'transit'], ['p1', 'Fri 11 Dec', ['7', '8'], 'paid'], ['p2', 'Tue 8 Dec', ['12', '13', '14'], 'paid', 650], ['p3', 'Fri 4 Dec', [], 'paid', 0, 1312.4]];
+function poCalc(p) { var ps = p[2].map(function (id) { return BYID[id]; }).filter(Boolean), gross = ps.reduce(function (t, x) { return t + x.amount; }, 0), fees = ps.reduce(function (t, x) { return t + fee(x); }, 0), refs = p[4] || 0; return { n: ps.length, gross: p[5] || gross, fees: fees, refs: refs, net: p[5] || gross - fees - refs }; }
+var nx = poCalc(PO[0]), decFees = PAYS.filter(function (p) { return p.d >= '2026-12-01'; }).reduce(function (t, p) { return t + fee(p); }, 0), decRef = PAYS.filter(function (p) { return p.d >= '2026-12-01' && p.refunded; }).reduce(function (t, p) { return t + p.refunded; }, 0);
+var nMatched = PO.slice(1).filter(function (p) { return st.matched[p[0]]; }).length;
+var po = { next: { d: PO[0][1], net: gbp(nx.net, true), sub: nx.n + ' card payments from Sun 13 Dec, less ' + gbp(nx.fees, true) + ' in fees' },
+mixT: dec.length + ' payments', mix: (function () { var by = { card: 0, bank: 0, cash: 0 }; dec.forEach(function (p) { by[p.method] += p.amount; }); var tot = by.card + by.bank + by.cash || 1; return [['card', 'Stripe card', '#23362C'], ['bank', 'Bank transfer', '#CD9B2D'], ['cash', 'Cash', '#9DB5A6']].map(function (m) { return { l: m[1], c: m[2], v: gbp(by[m[0]]), pct: (by[m[0]] / tot * 100).toFixed(1) }; }); })(),
+matchedT: nMatched + ' of ' + (PO.length - 1) + ' matched to the bank statement', fees: gbp(decFees, true), refunds: gbp(decRef),
+list: PO.slice(1).map(function (p) { var c = poCalc(p), on = !!st.matched[p[0]];
+return { d: p[1], net: gbp(c.net, true), sub: (c.n ? c.n + ' payments · fees ' + gbp(c.fees, true) : 'Card payments from late November') + (c.refs ? ' · refunds ' + gbp(c.refs) : ''), on: on ? 'true' : 'false', l: on ? 'Matched' : 'Match', ic: on ? 'M5 12l5 5 9-10' : 'M12 5v14M5 12h14',
+a: (on ? 'Matched to bank statement: ' : 'Mark as matched to bank statement: ') + p[1] + ', ' + gbp(c.net, true),
+toggle: function () { var m = Object.assign({}, self.state.matched); m[p[0]] = !m[p[0]]; set({ matched: m }); self.toast(m[p[0]] ? 'Payout of ' + gbp(c.net, true) + ' marked as matched' : 'Payout of ' + gbp(c.net, true) + ' unmatched'); } }; }) };
+
+// table
+var TABS = [['all', 'All', function () { return true; }], ['deposit', 'Deposits', function (p) { return p.type === 'deposit'; }], ['balance', 'Balances', function (p) { return p.type === 'balance' || p.type === 'full'; }], ['security', 'Security deposits', function (p) { return p.type === 'security'; }], ['failed', 'Failed and unpaid', function (p) { return p.status === 'failed' || p.status === 'pending'; }], ['refunds', 'Refunds', function (p) { return !!p.refunded; }]];
+var TF = {}; TABS.forEach(function (t) { TF[t[0]] = t[2]; });
+var q = st.q.trim().toLowerCase();
+function passO(p) {
+if (st.meth !== 'all' && p.method !== st.meth) return false;
+if (st.range === 'dec' && p.d < '2026-12-01') return false;
+if (st.range === 'nov' && (p.d < '2026-11-01' || p.d >= '2026-12-01')) return false;
+if (st.range === '7' && self.pyDays(p.d) < -7) return false;
+if (q && (p.ref + ' ' + p.who + ' ' + (p.card || '') + ' ' + (p.bref || '')).toLowerCase().indexOf(q) < 0) return false;
+return true;
+}
+var rowsAll = PAYS.filter(function (p) { return TF[st.tab](p) && passO(p); });
+var so = st.sort, dir = so.d === 'asc' ? 1 : -1;
+rowsAll.sort(function (a, b) { var x, y; if (so.k === 'amount') { x = a.amount; y = b.amount; } else if (so.k === 'who') { x = a.who; y = b.who; } else { x = a.d + a.time; y = b.d + b.time; } return x < y ? -dir : x > y ? dir : (+b.id) - (+a.id); });
+function hd(k) { var on = so.k === k; return { aria: on ? (so.d === 'asc' ? 'ascending' : 'descending') : 'none', arrow: on ? (so.d === 'asc' ? '↑' : '↓') : '', sort: function () { set({ sort: { k: k, d: on && so.d === 'desc' ? 'asc' : on ? 'desc' : (k === 'who' ? 'asc' : 'desc') } }); } }; }
+var SIZE = 10, pages = Math.max(1, Math.ceil(rowsAll.length / SIZE)), page = Math.min(st.page || 1, pages), pageRows = rowsAll.slice((page - 1) * SIZE, page * SIZE);
+var pgs = []; for (var pi = 1; pi <= pages; pi++) (function (n) { pgs.push({ n: n, cur: n === page ? 'page' : 'false', l: 'Page ' + n, go: function () { set({ page: n }); } }); })(pi);
+var selIds = Object.keys(st.sel).filter(function (k) { return st.sel[k] && BYID[k]; }), shownIds = pageRows.map(function (p) { return p.id; });
+var allOn = shownIds.length > 0 && shownIds.every(function (k) { return st.sel[k]; });
+function openD(p) { set({ dId: p.id, modal: '' }); }
+var tb = { q: st.q, meth: st.meth, range: st.range, allOn: allOn, none: rowsAll.length === 0,
+sub: PAYS.length + ' payments since October · card payments arrive from Stripe on their own',
+tabs: TABS.map(function (t) { return { l: t[1], n: PAYS.filter(function (p) { return t[2](p) && passO(p); }).length, on: st.tab === t[0] ? 'true' : 'false', pick: function () { set({ tab: t[0], page: 1 }); } }; }),
+onQ: function (e) { set({ q: e.target.value, page: 1 }); }, qKey: function (e) { if (e.key === 'Escape') set({ q: '', page: 1 }); },
+onMeth: function (e) { set({ meth: e.target.value, page: 1 }); }, onRange: function (e) { set({ range: e.target.value, page: 1 }); },
+reset: function () { set({ tab: 'all', q: '', meth: 'all', range: 'all', page: 1 }); },
+hd: { who: hd('who'), d: hd('d'), amount: hd('amount') },
+toggleAll: function () { var s2 = Object.assign({}, self.state.sel); shownIds.forEach(function (k) { s2[k] = !allOn; }); set({ sel: s2 }); },
+exportAll: function () { self.toast('Exported ' + rowsAll.length + ' payments to a CSV file'); },
+pages: pgs, prevOff: page <= 1, nextOff: page >= pages, prev: function () { set({ page: page - 1 }); }, next: function () { set({ page: page + 1 }); },
+foot: (rowsAll.length ? 'Showing ' + ((page - 1) * SIZE + 1) + ' to ' + ((page - 1) * SIZE + pageRows.length) + ' of ' + rowsAll.length : 'Showing 0') + ' payments · ' + gbp(rowsAll.filter(function (p) { return p.status !== 'pending' && p.status !== 'failed'; }).reduce(function (t, p) { return t + p.amount - (p.refunded || 0); }, 0)) + ' kept after refunds',
+rows: pageRows.map(function (p) { var s = STAT[p.stKey];
+return { who: p.who, ref: p.ref, img: self.pyBk(p.ref)[1], dT: self.pyDate(p.d), time: p.time, typeT: TYPE[p.type], typeSub: p.type === 'security' ? (p.stKey === 'held' ? 'Held until collection' : p.status === 'part' ? 'Part kept' : 'Returned') : p.type === 'deposit' ? '40% of hire total' : p.type === 'full' ? 'Paid in one go' : 'Rest of the hire',
+methT: METH[p.method], methSub: p.card || p.bref || (p.status === 'pending' ? 'Waiting for the customer' : ''), amtT: gbp(p.amount), hasRef: !!p.refunded, refT: p.refunded ? gbp(p.refunded) + (p.type === 'security' ? ' returned' : ' refunded') : '',
+stT: s[0], pill: s[1], sel: !!st.sel[p.id], selL: 'Select ' + p.who + ', ' + p.ref + ', ' + gbp(p.amount), openL: 'Payment details, ' + p.who + ', ' + TYPE[p.type] + ', ' + gbp(p.amount), cls: st.dId === p.id ? 'py-on' : '',
+open: function () { openD(p); }, openBtn: function (e) { e.stopPropagation(); openD(p); }, pick: function () { var s2 = Object.assign({}, self.state.sel); s2[p.id] = !s2[p.id]; set({ sel: s2 }); } }; }) };
+var selP = selIds.map(function (k) { return BYID[k]; });
+var bulk = { on: selIds.length > 0, n: selIds.length, sum: gbp(selP.reduce(function (t, p) { return t + p.amount; }, 0)),
+receipts: function () { var ok = selP.filter(function (p) { return p.status !== 'pending' && p.status !== 'failed'; }).length; self.toast(ok ? 'Receipts sent again for ' + ok + (ok === 1 ? ' payment' : ' payments') + (ok < selP.length ? '. Unpaid ones were skipped.' : '') : 'None of these are paid yet, so there is no receipt to send'); },
+remind: function () { var due = selP.filter(function (p) { return p.status === 'pending' || p.status === 'failed'; }); self.toast(due.length ? 'Payment reminders sent for ' + due.map(function (p) { return p.ref; }).join(', ') : 'Nothing selected is waiting for payment'); },
+exp: function () { self.toast('Exported ' + selIds.length + ' payments to a CSV file'); }, clear: function () { set({ sel: {} }); } };
+
+// drawer
+var D = st.dId && BYID[st.dId], dr = { on: !!D, kv: [], tl: [] };
+if (D) {
+var s0 = STAT[D.stKey], days0 = self.pyDays(D.d);
+var tl = [];
+if (D.method === 'card') tl.push({ t: 'Payment link sent to the customer', w: self.pyDate(D.d) + (D.status === 'pending' ? ', ' + D.time : ''), c: '#C9C1AE' });
+if (D.status === 'failed') tl.push({ t: D.fail || 'Card declined', w: self.pyDate(D.d) + ', ' + D.time, c: '#B5543A' });
+if (D.status !== 'pending' && D.status !== 'failed') tl.push({ t: (D.method === 'card' ? 'Paid by card' : D.method === 'bank' ? 'Bank transfer recorded by Sam Mitchell' : 'Cash recorded by Sam Mitchell') + ', ' + gbp(D.amount), w: self.pyDate(D.d) + ', ' + D.time, c: '#2F7A4F' });
+if (D.status !== 'pending' && D.status !== 'failed') tl.push({ t: 'Receipt emailed', w: self.pyDate(D.d) + ', ' + D.time, c: '#C9C1AE' });
+if (D.refunded) tl.push({ t: (D.type === 'security' ? 'Deposit returned, ' : 'Refunded, ') + gbp(D.refunded), w: D.rnote || '', c: '#8A6416' });
+if (st.linked[D.ref] && (D.status === 'pending' || D.status === 'failed')) tl.push({ t: 'Fresh link sent', w: st.linked[D.ref], c: '#E3BC5E' });
+var refundable = (D.status === 'paid' || D.status === 'part') && D.type !== 'security' && D.amount - (D.refunded || 0) > 0;
+dr = { on: true, ref: D.ref, who: D.who, img: self.pyBk(D.ref)[1], items: self.pyBk(D.ref)[0], title: TYPE[D.type] + (D.method === 'card' ? ' by card' : D.method === 'bank' ? ' by bank transfer' : ' in cash'), stT: s0[0], pill: s0[1], amtT: gbp(D.amount),
+failed: D.status === 'failed', failT: D.fail || 'Card declined.', pending: D.status === 'pending', exp: D.exp || 'in 7 days',
+kv: [{ l: 'Booking', v: D.ref + ', ' + D.who }, { l: 'Date', v: self.pyDate(D.d, true) + ', ' + D.time + (days0 === 0 ? ' (today)' : days0 === -1 ? ' (yesterday)' : '') }, { l: 'Method', v: METH[D.method] + (D.card ? ', ' + D.card : '') }, { l: D.method === 'card' ? 'Stripe reference' : 'Bank reference', v: D.method === 'card' ? 'pi_3Q' + (8800 + (+D.id || 50) * 37) + 'ASC' : (D.bref || 'Not given') }, { l: 'Card fee', v: fee(D) ? gbp(fee(D), true) : 'None' }, { l: 'Refunded', v: D.refunded ? gbp(D.refunded) + (D.rnote ? ' · ' + D.rnote : '') : 'Nothing' }],
+tl: tl, canRefund: refundable, canSec: D.stKey === 'held', canLink: D.status === 'failed' || D.status === 'pending', canReceipt: D.status !== 'pending' && D.status !== 'failed',
+close: function () { set({ dId: null }); }, key: function (e) { if (e.key === 'Escape' && !self.state.modal) set({ dId: null }); },
+refund: function () { set({ modal: 'refund', rfTry: false, rf: { mode: 'full', amt: '', reason: 'cancel', note: '' } }); },
+sec: function () { set({ modal: 'sec', sdTry: false, sd: { mode: 'rel', keep: '', why: '' } }); },
+link: function () { set({ modal: 'link', lnTry: false, ln: { ref: D.ref, kind: D.type === 'deposit' ? 'deposit' : D.type === 'full' ? 'full' : 'balance', amt: String(D.amount), exp: '7', via: 'email' } }); },
+receipt: function () { self.toast('Receipt for ' + gbp(D.amount) + ' sent again to ' + D.who); } };
+}
+
+// refund
+var rf = { on: !!(st.modal === 'refund' && D) };
+if (rf.on) {
+var left = D.amount - (D.refunded || 0), R0 = st.rf, isPart = R0.mode === 'part', amtN = isPart ? parseFloat(R0.amt) : left;
+var amtErr = isPart ? (!(amtN > 0) ? 'Enter an amount.' : amtN > left ? 'You can refund up to ' + gbp(left) + '.' : '') : '';
+var back = amtErr ? 0 : amtN;
+function setRf(o) { set({ rf: Object.assign({}, self.state.rf, o) }); }
+rf = { on: true, ref: D.ref, sub: TYPE[D.type] + ' from ' + D.who + ' · up to ' + gbp(left) + ' can be refunded', part: isPart, amt: R0.amt, reason: R0.reason, note: R0.note,
+amtErr: st.rfTry ? amtErr : '', amtBad: st.rfTry && amtErr ? 'bad' : '', amtA: st.rfTry && amtErr ? 'true' : 'false',
+modes: [['full', 'Full refund'], ['part', 'Part refund']].map(function (m) { return { l: m[1], on: R0.mode === m[0] ? 'true' : 'false', pick: function () { setRf({ mode: m[0] }); } }; }),
+backT: gbp(back), keepT: gbp(D.amount - (D.refunded || 0) - back + (D.refunded ? 0 : 0)),
+methNote: D.method === 'card' ? 'The money goes back to ' + (D.card || 'the card') + ' through Stripe. It takes 5 to 10 working days and cannot be cancelled once sent.' : 'Send the money back from the business bank account, then this marks it as refunded. The customer gets an email either way.',
+btn: 'Refund ' + gbp(back || 0), onAmt: function (e) { setRf({ amt: e.target.value }); }, onReason: function (e) { setRf({ reason: e.target.value }); }, onNote: function (e) { setRf({ note: e.target.value }); },
+close: function () { set({ modal: '' }); }, key: function (e) { if (e.key === 'Escape') { e.stopPropagation(); set({ modal: '' }); } },
+go: function () { if (amtErr) { set({ rfTry: true }); return; } var RS = { cancel: 'Customer cancelled, within the terms', change: 'Booking changed, total went down', good: 'Goodwill', dup: 'Paid twice by mistake' }; var prev = self.state.refunds, o = Object.assign({}, prev); o[D.id] = { amt: back, why: RS[R0.reason] + (R0.note.trim() ? '. ' + R0.note.trim() : '') }; set({ refunds: o, modal: '' }); self.toast('Refund of ' + gbp(back) + ' to ' + D.who + ' queued. It sends in 30 seconds.', function () { self.setState({ refunds: prev }); }); } };
+}
+
+// security deposit
+var sd = { on: !!(st.modal === 'sec' && D) };
+if (sd.on) {
+var S0 = st.sd, keepOn = S0.mode === 'keep', kN = keepOn ? parseFloat(S0.keep) : 0;
+var kErr = keepOn ? (!(kN > 0) ? 'Enter the amount to keep.' : kN > D.amount ? 'You can keep up to ' + gbp(D.amount) + '.' : '') : '', wErr = keepOn && !S0.why.trim();
+function setSd(o) { set({ sd: Object.assign({}, self.state.sd, o) }); }
+var kept = kErr ? 0 : kN;
+sd = { on: true, ref: D.ref, sub: gbp(D.amount) + ' held for ' + D.who, keepOn: keepOn, keep: S0.keep, why: S0.why,
+amtErr: st.sdTry ? kErr : '', amtBad: st.sdTry && kErr ? 'bad' : '', whyErr: st.sdTry && wErr, whyBad: st.sdTry && wErr ? 'bad' : '',
+modes: [['rel', 'Return in full'], ['keep', 'Keep part for damage']].map(function (m) { return { l: m[1], on: S0.mode === m[0] ? 'true' : 'false', pick: function () { setSd({ mode: m[0] }); } }; }),
+backT: gbp(D.amount - kept), keptT: gbp(kept), checkT: 'Only return it once the kit is back in the yard and checked. ' + D.ref + ' is on the collections list.',
+btn: keepOn ? 'Keep ' + gbp(kept) + ', return ' + gbp(D.amount - kept) : 'Return ' + gbp(D.amount),
+onKeep: function (e) { setSd({ keep: e.target.value }); }, onWhy: function (e) { setSd({ why: e.target.value }); },
+close: function () { set({ modal: '' }); }, key: function (e) { if (e.key === 'Escape') { e.stopPropagation(); set({ modal: '' }); } },
+go: function () { if (kErr || wErr) { set({ sdTry: true }); return; } var prev = self.state.released, o = Object.assign({}, prev); o[D.id] = { keep: kept, why: S0.why.trim() }; set({ released: o, modal: '' }); self.toast(gbp(D.amount - kept) + ' security deposit returned to ' + D.who, function () { self.setState({ released: prev }); }); } };
+}
+
+// send link
+var OPTS = this.pyOwed().filter(function (o) { return !st.paidOff[o.ref]; });
+var L0 = st.ln, lo = OPTS.filter(function (o) { return o.ref === L0.ref; })[0];
+var ln = { on: st.modal === 'link', opts: OPTS.map(function (o) { return { v: o.ref, l: o.ref + ' · ' + o.who + ' · ' + gbp(o.amt) + ' to pay' }; }), ref: L0.ref, has: !!lo,
+refErr: st.lnTry && !lo, refBad: st.lnTry && !lo ? 'bad' : '', btn: 'Send link',
+openAny: function () { set({ modal: 'link', lnTry: false, ln: { ref: '', kind: '', amt: '', exp: '7', via: 'email' } }); },
+close: function () { set({ modal: '' }); }, key: function (e) { if (e.key === 'Escape') { e.stopPropagation(); set({ modal: '' }); } } };
+function setLn(o) { set({ ln: Object.assign({}, self.state.ln, o) }); }
+ln.onRef = function (e) { var r = e.target.value, o = OPTS.filter(function (x) { return x.ref === r; })[0]; setLn({ ref: r, kind: o ? (o.kind === 'link' ? 'deposit' : o.kind === 'failed' ? 'full' : 'balance') : '', amt: o ? String(o.amt) : '' }); };
+if (lo) {
+var KINDS = [['deposit', 'Deposit'], ['balance', 'Balance'], ['full', 'Full amount'], ['custom', 'Other amount']];
+var kd = L0.kind || 'balance', fixedAmt = kd === 'custom' ? null : kd === 'deposit' ? Math.round(lo.total * st.dsSaved.pct / 100) : kd === 'full' ? lo.total : lo.amt;
+if (lo.kind === 'failed' && kd !== 'custom') fixedAmt = lo.amt;
+var aN = fixedAmt != null ? fixedAmt : parseFloat(L0.amt), aErr = !(aN > 0) ? 'Enter an amount.' : aN > lo.total ? 'That is more than the booking total of ' + gbp(lo.total) + '.' : '';
+var first = lo.who.split(' ')[0], VIA = { email: 'Email to ' + lo.email, wa: 'WhatsApp message', copy: 'Copy link only' };
+Object.assign(ln, { kinds: KINDS.map(function (k) { return { l: k[1], on: kd === k[0] ? 'true' : 'false', pick: function () { setLn({ kind: k[0], amt: k[0] === 'custom' ? '' : self.state.ln.amt }); } }; }),
+amt: fixedAmt != null ? String(fixedAmt) : L0.amt, fixed: fixedAmt != null, onAmt: function (e) { setLn({ amt: e.target.value }); },
+amtErr: st.lnTry ? aErr : '', amtBad: st.lnTry && aErr ? 'bad' : '', exp: L0.exp, onExp: function (e) { setLn({ exp: e.target.value }); },
+vias: [['email', 'Email'], ['wa', 'WhatsApp'], ['copy', 'Copy link']].map(function (v) { return { l: v[1], on: L0.via === v[0] ? 'true' : 'false', pick: function () { setLn({ via: v[0] }); } }; }),
+prevH: VIA[L0.via], prev: L0.via === 'copy' ? 'pay.ascendmarquees.co.uk/' + lo.ref.toLowerCase() + '\nPaste it anywhere. It runs out after ' + L0.exp + ' days.' : 'Hi ' + first + ', here is a secure link to pay ' + (aErr ? 'the amount due' : gbp(aN)) + ' for booking ' + lo.ref + '. It runs out after ' + L0.exp + ' days. Thanks, Sam at Ascend Events',
+btn: L0.via === 'copy' ? 'Copy link' : 'Send link for ' + (aErr ? '£0' : gbp(aN)) });
+ln.go = function () { if (aErr) { set({ lnTry: true }); return; } var prev = self.state.linked, o = Object.assign({}, prev); o[lo.ref] = 'today, ' + gbp(aN); set({ linked: o, modal: '' }); self.toast(L0.via === 'copy' ? 'Payment link for ' + lo.ref + ' copied' : 'Payment link for ' + gbp(aN) + ' sent to ' + lo.who + (L0.via === 'wa' ? ' on WhatsApp' : ''), function () { self.setState({ linked: prev }); }); };
+} else { ln.go = function () { set({ lnTry: true }); }; ln.kinds = []; ln.vias = []; }
+
+// record payment
+var C0 = st.rc, co = OPTS.filter(function (o) { return o.ref === C0.ref; })[0];
+function setRc(o) { set({ rc: Object.assign({}, self.state.rc, o) }); }
+var cA = parseFloat(C0.amt), cAErr = !(cA > 0) ? 'Enter the amount received.' : co && cA > co.total ? 'That is more than the booking total of ' + gbp(co.total) + '.' : '';
+var cDErr = !C0.date ? 'Pick the date.' : C0.date > '2026-12-14' ? 'The date cannot be in the future.' : '';
+var cBErr = C0.meth === 'bank' && !C0.bref.trim();
+var rc = { on: st.modal === 'record', opts: ln.opts, ref: C0.ref, type: C0.type, amt: C0.amt, date: C0.date, bref: C0.bref,
+refErr: st.rcTry && !co, refBad: st.rcTry && !co ? 'bad' : '', amtErr: st.rcTry ? cAErr : '', amtBad: st.rcTry && cAErr ? 'bad' : '', dateErr: st.rcTry ? cDErr : '', dateBad: st.rcTry && cDErr ? 'bad' : '', brefErr: st.rcTry && cBErr, brefBad: st.rcTry && cBErr ? 'bad' : '',
+brefL: C0.meth === 'bank' ? 'Bank reference' : 'Who took it (optional)', brefPh: C0.meth === 'bank' ? 'As shown on the statement' : 'For example: Dan on delivery',
+hint: co && !cAErr ? (cA >= co.amt ? 'This clears the ' + gbp(co.amt) + ' still to pay on ' + co.ref + '. A receipt goes to ' + co.who + ' by email.' : 'Part payment. ' + gbp(co.amt - cA) + ' will still be owed on ' + co.ref + '.') : '',
+meths: [['bank', 'Bank transfer'], ['cash', 'Cash']].map(function (m) { return { l: m[1], on: C0.meth === m[0] ? 'true' : 'false', pick: function () { setRc({ meth: m[0] }); } }; }),
+onRef: function (e) { var r = e.target.value, o = OPTS.filter(function (x) { return x.ref === r; })[0]; setRc({ ref: r, amt: o ? String(o.amt) : self.state.rc.amt, type: o && o.kind === 'link' ? 'deposit' : o && o.kind === 'failed' ? 'full' : 'balance' }); },
+onType: function (e) { setRc({ type: e.target.value }); }, onAmt: function (e) { setRc({ amt: e.target.value }); }, onDate: function (e) { setRc({ date: e.target.value }); }, onBref: function (e) { setRc({ bref: e.target.value }); },
+open: function () { set({ modal: 'record', rcTry: false, rc: { ref: '', meth: 'bank', type: 'balance', amt: '', date: '2026-12-14', bref: '' } }); },
+close: function () { set({ modal: '' }); }, key: function (e) { if (e.key === 'Escape') { e.stopPropagation(); set({ modal: '' }); } },
+go: function () {
+if (!co || cAErr || cDErr || cBErr) { set({ rcTry: true }); return; }
+var prevA = self.state.added, prevP = self.state.paidOff, np = { id: 'm' + (prevA.length + 1), d: C0.date, time: '12:00', ref: co.ref, who: co.who, type: C0.type, method: C0.meth, amount: cA, status: 'paid', bref: C0.meth === 'bank' ? C0.bref.trim() : (C0.bref.trim() ? 'Taken by ' + C0.bref.trim() : 'Cash'), held: C0.type === 'security' };
+var po2 = Object.assign({}, prevP); if (cA >= co.amt) po2[co.ref] = true;
+set({ added: prevA.concat([np]), paidOff: po2, modal: '' });
+self.toast(gbp(cA) + ' ' + (C0.meth === 'bank' ? 'bank transfer' : 'cash') + ' recorded on ' + co.ref, function () { self.setState({ added: prevA, paidOff: prevP }); });
+} };
+
+// deposit settings
+var S = st.ds, SV = st.dsSaved, clean = S.pct === SV.pct && S.sec === SV.sec && S.days === SV.days;
+function setDs(o) { set({ ds: Object.assign({}, self.state.ds, o) }); }
+var ds = { pct: S.pct, sec: S.sec, days: S.days, secT: gbp(S.sec), clean: clean,
+ex: gbp(1000 * S.pct / 100) + ' deposit when approved, then ' + gbp(1000 - 1000 * S.pct / 100) + ' balance' + (S.sec ? ' plus a ' + gbp(S.sec) + ' security deposit' : '') + ' by ' + (function () { var d = new Date(Date.UTC(2027, 5, 19 - S.days)); return self.pyDate(d.toISOString().slice(0, 10)); })() + (S.pct >= 100 ? '. Full payment up front.' : '.'),
+onPct: function (e) { setDs({ pct: +e.target.value }); }, onSec: function (e) { setDs({ sec: +e.target.value }); }, onDays: function (e) { setDs({ days: +e.target.value }); },
+reset: function () { set({ ds: Object.assign({}, self.state.dsSaved) }); },
+save: function () { var prev = self.state.dsSaved, cur = Object.assign({}, self.state.ds); set({ dsSaved: cur }); self.toast('Deposit rules saved. New payment links use them from now on.', function () { self.setState({ dsSaved: prev, ds: prev }); }); } };
+
+return { figs: figs, strip: strip, stripOut: stripOut, ch: ch, po: po, tb: tb, bulk: bulk, dr: dr, rf: rf, sd: sd, ln: ln, rc: rc, ds: ds, stop: function (e) { e.stopPropagation(); } };
+}
+renderVals() { var V = this._screen ? this._screen() : {}; V.sb = this.b2Side(); V.sh = this.b2Shell(); return V; }
+}
+</script>
+</body>
+</html>

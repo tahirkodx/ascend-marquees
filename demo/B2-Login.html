@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend admin · Sign in</title>
+<link rel="icon" href="photos/logo.png">
+<script src="assets/preact.umd.js"></script>
+<script src="assets/runtime.js" defer></script>
+</head>
+<body>
+<template id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF7F1}
+a{color:#8A6416}a:hover{color:#23362C}
+/* ===== B2 kit: Ascend website colours ===== */
+:root{--cream:#FAF7F1;--paper:#FFFFFF;--sand:#F6F1E7;--sand2:#EFE8DA;--line:#E3DACB;--line2:#C9C1AE;--ink:#22201C;--ink2:#4A453D;--mut:#6A6358;--forest:#23362C;--forest2:#2E4638;--sage:#7E9A88;--sage2:#4E6B5A;--sagel:#DCE5DE;--gold:#E3BC5E;--gold2:#CD9B2D;--goldt:#8A6416;--goldl:#F1D894;--goldbg:#F7E7BC;--rust:#B5543A;--rustt:#A4462E;--rustl:#F2D3C8;--ok:#2F7A4F;--okl:#DCEBE1}
+.b2-main{flex:999 1 560px;min-width:0;padding:26px 30px 48px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.b2-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.b2-head>div:first-child{flex:1;min-width:240px}
+.b2-eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.b2-crumb{margin:0;font-size:12.5px;color:var(--mut)}.b2-crumb a{color:var(--mut);text-decoration:none}.b2-crumb a:hover{color:var(--ink);text-decoration:underline}
+.b2-h1{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.b2-sub{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.b2-h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.b2-h3{margin:0;font-size:13.5px;font-weight:600}
+.b2-muted{color:var(--mut)}.b2-small{font-size:12.5px}
+.b2-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.b2-grid>*{grid-column:span 12 !important}}
+.b2-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(34,32,28,.04);min-width:0;box-sizing:border-box}
+.b2-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.b2-band{background:var(--forest);color:var(--cream);border-radius:18px;padding:18px 22px}
+.b2-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--cream);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box;transition:background .15s,border-color .15s,color .15s}
+.b2-btn:hover{background:var(--forest2);color:#FFFFFF}
+.b2-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.b2-btn.gold:hover{background:#D9AE48}
+.b2-btn.ghost{background:var(--paper);border-color:var(--line2);color:var(--ink)}.b2-btn.ghost:hover{border-color:var(--ink2);background:var(--paper)}
+.b2-btn.quiet{background:transparent;border-color:transparent;color:var(--ink2)}.b2-btn.quiet:hover{background:var(--sand)}
+.b2-btn.danger{background:var(--paper);border-color:#E2B5A7;color:var(--rustt)}.b2-btn.danger:hover{background:var(--rustl)}
+.b2-btn.danger.solid{background:var(--rust);border-color:var(--rust);color:#FFFFFF}
+.b2-btn.sm{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.b2-btn[disabled],.b2-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.b2-ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;padding:0;flex:none}.b2-ib:hover{border-color:var(--line2);color:var(--ink)}
+.b2-btn:focus-visible,.b2-ib:focus-visible,.b2-input:focus-visible,.b2-tab:focus-visible,.b2-seg button:focus-visible,.b2-row:focus-visible,.b2-sw:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.b2-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.b2-label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.b2-help{font-size:12px;color:var(--mut)}.b2-err{font-size:12px;color:var(--rustt);font-weight:600}
+.b2-input{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13.5px;box-sizing:border-box;width:100%;min-width:0}
+textarea.b2-input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.45}
+select.b2-input{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A453D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.b2-input:hover{border-color:var(--ink2)}.b2-input.bad{border-color:var(--rust);box-shadow:0 0 0 3px rgba(181,84,58,.12)}
+.b2-search{position:relative;display:flex;align-items:center}.b2-search svg{position:absolute;left:11px;color:var(--mut);pointer-events:none}.b2-search .b2-input{padding-left:34px}
+.b2-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper);border:1px solid var(--line);gap:2px}
+.b2-seg button{border:0;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-seg button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+.b2-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.b2-tab{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.b2-tab:hover{color:var(--ink)}.b2-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.b2-pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--sand2);color:var(--ink2)}
+.b2-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b2-pill.ok{background:var(--okl);color:var(--ok)}.b2-pill.warn{background:var(--goldbg);color:#6B4F0F}.b2-pill.bad{background:var(--rustl);color:#8A3520}.b2-pill.info{background:var(--sagel);color:var(--forest)}.b2-pill.dark{background:var(--forest);color:var(--goldl)}
+.b2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.b2-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.b2-count{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--sand2);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.b2-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.b2-table th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1;white-space:nowrap}
+.b2-table td{padding:11px 12px;border-bottom:1px solid #F1EBDF;vertical-align:middle}
+.b2-table tr:last-child td{border-bottom:0}
+.b2-table tbody tr{transition:background .12s}.b2-table tbody tr:hover{background:#FBF8F2}
+.b2-table tr.sel{background:#FBF3DF}
+.b2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.b2-sortbtn{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px}
+.b2-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.b2-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}.b2-row:hover{background:var(--sand)}
+.b2-av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;background:var(--sagel);color:var(--forest)}
+.b2-kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px 14px;margin:0;font-size:13.5px}.b2-kv dt{color:var(--mut)}.b2-kv dd{margin:0;font-weight:500;min-width:0}
+.b2-bar{height:6px;border-radius:3px;background:var(--sand2);overflow:hidden}.b2-bar>i{display:block;height:100%;border-radius:3px;background:var(--forest)}
+.b2-sw{position:relative;width:38px;height:22px;border-radius:11px;border:0;background:var(--line2);cursor:pointer;padding:0;flex:none;transition:background .15s}
+.b2-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.b2-sw[aria-checked="true"]{background:var(--forest)}.b2-sw[aria-checked="true"]::after{left:19px}
+.b2-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.b2-check input{width:16px;height:16px;accent-color:var(--forest);margin:0}
+.b2-divider{height:1px;background:var(--line);border:0;margin:14px 0}
+.b2-empty{border:1.5px dashed var(--line2);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mut);font-size:13.5px}
+.b2-note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--sand);font-size:13px;color:var(--ink2)}
+.b2-note.warn{background:var(--goldbg);color:#5C4410}.b2-note.bad{background:var(--rustl);color:#7A2F1C}.b2-note.ok{background:var(--okl);color:#1F5537}
+.b2-overlay{position:fixed;inset:0;background:rgba(34,32,28,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.b2-modal{background:var(--paper);border-radius:18px;box-shadow:0 30px 70px rgba(34,32,28,.3);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;box-sizing:border-box}
+.b2-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.b2-modal-f{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.b2-drawer-wrap{position:fixed;inset:0;background:rgba(34,32,28,.32);z-index:50;display:flex;justify-content:flex-end}
+.b2-drawer{background:var(--paper);width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-sizing:border-box;box-shadow:-20px 0 50px rgba(34,32,28,.18);display:flex;flex-direction:column;gap:14px}
+.b2-menu{position:absolute;z-index:30;min-width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(34,32,28,.16);padding:6px}
+.b2-menu button,.b2-menu a{display:flex;width:100%;align-items:center;gap:9px;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none;text-align:left;box-sizing:border-box}
+.b2-menu button:hover,.b2-menu a:hover{background:var(--sand)}
+.b2-skel{border-radius:8px;background:linear-gradient(90deg,var(--sand2),#F7F2E8,var(--sand2));background-size:200% 100%;animation:b2sk 1.2s linear infinite}
+@keyframes b2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.b2-stat{display:flex;flex-direction:column;gap:2px}.b2-stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.b2-stat span{font-size:12.5px;color:var(--mut)}
+.b2-steps{display:flex;gap:6px;flex-wrap:wrap}
+.b2-kbd{font:inherit;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);border:1px solid var(--line);color:var(--ink2)}
+.b2-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:13.5px;box-shadow:0 12px 28px rgba(34,32,28,.28);transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.b2-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.b2-toast button{border:0;border-radius:8px;background:var(--gold);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer}
+.b2-pal{background:var(--paper);border-radius:16px;box-shadow:0 30px 70px rgba(34,32,28,.32);width:min(560px,100%);overflow:hidden;align-self:flex-start;margin-top:8vh}
+.b2-pal input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+.b2-pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.b2-pal a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.b2-pal a:hover,.b2-pal a[aria-selected="true"]{background:var(--sand)}
+.b2-pal small{margin-left:auto;color:var(--mut);font-size:12px}
+@media (max-width:760px){.b2-main{padding:34px 16px 40px}.b2-h1{font-size:25px}.b2-hide-m{display:none !important}}
+
+/* ===== B2 motion layer ===== */
+:root{--ez:cubic-bezier(.22,1,.36,1);--ezb:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-behavior:smooth}
+
+/* micro interactions */
+.b2-btn,.b2-ib,.b2-chip,.b2-seg button,.b2-tab,.b2-row,.b2-input,.b2-menu button,.b2-menu a,.b2-pal a,.b2-card,.sb-it{transition:background-color .18s var(--ez),border-color .18s var(--ez),color .18s var(--ez),box-shadow .22s var(--ez),transform .2s var(--ez),opacity .18s}
+.b2-btn:active:not([disabled]),.b2-ib:active,.b2-chip:active,.b2-seg button:active,.b2-sw:active{transform:scale(.95)}
+.b2-btn:hover:not([disabled]){box-shadow:0 5px 14px rgba(34,32,28,.14)}
+.b2-btn.gold:hover:not([disabled]){box-shadow:0 6px 18px rgba(205,155,45,.36)}
+.b2-btn.quiet:hover,.b2-btn.ghost:hover{box-shadow:0 3px 10px rgba(34,32,28,.07)}
+.b2-btn svg,.b2-ib svg{transition:transform .25s var(--ez)}
+.b2-btn:hover svg{transform:translateX(1px) scale(1.06)}
+.b2-ib:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(34,32,28,.08)}
+.b2-input{transition:border-color .18s var(--ez),box-shadow .22s var(--ez)}
+.b2-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(227,188,94,.22)}
+.b2-tab{position:relative;border-bottom-color:transparent !important}
+.b2-tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transition:transform .32s var(--ez)}
+.b2-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.b2-seg button[aria-pressed="true"],.b2-chip[aria-pressed="true"]{animation:b2Press .34s var(--ezb)}
+@keyframes b2Press{0%{transform:scale(.9)}100%{transform:none}}
+.b2-sw{transition:background-color .22s var(--ez),transform .18s}
+.b2-sw::after{transition:left .34s var(--ezb),width .2s}
+.b2-sw:active::after{width:20px}
+.b2-card:hover{box-shadow:0 1px 2px rgba(34,32,28,.04),0 10px 26px rgba(34,32,28,.06)}
+a.b2-card:hover,button.b2-card:hover,.b2-card[role="button"]:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,32,28,.1)}
+.b2-table td{transition:background-color .16s,box-shadow .2s var(--ez)}
+.b2-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.b2-row:hover{transform:translateX(3px)}
+.b2-menu a:hover,.b2-menu button:hover,.b2-pal a:hover{transform:translateX(2px)}
+.b2-bar>i{transition:width .6s var(--ez)}
+.b2-pill i{animation:none}
+.b2-pill.bad i,.b2-pill.warn i{animation:b2Beat 2.2s ease-in-out infinite}
+@keyframes b2Beat{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+.sb-ic svg{transition:transform .25s var(--ezb)}
+.sb-it:hover .sb-ic svg{transform:scale(1.12)}
+.sb-it[aria-current="page"] .sb-ic svg{animation:b2Press .5s var(--ezb)}
+.b2-toast{transition:opacity .25s var(--ez),transform .5s var(--ezb)}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes b2Up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b2Fade{from{opacity:0}to{opacity:1}}
+@keyframes b2Row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes b2Modal{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes b2Drop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes b2Drawer{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes b2Menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes b2Side{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes b2Swag{from{transform:scaleX(0)}60%{transform:scaleX(1.25)}to{transform:scaleX(1)}}
+@keyframes b2Out{to{opacity:0;transform:translateY(-10px)}}
+
+/* page load: the page content rises in, block by block */
+.b2-main>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>*:nth-child(1){animation-delay:.04s}.b2-main>*:nth-child(2){animation-delay:.1s}.b2-main>*:nth-child(3){animation-delay:.16s}.b2-main>*:nth-child(4){animation-delay:.22s}.b2-main>*:nth-child(5){animation-delay:.28s}.b2-main>*:nth-child(6){animation-delay:.34s}.b2-main>*:nth-child(7){animation-delay:.4s}.b2-main>*:nth-child(8){animation-delay:.46s}.b2-main>*:nth-child(n+9){animation-delay:.52s}
+.b2-main>.b2-grid{animation:none}
+.b2-main>.b2-grid>*{animation:b2Up .62s var(--ez) backwards}
+.b2-main>.b2-grid>*:nth-child(1){animation-delay:.14s}.b2-main>.b2-grid>*:nth-child(2){animation-delay:.21s}.b2-main>.b2-grid>*:nth-child(3){animation-delay:.28s}.b2-main>.b2-grid>*:nth-child(4){animation-delay:.35s}.b2-main>.b2-grid>*:nth-child(5){animation-delay:.42s}.b2-main>.b2-grid>*:nth-child(n+6){animation-delay:.49s}
+.b2-table tbody tr{animation:b2Row .46s var(--ez) backwards}
+.b2-table tbody tr:nth-child(1){animation-delay:.26s}.b2-table tbody tr:nth-child(2){animation-delay:.29s}.b2-table tbody tr:nth-child(3){animation-delay:.32s}.b2-table tbody tr:nth-child(4){animation-delay:.35s}.b2-table tbody tr:nth-child(5){animation-delay:.38s}.b2-table tbody tr:nth-child(6){animation-delay:.41s}.b2-table tbody tr:nth-child(7){animation-delay:.44s}.b2-table tbody tr:nth-child(8){animation-delay:.47s}.b2-table tbody tr:nth-child(9){animation-delay:.5s}.b2-table tbody tr:nth-child(10){animation-delay:.53s}.b2-table tbody tr:nth-child(n+11){animation-delay:.56s}
+
+/* overlays open with motion */
+.b2-overlay,.b2-drawer-wrap{animation:b2Fade .24s ease-out}
+.b2-modal{animation:b2Modal .4s var(--ezb)}
+.b2-pal{animation:b2Drop .32s var(--ez)}
+.b2-drawer{animation:b2Drawer .42s var(--ez)}
+.b2-menu{animation:b2Menu .22s var(--ez);transform-origin:top center}
+
+/* first visit: the sidebar settles in and the curtain edge drops swag by swag */
+.b2-intro .sb-top,.b2-intro .sb-search,.b2-intro .sb-grp,.b2-intro .sb-foot{animation:b2Side .55s var(--ez) backwards}
+.b2-intro .sb-top{animation-delay:.02s}.b2-intro .sb-search{animation-delay:.08s}
+.b2-intro .sb-grp:nth-of-type(1){animation-delay:.14s}.b2-intro .sb-grp:nth-of-type(2){animation-delay:.2s}.b2-intro .sb-grp:nth-of-type(3){animation-delay:.26s}.b2-intro .sb-grp:nth-of-type(4){animation-delay:.32s}.b2-intro .sb-foot{animation-delay:.38s}
+.b2-intro .sb-edge i{animation:b2Swag .6s var(--ez) backwards}
+
+/* page change: the content lifts away before the next screen opens */
+.b2-leaving .b2-main,.b2-leaving .lg-main,.b2-leaving .lg-side>*{animation:b2Out .22s var(--ez) forwards !important}
+
+/* sign in screen */
+.lg-side>*{animation:b2Side .6s var(--ez) backwards}
+.lg-side>*:nth-child(1){animation-delay:.05s}.lg-side>*:nth-child(2){animation-delay:.13s}.lg-side>*:nth-child(3){animation-delay:.21s}.lg-side>*:nth-child(n+4){animation-delay:.29s}
+.lg-card{animation:b2Modal .7s .18s var(--ezb) backwards}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+/* screen */
+.lg-wrap{display:flex;width:100%;min-height:100vh;background:var(--cream)}
+.lg-side{position:relative;z-index:2;flex:0 0 42%;max-width:620px;background:var(--forest);color:var(--cream);padding:36px 52px 32px;display:flex;flex-direction:column;gap:26px;box-sizing:border-box}
+.lg-side::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:12px;background:radial-gradient(circle at 1px 50%,#23362C 9.5px,transparent 10px) 0 0/12px 22px repeat-y;filter:drop-shadow(3px 0 3px rgba(34,32,28,.13));pointer-events:none}
+.lg-side>.lg-bgw{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;animation-name:b2Fade}
+.lg-bg{width:100%;height:100%;object-fit:cover;opacity:.24;display:block}
+.lg-side>*{position:relative;z-index:1}
+.lg-mark{flex:none;width:52px;height:auto;display:block}
+.lg-pics{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;max-width:440px}
+.lg-pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#EFE8DA;display:block;box-shadow:0 0 0 1px rgba(250,247,241,.18)}
+.lg-pics img:first-child{aspect-ratio:auto;height:100%}
+.lg-logo{flex:none;width:42px;height:42px;border-radius:11px;background:var(--gold);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px}
+.lg-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:600;line-height:1.1;letter-spacing:-.015em;max-width:440px}
+.lg-li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(250,247,241,.86)}
+.lg-li i{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(250,247,241,.08);display:inline-flex;align-items:center;justify-content:center;color:var(--goldl)}
+.lg-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 24px 28px;box-sizing:border-box}
+.lg-card{width:min(440px,100%);background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;box-shadow:0 1px 2px rgba(34,32,28,.04),0 20px 44px rgba(34,32,28,.07);box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.lg-title{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.lg-pw{position:relative}.lg-pw .b2-input{padding-right:70px}
+.lg-show{position:absolute;right:5px;top:50%;transform:translateY(-50%);height:28px;padding:0 10px;border:0;border-radius:7px;background:var(--sand);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.lg-show:hover{background:var(--sand2)}.lg-show:focus-visible,.lg-link:focus-visible,.lg-chk:focus-visible{outline:2px solid var(--goldt);outline-offset:2px}
+.lg-link{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--goldt);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lg-link:hover{color:var(--forest)}
+.lg-full{width:100%;height:42px;font-size:14px}
+.lg-rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.lg-rules li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
+.lg-rules li[data-ok="true"]{color:var(--ok)}
+.lg-rules li svg{flex:none}
+.lg-meter{display:flex;gap:4px}.lg-meter i{flex:1;height:5px;border-radius:3px;background:var(--sand2);transition:background .2s}
+.lg-dots{display:inline-flex;gap:5px;vertical-align:middle}.lg-dots i{width:8px;height:8px;border-radius:50%}
+.lg-icon{width:52px;height:52px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center}
+.lg-clock{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+.lg-ro{background:var(--sand);color:var(--ink2);border-color:var(--line)}
+.lg-prev{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);flex-wrap:wrap;justify-content:center}
+.lg-prev select{height:30px;font-size:12.5px;width:auto;border-radius:8px;padding-left:10px}
+.lg-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(250,247,241,.35);border-top-color:#FAF7F1;animation:lgspin .8s linear infinite}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lg-spin{animation:none}}
+@media (max-width:900px){
+.lg-wrap{flex-direction:column}
+.lg-side{flex:none;max-width:none;padding:22px 20px 26px;gap:14px}
+.lg-side::after{top:calc(100% - 1px);bottom:auto;left:0;right:0;width:auto;height:12px;background:radial-gradient(circle at 50% 1px,#23362C 9.5px,transparent 10px) 0 0/22px 12px repeat-x;filter:drop-shadow(0 3px 3px rgba(34,32,28,.13))}
+.lg-hide-s{display:none !important}
+.lg-h{font-size:24px}
+.lg-main{justify-content:flex-start;padding:34px 16px 28px}
+.lg-card{padding:22px 18px 20px}
+.lg-rules{grid-template-columns:1fr}
+}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100%; background: #FAF7F1; color: #22201C; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<div class="lg-wrap">
+<aside class="lg-side" aria-label="About Ascend admin">
+<div class="lg-bgw" aria-hidden="true"><img class="lg-bg" src="photos/mq-dusk.jpg" alt=""></div>
+<div style="display: flex; align-items: center; gap: 12px"><img class="lg-mark" src="photos/logo.png" alt=""><span style="display: flex; flex-direction: column; line-height: 1.2"><b style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Ascend Events</b><small style="font-size: 12px; letter-spacing: .04em; color: rgba(250,247,241,.6)">Operations</small></span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto">
+<p style="margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--goldl)">Staff only</p>
+<h2 class="lg-h">The yard, the diary and the money, in one place.</h2>
+<p class="lg-hide-s" style="margin: 0; font-size: 14.5px; color: rgba(250,247,241,.74); max-width: 430px">Booking requests, holds, deliveries, payments and the hire catalogue for Ascend Marquees.</p>
+</div>
+<div class="lg-hide-s lg-pics" aria-hidden="true"><img src="photos/mq-garden.jpg" alt=""><img src="photos/int-wedding.jpg" alt=""><img src="photos/table-setting.jpg" alt=""></div>
+<ul class="lg-hide-s" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li class="lg-li"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 13l2 2 4-4"></path></svg></i><span>Review and approve booking requests, then send the payment link</span></li>
+<li class="lg-li"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z"></path></svg></i><span>See stock, deliveries and collections by date</span></li>
+<li class="lg-li"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg></i><span>Track deposits, balances and what is still owed</span></li>
+</ul>
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid rgba(250,247,241,.14); font-size: 12.5px; color: rgba(250,247,241,.6)">Ascend Events · Stevenage SG1 · Office 07502 250577</p>
+</aside>
+
+<main class="lg-main">
+<div class="lg-card">
+
+<template data-sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
+<div><p class="b2-eyebrow">Staff sign in</p><h1 class="lg-title" style="margin-top: 4px">Welcome back</h1><p class="b2-sub">Use your Ascend staff email.</p></div>
+<template data-sc-if value="{{ showOut }}" hint-placeholder-val="{{ false }}"><div class="b2-note" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg><span><b>{{ outTitle }}</b> {{ outBody }}</span></div></template>
+<template data-sc-if value="{{ showUnlocked }}" hint-placeholder-val="{{ false }}"><div class="b2-note ok" role="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg><span><b>You can try again now.</b> If you are not sure of your password, reset it instead.</span></div></template>
+<template data-sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}"><div class="b2-note bad" role="alert"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span style="display: flex; flex-direction: column; gap: 6px"><span><b>Email or password not recognised.</b> Check them and try again, or reset your password.</span><template data-sc-if value="{{ showTries }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="lg-dots" aria-hidden="true"><template data-sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><i style="background: {{ d.c }}"></i></template></span><span>{{ triesLeft }}</span></span></template></span></div></template>
+<form onSubmit="{{ submit }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<label class="b2-field"><span class="b2-label">Email</span><input class="b2-input {{ emailCls }}" type="email" autocomplete="username" value="{{ email }}" onInput="{{ onEmail }}" onBlur="{{ blurEmail }}" aria-invalid="{{ emailBadA }}" placeholder="name@ascendmarquees.co.uk"><template data-sc-if value="{{ emailBad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ emailErr }}</span></template></label>
+<div class="b2-field"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><label class="b2-label" for="lg-pw">Password</label><button type="button" class="lg-link" onClick="{{ goForgot }}">Forgot password?</button></div><div class="lg-pw"><input id="lg-pw" class="b2-input {{ pwCls }}" type="{{ pwType }}" autocomplete="current-password" value="{{ pw }}" onInput="{{ onPw }}" onKeyDown="{{ capsKey }}" onKeyUp="{{ capsKey }}" aria-invalid="{{ pwBadA }}"><button type="button" class="lg-show" onClick="{{ toggleShow }}" aria-pressed="{{ showA }}" aria-label="{{ showLabel }}">{{ showText }}</button></div>
+<template data-sc-if value="{{ pwBad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Enter your password.</span></template>
+<template data-sc-if value="{{ caps }}" hint-placeholder-val="{{ false }}"><span class="b2-help" style="color: var(--goldt); font-weight: 600" role="status">Caps Lock is on.</span></template>
+</div>
+<label class="b2-check"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}"><span>Keep me signed in on this device for 30 days</span></label>
+<button type="submit" class="b2-btn lg-full" aria-disabled="{{ busyA }}"><template data-sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><i class="lg-spin" aria-hidden="true"></i>Signing in</template><template data-sc-if value="{{ notBusy }}" hint-placeholder-val="{{ true }}">Sign in</template></button>
+</form>
+<p class="b2-help" style="margin: 0; padding-top: 14px; border-top: 1px solid var(--line)">What you can see depends on your role. If a page is missing from your menu, ask the owner to change it in Team. <span style="color: var(--ink2)">Design demo: any staff email with a password of 8 or more characters signs in.</span></p>
+</template>
+
+<template data-sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}">
+<div><button type="button" class="lg-link" onClick="{{ goSignin }}" style="text-decoration: none">← Back to sign in</button><h1 class="lg-title" style="margin-top: 10px">Reset your password</h1><p class="b2-sub">We'll email a reset link to your staff address. It works once and lasts 1 hour.</p></div>
+<form onSubmit="{{ sendReset }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<label class="b2-field"><span class="b2-label">Email</span><input class="b2-input {{ emailCls }}" type="email" autocomplete="username" value="{{ email }}" onInput="{{ onEmail }}" onBlur="{{ blurEmail }}" aria-invalid="{{ emailBadA }}" placeholder="name@ascendmarquees.co.uk"><template data-sc-if value="{{ emailBad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ emailErr }}</span></template></label>
+<button type="submit" class="b2-btn lg-full">Send reset link</button>
+</form>
+<p class="b2-help" style="margin: 0">Lost access to your email? Ask the owner to reset it for you in Team, or call the office on 07502 250577.</p>
+</template>
+
+<template data-sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+<span class="lg-icon" aria-hidden="true" style="background: var(--sagel); color: var(--forest)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg></span>
+<div><h1 class="lg-title">Check your email</h1><p class="b2-sub" aria-live="polite">If <b style="color: var(--ink)">{{ emailShown }}</b> has a staff account, a reset link is on its way. It lasts 1 hour.</p></div>
+<button type="button" class="b2-btn gold lg-full" onClick="{{ openLink }}">Open the reset link (sample)</button>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap"><button type="button" class="b2-btn ghost sm" onClick="{{ resend }}" aria-disabled="{{ coolA }}">{{ resendText }}</button><button type="button" class="lg-link" onClick="{{ goSignin }}">Back to sign in</button></div>
+<p class="b2-help" style="margin: 0; padding-top: 12px; border-top: 1px solid var(--line)">Nothing arrived? Check your spam folder, or ask the owner to reset it for you in Team.</p>
+</template>
+
+<template data-sc-if value="{{ isPwForm }}" hint-placeholder-val="{{ false }}">
+<template data-sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}"><div><p class="b2-eyebrow">Invitation</p><h1 class="lg-title" style="margin-top: 4px">Set up your account</h1><p class="b2-sub">Sam Mitchell invited you to Ascend admin with the <span class="b2-pill info" style="vertical-align: 1px">Staff</span> role.</p></div></template>
+<template data-sc-if value="{{ isNewpw }}" hint-placeholder-val="{{ false }}"><div><p class="b2-eyebrow">Reset link</p><h1 class="lg-title" style="margin-top: 4px">Choose a new password</h1><p class="b2-sub">For {{ emailShown }}. Other devices are signed out when you save.</p></div></template>
+<form onSubmit="{{ savePw }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<template data-sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}">
+<label class="b2-field"><span class="b2-label">Your name</span><input class="b2-input {{ invNameCls }}" type="text" autocomplete="name" value="{{ invName }}" onInput="{{ onInvName }}" aria-invalid="{{ invNameBadA }}"><template data-sc-if value="{{ invNameBad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">Enter your name. Other staff see it on notes and activity.</span></template></label>
+<label class="b2-field"><span class="b2-label">Email</span><input class="b2-input lg-ro" type="email" value="jordan@ascendmarquees.co.uk" readonly aria-describedby="lg-roh"><span class="b2-help" id="lg-roh">You sign in with this. Ask Sam if it is wrong.</span></label>
+</template>
+<div class="b2-field"><label class="b2-label" for="lg-np">New password</label><div class="lg-pw"><input id="lg-np" class="b2-input" type="{{ npType }}" autocomplete="new-password" value="{{ np }}" onInput="{{ onNp }}" aria-describedby="lg-rules"><button type="button" class="lg-show" onClick="{{ toggleNpShow }}" aria-pressed="{{ npShowA }}" aria-label="{{ npShowLabel }}">{{ npShowText }}</button></div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 4px"><div class="lg-meter" style="flex: 1" aria-hidden="true"><template data-sc-for list="{{ meter }}" as="m" hint-placeholder-count="4"><i style="background: {{ m.c }}"></i></template></div><span class="b2-small" style="font-weight: 600; color: {{ strC }}; min-width: 52px; text-align: right" aria-live="polite">{{ strT }}</span></div>
+<ul class="lg-rules" id="lg-rules" aria-label="Password rules"><template data-sc-for list="{{ rules }}" as="r" hint-placeholder-count="4"><li data-ok="{{ r.ok }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.d }}"></path></svg><span>{{ r.t }}<span style="position: absolute; left: -9999px">{{ r.sr }}</span></span></li></template></ul>
+</div>
+<label class="b2-field"><span class="b2-label">Type it again</span><input class="b2-input {{ np2Cls }}" type="{{ npType }}" autocomplete="new-password" value="{{ np2 }}" onInput="{{ onNp2 }}" aria-invalid="{{ np2BadA }}"><template data-sc-if value="{{ np2Bad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">The two passwords don't match.</span></template></label>
+<template data-sc-if value="{{ npTriedBad }}" hint-placeholder-val="{{ false }}"><div class="b2-note bad" role="alert">{{ npTriedMsg }}</div></template>
+<button type="submit" class="b2-btn lg-full" aria-disabled="{{ npOffA }}">{{ npBtn }}</button>
+</form>
+<p class="b2-help" style="margin: 0">{{ npFoot }}</p>
+</template>
+
+<template data-sc-if value="{{ isPwdone }}" hint-placeholder-val="{{ false }}">
+<span class="lg-icon" aria-hidden="true" style="background: var(--okl); color: var(--ok)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div><h1 class="lg-title">Password changed</h1><p class="b2-sub">Your password for <b style="color: var(--ink)">{{ emailShown }}</b> has been updated and other devices were signed out. We emailed you to say so.</p></div>
+<button type="button" class="b2-btn lg-full" onClick="{{ goSignin }}">Sign in with your new password</button>
+</template>
+
+<template data-sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}">
+<span class="lg-icon" aria-hidden="true" style="background: var(--goldbg); color: var(--goldt)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16"></path></svg></span>
+<div><h1 class="lg-title">{{ expTitle }}</h1><p class="b2-sub">{{ expBody }}</p></div>
+<form onSubmit="{{ sendReset }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
+<label class="b2-field"><span class="b2-label">Email</span><input class="b2-input {{ emailCls }}" type="email" autocomplete="username" value="{{ email }}" onInput="{{ onEmail }}" onBlur="{{ blurEmail }}" aria-invalid="{{ emailBadA }}"><template data-sc-if value="{{ emailBad }}" hint-placeholder-val="{{ false }}"><span class="b2-err">{{ emailErr }}</span></template></label>
+<button type="submit" class="b2-btn lg-full">{{ expBtn }}</button>
+</form>
+<button type="button" class="lg-link" onClick="{{ goSignin }}" style="align-self: flex-start">Back to sign in</button>
+</template>
+
+<template data-sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+<span class="lg-icon" aria-hidden="true" style="background: var(--rustl); color: var(--rustt)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2"></path></svg></span>
+<div><h1 class="lg-title">Too many attempts</h1><p class="b2-sub">Sign-in is paused for <b style="color: var(--ink)">{{ emailShown }}</b> after 5 wrong passwords. We've emailed the account owner.</p></div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px; background: var(--sand)"><div role="timer" aria-live="off" aria-label="{{ lockAria }}"><span class="lg-clock">{{ lockClock }}</span><span class="b2-help" style="display: block; margin-top: 4px">until you can try again</span></div><div style="flex: 1; min-width: 60px"><div class="b2-bar" aria-hidden="true"><i style="width: {{ lockPct }}%; background: var(--rust)"></i></div></div></div>
+<button type="button" class="b2-btn lg-full" onClick="{{ goForgot }}">Reset your password instead</button>
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><button type="button" class="lg-link" onClick="{{ goSigninLocked }}">Back to sign in</button><button type="button" class="lg-link" onClick="{{ skipLock }}" style="color: var(--mut)">Skip the wait (demo)</button></div>
+</template>
+
+<template data-sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lg-icon" aria-hidden="true" style="background: #F1D894; color: var(--forest); border-radius: 50%; font-weight: 700; font-size: 17px">{{ okIni }}</span><div><h1 class="lg-title">{{ okTitle }}</h1><p class="b2-sub">Signed in as {{ okEmail }}</p></div></div>
+<template data-sc-if value="{{ fromInvite }}" hint-placeholder-val="{{ false }}"><div class="b2-note ok">Your account is ready. You start with the Staff role, so Payments and Team are hidden until the owner changes it.</div></template>
+<a href="B2-Dashboard.html" class="b2-btn lg-full">Go to the overview</a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span class="b2-help">{{ okRemember }}</span><button type="button" class="lg-link" onClick="{{ signOut }}">Not you? Sign out</button></div>
+</template>
+
+</div>
+<p style="margin: 0; font-size: 12.5px; color: var(--mut); text-align: center">Trouble signing in? Call the office on <a href="tel:07502250577">07502 250577</a>.</p>
+<label class="lg-prev"><span>Design preview, jump to a screen:</span><select class="b2-input" value="{{ pv }}" onChange="{{ pickPv }}"><template data-sc-for list="{{ pvList }}" as="o" hint-placeholder-count="10"><option value="{{ o.v }}">{{ o.l }}</option></template></select></label>
+</main>
+</div>
+
+<div class="b2-toast {{ sh.tCls }}" role="status" aria-live="polite"><span>{{ sh.tMsg }}</span><template data-sc-if value="{{ sh.tUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sh.undo }}">Undo</button></template></div>
+<template data-sc-if value="{{ sh.pal }}" hint-placeholder-val="{{ false }}"><div class="b2-overlay" onClick="{{ sh.palClose }}"><div class="b2-pal" role="dialog" aria-modal="true" aria-label="Search or jump to" onClick="{{ sh.palStop }}"><input type="text" placeholder="Search screens, or type a booking" value="{{ sh.palQ }}" onInput="{{ sh.palInput }}" onKeyDown="{{ sh.palKey }}" aria-label="Search screens"><ul><template data-sc-for list="{{ sh.palList }}" as="p" hint-placeholder-count="6"><li><a href="{{ p.href }}" aria-selected="{{ p.sel }}">{{ p.l }}<small>{{ p.g }}</small></a></li></template></ul><template data-sc-if value="{{ sh.palEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 14px 18px 18px; color: #6A6358; font-size: 13.5px">Nothing matches. Try a screen name such as Payments.</p></template></div></div></template>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this._navCur = "none";
+this.state = Object.assign({ sbc: false, mOpen: false, palOpen: false, palQ: '', palI: 0, toast: null }, { view: 'signin', email: '', pw: '', show: false, remember: true, touched: false, eTouched: false, busy: false, err: false, fails: 0, out: '', caps: false, np: '', np2: '', npShow: false, npTried: false, invName: 'Jordan Ellis', fromInvite: false, lockS: 0, cool: 0, unlocked: false, expKind: 'reset', pv: 'signin' });
+try { this.state.sbc = window.localStorage.getItem('ascendNavCollapsed') === '1'; } catch (e) {}
+var self = this;
+this.b2MotionEarly(); setTimeout(function () { self.b2Motion(); }, 0);
+if (!window.__b2k) { window.__b2k = true; window.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); var b = document.querySelector('.sb-search'); if (b) b.click(); } }); }
+}
+
+toast(msg, undo) { var self = this; clearTimeout(this._tt); this._tt = setTimeout(function () { self.setState({ toast: null }); }, 4200); this.setState({ toast: { msg: msg, undo: undo || null } }); }
+b2Nav() {
+return [['Today', [['Overview', 'B2-Dashboard'], ['Bookings', 'B2-Bookings', 3, 'to review', 'gold'], ['Calendar', 'B2-Availability'], ['Deliveries', 'B2-Deliveries', 1, 'van out now', 'cream'], ['Holds', 'B2-Reservations', 4, 'live holds', 'gold']]],
+['Catalogue', [['Products', 'B2-Products'], ['Categories', 'B2-Categories'], ['Stock', 'B2-Inventory', 4, 'items fully out soon', 'rust'], ['Delivery pricing', 'B2-DeliveryPricing']]],
+['People and money', [['Customers', 'B2-Customers'], ['Enquiries', 'B2-Enquiries', 2, 'new, not answered', 'gold'], ['Payments', 'B2-Payments', 1, 'card declined', 'rust'], ['Documents', 'B2-Documents']]],
+['Website', [['SEO', 'B2-Seo', 3, 'pages need attention', 'gold'], ['Articles', 'B2-Articles']]],
+['Setup', [['Reports', 'B2-Reports'], ['Team', 'B2-Users']]]];
+}
+b2Side() {
+var self = this, st = this.state, c = st.sbc, cur = this._navCur || '';
+var I = { Overview: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z', Bookings: 'M9 3h6v3H9zM8 4.5H5V21h14V4.5h-3M9 12h6M9 16h4', Calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', Deliveries: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z', Holds: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2', Products: 'M3 12V4h8l10 10-8 8zM7.5 8.5h.01', Categories: 'M3 6h7l2 2h9v11H3z', Stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', 'Delivery pricing': 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z', Customers: 'M15 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5', Enquiries: 'M4 5h16v11H9l-5 4z', Payments: 'M3 6h18v12H3zM3 10h18', Documents: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', Reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3', SEO: 'M10.5 17a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8M7.5 10.5h6M10.5 7.5v6', Articles: 'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4', Team: 'M9 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M1.5 19c.6-2.8 2.4-4.3 4.5-4.3s3.9 1.5 4.5 4.3M17 8a3 3 0 1 1-6 0M13.5 14.9c.7-.1 1.5-.2 2.5-.2 2.1 0 3.9 1.5 4.5 4.3', Integrations: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3', Notifications: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4' };
+var BC = { gold: ['#E3BC5E', '#22201C'], cream: ['#FAF7F1', '#23362C'], rust: ['#D9735A', '#FFFFFF'] };
+function save(v) { try { window.localStorage.setItem('ascendNavCollapsed', v ? '1' : '0'); } catch (e) {} }
+return {
+swags: (function () { var a = []; for (var i = 0; i < 72; i++) a.push({ d: i * 28 }); return a; })(),
+cls: (c ? 'sb-c' : '') + (st.mOpen ? ' sb-mopen' : ''), acct: cur === 'Account' ? 'page' : 'false',
+exp: c ? 'false' : 'true', colL: c ? 'Expand menu' : 'Collapse menu', colD: c ? 'M9 6l6 6-6 6M4 4v16' : 'M15 6l-6 6 6 6M20 4v16',
+toggle: function () { save(!self.state.sbc); self.setState({ sbc: !self.state.sbc }); },
+mExp: st.mOpen ? 'true' : 'false', mL: st.mOpen ? 'Close menu' : 'Open menu', mD: st.mOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+mToggle: function () { self.setState({ mOpen: !self.state.mOpen }); },
+groups: this.b2Nav().map(function (g) { return { t: g[0], items: g[1].map(function (x) { var n = x[2] || 0, on = cur === x[0]; var det = n ? n + ' ' + x[3] : ''; return { l: x[0], href: x[1] + '.html', d: I[x[0]], cur: on ? 'page' : 'false', hasB: !!n, b: n, bc: n ? BC[x[4]][0] : '', bt: n ? BC[x[4]][1] : '', tip: x[0] + (det ? ' · ' + det : ''), aria: x[0] + (det ? ', ' + det : '') }; }) }; })
+};
+}
+b2Shell() {
+var self = this, st = this.state, q = (st.palQ || '').toLowerCase().trim();
+var all = []; this.b2Nav().forEach(function (g) { g[1].forEach(function (x) { all.push([x[0], x[1], g[0]]); }); });
+all = all.concat([['New booking request', 'B2-BookingNew', 'Create'], ['Booking ASC-2048 · Priya S.', 'B2-BookingDetail', 'Recent'], ['Edit product · Clear span 9×15', 'B2-ProductEdit', 'Recent'], ['Write a new article', 'B2-ArticleEdit', 'Create'], ['My account', 'B2-Account', 'You'], ['Screen states', 'B2-States', 'Reference'], ['Sign in screen', 'B2-Login', 'Reference']]);
+var list = all.filter(function (x) { return !q || (x[0] + ' ' + x[2]).toLowerCase().indexOf(q) >= 0; });
+var sel = Math.min(st.palI || 0, Math.max(0, list.length - 1));
+var t = st.toast;
+return {
+pal: !!st.palOpen, palQ: st.palQ || '', palEmpty: list.length === 0,
+palList: list.map(function (x, i) { return { l: x[0], g: x[2], href: x[1] + '.html', sel: i === sel ? 'true' : 'false' }; }),
+palOpen: function () { self.setState({ palOpen: true, palQ: '', palI: 0 }); setTimeout(function () { var el = document.querySelector('.b2-pal input'); if (el) el.focus(); }, 30); },
+palClose: function () { self.setState({ palOpen: false }); },
+palStop: function (e) { e.stopPropagation(); },
+palInput: function (e) { self.setState({ palQ: e.target.value, palI: 0 }); },
+palKey: function (e) { if (e.key === 'Escape') self.setState({ palOpen: false }); else if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ palI: Math.min(sel + 1, list.length - 1) }); } else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ palI: Math.max(sel - 1, 0) }); } else if (e.key === 'Enter') { var a = document.querySelector('.b2-pal a[aria-selected="true"]'); if (a) a.click(); } },
+tCls: t ? 'on' : '', tMsg: t ? t.msg : '', tUndo: !!(t && t.undo), undo: function () { var u = self.state.toast && self.state.toast.undo; self.setState({ toast: null }); if (u) u(); }
+};
+}
+b2MotionEarly() {
+try {
+var root = document.documentElement, came = false;
+try { var t = +window.sessionStorage.getItem('b2nav'); came = !!t && Date.now() - t < 5000; window.sessionStorage.removeItem('b2nav'); } catch (e) {}
+root.classList.add(came ? 'b2-came' : 'b2-intro');
+setTimeout(function () { root.classList.remove('b2-intro'); }, 2800);
+} catch (e) {}
+}
+b2Motion() {
+if (window.__b2m) return; window.__b2m = true;
+var self = this, root = document.documentElement;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EZ = 'cubic-bezier(.22,1,.36,1)', EZB = 'cubic-bezier(.34,1.56,.64,1)';
+document.addEventListener('click', function (e) {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+var h = a.getAttribute('href') || '';
+if (a.target === '_blank' || !/B2-[A-Za-z]+\.(dc\.)?html/.test(h)) return;
+try { window.sessionStorage.setItem('b2nav', String(Date.now())); } catch (x) {}
+if (reduce) return;
+e.preventDefault(); root.classList.add('b2-leaving');
+var url = a.href; setTimeout(function () { window.location.href = url; }, 210);
+setTimeout(function () { root.classList.remove('b2-leaving'); }, 1600);
+});
+window.addEventListener('pageshow', function () { root.classList.remove('b2-leaving'); });
+if (reduce || !Element.prototype.animate) return;
+var n = 0;
+(function wait() { var m = document.querySelector('.b2-main') || document.querySelector('.lg-wrap'); if (!m) { if (n++ < 60) setTimeout(wait, 50); return; } setTimeout(function () { self.b2Animate(m, EZ, EZB); }, 30); })();
+}
+b2Animate(main, EZ, EZB) {
+var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); (en.target.__b2q || []).forEach(function (f) { f(); }); en.target.__b2q = null; } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+function later(box, anim) { anim.pause(); if (!io) { anim.play(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { anim.play(); }); }
+function boxOf(el) { return el.closest('.b2-card, .b2-band, section, article') || el; }
+function skip(el) { return !!el.closest('.pl-sec, .b2-overlay, .b2-drawer-wrap, button, .b2-ib'); }
+// charts draw themselves in
+Array.prototype.forEach.call(main.querySelectorAll('svg'), function (svg) {
+if (skip(svg)) return;
+var r = svg.getBoundingClientRect(); if (r.width < 90 || r.height < 36) return;
+var box = boxOf(svg), vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : r.width, k = 0;
+Array.prototype.slice.call(svg.querySelectorAll('path, polyline, line, rect, circle, ellipse, polygon, text'), 0, 260).forEach(function (el) {
+var cs = getComputedStyle(el), tag = el.tagName.toLowerCase(), d = Math.min(k++ * 18, 700) + 150, a = null;
+try {
+if (el.getAttribute('transform') || cs.transform !== 'none') { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: d, easing: EZ, fill: 'backwards' }); }
+else if ((tag === 'path' || tag === 'polyline' || tag === 'line') && cs.stroke !== 'none' && (cs.fill === 'none' || tag === 'line') && cs.strokeDasharray === 'none' && el.getTotalLength) {
+var L = el.getTotalLength(); if (L < 24) a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: d, fill: 'backwards' });
+else a = el.animate([{ strokeDasharray: L + ' ' + L, strokeDashoffset: L }, { strokeDasharray: L + ' ' + L, strokeDashoffset: 0 }], { duration: Math.min(1400, 600 + L * 0.8), delay: d, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+} else if (tag === 'rect') {
+var b = el.getBBox(); if (b.width >= vw * 0.9 || b.width < 1 || b.height < 1) return;
+var vert = b.height >= b.width, o = vert ? (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px' : b.x + 'px ' + (b.y + b.height / 2) + 'px';
+a = el.animate([{ transformOrigin: o, transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transformOrigin: o, transform: 'none' }], { duration: 700, delay: d, easing: EZ, fill: 'backwards' });
+} else if (tag === 'circle' && +el.getAttribute('r') <= 9) {
+var c = el.getAttribute('cx') + 'px ' + el.getAttribute('cy') + 'px';
+a = el.animate([{ transformOrigin: c, transform: 'scale(0)' }, { transformOrigin: c, transform: 'none' }], { duration: 520, delay: d, easing: EZB, fill: 'backwards' });
+} else { a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: d, easing: EZ, fill: 'backwards' }); }
+} catch (x) { a = null; }
+if (a) later(box, a);
+});
+});
+// html bars grow from their base
+Array.prototype.forEach.call(main.querySelectorAll('[style*="width"], [style*="height"], .b2-bar > i'), function (el) {
+if (skip(el)) return;
+var st = el.getAttribute('style') || '', cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight, o = null, from = null;
+if (cs.transform !== 'none' || cs.position === 'absolute' && !/height:\s*[\d.]+%/.test(st) || !w || !h) return;
+if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none') return;
+if ((/(^|[;\s])width:\s*[\d.]+%/.test(st) || el.matches('.b2-bar > i')) && h <= 18) { o = 'left center'; from = 'scaleX(0)'; }
+else if (/(^|[;\s])height:\s*[\d.]+%/.test(st) && w <= 70) { o = 'center bottom'; from = 'scaleY(0)'; }
+if (!o) return;
+var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+later(boxOf(el), el.animate([{ transformOrigin: o, transform: from }, { transformOrigin: o, transform: 'none' }], { duration: 800, delay: 220 + Math.min(idx, 24) * 30, easing: EZ, fill: 'backwards' }));
+});
+// big figures count up
+var RX = /^([£$]?)(\d[\d,]*)(\.\d+)?([%kKm]?)$/;
+Array.prototype.forEach.call(main.querySelectorAll('b, strong, span, div, p, dd, td, h1, h2, h3, em'), function (el) {
+if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || skip(el)) return;
+var txt = el.firstChild.nodeValue.trim(), m = txt.match(RX); if (!m || /^(19|20)\d\d$/.test(txt)) return;
+if (parseFloat(getComputedStyle(el).fontSize) < 19) return;
+var dec = m[3] ? m[3].length - 1 : 0, val = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0 || val >= 10000;
+if (!(val >= 3)) return;
+var node = el.firstChild, orig = node.nodeValue;
+function fmt(v) { var s = v.toFixed(dec), p = s.split('.'); if (comma) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return orig.replace(txt, m[1] + p.join('.') + m[4]); }
+var box = boxOf(el), last = null, done = false, br = box.getBoundingClientRect();
+if (br.top < window.innerHeight && br.bottom > 0) requestAnimationFrame(function () { if (!done && last === null && node.nodeValue === orig) { last = fmt(0); node.nodeValue = last; } });
+function finish() { if (done) return; done = true; if (last === null || node.nodeValue === last) node.nodeValue = orig; }
+function run() { var t0 = 0; setTimeout(finish, 1500); requestAnimationFrame(function step(ts) { if (done) return; if (last === null) { last = fmt(0); node.nodeValue = last; } else if (node.nodeValue !== last) { done = true; return; } t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3); if (p >= 1) { finish(); return; } last = fmt(val * e); node.nodeValue = last; requestAnimationFrame(step); }); }
+if (!io) { run(); return; } if (!box.__b2q) { box.__b2q = []; io.observe(box); } box.__b2q.push(function () { setTimeout(run, 180); });
+});
+// content that appears later (tabs, filters, new rows) eases in
+var ready = false; setTimeout(function () { ready = true; }, 1300);
+if (window.MutationObserver) new MutationObserver(function (ms) {
+if (!ready || document.querySelector('.pl-ghost')) return;
+var c = 0;
+ms.forEach(function (mu) { Array.prototype.forEach.call(mu.addedNodes, function (nd) {
+if (nd.nodeType !== 1 || c > 30 || !nd.isConnected || nd.closest('.pl-sec, .b2-toast, .b2-overlay, .b2-drawer-wrap, .b2-menu') || nd.offsetHeight < 14) return;
+nd.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(c++, 14) * 24, easing: EZ, fill: 'backwards' });
+}); });
+}).observe(main, { childList: true, subtree: true });
+}
+
+_screen() {
+var self = this, st = this.state;
+function set(o) { self.setState(o); }
+if (!this.lgBooted) {
+this.lgBooted = true;
+var h = ''; try { h = (window.location.hash || '').replace('#', ''); } catch (e) {}
+if (h) { var o0 = this.lgPreset(h); if (o0) Object.assign(this.state, o0); st = this.state; }
+}
+var em = st.email.trim();
+var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+var emailBad = (st.touched || (st.eTouched && em.length > 0)) && !emailOk;
+var emailErr = !em ? 'Enter your staff email address.' : 'Enter an email like name@ascendmarquees.co.uk.';
+var pwBad = st.touched && st.view === 'signin' && !st.pw;
+var np = st.np, low = np.toLowerCase();
+var nameBits = (st.view === 'invite' ? st.invName + ' jordan' : em.split('@')[0]).toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 3; });
+var R = [
+['At least 10 characters', np.length >= 10],
+['A number', /\d/.test(np)],
+['Upper and lower case', /[a-z]/.test(np) && /[A-Z]/.test(np)],
+['Not your name or email', !!np && !nameBits.some(function (w) { return low.indexOf(w) >= 0; })]
+];
+var met = R.filter(function (r) { return r[1]; }).length;
+var score = !np ? 0 : met + (np.length >= 14 ? 1 : 0);
+var strT = !np ? 'Not set' : score <= 2 ? 'Weak' : score === 3 ? 'Fair' : score === 4 ? 'Good' : 'Strong';
+var strC = !np ? '#6A6358' : score <= 2 ? '#A4462E' : score === 3 ? '#8A6416' : '#2F7A4F';
+var segC = !np ? '#EFE8DA' : score <= 2 ? '#B5543A' : score === 3 ? '#E3BC5E' : '#2F7A4F';
+var segN = !np ? 0 : Math.min(4, Math.max(1, score - (score >= 5 ? 1 : 0)));
+var np2Bad = !!st.np2 && st.np2 !== np;
+var invNameBad = st.view === 'invite' && (st.npTried || st.invName !== 'Jordan Ellis') && !st.invName.trim();
+var npOk = met === 4 && !!st.np2 && st.np2 === np && (st.view !== 'invite' || !!st.invName.trim());
+var npTriedMsg = met < 4 ? 'Your password needs to meet all four rules.' : !st.np2 ? 'Type the password again to confirm it.' : st.np2 !== np ? 'The two passwords don\'t match.' : 'Enter your name.';
+var left = 5 - st.fails;
+var mm = Math.floor(st.lockS / 60), ss = st.lockS % 60;
+var isInvite = st.view === 'invite', isNewpw = st.view === 'newpw';
+var nm = st.fromInvite ? (st.invName.trim() || 'Jordan Ellis') : '';
+var okEmail = st.fromInvite ? 'jordan@ascendmarquees.co.uk' : (em || 'sam@ascendmarquees.co.uk');
+var okIni = st.fromInvite ? nm.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() : (okEmail.charAt(0) + (okEmail.split('@')[0].charAt(1) || '')).toUpperCase();
+if (!st.fromInvite && okEmail.indexOf('sam') === 0) okIni = 'SM';
+var PV = [['signin', 'Sign in'], ['error', 'Wrong password'], ['out', 'Signed out notice'], ['forgot', 'Forgot password'], ['sent', 'Reset link sent'], ['newpw', 'New password'], ['pwdone', 'Password changed'], ['invite', 'Accept invite'], ['expired', 'Expired reset link'], ['invexp', 'Expired invite'], ['locked', 'Locked after 5 tries'], ['ok', 'Signed in']];
+return {
+isSignin: st.view === 'signin', isForgot: st.view === 'forgot', isSent: st.view === 'sent', isPwForm: isInvite || isNewpw, isInvite: isInvite, isNewpw: isNewpw,
+isPwdone: st.view === 'pwdone', isExpired: st.view === 'expired', isLocked: st.view === 'locked', isOk: st.view === 'ok',
+showOut: !!st.out && st.view === 'signin' && !st.err,
+outTitle: st.out === 'idle' ? 'You were signed out.' : 'You have signed out.',
+outBody: st.out === 'idle' ? 'For security, staff are signed out after 8 hours without activity. Sign in to carry on where you left off.' : 'Sign in again whenever you are ready. Shared computer? Close the browser too.',
+showUnlocked: st.unlocked && st.view === 'signin' && !st.err,
+showError: st.err && st.view === 'signin', showTries: st.fails >= 2,
+triesLeft: left + (left === 1 ? ' try' : ' tries') + ' left before sign-in pauses for 15 minutes.',
+dots: [0, 1, 2, 3, 4].map(function (i) { return { c: i < st.fails ? '#B5543A' : '#E3DACB' }; }),
+email: st.email, emailShown: em || 'your email', emailBad: emailBad, emailBadA: emailBad ? 'true' : 'false', emailCls: emailBad ? 'bad' : '', emailErr: emailErr,
+pw: st.pw, pwBad: pwBad, pwBadA: pwBad ? 'true' : 'false', pwCls: pwBad || (st.err && st.view === 'signin') ? 'bad' : '',
+onEmail: function (e) { set({ email: e.target.value, err: false }); },
+blurEmail: function () { if (!self.state.eTouched) set({ eTouched: true }); },
+onPw: function (e) { set({ pw: e.target.value, err: false }); },
+capsKey: function (e) { var c = !!(e && e.getModifierState && e.getModifierState('CapsLock')); if (c !== self.state.caps) set({ caps: c }); },
+caps: st.caps && st.view === 'signin',
+pwType: st.show ? 'text' : 'password', showText: st.show ? 'Hide' : 'Show', showLabel: st.show ? 'Hide password' : 'Show password', showA: st.show ? 'true' : 'false',
+toggleShow: function () { set({ show: !self.state.show }); },
+remember: st.remember, toggleRemember: function () { set({ remember: !self.state.remember }); },
+busy: st.busy, notBusy: !st.busy, busyA: st.busy ? 'true' : 'false',
+submit: function (e) {
+if (e && e.preventDefault) e.preventDefault();
+var s = self.state;
+if (s.busy) return;
+if (s.lockS > 0) { set({ view: 'locked', pv: 'locked' }); return; }
+var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim());
+if (!ok || !s.pw) { set({ touched: true, err: false }); return; }
+set({ busy: true, err: false, out: '', unlocked: false });
+var good = s.pw.length >= 8;
+clearTimeout(self.lgBusyT);
+self.lgBusyT = setTimeout(function () {
+var f = self.state.fails + 1;
+if (good) set({ busy: false, view: 'ok', pv: 'ok', touched: false, fails: 0, fromInvite: false, pw: '' });
+else if (f >= 5) { set({ busy: false, view: 'locked', pv: 'locked', fails: f, err: false, lockS: 900, pw: '' }); self.lgTick(); }
+else set({ busy: false, touched: false, err: true, fails: f, pw: '' });
+}, 700);
+},
+goForgot: function () { set({ view: 'forgot', pv: 'forgot', err: false, touched: false, eTouched: false }); },
+goSignin: function () { set({ view: 'signin', pv: 'signin', err: false, touched: false, pw: '', busy: false, out: '', unlocked: false, npTried: false }); },
+goSigninLocked: function () { set({ view: 'signin', pv: 'signin', err: false, touched: false, pw: '', out: '' }); },
+sendReset: function (e) {
+if (e && e.preventDefault) e.preventDefault();
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(self.state.email.trim())) { set({ touched: true }); return; }
+set({ view: 'sent', pv: 'sent', touched: false, cool: 30 }); self.lgTick();
+},
+resendText: st.cool > 0 ? 'Send again in ' + st.cool + 's' : 'Send it again', coolA: st.cool > 0 ? 'true' : 'false',
+resend: function () { if (self.state.cool > 0) return; set({ cool: 30 }); self.lgTick(); },
+openLink: function () { set({ view: 'newpw', pv: 'newpw', np: '', np2: '', npTried: false }); },
+np: st.np, np2: st.np2, npType: st.npShow ? 'text' : 'password', npShowText: st.npShow ? 'Hide' : 'Show', npShowLabel: st.npShow ? 'Hide new password' : 'Show new password', npShowA: st.npShow ? 'true' : 'false',
+toggleNpShow: function () { set({ npShow: !self.state.npShow }); },
+onNp: function (e) { set({ np: e.target.value }); }, onNp2: function (e) { set({ np2: e.target.value }); },
+rules: R.map(function (r) { return { t: r[0], ok: r[1] ? 'true' : 'false', d: r[1] ? 'M5 12l5 5 9-10' : 'M8 12h8', sr: r[1] ? ', done' : ', not yet' }; }),
+meter: [0, 1, 2, 3].map(function (i) { return { c: i < segN ? segC : '#EFE8DA' }; }), strT: strT, strC: strC,
+np2Bad: np2Bad, np2BadA: np2Bad ? 'true' : 'false', np2Cls: np2Bad ? 'bad' : '',
+npTriedBad: st.npTried && !npOk, npTriedMsg: npTriedMsg, npOffA: npOk ? 'false' : 'true',
+npBtn: isInvite ? 'Create my account' : 'Save new password',
+npFoot: isInvite ? 'This invite works once and expires 7 days after it was sent (Tue 15 Dec to Tue 22 Dec).' : 'Use something you don\'t use anywhere else. A short sentence works well.',
+invName: st.invName, invNameBad: invNameBad, invNameBadA: invNameBad ? 'true' : 'false', invNameCls: invNameBad ? 'bad' : '',
+onInvName: function (e) { set({ invName: e.target.value }); },
+savePw: function (e) {
+if (e && e.preventDefault) e.preventDefault();
+if (!npOk) { set({ npTried: true }); return; }
+if (self.state.view === 'invite') set({ view: 'ok', pv: 'ok', fromInvite: true, np: '', np2: '', npTried: false });
+else set({ view: 'pwdone', pv: 'pwdone', np: '', np2: '', npTried: false });
+},
+expTitle: st.expKind === 'invite' ? 'This invite has expired' : 'This link has expired',
+expBody: st.expKind === 'invite' ? 'Invites work once and last 7 days. Enter your email and we\'ll ask Sam Mitchell to send a fresh one.' : 'Reset links work once and last 1 hour. This one was already used or is too old. Ask for a new one below.',
+expBtn: st.expKind === 'invite' ? 'Ask for a new invite' : 'Send a new link',
+lockClock: (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss, lockAria: mm + ' minutes ' + ss + ' seconds left',
+lockPct: Math.round((st.lockS / 900) * 100),
+skipLock: function () { clearTimeout(self.lgT); set({ view: 'signin', pv: 'signin', lockS: 0, fails: 0, unlocked: true, err: false }); },
+okTitle: st.fromInvite ? 'Welcome, ' + nm.split(/\s+/)[0] : 'You\'re signed in', okEmail: okEmail, okIni: okIni || 'SM', fromInvite: st.fromInvite,
+okRemember: st.remember && !st.fromInvite ? 'Kept signed in on this device for 30 days.' : 'Signed out after 8 hours without activity.',
+signOut: function () { set({ view: 'signin', pv: 'out', out: 'manual', email: '', pw: '', fromInvite: false }); },
+pv: st.pv, pvList: PV.map(function (p) { return { v: p[0], l: p[1] }; }),
+pickPv: function (e) { var o = self.lgPreset(e.target.value); if (o) { clearTimeout(self.lgT); set(o); if (o.lockS || o.cool) self.lgTick(); } }
+};
+}
+lgPreset(k) {
+var base = { err: false, touched: false, eTouched: false, busy: false, out: '', unlocked: false, npTried: false, np: '', np2: '', pw: '', fails: 0, lockS: 0, cool: 0, fromInvite: false, pv: k, email: 'sam@ascendmarquees.co.uk' };
+var M = {
+signin: { view: 'signin', email: '' },
+error: { view: 'signin', err: true, fails: 3 },
+out: { view: 'signin', out: 'idle' },
+'signed-out': { view: 'signin', out: 'idle', pv: 'out' },
+bye: { view: 'signin', out: 'manual', pv: 'out' },
+forgot: { view: 'forgot' },
+sent: { view: 'sent', cool: 30 },
+newpw: { view: 'newpw' },
+pwdone: { view: 'pwdone' },
+invite: { view: 'invite', invName: 'Jordan Ellis' },
+expired: { view: 'expired', expKind: 'reset' },
+invexp: { view: 'expired', expKind: 'invite', email: 'jordan@ascendmarquees.co.uk' },
+locked: { view: 'locked', fails: 5, lockS: 899 },
+ok: { view: 'ok' }
+};
+return M[k] ? Object.assign(base, M[k]) : null;
+}
+lgTick() {
+var self = this;
+clearTimeout(this.lgT);
+this.lgT = setTimeout(function () {
+var s = self.state, o = {};
+if (s.cool > 0) o.cool = s.cool - 1;
+if (s.lockS > 0) { o.lockS = s.lockS - 1; if (o.lockS === 0) { o.fails = 0; if (s.view === 'locked') { o.view = 'signin'; o.pv = 'signin'; o.unlocked = true; } } }
+self.setState(o);
+if ((o.cool || 0) > 0 || (o.lockS || 0) > 0) self.lgTick();
+}, 1000);
+}
+renderVals() { var V = this._screen ? this._screen() : {}; V.sb = this.b2Side(); V.sh = this.b2Shell(); return V; }
+}
+</script>
+</body>
+</html>
